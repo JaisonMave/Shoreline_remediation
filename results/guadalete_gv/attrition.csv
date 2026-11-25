@@ -1,0 +1,76 @@
+pair,step,n,reason
+2008-2010,"anchors (cutoff-year marsh rings, 10 m)",16158,
+2008-2010,anchors dropped,2591,INTERNAL_BOUNDARY
+2008-2010,anchors dropped,2880,CLIP_OR_UNMAPPED
+2008-2010,anchors dropped,385,ORIENTATION_AMBIGUOUS
+2008-2010,anchors dropped,7160,NOT_OUTER_EDGE
+2008-2010,anchors dropped,1786,INVALID_AT_CUTOFF
+2008-2010,anchors dropped,68,DUPLICATE_ANCHOR
+2008-2010,transects retained at cutoff,1288,
+2008-2010,target-year positions lost,9,NO_MARSH
+2008-2010,target-year positions lost,11,EDGE_BEYOND_SEAWARD_END
+2008-2010,target-year positions lost,124,AMBIGUOUS_CROSSING
+2008-2010,target-year positions lost,11,CLIP_OR_UNMAPPED
+2008-2010,target-year positions lost,0,TOPOLOGY_CONFLICT
+2008-2010,units (valid at cutoff and target),1133,
+2008-2010,units with history for C,1108,
+2010-2013,"anchors (cutoff-year marsh rings, 10 m)",16591,
+2010-2013,anchors dropped,2712,INTERNAL_BOUNDARY
+2010-2013,anchors dropped,2858,CLIP_OR_UNMAPPED
+2010-2013,anchors dropped,359,ORIENTATION_AMBIGUOUS
+2010-2013,anchors dropped,7590,NOT_OUTER_EDGE
+2010-2013,anchors dropped,1827,INVALID_AT_CUTOFF
+2010-2013,anchors dropped,33,DUPLICATE_ANCHOR
+2010-2013,transects retained at cutoff,1212,
+2010-2013,target-year positions lost,13,NO_MARSH
+2010-2013,target-year positions lost,10,EDGE_BEYOND_SEAWARD_END
+2010-2013,target-year positions lost,159,AMBIGUOUS_CROSSING
+2010-2013,target-year positions lost,5,CLIP_OR_UNMAPPED
+2010-2013,target-year positions lost,0,TOPOLOGY_CONFLICT
+2010-2013,units (valid at cutoff and target),1025,
+2010-2013,units with history for C,1006,
+2013-2016,"anchors (cutoff-year marsh rings, 10 m)",16731,
+2013-2016,anchors dropped,2968,INTERNAL_BOUNDARY
+2013-2016,anchors dropped,2874,CLIP_OR_UNMAPPED
+2013-2016,anchors dropped,407,ORIENTATION_AMBIGUOUS
+2013-2016,anchors dropped,7459,NOT_OUTER_EDGE
+2013-2016,anchors dropped,1745,INVALID_AT_CUTOFF
+2013-2016,anchors dropped,55,DUPLICATE_ANCHOR
+2013-2016,transects retained at cutoff,1223,
+2013-2016,target-year positions lost,21,NO_MARSH
+2013-2016,target-year positions lost,4,EDGE_BEYOND_SEAWARD_END
+2013-2016,target-year positions lost,82,AMBIGUOUS_CROSSING
+2013-2016,target-year positions lost,26,CLIP_OR_UNMAPPED
+2013-2016,target-year positions lost,0,TOPOLOGY_CONFLICT
+2013-2016,units (valid at cutoff and target),1090,
+2013-2016,units with history for C,1048,
+2016-2019,"anchors (cutoff-year marsh rings, 10 m)",16658,
+2016-2019,anchors dropped,3212,INTERNAL_BOUNDARY
+2016-2019,anchors dropped,3001,CLIP_OR_UNMAPPED
+2016-2019,anchors dropped,403,ORIENTATION_AMBIGUOUS
+2016-2019,anchors dropped,7062,NOT_OUTER_EDGE
+2016-2019,anchors dropped,1736,INVALID_AT_CUTOFF
+2016-2019,anchors dropped,46,DUPLICATE_ANCHOR
+2016-2019,transects retained at cutoff,1198,
+2016-2019,target-year positions lost,16,NO_MARSH
+2016-2019,target-year positions lost,5,EDGE_BEYOND_SEAWARD_END
+2016-2019,target-year positions lost,79,AMBIGUOUS_CROSSING
+2016-2019,target-year positions lost,9,CLIP_OR_UNMAPPED
+2016-2019,target-year positions lost,0,TOPOLOGY_CONFLICT
+2016-2019,units (valid at cutoff and target),1089,
+2016-2019,units with history for C,1069,
+2019-2022,"anchors (cutoff-year marsh rings, 10 m)",16926,
+2019-2022,anchors dropped,3437,INTERNAL_BOUNDARY
+2019-2022,anchors dropped,2785,CLIP_OR_UNMAPPED
+2019-2022,anchors dropped,491,ORIENTATION_AMBIGUOUS
+2019-2022,anchors dropped,7305,NOT_OUTER_EDGE
+2019-2022,anchors dropped,1673,INVALID_AT_CUTOFF
+2019-2022,anchors dropped,43,DUPLICATE_ANCHOR
+2019-2022,transects retained at cutoff,1192,
+2019-2022,target-year positions lost,7,NO_MARSH
+2019-2022,target-year positions lost,1,EDGE_BEYOND_SEAWARD_END
+2019-2022,target-year positions lost,31,AMBIGUOUS_CROSSING
+2019-2022,target-year positions lost,15,CLIP_OR_UNMAPPED
+2019-2022,target-year positions lost,0,TOPOLOGY_CONFLICT
+2019-2022,units (valid at cutoff and target),1138,
+2019-2022,units with history for C,1114,

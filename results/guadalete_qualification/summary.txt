@@ -1,0 +1,11 @@
+Guadalete qualification for a 1-4-year test of the frozen Bay Jimmy retreat rule (metadata only)
+Source: https://zenodo.org/records/24279815 (10.5281/zenodo.24279815), cc-by-4.0, published 2026-11-16
+DSAS package: {"1956_2022": {"transects": 416, "shoredates": ["10/01/1956", "10/01/2022"], "uncy_m": [10.0], "positions_per_transect": {"2": 416}, "shrcount": {"2": 416}}, "1978_2022": {"transects": 435, "shoredates": ["10/01/1978", "10/01/2022"], "uncy_m": [10.0], "positions_per_transect": {"2": 435}, "shrcount": {"2": 435}}}
+Habitat polygon years: [1956, 1978, 1990, 2004, 2008, 2010, 2013, 2016, 2019, 2022]; tide ['Marea.baja']; CRS ['25829']
+Uncertainty (m, publisher table) for [1956, 1978, 2022]; missing for [1990, 2004, 2008, 2010, 2013, 2016, 2019]
+Pairs: DSAS 0 of 3 candidates; habitat polygons 5 of 45 ({'LEAD_OUTSIDE_1_4': 39, 'OK': 5, 'LEAD_UNRESOLVED': 1})
+Candidate pairs: [{'cutoff_year': 2008, 'target_year': 2010, 'lead_min_years': 1.002, 'lead_max_years': 2.998}, {'cutoff_year': 2010, 'target_year': 2013, 'lead_min_years': 2.004, 'lead_max_years': 3.997}, {'cutoff_year': 2013, 'target_year': 2016, 'lead_min_years': 2.001, 'lead_max_years': 3.997}, {'cutoff_year': 2016, 'target_year': 2019, 'lead_min_years': 2.001, 'lead_max_years': 3.997}, {'cutoff_year': 2019, 'target_year': 2022, 'lead_min_years': 2.004, 'lead_max_years': 3.997}]
+Published outcomes seen: ['Companion technical report abstract (Zenodo 10.5281/zenodo.24278232): mean retreat 2.4 m/yr over 1956-2022; net contraction 78.4% (low marsh) and 44.3% (medium marsh); subzones Z1-Z6 differ (coastal squeeze vs local infilling).']
+Decision: PENDING_SPECIFIC_CHECK
+Pending: geometry (needs a frozen protocol): whether low/medium-marsh polygon boundaries give one marsh-edge crossing on fixed, cutoff-safe transects in each candidate year, and whether category definitions are stable across years | acquisition dates: only years are recorded (PNOA flight dates would turn year-only bounds into exact leads) | positional uncertainty for 1990-2019 (the publisher's table covers only 1956, 1978 and 2022)
+Nothing scored.

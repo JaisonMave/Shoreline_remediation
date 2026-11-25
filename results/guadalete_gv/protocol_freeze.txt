@@ -1,0 +1,10 @@
+Protocol GV-1.0 (docs/GUADALETE_GV_1_0_PROTOCOL.md), frozen 25 November 2026
+Checksummed text: the whole file, UTF-8, LF line endings (CRLF normalised to LF before hashing).
+SHA-256: d8ed54589b8d1dff638558d6c97e6e5048f2a27a4878158919af6325f92e60c9
+Bytes (LF): 11548
+Frozen copy: results/guadalete_gv/protocol_GV-1.0_frozen.md
+Inputs: 02_Processed_GIS_Layers.zip eac59584ddcc9ac685cd360ce0bcb8767e04134c753105098b512acb96753585;
+        Geodatabase_north_GuadaleteRiver.gpkg 08492a488c50534d7c4209393ecbe010eff413c8fab8965f9a1c2c200bdf9845;
+        04_Data_Tables_Scripts.zip 801f0fb143c71b8b505f559a54db9edbfc7a840db1b4b6ca1f767d6ad414b05f
+Recorded 2026-11-25T17:25:51+00:00, before any Guadalete geometry, coordinate, edge position or
+short-interval displacement was read.

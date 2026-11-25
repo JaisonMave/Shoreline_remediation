@@ -1,0 +1,19 @@
+Guadalete marsh-edge transfer test, GV-1.0 (docs/GUADALETE_GV_1_0_PROTOCOL.md)
+Protocol SHA-256 d8ed54589b8d1dff638558d6c97e6e5048f2a27a4878158919af6325f92e60c9 (matches freeze). Bay Jimmy rate 2.193348 m/yr.
+Claim: descriptive geographic transfer test, one estuary, mapped habitat-polygon edge; unoiled. Tolerance: unset; descriptive only.
+Category labels OK by year: {1956: True, 1978: True, 1990: True, 2004: True, 2008: True, 2010: True, 2013: True, 2016: True, 2019: True, 2022: True}
+
+  2008-2010 [AB] units 1133 observed -0.34 m | A fc +0.00 err +0.34, B fc +4.38 err +4.73 | B vs A +4.38 (ordering A_closer/A_closer/A_closer) | C: ok | survey error unknown: the ranking cannot be compared with positional uncertainty
+  2008-2010 [ABC] units 1108 observed -0.34 m | A fc +0.00 err +0.34, B fc +4.38 err +4.72, C fc +0.05 err +0.39 | B vs A +4.38 (ordering A_closer/A_closer/A_closer), C vs A +0.05 (ordering A_closer/A_closer/A_closer) | C: ok | survey error unknown: the ranking cannot be compared with positional uncertainty
+  2010-2013 [AB] units 1025 observed -0.04 m | A fc +0.00 err +0.04, B fc +6.58 err +6.62 | B vs A +6.58 (ordering A_closer/A_closer/A_closer) | C: ok | survey error unknown: the ranking cannot be compared with positional uncertainty
+  2010-2013 [ABC] units 1006 observed -0.05 m | A fc +0.00 err +0.05, B fc +6.58 err +6.63, C fc +0.07 err +0.12 | B vs A +6.58 (ordering A_closer/A_closer/A_closer), C vs A +0.07 (ordering A_closer/A_closer/A_closer) | C: ok | survey error unknown: the ranking cannot be compared with positional uncertainty
+  2013-2016 [AB] units 1090 observed -0.27 m | A fc +0.00 err +0.27, B fc +6.58 err +6.85 | B vs A +6.58 (ordering A_closer/A_closer/A_closer) | C: ok | survey error unknown: the ranking cannot be compared with positional uncertainty
+  2013-2016 [ABC] units 1048 observed -0.27 m | A fc +0.00 err +0.27, B fc +6.58 err +6.85, C fc +0.06 err +0.33 | B vs A +6.58 (ordering A_closer/A_closer/A_closer), C vs A +0.06 (ordering A_closer/A_closer/A_closer) | C: ok | survey error unknown: the ranking cannot be compared with positional uncertainty
+  2016-2019 [AB] units 1089 observed +0.24 m | A fc +0.00 err -0.24, B fc +6.58 err +6.34 | B vs A +6.10 (ordering A_closer/A_closer/A_closer) | C: ok | survey error unknown: the ranking cannot be compared with positional uncertainty
+  2016-2019 [ABC] units 1069 observed +0.24 m | A fc +0.00 err -0.24, B fc +6.58 err +6.34, C fc +0.08 err -0.16 | B vs A +6.10 (ordering A_closer/A_closer/A_closer), C vs A -0.08 (ordering R_closer/R_closer/R_closer) | C: ok | survey error unknown: the ranking cannot be compared with positional uncertainty
+  2019-2022 [AB] units 1138 observed -0.38 m | A fc +0.00 err +0.38, B fc +6.58 err +6.96 | B vs A +6.58 (ordering A_closer/A_closer/A_closer) | C: ok | cutoff or target unpublished; combined change uncertainty is at least 5.03 m
+  2019-2022 [ABC] units 1114 observed -0.39 m | A fc +0.00 err +0.39, B fc +6.58 err +6.97, C fc +0.05 err +0.45 | B vs A +6.58 (ordering A_closer/A_closer/A_closer), C vs A +0.05 (ordering A_closer/A_closer/A_closer) | C: ok | cutoff or target unpublished; combined change uncertainty is at least 5.03 m
+
+Pooled AB over 5 pairs (equal weight, descriptive): A MAE 0.26 bias +0.16; B MAE 6.30 bias +6.30
+Combined date uncertainty (64 assignments): B pooled MAE 5.86-6.74 m; pairs with B closer than A 0-0 of 5
+One estuary; transects and shared survey years are not independent geographic replicates. No model changed status.

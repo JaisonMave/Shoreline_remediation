@@ -1,0 +1,6 @@
+pair,n_units,share_unchanged_le_0.25m,share_le_1m,median_m,p10_m,p90_m,sd_m,max_abs_m,label
+2008-2010,1133,0.6205,0.8041,0.0,-1.5,1.0,2.1532,23.75,post-scoring descriptive diagnostic
+2010-2013,1025,0.5024,0.7034,0.0,-1.5,1.75,1.7322,20.25,post-scoring descriptive diagnostic
+2013-2016,1090,0.5972,0.7688,0.0,-1.5,0.75,1.1375,8.25,post-scoring descriptive diagnostic
+2016-2019,1089,0.6465,0.8007,0.0,-0.5,1.75,1.1234,14.25,post-scoring descriptive diagnostic
+2019-2022,1138,0.4851,0.6388,0.0,-2.25,1.25,1.3774,7.25,post-scoring descriptive diagnostic

@@ -1,0 +1,203 @@
+{
+ "source": {
+  "record": "https://zenodo.org/records/24279815",
+  "doi": "10.5281/zenodo.24279815",
+  "concept_doi": "10.5281/zenodo.24279814",
+  "title": "Multi-decadal salt marsh dynamics and shoreline change along the northern bank of the Guadalete River (SW Spain, 1956–2022)",
+  "creators": [
+   "Rodríguez-Rojo, Concepción N.",
+   "Vergara Oñate, Juan José",
+   "Del Río Rodríguez, Laura",
+   "Peralta González, Gloria"
+  ],
+  "published": "2026-11-16",
+  "version": "(no version string)",
+  "licence": "cc-by-4.0",
+  "related": [
+   [
+    "isSupplementedBy",
+    "10.1016/j.jenvman.2026.130821"
+   ],
+   [
+    "isSupplementedBy",
+    "10.5281/zenodo.24278232"
+   ]
+  ],
+  "files_used": {
+   "03_DSAS_Analysis_north_GuadaleteRiver.zip": {
+    "bytes": 602458,
+    "sha256": "d700c66bbb31d3b0a22a083d3ea849a2f4cbea2e0643d1b14a0ff6146cf22489"
+   },
+   "02_Processed_GIS_Layers.zip": {
+    "bytes": 233254481,
+    "sha256": "eac59584ddcc9ac685cd360ce0bcb8767e04134c753105098b512acb96753585"
+   },
+   "04_Data_Tables_Scripts.zip": {
+    "bytes": 477699,
+    "sha256": "801f0fb143c71b8b505f559a54db9edbfc7a840db1b4b6ca1f767d6ad414b05f"
+   },
+   "README.pdf": {
+    "bytes": 165817,
+    "sha256": "49c312dedb4ab1209bd9f272ffbecc41ded1606ece940e7f9bb1d412171ce9c1"
+   }
+  },
+  "not_downloaded": "01_Raw_Data.zip (3,042,242,283 bytes; raw orthophotos)"
+ },
+ "dsas": {
+  "1956_2022": {
+   "transects": 416,
+   "shoredates": [
+    "10/01/1956",
+    "10/01/2022"
+   ],
+   "uncy_m": [
+    10.0
+   ],
+   "positions_per_transect": {
+    "2": 416
+   },
+   "shrcount": {
+    "2": 416
+   }
+  },
+  "1978_2022": {
+   "transects": 435,
+   "shoredates": [
+    "10/01/1978",
+    "10/01/2022"
+   ],
+   "uncy_m": [
+    10.0
+   ],
+   "positions_per_transect": {
+    "2": 435
+   },
+   "shrcount": {
+    "2": 435
+   }
+  }
+ },
+ "habitat_years": [
+  1956,
+  1978,
+  1990,
+  2004,
+  2008,
+  2010,
+  2013,
+  2016,
+  2019,
+  2022
+ ],
+ "habitat_tide": [
+  "Marea.baja"
+ ],
+ "crs": [
+  "25829"
+ ],
+ "area_workbook_sheets": [
+  "1956",
+  "1978",
+  "1990",
+  "2004",
+  "2008",
+  "2010",
+  "2013",
+  "2016",
+  "2019",
+  "2022"
+ ],
+ "uncertainty_m": {
+  "Image.resolution.R": {
+   "1956": 1,
+   "1978": 0.5,
+   "2022": 0.25
+  },
+  "Georeferencing.error.G": {
+   "1956": 0.4,
+   "1978": 0.4,
+   "2022": 0.5
+  },
+  "Digitization.error.D": {
+   "1956": 3,
+   "1978": 3,
+   "2022": 5
+  },
+  "Image.scale": {
+   "1956": 1.32,
+   "1978": 1.5,
+   "2022": 1.25
+  },
+  "Positional.error": {
+   "1956": 3.1874754901018454,
+   "1978": 3.0675723300355937,
+   "2022": 5.031152949374527
+  }
+ },
+ "uncertainty_years_missing": [
+  1990,
+  2004,
+  2008,
+  2010,
+  2013,
+  2016,
+  2019
+ ],
+ "pair_counts": {
+  "habitat_all": 45,
+  "habitat_candidates": 5,
+  "habitat_by_status": {
+   "LEAD_OUTSIDE_1_4": 39,
+   "OK": 5,
+   "LEAD_UNRESOLVED": 1
+  },
+  "dsas_all": 3,
+  "dsas_candidates": 0
+ },
+ "candidate_pairs": [
+  {
+   "cutoff_year": 2008,
+   "target_year": 2010,
+   "lead_min_years": 1.002,
+   "lead_max_years": 2.998
+  },
+  {
+   "cutoff_year": 2010,
+   "target_year": 2013,
+   "lead_min_years": 2.004,
+   "lead_max_years": 3.997
+  },
+  {
+   "cutoff_year": 2013,
+   "target_year": 2016,
+   "lead_min_years": 2.001,
+   "lead_max_years": 3.997
+  },
+  {
+   "cutoff_year": 2016,
+   "target_year": 2019,
+   "lead_min_years": 2.001,
+   "lead_max_years": 3.997
+  },
+  {
+   "cutoff_year": 2019,
+   "target_year": 2022,
+   "lead_min_years": 2.004,
+   "lead_max_years": 3.997
+  }
+ ],
+ "published_outcomes_seen": [
+  "Companion technical report abstract (Zenodo 10.5281/zenodo.24278232): mean retreat 2.4 m/yr over 1956-2022; net contraction 78.4% (low marsh) and 44.3% (medium marsh); subzones Z1-Z6 differ (coastal squeeze vs local infilling)."
+ ],
+ "independence": {
+  "geography": "Cadiz Bay, SW Spain (EPSG:25829): distinct from Bay Jimmy (LA), Grand Bay (MS) and Buzzards Bay (MA) benchmarks",
+  "source": "no Guadalete record, DOI or author in src/, validation/, models/, data/knowledge/ or results/ ('Cadiz' hits there are the Amoco Cadiz spill)",
+  "spill": "no documented oil spill: a geography-only (unoiled) test; out of r_BJ's oiled population"
+ },
+ "decision": "PENDING_SPECIFIC_CHECK",
+ "pending_checks": [
+  "geometry (needs a frozen protocol): whether low/medium-marsh polygon boundaries give one marsh-edge crossing on fixed, cutoff-safe transects in each candidate year, and whether category definitions are stable across years",
+  "acquisition dates: only years are recorded (PNOA flight dates would turn year-only bounds into exact leads)",
+  "positional uncertainty for 1990-2019 (the publisher's table covers only 1956, 1978 and 2022)"
+ ]
+}

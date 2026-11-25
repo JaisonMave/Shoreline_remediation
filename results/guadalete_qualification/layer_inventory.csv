@@ -1,0 +1,11 @@
+layer,year,tide,crs,polygons,categories
+Intertidal_habitats_1956,1956,Marea.baja,25829,224,"{""Marisma.media"": 138, ""Suelo.desnudo"": 70, ""Marisma.baja"": 15, ""Cauce.natural"": 1}"
+Intertidal_habitats_1978,1978,Marea.baja,25829,510,"{""Marisma.media"": 330, ""Suelo.desnudo"": 148, ""Marisma.baja"": 30, ""Cauce.natural"": 2}"
+Intertidal_habitats_1990,1990,Marea.baja,25829,1110,"{""Marisma.media"": 732, ""Suelo.desnudo"": 308, ""Marisma.baja"": 69, ""Cauce.natural"": 1}"
+Intertidal_habitats_2004,2004,Marea.baja,25829,743,"{""Marisma.media"": 427, ""Suelo.desnudo"": 252, ""Marisma.baja"": 62, ""Cauce.natural"": 2}"
+Intertidal_habitats_2008,2008,Marea.baja,25829,817,"{""Marisma.media"": 451, ""Suelo.desnudo"": 289, ""Marisma.baja"": 75, ""Cauce.natural"": 2}"
+Intertidal_habitats_2010,2010,Marea.baja,25829,884,"{""Marisma.media"": 513, ""Suelo.desnudo"": 284, ""Marisma.baja"": 85, ""Cauce.natural"": 2}"
+Intertidal_habitats_2013,2013,Marea.baja,25829,1070,"{""Marisma.media"": 604, ""Suelo.desnudo"": 391, ""Marisma.baja"": 73, ""Cauce.natural"": 2}"
+Intertidal_habitats_2016,2016,Marea.baja,25829,1147,"{""Marisma.media"": 621, ""Suelo.desnudo"": 423, ""Marisma.baja"": 101, ""Cauce.natural"": 2}"
+Intertidal_habitats_2019,2019,Marea.baja,25829,1244,"{""Marisma.media"": 673, ""Suelo.desnudo"": 489, ""Marisma.baja"": 80, ""Cauce.natural"": 2}"
+Intertidal_habitats_2022,2022,Marea.baja,25829,1309,"{""Marisma.media"": 642, ""Suelo.desnudo"": 583, ""Marisma.baja"": 82, ""Cauce.natural"": 2}"

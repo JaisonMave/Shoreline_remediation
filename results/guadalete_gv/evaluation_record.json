@@ -1,0 +1,1197 @@
+{
+ "protocol": "GV-1.0 (docs/GUADALETE_GV_1_0_PROTOCOL.md)",
+ "protocol_sha256": "d8ed54589b8d1dff638558d6c97e6e5048f2a27a4878158919af6325f92e60c9",
+ "bay_jimmy_rate_m_per_yr": 2.1933480670967462,
+ "rules": {
+  "A": "persistence (zero additional displacement)",
+  "B": "frozen Bay Jimmy B1 rate x elapsed years",
+  "C": "local B1 rate (rates_at on the pair's transects, polygon years <= cutoff) x elapsed years"
+ },
+ "claim_class": "descriptive geographic transfer test, one estuary, mapped habitat-polygon edge; unoiled",
+ "operational_tolerance": "unset; descriptive only",
+ "inputs": {
+  "02_Processed_GIS_Layers.zip": {
+   "bytes": 233254481,
+   "sha256": "eac59584ddcc9ac685cd360ce0bcb8767e04134c753105098b512acb96753585"
+  },
+  "Geodatabase_north_GuadaleteRiver.gpkg": {
+   "bytes": 219664384,
+   "sha256": "08492a488c50534d7c4209393ecbe010eff413c8fab8965f9a1c2c200bdf9845"
+  },
+  "04_Data_Tables_Scripts.zip": {
+   "bytes": 477699,
+   "sha256": "801f0fb143c71b8b505f559a54db9edbfc7a840db1b4b6ca1f767d6ad414b05f"
+  }
+ },
+ "category_labels_ok": {
+  "1956": true,
+  "1978": true,
+  "1990": true,
+  "2004": true,
+  "2008": true,
+  "2010": true,
+  "2013": true,
+  "2016": true,
+  "2019": true,
+  "2022": true
+ },
+ "pairs": [
+  {
+   "cutoff": 2008,
+   "target": 2010,
+   "lead_nominal": 1.998631074606434,
+   "lead_min": 1.002053388090349,
+   "lead_max": 2.9979466119096507,
+   "n_units": 1133,
+   "status": "",
+   "flags": "YEAR_ONLY",
+   "AB": {
+    "n_units": 1133,
+    "observed_m": -0.3428949691085613,
+    "observed_unit_sd_m": 2.1532056192118323,
+    "rates_m_per_yr": {
+     "A": 0.0,
+     "B": 2.1933480670967462
+    },
+    "predictions_m": {
+     "A": 0.0,
+     "B": 4.383693604327514
+    },
+    "errors_m": {
+     "A": 0.3428949691085613,
+     "B": 4.726588573436076
+    },
+    "abs_errors_m": {
+     "A": 0.3428949691085613,
+     "B": 4.726588573436076
+    },
+    "unit_mae_m": {
+     "A": 0.8058252427184466,
+     "B": 4.76509544858119
+    },
+    "abs_error_change_vs_A_m": {
+     "B": 4.383693604327514
+    },
+    "reversal_shift_m": {
+     "B": 2.5347417712723184
+    },
+    "uncertainty": {
+     "combined_m": null,
+     "lower_bound_m": null,
+     "note": "survey error unknown: the ranking cannot be compared with positional uncertainty"
+    },
+    "date_sensitivity": {
+     "B": {
+      "ordering": {
+       "nominal": "A_closer",
+       "min_lead": "A_closer",
+       "max_lead": "A_closer"
+      },
+      "changes_with_date": false,
+      "abs_error_min_lead": 2.5407468310042742,
+      "abs_error_max_lead": 6.918435375599834
+     }
+    }
+   },
+   "n_units_C": 1108,
+   "C_status": "",
+   "C_history": {
+    "years": [
+     1956,
+     1978,
+     1990,
+     2004,
+     2008
+    ],
+    "rows": 4260
+   },
+   "ABC": {
+    "n_units": 1108,
+    "observed_m": -0.3377707581227437,
+    "observed_unit_sd_m": 2.1589191886285395,
+    "rates_m_per_yr": {
+     "A": 0.0,
+     "B": 2.1933480670967462,
+     "C": 0.02363142494061275
+    },
+    "predictions_m": {
+     "A": 0.0,
+     "B": 4.383693604327514,
+     "C": 0.04723050022353814
+    },
+    "errors_m": {
+     "A": 0.3377707581227437,
+     "B": 4.721464362450258,
+     "C": 0.38500125834628185
+    },
+    "abs_errors_m": {
+     "A": 0.3377707581227437,
+     "B": 4.721464362450258,
+     "C": 0.38500125834628185
+    },
+    "unit_mae_m": {
+     "A": 0.8070848375451264,
+     "B": 4.760840075030957,
+     "C": 0.8395664631501227
+    },
+    "abs_error_change_vs_A_m": {
+     "B": 4.383693604327514,
+     "C": 0.04723050022353814
+    },
+    "reversal_shift_m": {
+     "B": 2.5296175602865008,
+     "C": 0.3613860082345128
+    },
+    "uncertainty": {
+     "combined_m": null,
+     "lower_bound_m": null,
+     "note": "survey error unknown: the ranking cannot be compared with positional uncertainty"
+    },
+    "date_sensitivity": {
+     "B": {
+      "ordering": {
+       "nominal": "A_closer",
+       "min_lead": "A_closer",
+       "max_lead": "A_closer"
+      },
+      "changes_with_date": false,
+      "abs_error_min_lead": 2.5356226200184566,
+      "abs_error_max_lead": 6.913311164614016
+     },
+     "C": {
+      "ordering": {
+       "nominal": "A_closer",
+       "min_lead": "A_closer",
+       "max_lead": "A_closer"
+      },
+      "changes_with_date": false,
+      "abs_error_min_lead": 0.3614507075498875,
+      "abs_error_max_lead": 0.4086165084580509
+     }
+    }
+   }
+  },
+  {
+   "cutoff": 2010,
+   "target": 2013,
+   "lead_nominal": 3.0006844626967832,
+   "lead_min": 2.004106776180698,
+   "lead_max": 3.997262149212868,
+   "n_units": 1025,
+   "status": "",
+   "flags": "YEAR_ONLY",
+   "AB": {
+    "n_units": 1025,
+    "observed_m": -0.042926829268292686,
+    "observed_unit_sd_m": 1.7321878719533794,
+    "rates_m_per_yr": {
+     "A": 0.0,
+     "B": 2.1933480670967462
+    },
+    "predictions_m": {
+     "A": 0.0,
+     "B": 6.581545466223228
+    },
+    "errors_m": {
+     "A": 0.042926829268292686,
+     "B": 6.624472295491521
+    },
+    "abs_errors_m": {
+     "A": 0.042926829268292686,
+     "B": 6.624472295491521
+    },
+    "unit_mae_m": {
+     "A": 0.906829268292683,
+     "B": 6.635532694581817
+    },
+    "abs_error_change_vs_A_m": {
+     "B": 6.581545466223228
+    },
+    "reversal_shift_m": {
+     "B": 3.333699562379907
+    },
+    "uncertainty": {
+     "combined_m": null,
+     "lower_bound_m": null,
+     "note": "survey error unknown: the ranking cannot be compared with positional uncertainty"
+    },
+    "date_sensitivity": {
+     "B": {
+      "ordering": {
+       "nominal": "A_closer",
+       "min_lead": "A_closer",
+       "max_lead": "A_closer"
+      },
+      "changes_with_date": false,
+      "abs_error_min_lead": 4.438630553059719,
+      "abs_error_max_lead": 8.810314037923321
+     }
+    }
+   },
+   "n_units_C": 1006,
+   "C_status": "",
+   "C_history": {
+    "years": [
+     1956,
+     1978,
+     1990,
+     2004,
+     2008,
+     2010
+    ],
+    "rows": 4832
+   },
+   "ABC": {
+    "n_units": 1006,
+    "observed_m": -0.04721669980119284,
+    "observed_unit_sd_m": 1.7411845361176874,
+    "rates_m_per_yr": {
+     "A": 0.0,
+     "B": 2.1933480670967462,
+     "C": 0.023250638767959287
+    },
+    "predictions_m": {
+     "A": 0.0,
+     "B": 6.581545466223228,
+     "C": 0.06976783049879091
+    },
+    "errors_m": {
+     "A": 0.04721669980119284,
+     "B": 6.628762166024421,
+     "C": 0.11698453029998376
+    },
+    "abs_errors_m": {
+     "A": 0.04721669980119284,
+     "B": 6.628762166024421,
+     "C": 0.11698453029998376
+    },
+    "unit_mae_m": {
+     "A": 0.9110337972166997,
+     "B": 6.640031459332128,
+     "C": 0.9455709538652066
+    },
+    "abs_error_change_vs_A_m": {
+     "B": 6.581545466223228,
+     "C": 0.06976783049879093
+    },
+    "reversal_shift_m": {
+     "B": 3.337989432912807,
+     "C": 0.0821006150505883
+    },
+    "uncertainty": {
+     "combined_m": null,
+     "lower_bound_m": null,
+     "note": "survey error unknown: the ranking cannot be compared with positional uncertainty"
+    },
+    "date_sensitivity": {
+     "B": {
+      "ordering": {
+       "nominal": "A_closer",
+       "min_lead": "A_closer",
+       "max_lead": "A_closer"
+      },
+      "changes_with_date": false,
+      "abs_error_min_lead": 4.442920423592619,
+      "abs_error_max_lead": 8.814603908456222
+     },
+     "C": {
+      "ordering": {
+       "nominal": "A_closer",
+       "min_lead": "A_closer",
+       "max_lead": "A_closer"
+      },
+      "changes_with_date": false,
+      "abs_error_min_lead": 0.09381346250658969,
+      "abs_error_max_lead": 0.1401555980933778
+     }
+    }
+   }
+  },
+  {
+   "cutoff": 2013,
+   "target": 2016,
+   "lead_nominal": 3.0006844626967832,
+   "lead_min": 2.001368925393566,
+   "lead_max": 3.997262149212868,
+   "n_units": 1090,
+   "status": "",
+   "flags": "YEAR_ONLY",
+   "AB": {
+    "n_units": 1090,
+    "observed_m": -0.27224770642201834,
+    "observed_unit_sd_m": 1.1374834858362957,
+    "rates_m_per_yr": {
+     "A": 0.0,
+     "B": 2.1933480670967462
+    },
+    "predictions_m": {
+     "A": 0.0,
+     "B": 6.581545466223228
+    },
+    "errors_m": {
+     "A": 0.27224770642201834,
+     "B": 6.853793172645247
+    },
+    "abs_errors_m": {
+     "A": 0.27224770642201834,
+     "B": 6.853793172645247
+    },
+    "unit_mae_m": {
+     "A": 0.6176605504587156,
+     "B": 6.853793172645246
+    },
+    "abs_error_change_vs_A_m": {
+     "B": 6.581545466223229
+    },
+    "reversal_shift_m": {
+     "B": 3.5630204395336325
+    },
+    "uncertainty": {
+     "combined_m": null,
+     "lower_bound_m": null,
+     "note": "survey error unknown: the ranking cannot be compared with positional uncertainty"
+    },
+    "date_sensitivity": {
+     "B": {
+      "ordering": {
+       "nominal": "A_closer",
+       "min_lead": "A_closer",
+       "max_lead": "A_closer"
+      },
+      "changes_with_date": false,
+      "abs_error_min_lead": 4.661946370481489,
+      "abs_error_max_lead": 9.039634915077047
+     }
+    }
+   },
+   "n_units_C": 1048,
+   "C_status": "",
+   "C_history": {
+    "years": [
+     1956,
+     1978,
+     1990,
+     2004,
+     2008,
+     2010,
+     2013
+    ],
+    "rows": 5807
+   },
+   "ABC": {
+    "n_units": 1048,
+    "observed_m": -0.26884541984732824,
+    "observed_unit_sd_m": 1.1400561753942022,
+    "rates_m_per_yr": {
+     "A": 0.0,
+     "B": 2.1933480670967462,
+     "C": 0.018906735286122453
+    },
+    "predictions_m": {
+     "A": 0.0,
+     "B": 6.581545466223228,
+     "C": 0.05673314681338867
+    },
+    "errors_m": {
+     "A": 0.26884541984732824,
+     "B": 6.8503908860705565,
+     "C": 0.3255785666607169
+    },
+    "abs_errors_m": {
+     "A": 0.26884541984732824,
+     "B": 6.8503908860705565,
+     "C": 0.3255785666607169
+    },
+    "unit_mae_m": {
+     "A": 0.6281011450381679,
+     "B": 6.8503908860705565,
+     "C": 0.6695683115067327
+    },
+    "abs_error_change_vs_A_m": {
+     "B": 6.581545466223228,
+     "C": 0.056733146813388646
+    },
+    "reversal_shift_m": {
+     "B": 3.5596181529589423,
+     "C": 0.2972119932540226
+    },
+    "uncertainty": {
+     "combined_m": null,
+     "lower_bound_m": null,
+     "note": "survey error unknown: the ranking cannot be compared with positional uncertainty"
+    },
+    "date_sensitivity": {
+     "B": {
+      "ordering": {
+       "nominal": "A_closer",
+       "min_lead": "A_closer",
+       "max_lead": "A_closer"
+      },
+      "changes_with_date": false,
+      "abs_error_min_lead": 4.658544083906799,
+      "abs_error_max_lead": 9.036232628502358
+     },
+     "C": {
+      "ordering": {
+       "nominal": "A_closer",
+       "min_lead": "A_closer",
+       "max_lead": "A_closer"
+      },
+      "changes_with_date": false,
+      "abs_error_min_lead": 0.3066847723296158,
+      "abs_error_max_lead": 0.34442059717173285
+     }
+    }
+   }
+  },
+  {
+   "cutoff": 2016,
+   "target": 2019,
+   "lead_nominal": 2.9979466119096507,
+   "lead_min": 2.001368925393566,
+   "lead_max": 3.997262149212868,
+   "n_units": 1089,
+   "status": "",
+   "flags": "YEAR_ONLY",
+   "AB": {
+    "n_units": 1089,
+    "observed_m": 0.2396694214876033,
+    "observed_unit_sd_m": 1.1234451187018666,
+    "rates_m_per_yr": {
+     "A": 0.0,
+     "B": 2.1933480670967462
+    },
+    "predictions_m": {
+     "A": 0.0,
+     "B": 6.575540406491272
+    },
+    "errors_m": {
+     "A": -0.2396694214876033,
+     "B": 6.335870985003669
+    },
+    "abs_errors_m": {
+     "A": 0.2396694214876033,
+     "B": 6.335870985003669
+    },
+    "unit_mae_m": {
+     "A": 0.5445362718089991,
+     "B": 6.335870985003669
+    },
+    "abs_error_change_vs_A_m": {
+     "B": 6.096201563516066
+    },
+    "reversal_shift_m": {
+     "B": 3.048100781758033
+    },
+    "uncertainty": {
+     "combined_m": null,
+     "lower_bound_m": null,
+     "note": "survey error unknown: the ranking cannot be compared with positional uncertainty"
+    },
+    "date_sensitivity": {
+     "B": {
+      "ordering": {
+       "nominal": "A_closer",
+       "min_lead": "A_closer",
+       "max_lead": "A_closer"
+      },
+      "changes_with_date": false,
+      "abs_error_min_lead": 4.1500292425718674,
+      "abs_error_max_lead": 8.527717787167425
+     }
+    }
+   },
+   "n_units_C": 1069,
+   "C_status": "",
+   "C_history": {
+    "years": [
+     1956,
+     1978,
+     1990,
+     2004,
+     2008,
+     2010,
+     2013,
+     2016
+    ],
+    "rows": 6747
+   },
+   "ABC": {
+    "n_units": 1069,
+    "observed_m": 0.23947614593077643,
+    "observed_unit_sd_m": 1.1302961506796845,
+    "rates_m_per_yr": {
+     "A": 0.0,
+     "B": 2.1933480670967462,
+     "C": 0.026569999018952798
+    },
+    "predictions_m": {
+     "A": 0.0,
+     "B": 6.575540406491272,
+     "C": 0.07965543853731229
+    },
+    "errors_m": {
+     "A": -0.23947614593077643,
+     "B": 6.336064260560495,
+     "C": -0.15982070739346416
+    },
+    "abs_errors_m": {
+     "A": 0.23947614593077643,
+     "B": 6.336064260560495,
+     "C": 0.15982070739346416
+    },
+    "unit_mae_m": {
+     "A": 0.5458372310570627,
+     "B": 6.336064260560495,
+     "C": 0.5824235924432369
+    },
+    "abs_error_change_vs_A_m": {
+     "B": 6.096588114629719,
+     "C": -0.07965543853731227
+    },
+    "reversal_shift_m": {
+     "B": 3.0482940573148594,
+     "C": 0.1996484266621203
+    },
+    "uncertainty": {
+     "combined_m": null,
+     "lower_bound_m": null,
+     "note": "survey error unknown: the ranking cannot be compared with positional uncertainty"
+    },
+    "date_sensitivity": {
+     "B": {
+      "ordering": {
+       "nominal": "A_closer",
+       "min_lead": "A_closer",
+       "max_lead": "A_closer"
+      },
+      "changes_with_date": false,
+      "abs_error_min_lead": 4.150222518128694,
+      "abs_error_max_lead": 8.527911062724252
+     },
+     "C": {
+      "ordering": {
+       "nominal": "R_closer",
+       "min_lead": "R_closer",
+       "max_lead": "R_closer"
+      },
+      "changes_with_date": false,
+      "abs_error_min_lead": 0.18629977554650676,
+      "abs_error_max_lead": 0.13326889454769336
+     }
+    }
+   }
+  },
+  {
+   "cutoff": 2019,
+   "target": 2022,
+   "lead_nominal": 3.0006844626967832,
+   "lead_min": 2.004106776180698,
+   "lead_max": 3.997262149212868,
+   "n_units": 1138,
+   "status": "",
+   "flags": "YEAR_ONLY",
+   "AB": {
+    "n_units": 1138,
+    "observed_m": -0.3833479789103691,
+    "observed_unit_sd_m": 1.3773762370279388,
+    "rates_m_per_yr": {
+     "A": 0.0,
+     "B": 2.1933480670967462
+    },
+    "predictions_m": {
+     "A": 0.0,
+     "B": 6.581545466223228
+    },
+    "errors_m": {
+     "A": 0.3833479789103691,
+     "B": 6.9648934451335975
+    },
+    "abs_errors_m": {
+     "A": 0.3833479789103691,
+     "B": 6.9648934451335975
+    },
+    "unit_mae_m": {
+     "A": 0.8952108963093146,
+     "B": 6.9648934451335975
+    },
+    "abs_error_change_vs_A_m": {
+     "B": 6.581545466223228
+    },
+    "reversal_shift_m": {
+     "B": 3.674120712021983
+    },
+    "uncertainty": {
+     "combined_m": null,
+     "lower_bound_m": 5.03,
+     "note": "cutoff or target unpublished; combined change uncertainty is at least 5.03 m"
+    },
+    "within_known_error": {
+     "B": true
+    },
+    "date_sensitivity": {
+     "B": {
+      "ordering": {
+       "nominal": "A_closer",
+       "min_lead": "A_closer",
+       "max_lead": "A_closer"
+      },
+      "changes_with_date": false,
+      "abs_error_min_lead": 4.779051702701795,
+      "abs_error_max_lead": 9.150735187565397
+     }
+    }
+   },
+   "n_units_C": 1114,
+   "C_status": "",
+   "C_history": {
+    "years": [
+     1956,
+     1978,
+     1990,
+     2004,
+     2008,
+     2010,
+     2013,
+     2016,
+     2019
+    ],
+    "rows": 7807
+   },
+   "ABC": {
+    "n_units": 1114,
+    "observed_m": -0.3920556552962298,
+    "observed_unit_sd_m": 1.3862069847705174,
+    "rates_m_per_yr": {
+     "A": 0.0,
+     "B": 2.1933480670967462,
+     "C": 0.01784271319508074
+    },
+    "predictions_m": {
+     "A": 0.0,
+     "B": 6.581545466223228,
+     "C": 0.05354035225683365
+    },
+    "errors_m": {
+     "A": 0.3920556552962298,
+     "B": 6.973601121519458,
+     "C": 0.4455960075530635
+    },
+    "abs_errors_m": {
+     "A": 0.3920556552962298,
+     "B": 6.973601121519458,
+     "C": 0.4455960075530635
+    },
+    "unit_mae_m": {
+     "A": 0.9064183123877917,
+     "B": 6.973601121519458,
+     "C": 0.9362163540388123
+    },
+    "abs_error_change_vs_A_m": {
+     "B": 6.581545466223228,
+     "C": 0.05354035225683368
+    },
+    "reversal_shift_m": {
+     "B": 3.682828388407844,
+     "C": 0.41882583142464663
+    },
+    "uncertainty": {
+     "combined_m": null,
+     "lower_bound_m": 5.03,
+     "note": "cutoff or target unpublished; combined change uncertainty is at least 5.03 m"
+    },
+    "within_known_error": {
+     "B": true,
+     "C": true
+    },
+    "date_sensitivity": {
+     "B": {
+      "ordering": {
+       "nominal": "A_closer",
+       "min_lead": "A_closer",
+       "max_lead": "A_closer"
+      },
+      "changes_with_date": false,
+      "abs_error_min_lead": 4.787759379087656,
+      "abs_error_max_lead": 9.15944286395126
+     },
+     "C": {
+      "ordering": {
+       "nominal": "A_closer",
+       "min_lead": "A_closer",
+       "max_lead": "A_closer"
+      },
+      "changes_with_date": false,
+      "abs_error_min_lead": 0.4278143577159399,
+      "abs_error_max_lead": 0.46337765739018705
+     }
+    }
+   }
+  }
+ ],
+ "pooled_AB_equal_pair_weight": {
+  "A": {
+   "mae_m": 0.256217381039369,
+   "bias_m": 0.1603496124443276
+  },
+  "B": {
+   "mae_m": 6.301123694342023,
+   "bias_m": 6.301123694342023
+  },
+  "n_pairs": 5
+ },
+ "n_scored_pairs": 5,
+ "attrition": [
+  {
+   "pair": "2008-2010",
+   "step": "anchors (cutoff-year marsh rings, 10 m)",
+   "n": 16158,
+   "reason": ""
+  },
+  {
+   "pair": "2008-2010",
+   "step": "anchors dropped",
+   "n": 2591,
+   "reason": "INTERNAL_BOUNDARY"
+  },
+  {
+   "pair": "2008-2010",
+   "step": "anchors dropped",
+   "n": 2880,
+   "reason": "CLIP_OR_UNMAPPED"
+  },
+  {
+   "pair": "2008-2010",
+   "step": "anchors dropped",
+   "n": 385,
+   "reason": "ORIENTATION_AMBIGUOUS"
+  },
+  {
+   "pair": "2008-2010",
+   "step": "anchors dropped",
+   "n": 7160,
+   "reason": "NOT_OUTER_EDGE"
+  },
+  {
+   "pair": "2008-2010",
+   "step": "anchors dropped",
+   "n": 1786,
+   "reason": "INVALID_AT_CUTOFF"
+  },
+  {
+   "pair": "2008-2010",
+   "step": "anchors dropped",
+   "n": 68,
+   "reason": "DUPLICATE_ANCHOR"
+  },
+  {
+   "pair": "2008-2010",
+   "step": "transects retained at cutoff",
+   "n": 1288,
+   "reason": ""
+  },
+  {
+   "pair": "2008-2010",
+   "step": "target-year positions lost",
+   "n": 9,
+   "reason": "NO_MARSH"
+  },
+  {
+   "pair": "2008-2010",
+   "step": "target-year positions lost",
+   "n": 11,
+   "reason": "EDGE_BEYOND_SEAWARD_END"
+  },
+  {
+   "pair": "2008-2010",
+   "step": "target-year positions lost",
+   "n": 124,
+   "reason": "AMBIGUOUS_CROSSING"
+  },
+  {
+   "pair": "2008-2010",
+   "step": "target-year positions lost",
+   "n": 11,
+   "reason": "CLIP_OR_UNMAPPED"
+  },
+  {
+   "pair": "2008-2010",
+   "step": "target-year positions lost",
+   "n": 0,
+   "reason": "TOPOLOGY_CONFLICT"
+  },
+  {
+   "pair": "2008-2010",
+   "step": "units (valid at cutoff and target)",
+   "n": 1133,
+   "reason": ""
+  },
+  {
+   "pair": "2008-2010",
+   "step": "units with history for C",
+   "n": 1108,
+   "reason": ""
+  },
+  {
+   "pair": "2010-2013",
+   "step": "anchors (cutoff-year marsh rings, 10 m)",
+   "n": 16591,
+   "reason": ""
+  },
+  {
+   "pair": "2010-2013",
+   "step": "anchors dropped",
+   "n": 2712,
+   "reason": "INTERNAL_BOUNDARY"
+  },
+  {
+   "pair": "2010-2013",
+   "step": "anchors dropped",
+   "n": 2858,
+   "reason": "CLIP_OR_UNMAPPED"
+  },
+  {
+   "pair": "2010-2013",
+   "step": "anchors dropped",
+   "n": 359,
+   "reason": "ORIENTATION_AMBIGUOUS"
+  },
+  {
+   "pair": "2010-2013",
+   "step": "anchors dropped",
+   "n": 7590,
+   "reason": "NOT_OUTER_EDGE"
+  },
+  {
+   "pair": "2010-2013",
+   "step": "anchors dropped",
+   "n": 1827,
+   "reason": "INVALID_AT_CUTOFF"
+  },
+  {
+   "pair": "2010-2013",
+   "step": "anchors dropped",
+   "n": 33,
+   "reason": "DUPLICATE_ANCHOR"
+  },
+  {
+   "pair": "2010-2013",
+   "step": "transects retained at cutoff",
+   "n": 1212,
+   "reason": ""
+  },
+  {
+   "pair": "2010-2013",
+   "step": "target-year positions lost",
+   "n": 13,
+   "reason": "NO_MARSH"
+  },
+  {
+   "pair": "2010-2013",
+   "step": "target-year positions lost",
+   "n": 10,
+   "reason": "EDGE_BEYOND_SEAWARD_END"
+  },
+  {
+   "pair": "2010-2013",
+   "step": "target-year positions lost",
+   "n": 159,
+   "reason": "AMBIGUOUS_CROSSING"
+  },
+  {
+   "pair": "2010-2013",
+   "step": "target-year positions lost",
+   "n": 5,
+   "reason": "CLIP_OR_UNMAPPED"
+  },
+  {
+   "pair": "2010-2013",
+   "step": "target-year positions lost",
+   "n": 0,
+   "reason": "TOPOLOGY_CONFLICT"
+  },
+  {
+   "pair": "2010-2013",
+   "step": "units (valid at cutoff and target)",
+   "n": 1025,
+   "reason": ""
+  },
+  {
+   "pair": "2010-2013",
+   "step": "units with history for C",
+   "n": 1006,
+   "reason": ""
+  },
+  {
+   "pair": "2013-2016",
+   "step": "anchors (cutoff-year marsh rings, 10 m)",
+   "n": 16731,
+   "reason": ""
+  },
+  {
+   "pair": "2013-2016",
+   "step": "anchors dropped",
+   "n": 2968,
+   "reason": "INTERNAL_BOUNDARY"
+  },
+  {
+   "pair": "2013-2016",
+   "step": "anchors dropped",
+   "n": 2874,
+   "reason": "CLIP_OR_UNMAPPED"
+  },
+  {
+   "pair": "2013-2016",
+   "step": "anchors dropped",
+   "n": 407,
+   "reason": "ORIENTATION_AMBIGUOUS"
+  },
+  {
+   "pair": "2013-2016",
+   "step": "anchors dropped",
+   "n": 7459,
+   "reason": "NOT_OUTER_EDGE"
+  },
+  {
+   "pair": "2013-2016",
+   "step": "anchors dropped",
+   "n": 1745,
+   "reason": "INVALID_AT_CUTOFF"
+  },
+  {
+   "pair": "2013-2016",
+   "step": "anchors dropped",
+   "n": 55,
+   "reason": "DUPLICATE_ANCHOR"
+  },
+  {
+   "pair": "2013-2016",
+   "step": "transects retained at cutoff",
+   "n": 1223,
+   "reason": ""
+  },
+  {
+   "pair": "2013-2016",
+   "step": "target-year positions lost",
+   "n": 21,
+   "reason": "NO_MARSH"
+  },
+  {
+   "pair": "2013-2016",
+   "step": "target-year positions lost",
+   "n": 4,
+   "reason": "EDGE_BEYOND_SEAWARD_END"
+  },
+  {
+   "pair": "2013-2016",
+   "step": "target-year positions lost",
+   "n": 82,
+   "reason": "AMBIGUOUS_CROSSING"
+  },
+  {
+   "pair": "2013-2016",
+   "step": "target-year positions lost",
+   "n": 26,
+   "reason": "CLIP_OR_UNMAPPED"
+  },
+  {
+   "pair": "2013-2016",
+   "step": "target-year positions lost",
+   "n": 0,
+   "reason": "TOPOLOGY_CONFLICT"
+  },
+  {
+   "pair": "2013-2016",
+   "step": "units (valid at cutoff and target)",
+   "n": 1090,
+   "reason": ""
+  },
+  {
+   "pair": "2013-2016",
+   "step": "units with history for C",
+   "n": 1048,
+   "reason": ""
+  },
+  {
+   "pair": "2016-2019",
+   "step": "anchors (cutoff-year marsh rings, 10 m)",
+   "n": 16658,
+   "reason": ""
+  },
+  {
+   "pair": "2016-2019",
+   "step": "anchors dropped",
+   "n": 3212,
+   "reason": "INTERNAL_BOUNDARY"
+  },
+  {
+   "pair": "2016-2019",
+   "step": "anchors dropped",
+   "n": 3001,
+   "reason": "CLIP_OR_UNMAPPED"
+  },
+  {
+   "pair": "2016-2019",
+   "step": "anchors dropped",
+   "n": 403,
+   "reason": "ORIENTATION_AMBIGUOUS"
+  },
+  {
+   "pair": "2016-2019",
+   "step": "anchors dropped",
+   "n": 7062,
+   "reason": "NOT_OUTER_EDGE"
+  },
+  {
+   "pair": "2016-2019",
+   "step": "anchors dropped",
+   "n": 1736,
+   "reason": "INVALID_AT_CUTOFF"
+  },
+  {
+   "pair": "2016-2019",
+   "step": "anchors dropped",
+   "n": 46,
+   "reason": "DUPLICATE_ANCHOR"
+  },
+  {
+   "pair": "2016-2019",
+   "step": "transects retained at cutoff",
+   "n": 1198,
+   "reason": ""
+  },
+  {
+   "pair": "2016-2019",
+   "step": "target-year positions lost",
+   "n": 16,
+   "reason": "NO_MARSH"
+  },
+  {
+   "pair": "2016-2019",
+   "step": "target-year positions lost",
+   "n": 5,
+   "reason": "EDGE_BEYOND_SEAWARD_END"
+  },
+  {
+   "pair": "2016-2019",
+   "step": "target-year positions lost",
+   "n": 79,
+   "reason": "AMBIGUOUS_CROSSING"
+  },
+  {
+   "pair": "2016-2019",
+   "step": "target-year positions lost",
+   "n": 9,
+   "reason": "CLIP_OR_UNMAPPED"
+  },
+  {
+   "pair": "2016-2019",
+   "step": "target-year positions lost",
+   "n": 0,
+   "reason": "TOPOLOGY_CONFLICT"
+  },
+  {
+   "pair": "2016-2019",
+   "step": "units (valid at cutoff and target)",
+   "n": 1089,
+   "reason": ""
+  },
+  {
+   "pair": "2016-2019",
+   "step": "units with history for C",
+   "n": 1069,
+   "reason": ""
+  },
+  {
+   "pair": "2019-2022",
+   "step": "anchors (cutoff-year marsh rings, 10 m)",
+   "n": 16926,
+   "reason": ""
+  },
+  {
+   "pair": "2019-2022",
+   "step": "anchors dropped",
+   "n": 3437,
+   "reason": "INTERNAL_BOUNDARY"
+  },
+  {
+   "pair": "2019-2022",
+   "step": "anchors dropped",
+   "n": 2785,
+   "reason": "CLIP_OR_UNMAPPED"
+  },
+  {
+   "pair": "2019-2022",
+   "step": "anchors dropped",
+   "n": 491,
+   "reason": "ORIENTATION_AMBIGUOUS"
+  },
+  {
+   "pair": "2019-2022",
+   "step": "anchors dropped",
+   "n": 7305,
+   "reason": "NOT_OUTER_EDGE"
+  },
+  {
+   "pair": "2019-2022",
+   "step": "anchors dropped",
+   "n": 1673,
+   "reason": "INVALID_AT_CUTOFF"
+  },
+  {
+   "pair": "2019-2022",
+   "step": "anchors dropped",
+   "n": 43,
+   "reason": "DUPLICATE_ANCHOR"
+  },
+  {
+   "pair": "2019-2022",
+   "step": "transects retained at cutoff",
+   "n": 1192,
+   "reason": ""
+  },
+  {
+   "pair": "2019-2022",
+   "step": "target-year positions lost",
+   "n": 7,
+   "reason": "NO_MARSH"
+  },
+  {
+   "pair": "2019-2022",
+   "step": "target-year positions lost",
+   "n": 1,
+   "reason": "EDGE_BEYOND_SEAWARD_END"
+  },
+  {
+   "pair": "2019-2022",
+   "step": "target-year positions lost",
+   "n": 31,
+   "reason": "AMBIGUOUS_CROSSING"
+  },
+  {
+   "pair": "2019-2022",
+   "step": "target-year positions lost",
+   "n": 15,
+   "reason": "CLIP_OR_UNMAPPED"
+  },
+  {
+   "pair": "2019-2022",
+   "step": "target-year positions lost",
+   "n": 0,
+   "reason": "TOPOLOGY_CONFLICT"
+  },
+  {
+   "pair": "2019-2022",
+   "step": "units (valid at cutoff and target)",
+   "n": 1138,
+   "reason": ""
+  },
+  {
+   "pair": "2019-2022",
+   "step": "units with history for C",
+   "n": 1114,
+   "reason": ""
+  }
+ ],
+ "independence": "one estuary; transects and shared survey years are not independent geographic replicates"
+}

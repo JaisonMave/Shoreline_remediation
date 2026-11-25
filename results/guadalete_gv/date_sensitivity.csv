@@ -1,0 +1,16 @@
+pair,set,rule,lead_min_yr,lead_nominal_yr,lead_max_yr,ordering_nominal,ordering_min_lead,ordering_max_lead,abs_error_min_lead_m,abs_error_max_lead_m,label
+2008-2010,AB,B,1.002,1.999,2.998,A_closer,A_closer,A_closer,2.5407,6.9184,date uncertainty
+2008-2010,ABC,B,1.002,1.999,2.998,A_closer,A_closer,A_closer,2.5356,6.9133,date uncertainty
+2008-2010,ABC,C,1.002,1.999,2.998,A_closer,A_closer,A_closer,0.3615,0.4086,date uncertainty
+2010-2013,AB,B,2.004,3.001,3.997,A_closer,A_closer,A_closer,4.4386,8.8103,date uncertainty
+2010-2013,ABC,B,2.004,3.001,3.997,A_closer,A_closer,A_closer,4.4429,8.8146,date uncertainty
+2010-2013,ABC,C,2.004,3.001,3.997,A_closer,A_closer,A_closer,0.0938,0.1402,date uncertainty
+2013-2016,AB,B,2.001,3.001,3.997,A_closer,A_closer,A_closer,4.6619,9.0396,date uncertainty
+2013-2016,ABC,B,2.001,3.001,3.997,A_closer,A_closer,A_closer,4.6585,9.0362,date uncertainty
+2013-2016,ABC,C,2.001,3.001,3.997,A_closer,A_closer,A_closer,0.3067,0.3444,date uncertainty
+2016-2019,AB,B,2.001,2.998,3.997,A_closer,A_closer,A_closer,4.15,8.5277,date uncertainty
+2016-2019,ABC,B,2.001,2.998,3.997,A_closer,A_closer,A_closer,4.1502,8.5279,date uncertainty
+2016-2019,ABC,C,2.001,2.998,3.997,R_closer,R_closer,R_closer,0.1863,0.1333,date uncertainty
+2019-2022,AB,B,2.004,3.001,3.997,A_closer,A_closer,A_closer,4.7791,9.1507,date uncertainty
+2019-2022,ABC,B,2.004,3.001,3.997,A_closer,A_closer,A_closer,4.7878,9.1594,date uncertainty
+2019-2022,ABC,C,2.004,3.001,3.997,A_closer,A_closer,A_closer,0.4278,0.4634,date uncertainty
