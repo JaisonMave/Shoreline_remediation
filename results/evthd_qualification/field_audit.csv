@@ -1,0 +1,13 @@
+requirement,evthd_field,status,detail
+spill attribution,"FundingSource, Non-EVOS_SINs.csv",programme known; oil source per sample unknown,"all Sample.csv rows EVOSTC; 392 non-EVOS SINs exist only in PAH.csv and drop at the Sample join; EV-oil source modelling lives in the Access tool, not the CSV"
+persistent station,none (SIN is a sample id),unknown (proxy only),proxy = location + coordinates rounded to 4 dp; unverified as a revisited station
+habitat salt marsh,none,unknown,"text mentions of 'marsh' only at location DMARS (Death Marsh, 2008)"
+matrix soil,"matrix, SubMatrix",sediment available,intertidal/subtidal sediment; marsh soil not distinguished
+depth class 0-2 cm / core,"depth (m re MLLW), CollectMethod",unknown,"tidal elevation, not sample interval"
+dry-weight ppb,PAH.Units,mostly unknown; some incompatible (wet),"{'': 10503, 'ng/g wet': 770, 'ng/device': 606, 'ng/g oil': 252, 'ng/L': 150, 'ng/g': 8, 'ng': 2}"
+58-compound panel,PAH.csv column names,incompatible for the frozen sum,16 of 58 DWH compounds absent; see panel_crosswalk.csv
+censoring / detection limits,none,unknown,MDL filtering is an Access-tool feature; not in CSV
+lab QA flags,"QCERROR, Rep, LAB",available,GOOD/BIAS per sample; replicate numbers per lab
+oiling class (SCAT),none,unknown,would need an independent EVOS shoreline oiling survey joined by location
+TOC covariate,none,unknown,needed only by the DWH Tobit imputation
+time since spill in support,DateCollected,available,DWH support 0.969-3.644 yr = 1990-03-12 to 1992-11-13 for EVOS

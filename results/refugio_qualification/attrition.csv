@@ -1,0 +1,12 @@
+step,lenient_samples,lenient_stations,lenient_visits,lenient_stations_2plus_visits,lenient_repeat_visits,strict_samples,strict_stations,strict_visits,strict_stations_2plus_visits,strict_repeat_visits,removed_incompatible,unknown_flagged,note
+start,504,163,198,26,35,504,163,198,26,35,0,0,samples with PAH results (Analysis_Type PAH)
+matrix_sediment_not_oil,25,11,12,1,1,25,11,12,1,1,479,0,"Collection_Matrix Sediment; tissue, water and oil removed"
+habitat_salt_marsh,5,3,3,0,0,0,0,0,0,0,20,5,Habitat_Type contains 'marsh'; other named habitats incompatible; 'Not Defined' unknown
+basis_dry_ppb,5,3,3,0,0,0,0,0,0,0,0,0,Measurement_Basis DRY and unit ppb/ug/kg/ng/g
+dates_in_dwh_support,0,0,0,0,0,0,0,0,0,0,5,0,years since 2015-05-19 within the DWH support 0.969-3.644
+station_id,0,0,0,0,0,0,0,0,0,0,0,0,Station-Site defined (persistent DIVER station id)
+depth_interval,0,0,0,0,0,0,0,0,0,0,0,0,upper and lower depth present
+censoring_detection_limits,0,0,0,0,0,0,0,0,0,0,0,0,positive Detection_Limit on every PAH row (presence only)
+toc_covariate,0,0,0,0,0,0,0,0,0,0,0,0,positive TOC present (presence only)
+panel_58_compounds,0,0,0,0,0,0,0,0,0,0,0,0,all 58 DWH compounds reported for the sample
+oiling_class,0,0,0,0,0,0,0,0,0,0,0,0,no SCAT or oiling field; not inferred from concentrations

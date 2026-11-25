@@ -1,0 +1,11 @@
+requirement,status,detail
+salt-marsh soil,incompatible,"habitats with PAH samples: {'Oil | Not Defined': 27, 'Oil | Sand Beach': 4, 'Sediment | Beach': 17, 'Sediment | Not Defined': 5, 'Sediment | Subtidal': 3, 'Tissue | Beach': 17, 'Tissue | Not Defined': 147, 'Tissue | Rocky Intertidal': 26, 'Tissue | Sand Beach': 101, 'Tissue | Subtidal': 78, 'Water | Not Defined': 33, 'Water | Sand Beach': 34, 'Water | Surf Zone': 12}; no marsh, no Soil collection matrix"
+persistent station,available,Station-Site
+dry-weight ppb,available for sediment,"sediment PAH rows DRY, ug/Kg"
+58-compound panel,see attrition,sediment samples missing 0 compounds: 25 of 25
+censoring / detection limits,available,Qualifier_Code (U etc.) and Detection_Limit
+TOC covariate,column present,"Total_Organic_Carbon_(pct), presence only"
+depth interval,available,Sample_Upper_Depth / Sample_Lower_Depth (cm)
+oiling class (SCAT),unknown,no oiling field in the export
+time since spill in support,available,DWH support 0.969-3.644 yr = 2016-05-08 to 2019-01-08 for Refugio; sampling ended 2017-06-28
+repeat visits,insufficient,see attrition: stations with two or more visits

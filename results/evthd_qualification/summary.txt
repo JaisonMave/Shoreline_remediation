@@ -1,0 +1,28 @@
+EVTHD qualification for an external test of pah-decline-v1 (metadata only; no concentration read)
+Bytes: {'Alkane.csv': 'worktree', 'CollectionMethods.csv': 'worktree', 'Non-EVOS_SINs.csv': 'worktree', 'PAH.csv': 'worktree', 'Sample.csv': 'worktree', 'Total_Aromatic_Alkanes_PWS.csv': 'worktree', 'metadata_EML.xml': 'git HEAD blob'}
+Keys: {"sample_sin_unique": true, "sample_rows": 12730, "pah_rows": 16960, "pah_sins": 12726, "pah_rows_per_sin": {"1": 12638, "2": 57, "3": 5, "4": 1, "5": 1, "6": 1, "8": 1, "10": 2, "12": 1, "16": 1, "19": 1, "21": 1, "30": 1, "34": 2, "36": 1, "45": 1, "56": 1, "68": 1, "90": 1, "92": 1, "94": 1, "124": 1, "278": 1, "369": 1, "495": 1, "1096": 1, "1141": 1}, "pah_sins_without_sample": 435, "persistent_station_id_field": false, "station_fields_available": ["location (general area code, per EML not a coordinate)", "LAT", "LONG", "invest"], "collect_method_codes": 38, "collect_methods_unmatched": ["EXP", "GRAD", "PUMP", "SCISSORS/SPOON", "SCRAPED OFF SURFACE W/SOM", "SPOON", "TDPR"]}
+Exclusion join: {'no_pah_record': 439, 'non_evos': 0, 'non_evos_sins_listed': 392, 'non_evos_sins_in_sample': 0, 'non_evos_sins_in_pah': 392}
+
+Attrition (lenient keeps unknowns; strict removes them):
+                      step  lenient_samples  lenient_stations  lenient_stations_2plus_visits  lenient_repeat_visits  strict_samples  strict_stations  removed_incompatible  unknown_flagged
+                     start            12291              2403                            547                   1321           12291             2403                     0                0
+           sample_type_ENV            10971              2395                            534                   1268           10879             2390                  1320               92
+                   qc_GOOD            10971              2395                            534                   1268            9334             1915                     0             1637
+   matrix_sediment_not_oil             4109              1143                            233                    518            3532              863                  6862                0
+               units_basis             3601               901                            206                    484               0                0                   508             3601
+      dates_in_dwh_support             1872               437                            137                    242               0                0                  1729                0
+        station_resolvable             1872               437                            137                    242               0                0                     0                2
+        habitat_salt_marsh             1872               437                            137                    242               0                0                     0             1872
+       soil_depth_interval             1872               437                            137                    242               0                0                     0             1872
+              oiling_class             1872               437                            137                    242               0                0                     0             1872
+censoring_detection_limits             1872               437                            137                    242               0                0                     0             1872
+             toc_covariate             1872               437                            137                    242               0                0                     0             1872
+
+Panel vs DWH 58: {'name_match': 36, 'absent_in_evthd': 16, 'caveat': 6, 'isomer_excluded': 5, 'no_dwh_counterpart': 1}
+
+A full model: eligible=False; stations 0; blocking: 58-compound panel: 16 of 58 compounds absent (benzothiophenes, naphthobenzothiophenes, carbazole, dibenzofuran, retene, benzo(b)fluorene, benzo(a)fluoranthene, C1-naphthalene group); no SCAT oiling class; no detection limits or censoring flags; no TOC; no soil depth interval; no persistent station id; frozen Tobit/proxy-limit step cannot be replayed at an unseen campaign
+B class rate vs persistence: eligible=False; strict stations 0, repeat visits 0; provisional if unknowns were resolved {'samples': 1872, 'stations': 437, 'visits': 679, 'stations_2plus_visits': 137, 'repeat_visits': 242} (3 dp: {'samples': 1872, 'stations': 437, 'visits': 679, 'stations_2plus_visits': 137, 'repeat_visits': 242})
+  blocking: quantity: the frozen k is for the 58-compound sum; EVTHD can form only a subset sum, a different quantity that needs its own protocol; oiling class unknown (no defensible class k; the DWH 'unknown' class means no DWH SCAT segment within 100 m, not transferable); salt-marsh habitat not established; dry/wet basis unknown for most rows; detection limits unknown; sample depth interval unknown; station identity is a proxy
+
+Reuse: {"model_development": "none: pah-decline-v1 uses only DIVER DWH files (src/shoreline_remediation/diver_soil.py, validation/pah_decline.py); no EVTHD path in src/ or the model card", "literature_evidence": "Exxon Valdez publications appear in data/knowledge: 14 of 90 sources and 35 of 144 effects (washing, bioremediation, natural attenuation; rocky, cobble and gravel shores). Two natural-attenuation effects (D011, D012; Short et al., residual oil loss on gravel beaches) come from the EVTHD originators' programme and may share samples with these files.", "independence_audit": "validation/intl_independence_audit.py mentions EVTHD only as an unrelated field value"}
+Nothing fitted or scored; no registry change.

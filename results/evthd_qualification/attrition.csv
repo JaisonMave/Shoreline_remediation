@@ -1,0 +1,13 @@
+step,lenient_samples,lenient_stations,lenient_visits,lenient_stations_2plus_visits,lenient_repeat_visits,strict_samples,strict_stations,strict_visits,strict_stations_2plus_visits,strict_repeat_visits,removed_incompatible,unknown_flagged,note
+start,12291,2403,3724,547,1321,12291,2403,3724,547,1321,0,0,"Sample.csv records with a PAH record, EVOSTC-funded"
+sample_type_ENV,10971,2395,3663,534,1268,10879,2390,3649,531,1259,1320,92,environmental samples; EXP/blank/oil/spike removed
+qc_GOOD,10971,2395,3663,534,1268,9334,1915,3062,458,1147,0,1637,QCERROR GOOD; BIAS removed; blank/NECD unknown
+matrix_sediment_not_oil,4109,1143,1661,233,518,3532,863,1348,204,485,6862,0,SEDIMENT; oil-type SubMatrix removed (DWH drops tarball/oil)
+units_basis,3601,901,1385,206,484,0,0,0,0,0,508,3601,PAH Units: wet/device/L/oil/ng incompatible; blank or 'ng/g' = basis unknown
+dates_in_dwh_support,1872,437,679,137,242,0,0,0,0,0,1729,0,years since 1989-03-24 within the DWH support 0.969-3.644
+station_resolvable,1872,437,679,137,242,0,0,0,0,0,0,2,location code and coordinates present (proxy station)
+habitat_salt_marsh,1872,437,679,137,242,0,0,0,0,0,0,1872,"no habitat field; 'marsh' in text = indicated, else unknown"
+soil_depth_interval,1872,437,679,137,242,0,0,0,0,0,0,1872,"depth is metres re MLLW, not a 0-2 cm / core interval"
+oiling_class,1872,437,679,137,242,0,0,0,0,0,0,1872,no SCAT or oiling field; not inferred from concentrations
+censoring_detection_limits,1872,437,679,137,242,0,0,0,0,0,0,1872,no MDL or qualifier column in the CSV export
+toc_covariate,1872,437,679,137,242,0,0,0,0,0,0,1872,no total organic carbon field (needed by the DWH Tobit step)

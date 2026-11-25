@@ -1,0 +1,505 @@
+Sample_ID,station,day,matrix,habitat,missing_dwh_compounds
+"CMP001, CMP002, CMP004, CMP005, CMP009, CMP010",Campus Point,2015-05-23,Tissue,Sand Beach,19
+CMP002003BI,Campus Point,2015-05-23,Tissue,Sand Beach,58
+CMP004005BI,Campus Point,2015-05-23,Tissue,Sand Beach,58
+CMP006007BI,Campus Point,2015-05-23,Tissue,Sand Beach,58
+CMP008009BI,Campus Point,2015-05-23,Tissue,Sand Beach,58
+CMP010011BI,Campus Point,2015-05-23,Tissue,Sand Beach,58
+CMP012013BI,Campus Point,2015-05-23,Tissue,Sand Beach,58
+CMP014016BI,Campus Point,2015-05-23,Tissue,Sand Beach,58
+CMP017BI,Campus Point,2015-05-23,Tissue,Sand Beach,58
+CMP018019BI,Campus Point,2015-05-23,Tissue,Sand Beach,58
+CMP020021BI,Campus Point,2015-05-23,Tissue,Sand Beach,58
+CMP023024BI,Campus Point,2015-05-23,Tissue,Sand Beach,58
+CMP025026BI,Campus Point,2015-05-23,Tissue,Sand Beach,58
+CMPFI1051716WT1,Campus Point SBPS001,2016-05-17,Water,Surf Zone,19
+CMPFI1051716WT2,Campus Point SBPS001,2016-05-17,Water,Surf Zone,19
+CMPFI1051716WT3,Campus Point SBPS001,2016-05-17,Water,Surf Zone,19
+CMPFI1051816BI1,Campus Point,2016-05-18,Tissue,Subtidal,58
+CMPFI1051816BI10,Campus Point,2016-05-18,Tissue,Subtidal,58
+CMPFI1051816BI11,Campus Point,2016-05-18,Tissue,Subtidal,58
+CMPFI1051816BI12,Campus Point,2016-05-18,Tissue,Subtidal,58
+CMPFI1051816BI13,Campus Point,2016-05-18,Tissue,Subtidal,58
+CMPFI1051816BI14,Campus Point,2016-05-18,Tissue,Subtidal,58
+CMPFI1051816BI15,Campus Point,2016-05-18,Tissue,Subtidal,58
+CMPFI1051816BI16,Campus Point,2016-05-18,Tissue,Subtidal,58
+CMPFI1051816BI17,Campus Point,2016-05-18,Tissue,Subtidal,58
+CMPFI1051816BI18,Campus Point,2016-05-18,Tissue,Subtidal,58
+CMPFI1051816BI19,Campus Point,2016-05-18,Tissue,Subtidal,58
+CMPFI1051816BI2,Campus Point,2016-05-18,Tissue,Subtidal,58
+CMPFI1051816BI20,Campus Point,2016-05-18,Tissue,Subtidal,58
+CMPFI1051816BI3,Campus Point,2016-05-18,Tissue,Subtidal,58
+CMPFI1051816BI4,Campus Point,2016-05-18,Tissue,Subtidal,58
+CMPFI1051816BI5,Campus Point,2016-05-18,Tissue,Subtidal,58
+CMPFI1051816BI6,Campus Point,2016-05-18,Tissue,Subtidal,58
+CMPFI1051816BI7,Campus Point,2016-05-18,Tissue,Subtidal,58
+CMPFI1051816BI8,Campus Point,2016-05-18,Tissue,Subtidal,58
+CMPFI1051816BI9,Campus Point,2016-05-18,Tissue,Subtidal,58
+CORFI1051716WT1,Corral Canyon SBKS001,2016-05-17,Water,Surf Zone,19
+CORFI1051716WT2,Corral Canyon SBKS001,2016-05-17,Water,Surf Zone,19
+CORFI1051716WT3,Corral Canyon SBKS001,2016-05-17,Water,Surf Zone,19
+CSBSGR1001,El Capitan,2015-06-11,Sediment,Beach,0
+CSBSGR1002,El Capitan,2015-06-11,Sediment,Beach,0
+CSBSGR1003,El Capitan,2015-06-11,Sediment,Beach,0
+CSBSGR2001,El Capitain State Beach-CSB,2015-06-23,Sediment,Not Defined,0
+CSBSGR400123,SBJS001,2016-06-08,Sediment,Beach,0
+CSBSGR400489,SBJS001,2016-06-08,Sediment,Beach,0
+CSBSGR40067,SBJS001,2016-06-08,Sediment,Beach,0
+CSBTGR1001ABC,El Capitan,2015-06-11,Tissue,Beach,0
+CSBTGR1002ABC,El Capitan,2015-06-11,Tissue,Beach,0
+CSBTGR1003ABC,El Capitan,2015-06-11,Tissue,Beach,0
+CSBTGR2001ABC,El Capitain State Beach-CSB,2015-06-23,Tissue,Not Defined,0
+CSBTGR400123,SBJS001,2016-06-08,Tissue,Beach,0
+CSBTGR400489,SBJS001,2016-06-08,Tissue,Beach,0
+CSBTGR40067,SBJS001,2016-06-08,Tissue,Beach,0
+EABSGR1001,East Beach,2015-06-11,Sediment,Beach,0
+EABSGR1002,East Beach,2015-06-11,Sediment,Beach,0
+EABSGR1003,East Beach,2015-06-11,Sediment,Beach,0
+EABSGR2001,SBRS003,2015-06-23,Sediment,Not Defined,0
+EABSGR3001,EA1SBRS003,2016-05-16,Sediment,Beach,0
+EABSGR3002,EA2SBRS003,2016-05-16,Sediment,Beach,0
+EABSGR3003,EA3SBRS003,2016-05-16,Sediment,Beach,0
+EABTGR1001ABC,East Beach,2015-06-11,Tissue,Beach,0
+EABTGR1002ABC,East Beach,2015-06-11,Tissue,Beach,0
+EABTGR1003ABC,East Beach,2015-06-11,Tissue,Beach,0
+EABTGR2001ABC,SBRS003,2015-06-23,Tissue,Not Defined,0
+EABTGR3001ABC,EA1SBRS003,2016-05-16,Tissue,Beach,0
+EABTGR3002ABC,EA2SBRS003,2016-05-16,Tissue,Beach,0
+EABTGR3003ABC,EA3SBRS003,2016-05-16,Tissue,Beach,0
+ED-5-TB-001,Goleta Beach,2015-05-26,Oil,Sand Beach,0
+ED-5-TB-002,Goleta Beach,2015-05-26,Oil,Sand Beach,0
+ED-5-TB-004,Arroyo Burro Beach,2015-05-26,Oil,Sand Beach,0
+ED-5-TB-006,Arroyo Burro Beach,2015-05-26,Oil,Sand Beach,0
+ED1TB01,Gaviota - SB1001,2015-05-26,Oil,Not Defined,0
+ED1TB03,Arroyo Hondo Marine - SB1003,2015-05-26,Oil,Not Defined,0
+ED1TB07,Arroyo Quemada - SB1004,2015-05-26,Oil,Not Defined,0
+ED1WT01-052715,Refugio - SBJS001,2015-05-27,Water,Not Defined,19
+ED1WT01-052915,Refugio Beach - SBJS001,2015-05-29,Water,Not Defined,19
+ED1WT02-052715,Refugio - SBJS001,2015-05-27,Water,Not Defined,19
+ED1WT02-052915,Las Flores - SBJS001,2015-05-29,Water,Not Defined,19
+ED1WT03-052715,Refugio - SBJS001,2015-05-27,Water,Not Defined,19
+ED1WT03-052915,El Capitan - SBKS001,2015-05-29,Water,Not Defined,19
+ED1WT04-052915,Gaviota - SBIS001,2015-05-29,Water,Not Defined,19
+ED1WT05-052715,Gaviota - SBIS001,2015-05-27,Water,Not Defined,19
+ED1WT05-052915,Arroyo Quemado - SBIS004,2015-05-29,Water,Not Defined,19
+ED1WT06-052715,Gaviota - SBIS001,2015-05-27,Water,Not Defined,19
+ED1WT06-052915,Tajiguas - SBIS005,2015-05-29,Water,Not Defined,19
+ED1WT07-052715,Gaviota - SBIS001,2015-05-27,Water,Not Defined,19
+ED1WT09-052715,Campus Point - SBPS001,2015-05-27,Water,Not Defined,19
+ED1WT10-052715,Campus Point - SBPS001,2015-05-27,Water,Not Defined,19
+ED1WT11-052715,Campus Point - SBPS001,2015-05-27,Water,Not Defined,19
+ED2EM1,Carpinteria - Santa Claus Lane,2015-05-29,Tissue,Not Defined,19
+ED2EM2,Carpinteria - Santa Claus Lane,2015-05-29,Tissue,Not Defined,19
+ED2TB05,Refugio - SBJS001,2015-05-26,Oil,Not Defined,0
+ED2TB07,El Capitan - SBKS001,2015-05-26,Oil,Not Defined,0
+ED2TO1,Carpinteria - Santa Claus Lane,2015-05-29,Tissue,Not Defined,19
+ED2WT07,Refugio West - SBJS001,2015-05-29,Water,Not Defined,19
+ED2WT08,Dos Pueblos - SBLS002,2015-05-29,Water,Not Defined,19
+ED2WT09,Sands Beach - SBNS002,2015-05-29,Water,Not Defined,19
+ED2WT10,Carpinteria - Santa Claus Lane,2015-05-29,Water,Not Defined,19
+ED3TB001,Dos Pueblos - SBLS002/SBMS001,2015-05-26,Oil,Not Defined,0
+ED3TB003,Haskell's Beach - SBMS002,2015-05-26,Oil,Not Defined,0
+ED4TB001,Campus Point - SBOS001/SBPS001,2015-05-26,Oil,Not Defined,0
+ED4TB002,Campus Point - SBOS001/SBPS001,2015-05-26,Oil,Not Defined,0
+ED4TB004,Coal Oil Point - SBNS002/SBNS003,2015-05-26,Oil,Not Defined,0
+ED4TB005,Coal Oil Point - SBNS002/SBNS003,2015-05-26,Oil,Not Defined,0
+FWS001,El Capitan Campground,2015-05-20,Tissue,Rocky Intertidal,19
+"GAV001, GAV003, GAV004, GAV005, GAV006, GAV007",Gaviota State Park,2015-05-23,Tissue,Sand Beach,19
+GAV002BI,Gaviota State Park,2015-05-23,Tissue,Sand Beach,58
+GAV003004BI,Gaviota State Park,2015-05-23,Tissue,Sand Beach,58
+GAV006007BI,Gaviota State Park,2015-05-23,Tissue,Sand Beach,58
+GAV008BI,Gaviota State Park,2015-05-23,Tissue,Sand Beach,58
+GAV009BI,Gaviota State Park,2015-05-23,Tissue,Sand Beach,58
+GAVFI1051716WT1,Gaviota SBIS001,2016-05-17,Water,Surf Zone,19
+GAVFI1051716WT2,Gaviota SBIS001,2016-05-17,Water,Surf Zone,19
+GAVFI1051716WT3,Gaviota SBIS001,2016-05-17,Water,Surf Zone,19
+GAVFI1051816BI1,Gaviota State Beach,2016-05-18,Tissue,Subtidal,58
+GAVFI1051816BI2,Gaviota State Beach,2016-05-18,Tissue,Subtidal,58
+GAVFI1051816BI3,Gaviota State Beach,2016-05-18,Tissue,Subtidal,58
+GAVFI1051816BI4,Gaviota State Beach,2016-05-18,Tissue,Subtidal,58
+GAVFI1051816BI5,Gaviota State Beach,2016-05-18,Tissue,Subtidal,58
+GAVFI1051816BI6,Gaviota State Beach,2016-05-18,Tissue,Subtidal,58
+GFB001,Pipeline Break Site,2015-05-21,Oil,Not Defined,0
+GFB005,West of Refugio State Beach,2015-05-21,Oil,Not Defined,0
+GFB007,Arroyo Hondo,2015-05-22,Oil,Not Defined,0
+LAES004060615MU1,Grand Jetty/El Segundo-E-S004,2015-06-06,Tissue,Rocky Intertidal,19
+LAES007060615MU1,Hemosa Beach Pier-E-S007,2015-06-06,Tissue,Rocky Intertidal,19
+NOAASANMIGUEL001,San Miguel Island,2015-06-23,Oil,Not Defined,0
+NOAASANMIGUEL002,San Miguel Island,2015-06-23,Oil,Not Defined,0
+NOAASANMIGUEL004,San Miguel Island,2015-06-30,Oil,Not Defined,0
+NOAASANMIGUEL006,San Miguel Island,2015-06-30,Oil,Not Defined,0
+NOAASANMIGUEL007,San Miguel Island,2015-06-30,Oil,Not Defined,0
+NOAASANMIGUEL010,San Miguel Island,2015-06-30,Oil,Not Defined,0
+NOAASANMIGUEL011,San Miguel Island,2015-06-30,Oil,Not Defined,0
+RFB001BI,Refugion State Beach,2015-05-23,Tissue,Sand Beach,58
+RFB002BI,Refugion State Beach,2015-05-23,Tissue,Sand Beach,58
+"RFB003, RFB005, RFB007, RFB009, RFB011, RFB012, RFB015, RFB016, RFB017",Refugion State Beach,2015-05-23,Tissue,Sand Beach,19
+RFB003BI,Refugion State Beach,2015-05-23,Tissue,Sand Beach,58
+RFB004BI,Refugion State Beach,2015-05-23,Tissue,Sand Beach,58
+RFB005BI,Refugion State Beach,2015-05-23,Tissue,Sand Beach,58
+RFB006BI,Refugion State Beach,2015-05-23,Tissue,Sand Beach,58
+RFB007BI,Refugion State Beach,2015-05-23,Tissue,Sand Beach,58
+RFB008BI,Refugion State Beach,2015-05-23,Tissue,Sand Beach,58
+RFB009BI,Refugion State Beach,2015-05-23,Tissue,Sand Beach,58
+RFB010BI,Refugion State Beach,2015-05-23,Tissue,Sand Beach,58
+RFB011BI,Refugion State Beach,2015-05-23,Tissue,Sand Beach,58
+RFB012BI,Refugion State Beach,2015-05-23,Tissue,Sand Beach,58
+RFB013BI,Refugion State Beach,2015-05-23,Tissue,Sand Beach,58
+RFB014BI,Refugion State Beach,2015-05-23,Tissue,Sand Beach,58
+RFB015BI,Refugion State Beach,2015-05-23,Tissue,Sand Beach,58
+RFB016BI,Refugion State Beach,2015-05-23,Tissue,Sand Beach,58
+RFB017BI,Refugion State Beach,2015-05-23,Tissue,Sand Beach,58
+RFB018BI,Refugion State Beach,2015-05-23,Tissue,Sand Beach,58
+RFB019BI,Refugion State Beach,2015-05-23,Tissue,Sand Beach,58
+RFB020BI,Refugion State Beach,2015-05-23,Tissue,Sand Beach,58
+RI1120915MU1,Gaviota East-SB-I-S001,2015-12-09,Tissue,Rocky Intertidal,19
+RI1120915MU2,Gaviota West-SB-H-S010,2015-12-09,Tissue,Rocky Intertidal,19
+RI1120915MU3,Isla Vista-SB-O-S001,2015-12-09,Tissue,Rocky Intertidal,19
+RI1121015MU1,Venoco-SB-M-S002,2015-12-10,Tissue,Rocky Intertidal,19
+RI1121015MU2,Haskells East-SB-N-S002,2015-12-10,Tissue,Rocky Intertidal,19
+RI1121015MU3,Goleta-SB-P-S002,2015-12-10,Tissue,Rocky Intertidal,19
+RI2120915MU1,Refugio,2015-12-09,Tissue,Rocky Intertidal,19
+RI2120915MU2,Refugio West,2015-12-09,Tissue,Rocky Intertidal,19
+RI2121015MU1,Mussel Shoals West-VNAS001,2015-12-10,Tissue,Rocky Intertidal,19
+RI2121015MU2,Carpinteria-SBTS002,2015-12-10,Tissue,Rocky Intertidal,19
+RI3120915MU1,El Capitan-SBKS001B,2015-12-09,Tissue,Rocky Intertidal,19
+RI3120915MU2,Corral Canyon-SBJS001C,2015-12-09,Tissue,Rocky Intertidal,19
+RI3120915MU3,Sands Beach-SBNS002,2015-12-09,Tissue,Rocky Intertidal,19
+RI3120915MU4,Coal Oil Pit-SBNS003,2015-12-09,Tissue,Rocky Intertidal,19
+RI4120915MU1,Tajiguas-SB-I-S005A,2015-12-09,Tissue,Rocky Intertidal,19
+RI4120915MU2,Arroyo Hondo SB-I-S004,2015-12-09,Tissue,Rocky Intertidal,19
+RI4120915MU3,Dos Pueblos-SB-L-S002,2015-12-09,Tissue,Rocky Intertidal,19
+RI4121015MU1,Edwards Point-SB-L-S001/S002,2015-12-10,Tissue,Rocky Intertidal,19
+RIA 1001_PO,Corral Canyon,2015-06-06,Tissue,Rocky Intertidal,0
+RIA 1006_PO,Corral Canyon,2015-06-06,Tissue,Rocky Intertidal,0
+RSBFI1051716WT1,Refugio SBJS001,2016-05-17,Water,Surf Zone,19
+RSBFI1051716WT2,Refugio SBJS001,2016-05-17,Water,Surf Zone,19
+RSBFI1051716WT3,Refugio SBJS001,2016-05-17,Water,Surf Zone,19
+RSBFI1051816BI1,Refugio State Beach,2016-05-18,Tissue,Subtidal,58
+RSBFI1051816BI10,Refugio State Beach,2016-05-18,Tissue,Subtidal,58
+RSBFI1051816BI11,Refugio State Beach,2016-05-18,Tissue,Subtidal,58
+RSBFI1051816BI12,Refugio State Beach,2016-05-18,Tissue,Subtidal,58
+RSBFI1051816BI13,Refugio State Beach,2016-05-18,Tissue,Subtidal,58
+RSBFI1051816BI14,Refugio State Beach,2016-05-18,Tissue,Subtidal,58
+RSBFI1051816BI15,Refugio State Beach,2016-05-18,Tissue,Subtidal,58
+RSBFI1051816BI16,Refugio State Beach,2016-05-18,Tissue,Subtidal,58
+RSBFI1051816BI17,Refugio State Beach,2016-05-18,Tissue,Subtidal,58
+RSBFI1051816BI18,Refugio State Beach,2016-05-18,Tissue,Subtidal,58
+RSBFI1051816BI19,Refugio State Beach,2016-05-18,Tissue,Subtidal,58
+RSBFI1051816BI2,Refugio State Beach,2016-05-18,Tissue,Subtidal,58
+RSBFI1051816BI20,Refugio State Beach,2016-05-18,Tissue,Subtidal,58
+RSBFI1051816BI3,Refugio State Beach,2016-05-18,Tissue,Subtidal,58
+RSBFI1051816BI4,Refugio State Beach,2016-05-18,Tissue,Subtidal,58
+RSBFI1051816BI5,Refugio State Beach,2016-05-18,Tissue,Subtidal,58
+RSBFI1051816BI6,Refugio State Beach,2016-05-18,Tissue,Subtidal,58
+RSBFI1051816BI7,Refugio State Beach,2016-05-18,Tissue,Subtidal,58
+RSBFI1051816BI8,Refugio State Beach,2016-05-18,Tissue,Subtidal,58
+RSBFI1051816BI9,Refugio State Beach,2016-05-18,Tissue,Subtidal,58
+RSBITED1001GIL,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBITED1001TO,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBITED1005,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBITED1006,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBITED1007,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBITED1010,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBITED1012,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBITED1044TO,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBITED1047,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBITED1051,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBITED1052,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBITED1053,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBIVED1011,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBIVED1011_PO,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBSED1007,Refugio Beach/Bay,2015-05-31,Sediment,Subtidal,0
+RSBSED1008,Refugio Beach/Bay,2015-05-31,Sediment,Subtidal,0
+RSBSED1009,Refugio Beach/Bay,2015-05-31,Sediment,Subtidal,0
+RSBSGR2001,SBJS001,2015-06-23,Sediment,Not Defined,0
+RSBSGR2002,SBJS001,2015-06-23,Sediment,Not Defined,0
+RSBSGR2003,SBJS001,2015-06-23,Sediment,Not Defined,0
+RSBSGR3001,RS1SBJS001,2016-05-16,Sediment,Beach,0
+RSBSGR3002,RS2SBJS001,2016-05-16,Sediment,Beach,0
+RSBSGR400125,SBJS001,2016-06-08,Sediment,Beach,0
+RSBSGR400346,SBJS001,2016-06-08,Sediment,Beach,0
+RSBSGR400789,SBJS001,2016-06-08,Sediment,Beach,0
+RSBTGR2001ABC,SBJS001,2015-06-23,Tissue,Not Defined,0
+RSBTGR2002ABC,SBJS001,2015-06-23,Tissue,Not Defined,0
+RSBTGR2003ABC,SBJS001,2015-06-23,Tissue,Not Defined,0
+RSBTGR3001ABC,RS1SBJS001,2016-05-16,Tissue,Beach,0
+RSBTGR3002ABC,RS2SBJS001,2016-05-16,Tissue,Beach,0
+RSBTGR400125,SBJS001,2016-06-08,Tissue,Beach,0
+RSBTGR400346,SBJS001,2016-06-08,Tissue,Beach,0
+RSBTGR400789,SBJS001,2016-06-08,Tissue,Beach,0
+RSBVTED1002,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBVTED1002_PO,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBVTED1003,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBVTED1003_PO,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBVTED1038,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBVTED1038_PO,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBVTED1039,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBVTED1039_PO,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBVTED1040,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBVTED1040_PO,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBVTED1042,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBVTED1042_PO,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBVTED1048,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBVTED1048_PO,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBVTED1049,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBVTED1049_PO,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBVTED1050,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+RSBVTED1050_PO,Refugio Beach Subtidal Area,2015-05-31,Tissue,Subtidal,0
+S.062.15.2,Arlington Beach,2015-05-28,Oil,Not Defined,0
+S.062.15.4,Scorpion Anchorage Beach,2015-06-01,Oil,Not Defined,0
+S.062.15.5,Smugglers Cove,2015-05-31,Oil,Not Defined,0
+S.066.15.4,Chinese,2015-06-06,Oil,Not Defined,0
+S.066.15.5,Platts,2015-06-07,Oil,Not Defined,0
+SB-K-S001FC1060415MU2,El Capitan State Beach - SBKS001,2015-06-04,Tissue,Not Defined,19
+SB-P-S002FC1060415MU1,Goleta Beach,2015-06-04,Tissue,Not Defined,19
+SBHS010ED1052415MU1,Gaviota West - SBHS010,2015-05-24,Tissue,Not Defined,19
+SBIS0014SB2061015WT8,Tajiguas-SBIS004,2015-06-10,Water,Not Defined,19
+SBIS001ED1052415MU1,Gaviota East - SBIS001,2015-05-24,Tissue,Not Defined,19
+SBIS001ED2052515EM5,Gaviota,2015-05-25,Tissue,Not Defined,19
+SBIS001ED2052515EM6,Gaviota,2015-05-25,Tissue,Not Defined,19
+SBIS001ED2052515TO1,Gaviota,2015-05-25,Tissue,Not Defined,19
+SBIS001ED4052115EM1,,2015-05-21,Tissue,Not Defined,19
+SBIS001ED4052115EM2,,2015-05-21,Tissue,Not Defined,19
+SBIS001ED4052115EM3,,2015-05-21,Tissue,Not Defined,19
+SBIS001FC306041-5MU1,Gaviota East - SBIS001,2015-06-04,Tissue,Not Defined,19
+SBIS001MU3061715MU1,Gaviota East-SBIS001,2015-06-17,Tissue,Not Defined,19
+SBIS001SB1061316TA3,SBI001,2016-06-13,Tissue,Sand Beach,0
+SBIS001SB1090815EU1,Gaviota-SBIS001,2015-09-08,Tissue,Sand Beach,19
+SBIS001SB1090815SC1,Gaviota-SBIS001,2015-09-08,Tissue,Sand Beach,19
+SBIS001SB1090815SC2,Gaviota-SBIS001,2015-09-08,Tissue,Sand Beach,19
+SBIS001SB1090815TA1,Gaviota-SBIS001,2015-09-08,Tissue,Sand Beach,19
+SBIS001SB1090815WT1,Gaviota-SBIS001,2015-09-08,Water,Sand Beach,19
+SBIS001SB1090815WT2,Gaviota-SBIS001,2015-09-08,Water,Sand Beach,19
+SBIS001SB2061015WT6,Gaviota State Beach-SBIS001,2015-06-10,Water,Not Defined,19
+SBIS001SB2062717PW1,Gaviota,2017-06-27,Water,Sand Beach,0
+SBIS001SB2062717TA1,Gaviota,2017-06-27,Tissue,Sand Beach,0
+SBIS001SB2062717WT1,Gaviota,2017-06-27,Water,Sand Beach,0
+SBIS001SBI061715EM5,Gaviota-SBIS001,2015-06-17,Tissue,Not Defined,19
+SBIS001SBI061715EM6,Gaviota-SBIS001,2015-06-17,Tissue,Not Defined,19
+SBIS001SBI061715TO6,Gaviota-SBIS001,2015-06-17,Tissue,Not Defined,19
+SBIS001SBI061715TO7,Gaviota-SBIS001,2015-06-17,Tissue,Not Defined,19
+SBIS003ED1052415MU1,Arroyo Hondo - SBIS003,2015-05-24,Tissue,Not Defined,19
+SBIS003FC3060415-MU2,Arroyo Hondo Marine Site - SBIS003,2015-06-04,Tissue,Not Defined,19
+SBIS003MU3061715MU2,Arroyo Hondo Marine-SBIS003,2015-06-17,Tissue,Not Defined,19
+SBIS004ED02052415MU1,Arroyo Hondo - SBIS004,2015-05-24,Tissue,Not Defined,19
+SBIS004ED02052415MU2,Arroyo Quemado - SBIS004,2015-05-24,Tissue,Not Defined,19
+SBIS004ED2052515EM7,Arroyo Quemada,2015-05-25,Tissue,Not Defined,19
+SBIS004ED2052515EM8,Arroyo Quemada,2015-05-25,Tissue,Not Defined,19
+SBIS004ED2052515TO2,Arroyo Quemada,2015-05-25,Tissue,Not Defined,19
+SBIS004ED2052515TO3,Arroyo Quemada,2015-05-25,Tissue,Not Defined,19
+SBIS004ED3052415MU1,Tajiguas - SBIS004,2015-05-24,Tissue,Not Defined,19
+SBIS004ED4052015EM4,,2015-05-20,Tissue,Not Defined,19
+SBIS004ED4052015EM5,,2015-05-20,Tissue,Not Defined,19
+SBIS004ED4052015EM6,,2015-05-20,Tissue,Not Defined,19
+SBIS004ED4052015EM7,,2015-05-20,Tissue,Not Defined,19
+SBIS004ED4052015TO3,,2015-05-20,Tissue,Not Defined,19
+SBIS004ED4052015TO4,,2015-05-20,Tissue,Not Defined,19
+SBIS004SB1061316TA4,SBIS004,2016-06-13,Tissue,Sand Beach,0
+SBIS004SB1090815EU2,Arroyo Quenado-SBIS004,2015-09-08,Tissue,Sand Beach,19
+SBIS004SB1090815SC3,Arroyo Quenado-SBIS004,2015-09-08,Tissue,Sand Beach,19
+SBIS004SB1090815TA2,Arroyo Quenado-SBIS004,2015-09-08,Tissue,Sand Beach,19
+SBIS004SB1090815WT3,Arroyo Quenado-SBIS004,2015-09-08,Water,Sand Beach,19
+SBIS004SB2061015WT7,Arroyo Quenado SBIS004,2015-06-10,Water,Not Defined,19
+SBIS004SB2062717PW1,Arroyo Quemado,2017-06-27,Water,Sand Beach,0
+SBIS004SB2062717TA1,Arroyo Quemado,2017-06-27,Tissue,Sand Beach,0
+SBIS004SBI061715EM7,Arroyo Quenado-SBIS004,2015-06-17,Tissue,Not Defined,19
+SBIS004SBI061715EM8,Tajiguas-SBIS004,2015-06-17,Tissue,Not Defined,19
+SBIS004SBI061715TO10,Tajiguas-SBIS004,2015-06-17,Tissue,Not Defined,19
+SBIS004SBI061715TO11,Tajiguas-SBIS004,2015-06-17,Tissue,Not Defined,19
+SBIS004SBI061715TO8,Arroyo Quenado-SBIS004,2015-06-17,Tissue,Not Defined,19
+SBIS004SBI061715TO9,Arroyo Quenado-SBIS004,2015-06-17,Tissue,Not Defined,19
+SBIS005ED2052515EM9,Tajiguas,2015-05-25,Tissue,Not Defined,19
+SBIS005ED2052515TO5,Tajiguas,2015-05-25,Tissue,Not Defined,19
+SBIS005MU1061715MU1,Tajiguas-SBIS005,2015-06-17,Tissue,Not Defined,19
+SBIS005SB1090815EU3,Tajiguas-SBIS005,2015-09-08,Tissue,Sand Beach,19
+SBIS005SB1090815SC4,Tajiguas-SBIS005,2015-09-08,Tissue,Sand Beach,19
+SBIS005SB1090815TA3,Tajiguas-SBIS005,2015-09-08,Tissue,Sand Beach,19
+SBIS005SB1090815WT4,Tajiguas-SBIS005,2015-09-08,Water,Sand Beach,19
+SBIS005SB2062717PW1,Tajiguas,2017-06-27,Water,Sand Beach,0
+SBIS005SB2062717TA1,Tajiguas,2017-06-27,Tissue,Sand Beach,0
+SBJJED1052115SH1,,2015-05-21,Oil,Not Defined,0
+SBJS001ED2052515EM1,Refugio West,2015-05-25,Tissue,Not Defined,19
+SBJS001ED2052515EM2,Refugio West,2015-05-25,Tissue,Not Defined,19
+SBJS001ED2052515EM3,Refugio West,2015-05-25,Tissue,Not Defined,19
+SBJS001ED2052515EM4,Las Flores,2015-05-25,Tissue,Not Defined,19
+SBJS001ED252315EM1,Refugio East - SBJS001,2015-05-23,Tissue,Not Defined,19
+SBJS001ED252315EM2,Refugio East - SBJS001,2015-05-23,Tissue,Not Defined,19
+SBJS001ED252315EM3,Refugio East - SBJS001,2015-05-23,Tissue,Not Defined,19
+SBJS001ED252315EM4,Refugio East - SBJS001,2015-05-23,Tissue,Not Defined,19
+SBJS001ED252315EM5,Refugio East - SBJS001,2015-05-23,Tissue,Not Defined,19
+SBJS001ED252315EM8,Refugio East - SBJS001,2015-05-23,Tissue,Not Defined,19
+SBJS001ED252315TO1,Refugio East - SBJS001,2015-05-23,Tissue,Not Defined,19
+SBJS001ED252315TO2,Refugio East - SBJS001,2015-05-23,Tissue,Not Defined,19
+SBJS001ED252315TO4,Refugio East - SBJS001,2015-05-23,Tissue,Not Defined,19
+SBJS001ED252315TO5,Refugio East - SBJS001,2015-05-23,Tissue,Not Defined,19
+SBJS001ED252315TO6,Refugio East - SBJS001,2015-05-23,Tissue,Not Defined,19
+SBJS001ED252315TO7,Refugio East - SBJS001,2015-05-23,Tissue,Not Defined,19
+SBJS001ED3052415MU2,Refugio - SBJS001,2015-05-24,Tissue,Not Defined,19
+SBJS001ED3052415MU3,Refugio - SBJS001,2015-05-24,Tissue,Not Defined,19
+SBJS001ED4051915EM1,,2015-05-19,Tissue,Not Defined,19
+SBJS001ED4051915TO1,,2015-05-19,Tissue,Not Defined,19
+SBJS001ED4051915TO2,,2015-05-19,Tissue,Not Defined,19
+SBJS001ED4051915TO3,,2015-05-19,Tissue,Not Defined,19
+SBJS001FC1060515MU1,Refugio State Beach-SBJS001,2015-06-05,Tissue,Not Defined,19
+SBJS001MU1061715MU1,Refugio State Beach-SBJS001,2015-06-17,Tissue,Not Defined,19
+SBJS001SB1061316TA5,SBJS001,2016-06-13,Tissue,Sand Beach,0
+SBJS001SB1061416TA3,SBJS001,2016-06-14,Tissue,Sand Beach,0
+SBJS001SB1061416TA4,SBJS001,2016-06-14,Tissue,Sand Beach,0
+SBJS001SB1090815EU4,Las Flores/Veridito-SBJS001,2015-09-08,Tissue,Sand Beach,19
+SBJS001SB1090815SC5,Las Flores/Veridito-SBJS001,2015-09-08,Tissue,Sand Beach,19
+SBJS001SB1090815TA4,Las Flores/Veridito-SBJS001,2015-09-08,Tissue,Sand Beach,19
+SBJS001SB1090815WT5,Las Flores/Veridito-SBJS001,2015-09-08,Water,Sand Beach,19
+SBJS001SB1091015EU1,Refugio East of Creek-SBJS001,2015-09-10,Tissue,Sand Beach,19
+SBJS001SB1091015EU2,Refugio West Cove-SBJS001,2015-09-10,Tissue,Sand Beach,19
+SBJS001SB1091015SC1,Refugio West of Creek-SBJS001,2015-09-10,Tissue,Sand Beach,19
+SBJS001SB1091015SC2,Refugio East of Creek-SBJS001,2015-09-10,Tissue,Sand Beach,19
+SBJS001SB1091015SC3,Refugio West Cove-SBJS001,2015-09-10,Tissue,Sand Beach,19
+SBJS001SB1091015TA1,Refugio West of Creek-SBJS001,2015-09-10,Tissue,Sand Beach,19
+SBJS001SB1091015TA2,Refugio West Cove-SBJS001,2015-09-10,Tissue,Sand Beach,19
+SBJS001SB1091015WT1,Refugio East of Creek-SBJS001,2015-09-10,Water,Sand Beach,19
+SBJS001SB1091015WT2,Refugio West of Creek-SBJS001,2015-09-10,Water,Sand Beach,19
+SBJS001SB1091015WT3,Refugio West Cove-SBJS001,2015-09-10,Water,Sand Beach,19
+SBJS001SB2061015WT1,Refugio State Beach- west of river mouth-SBJS001,2015-06-10,Water,Not Defined,19
+SBJS001SB2061015WT2,Refugio State Beach- west of river mouth-SBJS001,2015-06-10,Water,Not Defined,19
+SBJS001SB2061015WT3,Refugio State Beach- west of river mouth-SBJS001,2015-06-10,Water,Not Defined,19
+SBJS001SB2061015WT4,Refugio State Beach West Cove-SBJS001,2015-06-10,Water,Not Defined,19
+SBJS001SB2062717PW1,Las Flores / Venadito,2017-06-27,Water,Sand Beach,0
+SBJS001SB2062717PW2,Refugio West of Creek,2017-06-27,Water,Sand Beach,0
+SBJS001SB2062717PW4,Refugio West of Cove,2017-06-27,Water,Sand Beach,0
+SBJS001SB2062717TA1,Refugio West of Creek,2017-06-27,Tissue,Sand Beach,0
+SBJS001SB2062717TA2,Refugio West of Cove,2017-06-27,Tissue,Sand Beach,0
+SBJS001SB2062717TA3,Las Flores / Venadito,2017-06-27,Tissue,Sand Beach,0
+SBJS001SB2062717WT1,Refugio West of Cove,2017-06-27,Water,Sand Beach,0
+SBJS001SB2062717WTB,Refugio Parking Lot,2017-06-27,Water,Sand Beach,0
+SBJS001SBI061715EM1,Refugio-SBJS001,2015-06-17,Tissue,Not Defined,19
+SBJS001SBI061715EM2,Refugio-SBJS001,2015-06-17,Tissue,Not Defined,19
+SBJS001SBI061715EM3,Refugio-SBJS001,2015-06-17,Tissue,Not Defined,19
+SBJS001SBI061715TO1,Refugio-SBJS001,2015-06-17,Tissue,Not Defined,19
+SBJS001SBI061715TO2,Refugio-SBJS001,2015-06-17,Tissue,Not Defined,19
+SBJS001SBI061715TO3,Refugio-SBJS001,2015-06-17,Tissue,Not Defined,19
+SBJS00SB2062717PW3,Refugio East of Creek,2017-06-27,Water,Sand Beach,0
+SBKS001ED1052515EM1,El Capitan - SBKS001,2015-05-25,Tissue,Not Defined,19
+SBKS001ED252315EM6,El Capitan - SBKS001,2015-05-23,Tissue,Not Defined,19
+SBKS001ED252315EM7,El Capitan - SBKS001,2015-05-23,Tissue,Not Defined,19
+SBKS001ED252315TO3,El Capitan - SBKS001,2015-05-23,Tissue,Not Defined,19
+SBKS001ED4052015EM3,,2015-05-20,Tissue,Not Defined,19
+SBKS001MU1061715MU1,El Capitan State Beach-SBKS001,2015-06-17,Tissue,Not Defined,19
+SBKS001SB1061015WT1,El Capitan Beach East- SBKS001,2015-06-10,Water,Not Defined,19
+SBKS001SB1061015WT2,El Capitan Beach West- SBKS001,2015-06-10,Water,Not Defined,19
+SBKS001SB1061316TA6,SBK001,2016-06-13,Tissue,Sand Beach,0
+SBKS001SB1061416TA1,SBKS001,2016-06-14,Tissue,Sand Beach,0
+SBKS001SB1061815EM1,El Capitan-SBKS001,2015-06-18,Tissue,Not Defined,19
+SBKS001SB1061815EM2,El Capitan-SBKS001,2015-06-18,Tissue,Not Defined,19
+SBKS001SB1061815TO1,El Capitan-SBKS001,2015-06-18,Tissue,Not Defined,19
+SBKS001SB1061815TO2,El Capitan-SBKS001,2015-06-18,Tissue,Not Defined,19
+SBKS001SB1080315WT1,Coral Canyon,2015-08-03,Water,Not Defined,19
+SBKS001SB1090815SC6,El Capitan-SBKS001,2015-09-08,Tissue,Sand Beach,19
+SBKS001SB1090815TA5,El Capitan-SBKS001,2015-09-08,Tissue,Sand Beach,19
+SBKS001SB1091015EU5,Corral Canyon-SBKS001,2015-09-10,Tissue,Sand Beach,19
+SBKS001SB1091015SC6,Corral Canyon-SBKS001,2015-09-10,Tissue,Sand Beach,19
+SBKS001SB1091015TA5,Corral Canyon-SBKS001,2015-09-10,Tissue,Sand Beach,19
+SBKS001SB1091015WT6,Corral Canyon-SBKS001,2015-09-10,Water,Sand Beach,19
+SBKS001SB1091015WT7,El Capitan Eastern Access-SBKS001,2015-09-10,Water,Sand Beach,19
+SBKS001SB2061015WT5,Los Flores/Venedito-SBKS001,2015-06-10,Water,Not Defined,19
+SBKS001SB2062717PW1,Corral Canyon,2017-06-27,Water,Sand Beach,0
+SBKS001SB2062717SW1,Corral Canyon,2017-06-27,Water,Sand Beach,0
+SBKS001SB2062717TA1,Corral Canyon,2017-06-27,Tissue,Sand Beach,0
+SBKS001SB2062817PW1,El Capitan - West,2017-06-28,Water,Sand Beach,0
+SBKS001SB2062817PW2,El Capitan - East,2017-06-28,Water,Sand Beach,0
+SBKS001SB2062817TA1,El Capitan - West,2017-06-28,Tissue,Sand Beach,0
+SBKS001SB2062817TA2,El Capitan - East,2017-06-28,Tissue,Sand Beach,0
+SBKS001SBI061715EM4,Los Flores-SBKS001,2015-06-17,Tissue,Not Defined,19
+SBKS001SBI061715TO4,Los Flores-SBKS001,2015-06-17,Tissue,Not Defined,19
+SBKS001SBI061715TO5,Los Flores-SBKS001,2015-06-17,Tissue,Not Defined,19
+SBKS002ED4052415MU2,El Capitan - SBKS002,2015-05-24,Tissue,Not Defined,19
+SBKS002ED4052415MU3,El Capitan - SBKS002,2015-05-24,Tissue,Not Defined,19
+SBLS001ED1052515TO3,Ellwood Beach - SBMS002,2015-05-25,Tissue,Not Defined,19
+SBLS002ED1052515EM2,Dos Pueblos - SBLS002,2015-05-25,Tissue,Not Defined,19
+SBLS002ED1052515TO1,Dos Pueblos - SBLS002,2015-05-25,Tissue,Not Defined,19
+SBLS002ED1052515TO2,Dos Pueblos - SBLS002,2015-05-25,Tissue,Not Defined,19
+SBLS002ED4052415MU1,Dos Pueblos - SBLS002,2015-05-24,Tissue,Not Defined,19
+SBLS002SB1061316TA2,SBLS002,2016-06-13,Tissue,Sand Beach,0
+SBLS002SB1090915EU1,Dos Pueblos-SBLS002,2015-09-09,Tissue,Sand Beach,19
+SBLS002SB1090915SC1,Dos Pueblos-SBLS002,2015-09-09,Tissue,Sand Beach,19
+SBLS002SB1090915TA1,Dos Pueblos-SBLS002,2015-09-09,Tissue,Sand Beach,19
+SBLS002SB1090915WT1,Dos Pueblos-SBLS002,2015-09-09,Water,Sand Beach,19
+SBLS002SB2062817PW1,Dos Pueblos,2017-06-28,Water,Sand Beach,0
+SBLS002SB2062817TA1,Dos Pueblos,2017-06-28,Tissue,Sand Beach,0
+SBMS001ED521,Naples Point - SBMS001,2015-05-24,Tissue,Not Defined,19
+SBMS001ED531,Naples Point - SBMS001,2015-05-24,Tissue,Not Defined,19
+SBMS001FC1060515AB1Comp,Abalone Farm-SBMS001,2015-06-05,Tissue,Not Defined,19
+"SBMS001FC1061815AB1-Comp1,2,3",Abalone-SBM-S001,2015-06-18,Tissue,Not Defined,19
+SBMS001SB1061015WT3,Dos Pueblos-SBMS001,2015-06-10,Water,Not Defined,19
+SBMS001SB1062915EM1,Dos Pueblos Beach-SBMS001,2015-06-29,Tissue,Not Defined,19
+SBMS001SB1062915TO1,Dos Pueblos Beach-SBMS001,2015-06-29,Tissue,Not Defined,19
+SBMS001SB1062915TO2,Dos Pueblos Beach-SBMS001,2015-06-29,Tissue,Not Defined,19
+SBMS002ED1052515EM3,Ellwood Beach - SBMS002,2015-05-25,Tissue,Not Defined,19
+SBMS002ED511,Naples Point - SBMS002,2015-05-24,Tissue,Not Defined,19
+SBMS002ED512,Naples Point - SBMS002,2015-05-24,Tissue,Not Defined,19
+SBMS002ED6052415MU1,Veneco Pier - SBMS002,2015-05-24,Tissue,Not Defined,19
+SBMS002SB1061316TA1,SBMS002,2016-06-13,Tissue,Sand Beach,0
+SBMS002SB1061815EM3,Haskells-SBMS002,2015-06-18,Tissue,Not Defined,19
+SBMS002SB1061815TO3,Haskells-SBMS002,2015-06-18,Tissue,Not Defined,19
+SBMS002SB1061815TO4,Haskells-SBMS002,2015-06-18,Tissue,Not Defined,19
+SBMS002SB1061815WT1,Haskells-SBMS002,2015-06-18,Tissue,Not Defined,19
+SBMS002SB1090915EU2,Haskells-SBMS002,2015-09-09,Tissue,Sand Beach,19
+SBMS002SB1090915SC2,Haskells-SBMS002,2015-09-09,Tissue,Sand Beach,19
+SBMS002SB1090915TA2,Haskells-SBMS002,2015-09-09,Tissue,Sand Beach,19
+SBMS002SB1090915WT2,Haskells-SBMS002,2015-09-09,Water,Sand Beach,19
+SBNS001ED4052015EM2,,2015-05-20,Tissue,Not Defined,19
+SBNS001ED4052015TO1,,2015-05-20,Tissue,Not Defined,19
+SBNS001ED4052015TO2,,2015-05-20,Tissue,Not Defined,19
+SBNS001ED6052415MU1,Haskell's East - SBNS001,2015-05-24,Tissue,Not Defined,19
+SBNS001ED6052415MU2,Ellwood - SBNS001,2015-05-24,Tissue,Not Defined,19
+SBNS001MU2061715MU1,Venocco Pier-SBNS001,2015-06-17,Tissue,Not Defined,19
+SBNS001SB2062817PW1,Haskell's,2017-06-28,Water,Sand Beach,0
+SBNS001SB2062817TA1,Haskell's,2017-06-28,Tissue,Sand Beach,0
+SBNS002ED1052515EM4,Sands Beach - SBNS002,2015-05-25,Tissue,Not Defined,19
+SBNS002ED1052515EM5,Sands Beach - SBNS002,2015-05-25,Tissue,Not Defined,19
+SBNS002ED1052515TO4,Sands Beach - SBNS002,2015-05-25,Tissue,Not Defined,19
+SBNS002ED4052015EM1,,2015-05-20,Tissue,Not Defined,19
+SBNS002ED7052415MU1,Sands Beach - SBNS002,2015-05-24,Tissue,Not Defined,19
+SBNS002SB1061416TA2,SBNS002,2016-06-14,Tissue,Sand Beach,0
+SBNS002SB1061815EM4,Sauds Beach-SBNS002,2015-06-18,Tissue,Not Defined,19
+SBNS002SB1061815TO5,Sauds Beach-SBNS002,2015-06-18,Tissue,Not Defined,19
+SBNS002SB1090915SC3,Sands Beach-SBNS002,2015-09-09,Tissue,Sand Beach,19
+SBNS002SB1090915TA3,Sands Beach-SBNS002,2015-09-09,Tissue,Sand Beach,19
+SBNS002SB1090915WT3,Sands Beach-SBNS002,2015-09-09,Water,Sand Beach,19
+SBNS002SB2062817PW1,Coil Oil Point,2017-06-28,Water,Sand Beach,0
+SBNS002SB2062817TA1,Coil Oil Point,2017-06-28,Tissue,Sand Beach,0
+SBNS003ED2052115MU1,Coal Oil Point - SBNS003,2015-05-21,Tissue,Rocky Intertidal,19
+SBNS003ED7052415MU2,Coal Oil Point - SBNS003,2015-05-24,Tissue,Not Defined,19
+SBNS003FC2060415MU1,Coal Oil Point - SBNS003,2015-06-04,Tissue,Not Defined,19
+SBNS003MU2061715MU1,Coal Oil Point-SBNS003,2015-06-17,Tissue,Not Defined,19
+SBNS003SB1061015WT4,Sands Beach- SBNS003,2015-06-10,Water,Not Defined,19
+SBNS004FC2060415MU1,Isla Vista - SBNS004,2015-06-04,Tissue,Not Defined,19
+SBNS004MU2061715MU1,Isla Vista-SBNS004,2015-06-17,Tissue,Not Defined,19
+SBPS001ED1052515EM6,Goleta Beach - SBPS001,2015-05-25,Tissue,Not Defined,19
+SBPS001ED4052115EM4,,2015-05-21,Tissue,Not Defined,19
+SBPS001ED4052115EM5,,2015-05-21,Tissue,Not Defined,19
+SBPS001MU1061815MU1,Goleta Beach-SBP-S001,2015-06-18,Tissue,Not Defined,19
+SBPS001SB1061815EM5,Goleta Beach-SBPS001,2015-06-18,Tissue,Not Defined,19
+SBPS001SB1061815EM6,Goleta Beach-SBPS001,2015-06-18,Tissue,Not Defined,19
+SBPS001SB1061815TO6,Goleta Beach-SBPS001,2015-06-18,Tissue,Not Defined,19
+SBPS001SB1090915SC6,Goleta Beach-SBPS001,2015-09-09,Tissue,Sand Beach,19
+SBPS001SB2062717WT1,Campus Point,2017-06-27,Water,Sand Beach,0
+SBPS001SB2062817PWG1,Goleta,2017-06-28,Water,Sand Beach,0
+SBQS001ED2052115MU2,Ellwood Pier - SBMS002,2015-05-21,Tissue,Rocky Intertidal,19
+SBSS003SB1061815EM7,Carpenteria-SBSS003,2015-06-18,Tissue,Not Defined,19
+SBSS003SB1061815EM8,Carpenteria-SBSS003,2015-06-18,Tissue,Not Defined,19
+SBSS003SB1061815TO7,Carpenteria-SBSS003,2015-06-18,Tissue,Not Defined,19
+SBSS003SB2062817PW1,Santa Claus Lane / Carpinteria,2017-06-28,Water,Sand Beach,0
+SBSS003SB2062817TA1,Santa Claus Lane / Carpinteria,2017-06-28,Tissue,Sand Beach,0
+SBTS002MU1061815MU1,Carpenteria-SBT-S002,2015-06-18,Tissue,Not Defined,19
+SBTS002SB1061015WT5,Santa Claus Lane-SBTS002,2015-06-10,Water,Not Defined,19
+SBTS002SB1061416TA5,SBTS002,2016-06-14,Tissue,Sand Beach,0
+SBTS002SB1090915SC4,Carpinteria-SBTS002,2015-09-09,Tissue,Sand Beach,19
+SBTS002SB1090915SC5,Carpinteria-SBTS002,2015-09-09,Tissue,Sand Beach,19
+SBTS002SB1090915TA4,Carpinteria-SBTS002,2015-09-09,Tissue,Sand Beach,19
+SBTS002SB1090915WT4,Carpinteria-SBTS002,2015-09-09,Water,Sand Beach,19
+VNBS001MU3061815MU2,Mussel Shoals West-VNBS001,2015-06-18,Tissue,Not Defined,19
+VNCS001MU3061815MU1,Mussel Shoals East-VNCS001,2015-06-18,Tissue,Not Defined,19
+VNDS001MU3061815MU3,Rip-rap east of Ventura Pier - VNDS001,2015-06-18,Tissue,Rocky Intertidal,19
+VNDS003MU2061815MU2,Channel Islands Harbor-VNDS003,2015-06-18,Tissue,Not Defined,19
+VNES003MU2061815MU1,Ventura Harbor-VNES003,2015-06-18,Tissue,Not Defined,19

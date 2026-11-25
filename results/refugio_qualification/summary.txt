@@ -1,0 +1,22 @@
+Refugio DIVER qualification for an external test of pah-decline-v1 (metadata only; Analysis_Result not read)
+Source: DIVER_Explorer_Refugio_DARP_All_NRDA_Chemistry_Analysis_Results_2020_04.zip 959957 bytes SHA-256 96e3628231ae08f70ceaf33bf98dca09e043dc5f4ef18bc60a7301d540f0834c (CRC ok)
+Rows 38077; samples with PAH 504; sediment PAH {'samples': 25, 'stations': 11, 'visits': 12, 'stations_2plus_visits': 1, 'repeat_visits': 1}
+Habitats with PAH samples: {'Oil | Not Defined': 27, 'Oil | Sand Beach': 4, 'Sediment | Beach': 17, 'Sediment | Not Defined': 5, 'Sediment | Subtidal': 3, 'Tissue | Beach': 17, 'Tissue | Not Defined': 147, 'Tissue | Rocky Intertidal': 26, 'Tissue | Sand Beach': 101, 'Tissue | Subtidal': 78, 'Water | Not Defined': 33, 'Water | Sand Beach': 34, 'Water | Surf Zone': 12}
+
+                      step  lenient_samples  lenient_stations  lenient_stations_2plus_visits  lenient_repeat_visits  strict_samples  strict_stations  removed_incompatible  unknown_flagged
+                     start              504               163                             26                     35             504              163                     0                0
+   matrix_sediment_not_oil               25                11                              1                      1              25               11                   479                0
+        habitat_salt_marsh                5                 3                              0                      0               0                0                    20                5
+             basis_dry_ppb                5                 3                              0                      0               0                0                     0                0
+      dates_in_dwh_support                0                 0                              0                      0               0                0                     5                0
+                station_id                0                 0                              0                      0               0                0                     0                0
+            depth_interval                0                 0                              0                      0               0                0                     0                0
+censoring_detection_limits                0                 0                              0                      0               0                0                     0                0
+             toc_covariate                0                 0                              0                      0               0                0                     0                0
+        panel_58_compounds                0                 0                              0                      0               0                0                     0                0
+              oiling_class                0                 0                              0                      0               0                0                     0                0
+
+A full model: eligible=False; stations 0; blocking: no salt-marsh soil: PAH samples are beach, subtidal, rocky intertidal, surf-zone or undefined sediment, tissue, water and oil; no SCAT oiling class; no station with two in-support sediment visits; frozen Tobit/proxy-limit step cannot be replayed at an unseen campaign
+B class rate vs persistence: eligible=False; strict stations 0; provisional ignoring habitat and class {'samples': 11, 'stations': 6, 'visits': 6, 'stations_2plus_visits': 0, 'repeat_visits': 0}; blocking: habitat outside the model's salt-marsh scope; oiling class unknown (no defensible class k); no station with an anchor and a later visit inside the DWH time support
+Reuse: {'model_development': 'none: pah-decline-v1 uses only DWH DIVER files', 'literature_evidence': "no Refugio source in data/knowledge (searched 'Refugio', 'Plains', 'Line 901')"}
+Nothing fitted or scored; no registry change.
