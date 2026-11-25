@@ -25,7 +25,7 @@ Only the Ram Island stake survey could be scored, as an **exploratory** comparis
   evaluated interval (April to October 2006). A local refit is a separate exploratory comparison, and no model was promoted.
 - The other external outcomes abstain with documented gaps.
 
-**External retreat benchmark (IV-2, 25 Nov 2026, uncommitted):** the frozen Bay Jimmy retreat rate was tested at a fifth
+**External retreat benchmark (IV-2, 25 Nov 2026):** the frozen Bay Jimmy retreat rate was tested at a fifth
 location, Wild Harbor (West Falmouth, MA, barge *Florida* spill of 1969), and at three B-120 marshes. The test used public USGS
 shoreline-change transects, which are a proxy shoreline with about ±5 m survey uncertainty, not field stakes.
 - **Coverage:** IV-2 evaluated 5 intervals at 4 Massachusetts marshes. Three B-120 intervals span the 2003 spill and one
@@ -39,13 +39,21 @@ shoreline-change transects, which are a proxy shoreline with about ±5 m survey 
 - **No model was promoted.** See [protocol IV-2](docs/EXTERNAL_RETREAT_PROTOCOL.md) and reproduce with
   `python -m validation.external_retreat_benchmark`.
 
-**Matched 1-4-year check (IV-2.1, 25 Nov 2026, uncommitted):** no comparable interval exists in the public Massachusetts
+**Matched 1-4-year check (IV-2.1, 25 Nov 2026):** no comparable interval exists in the public Massachusetts
 record for these marshes, so nothing new was scored.
 - The "2018 update" shoreline is a lidar elevation contour surveyed Nov 2013 to Dec 2014, at least 4.7 years after 2009 and a
   different feature from the 2009 vegetated edge.
 - The "2021 update" 2018 shoreline does not reach these marshes.
 - Run `python -m validation.external_retreat_qualification`. Unsent field-data requests are in
   [docs/EXTERNAL_RETREAT_DATA_REQUESTS.md](docs/EXTERNAL_RETREAT_DATA_REQUESTS.md).
+
+**Regional location expansion (qualification, 25 Nov 2026):** Mississippi and Alabama Coastal Wetland Vegetation sites are a
+candidate for same-spill geographic transfer, not independent-spill validation. A separate
+[field-transect protocol](docs/CWV_FIELD_TRANSECT_PROTOCOL.md) was frozen before outcome access. **Qualification is blocked:**
+the edge schema, cross-season joins, exact dates, reference continuity and disturbance histories remain unverified. Local
+exploration was authorized; redistribution terms remain unresolved. Five alternative datasets were screened, but none is
+qualified under CWV-1.0. No new model was fitted, scored or promoted. See the
+[candidate screen and handoff](docs/REGIONAL_EXPANSION_HANDOFF.md).
 
 See [the handoff](docs/INTERNATIONAL_VALIDATION_HANDOFF.md), [the protocol and results](docs/INTERNATIONAL_VALIDATION_PROTOCOL.md)
 and `data/external/intl_cases/SOURCE.md`. Reproduce with `python -m validation.intl_independence_audit` and
@@ -112,7 +120,9 @@ python -m pytest tests
 
 The historical full-suite record was 371 passing tests on 15 Nov 2026 with Python 3.11.15 (327 on 14 Nov with Python 3.13 before V5.1).
 Current recovery-change acceptance: 107 passing tests across recovery trajectories, recovery view, comparison, V5.4 results and decision board.
-The full suite was not rerun for this change. Passing tests are software checks, not model validation.
+The later 25 Nov 2026 full-suite baseline was 1,093 passed, 3 failed and 2 skipped; the three failures were consistent
+with CRLF-sensitive hashes in the Windows checkout. The full suite was not rerun for this documentation change.
+Passing tests are software checks, not model validation.
 Some validation checks require local, git-ignored DIVER/SCAT data; consult `docs/DATA_ACQUISITION.md` and the relevant plan first.
 
 ## Repository map

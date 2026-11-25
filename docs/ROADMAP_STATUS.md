@@ -1,6 +1,18 @@
 # Roadmap status snapshot (14 November 2026, V5)
 
-This is the current status view for branch `model_v4` after the V5 work. It supersedes older summary rows in `docs/ROADMAP.md` that say Track F is not started. The detailed milestone history and decision register (D1-D40) remain in `docs/ROADMAP.md`; evidence and numbers are in `docs/FINDINGS_V4.md` (sections 34-42) and `docs/FINDINGS_V5.md` (sections 43-51). "Implemented" does not mean "validated", "human-reviewed" or "released".
+## V5.5 regional expansion update (25 November 2026)
+
+CWV-1.0 is frozen, but its metadata qualification gate remains blocked before
+outcome access. Five alternatives were screened; none meets that protocol.
+Grand Bay may support a separately specified mapped-shoreline study, subject to
+source qualification. No new model was fitted, scored or promoted. The approved
+metadata-only CWV custodian request remains unsent. Details and next steps are in
+the [regional expansion handoff](./REGIONAL_EXPANSION_HANDOFF.md).
+
+The remainder is the historical V5 snapshot and is not a current V5.5 milestone
+list.
+
+This was the status view for branch `model_v4` after the V5 work. It supersedes older summary rows in `docs/ROADMAP.md` that say Track F is not started. The detailed milestone history and decision register (D1-D40) remain in `docs/ROADMAP.md`; evidence and numbers are in `docs/FINDINGS_V4.md` (sections 34-42) and `docs/FINDINGS_V5.md` (sections 43-51). "Implemented" does not mean "validated", "human-reviewed" or "released".
 
 ## Track F (carried forward from the F11 checkpoint)
 

@@ -1,6 +1,6 @@
 # Changelog
 
-Current dashboard changes are on `model_v5_1`; historical entries were made on `model_v4` or `process-model-audit` relative to `main` (commit 4b0c118). Newest first.
+Current platform work is on `model_v5_5`; V5.1 dashboard entries below describe historical state. Earlier historical entries were made on `model_v4` or `process-model-audit` relative to `main` (commit 4b0c118). Newest first.
 Each entry gives what changed, why, where it lives, the result, and its status. Statuses follow
 `docs/ROADMAP.md`: Completed means validated and documented, not just coded. Decisions are numbered as in
 the decision register in `docs/ROADMAP.md`.
@@ -11,8 +11,19 @@ Computer (no account needed).
 
 ---
 
+## 2026-11-25: Regional expansion metadata qualification
 
-## 2026-11-25 (uncommitted): Matched 1-4-year external retreat check IV-2.1, and IV-2 wording corrections
+- **Question:** is there a sufficiently open and independent oil-affected salt-marsh dataset for a new location-specific model?
+- **Finding:** Mississippi/Alabama CWV is a within-DWH geographic-transfer candidate, not independent-spill validation. Published aggregate results were seen, so later use is not blind or preregistered confirmation.
+- **Protocol and data:** [CWV-1.0](docs/CWV_FIELD_TRANSECT_PROTOCOL.md) was frozen before site-level outcome access. Seasonal field-observation and related-file archives and manifests are retained locally in a Git-ignored directory; redistribution terms remain unresolved. The user authorized local exploratory use, not redistribution.
+- **Gate:** blocked before outcome access: the CWV edge-field mapping, stable cross-season joins, exact dates, reference continuity and disturbance histories remain unverified. The owner approved a metadata-only request to NCEI; it remains unsent.
+- **Alternatives:** five sources were assessed against CWV-1.0; none qualified. Grand Bay is a lead for a separately specified mapped-shoreline study, not the CWV field endpoint or the `edge_loss_v1` 100 m-cell target.
+- **Status:** no new model fitted, scored, validated or promoted; no registry or production-pathway change. Operational error and bias thresholds remain unagreed.
+- **Verification:** documentation and frozen-checksum checks only; no software tests rerun. The earlier full-suite baseline was 1,093 passed, 3 failed and 2 skipped, with the three failures consistent with CRLF-sensitive hashes.
+- **Details:** [regional expansion handoff](docs/REGIONAL_EXPANSION_HANDOFF.md).
+
+
+## 2026-11-25: Matched 1-4-year external retreat check IV-2.1, and IV-2 wording corrections
 
 - **Question:** over a 1-4-year interval at a Massachusetts salt marsh, is the Bay Jimmy rate closer to the mapped change than
   "no further retreat"?
@@ -46,7 +57,7 @@ Computer (no account needed).
   not been sent.
 - **Details:** `docs/INTERNATIONAL_VALIDATION_HANDOFF.md`, session IV-2.1.
 
-## 2026-11-25 (uncommitted): External marsh-edge retreat benchmark IV-2
+## 2026-11-25: External marsh-edge retreat benchmark IV-2
 
 - **Question:** does the frozen Bay Jimmy retreat rate (2.193 m/yr) predict marsh-shore retreat at an independent site outside
   Louisiana? It is compared with persistence (no further retreat) and with a locally calibrated rate.

@@ -1,5 +1,9 @@
 # V5.1 handoff
 
+For later V5.5 regional-expansion work and its unresolved CWV qualification gate,
+see the [regional expansion handoff](./REGIONAL_EXPANSION_HANDOFF.md). This
+document remains the historical V5.1 record.
+
 Updated 15 November 2026, end of **Session 3, Stage 5** (ESI 1A/8A headline wording, five-part answer card, option-card wording).
 Stage 5 is implemented, tested (537 passed) and seen running in a browser, and is committed to `model_v5_1` (hash in section 1a). Canonical branch for V5.1: **`model_v5_1`** (see section 1a). Session work was done on the harness branch `ccr-bebfcb64-immuzm`, which was started from `29aba8d`. Session 2 Stages 1 to 4 are committed (`e502dfa`, `7894759`, `2008c19`/`cf659e9`, `710aefe`); Session 1 is committed. Read
 section 2g and then section 10a ("Next session: exact starting point") first. Sections 2a to 2f and section 10 are the Session 2 record and are

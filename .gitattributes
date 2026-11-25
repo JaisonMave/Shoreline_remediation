@@ -1,0 +1,2 @@
+# Preserve the exact bytes of the frozen CWV-1.0 protocol across checkouts.
+CWV_FIELD_TRANSECT_PROTOCOL.md -text whitespace=cr-at-eol
