@@ -1,0 +1,1764 @@
+{
+ "protocol": "GB-1.0 (docs/GRAND_BAY_GPS_PROTOCOL.md)",
+ "protocol_sha256": "6aa0d1016d93e524b9049c96c32174e20d8580d4a57cc2389d7b6895b62f366f",
+ "bay_jimmy_rate_m_per_yr": 2.1933480670967462,
+ "rules": {
+  "A": "persistence (zero additional displacement)",
+  "B": "frozen Bay Jimmy B1 rate x elapsed time",
+  "C": "local B1 rate (rates_at on the pair's transects, surveys <= cutoff) x elapsed time"
+ },
+ "claim_class": "regional mapped-edge test (GBNERR RTK-GPS vegetation-water boundary); descriptive only",
+ "operational_tolerance": "pending (no owner-agreed error or bias limit); descriptive scoring only",
+ "data_sha256": {
+  "data/raw/grand_bay_gps/Shorelines_GPS_2013_2020.zip": "e4ada4c30675e2ff51e4a3612e56cfad3cedfb472bae0127adc95a792fd5161d",
+  "data/raw/grand_bay_gps/GPS_pts_with_near_dist_2013_2020.zip": "74629384985feb3fbc43be5ac9b344af7a82b31d59c86a888ff6e036b81260ad",
+  "data/external/grand_bay_gps/nwi_e2em_grand_bay.json": "613239d82cf94092c522df8db8b85a689f40c533dcaaee916dc356e18cde0d81"
+ },
+ "code_sha256": {
+  "validation/grand_bay_gps_benchmark.py": "f435ba32ff78b5035b0302e78a906fa08388e3d517d0d841eb4334352bb26caf",
+  "validation/external_retreat_benchmark.py": "265d0939ca5b5e5c4896da89b86783b9386ca05c5543435afa37bcbd513a9768",
+  "src/shoreline_remediation/projections/evaluation.py": "439b0a83476ced25b44b4cce447263b1f2ecc3da8ee6761884c4af9653093d87",
+  "scripts/fetch_grand_bay_gps.py": "010bd472f700b72da8bacdaccaf4628d38e4d796bea15e170952562f4949b160"
+ },
+ "assignment_check": {
+  "n_vertices": 4646,
+  "n_within_tol": 4621,
+  "share_within_tol": 0.9946190271201033
+ },
+ "implementation_notes_before_scoring": [
+  "publisher point DBF 'Northing'/'Easting' labels are swapped; positions taken from the point shapefile geometry, verified equal to (Northing, Easting) as (x, y) for every point; found and fixed before scoring"
+ ],
+ "counts": {
+  "sites_labelled": 11,
+  "sites_scored": 11,
+  "line_records": 289,
+  "line_status": {
+   "SOURCE_DIFFERENT": 9,
+   "SITE_UNRESOLVED": 33,
+   "USED": 247
+  },
+  "surveys_used": 241,
+  "transects_cast": 194,
+  "transects_used": 155,
+  "pairs_identical": 996,
+  "pairs_two_survey": 100
+ },
+ "site_summary": {
+  "BHM": {
+   "origin": "2015-02-24",
+   "n_dates": 20,
+   "n_transects_used": 11,
+   "feature_mixed_scarp": false,
+   "identical_ABC": {
+    "n_pairs": 59,
+    "n_dates": 14,
+    "max_units": 9,
+    "scores": {
+     "A": {
+      "mae": 2.0680762990116643,
+      "bias": -2.0680762990116643
+     },
+     "B": {
+      "mae": 2.642638609023868,
+      "bias": 2.642638609023868
+     },
+     "C": {
+      "mae": 1.2299370531599443,
+      "bias": -0.66889523022249
+     }
+    },
+    "uniform_reversal_shift_m": {
+     "B": 0.29,
+     "C": -1.11
+    },
+    "within_precision": {
+     "B": true,
+     "C": true
+    }
+   },
+   "two_survey_AB": {
+    "n_pairs": 8,
+    "n_dates": 9,
+    "max_units": 9,
+    "scores": {
+     "A": {
+      "mae": 2.1737838517411285,
+      "bias": -2.1737838517411285
+     },
+     "B": {
+      "mae": 3.928858100858648,
+      "bias": 3.928858100858648
+     }
+    },
+    "uniform_reversal_shift_m": {
+     "B": 0.88
+    },
+    "within_precision": {
+     "B": true
+    }
+   }
+  },
+  "BSI": {
+   "origin": "2013-09-19",
+   "n_dates": 25,
+   "n_transects_used": 5,
+   "feature_mixed_scarp": true,
+   "identical_ABC": {
+    "n_pairs": 9,
+    "n_dates": 7,
+    "max_units": 5,
+    "scores": {
+     "A": {
+      "mae": 2.9102129401569994,
+      "bias": 0.022168087948895417
+     },
+     "B": {
+      "mae": 3.323341520180674,
+      "bias": 3.1214461384970393
+     },
+     "C": {
+      "mae": 8.603392508772812,
+      "bias": -8.603392508772812
+     }
+    },
+    "uniform_reversal_shift_m": {
+     "B": 0.47,
+     "C": -4.35
+    },
+    "within_precision": {
+     "B": true,
+     "C": true
+    }
+   },
+   "two_survey_AB": {
+    "n_pairs": 4,
+    "n_dates": 5,
+    "max_units": 5,
+    "scores": {
+     "A": {
+      "mae": 2.9954864167682413,
+      "bias": 2.507548678280951
+     },
+     "B": {
+      "mae": 6.532439963624125,
+      "bias": 6.532439963624125
+     }
+    },
+    "uniform_reversal_shift_m": {
+     "B": 3.92
+    },
+    "within_precision": {
+     "B": true
+    }
+   }
+  },
+  "GBE": {
+   "origin": "2013-09-19",
+   "n_dates": 24,
+   "n_transects_used": 21,
+   "feature_mixed_scarp": true,
+   "identical_ABC": {
+    "n_pairs": 153,
+    "n_dates": 23,
+    "max_units": 18,
+    "scores": {
+     "A": {
+      "mae": 9.448398183364215,
+      "bias": -9.42025703162187
+     },
+     "B": {
+      "mae": 5.277366175328888,
+      "bias": -4.445084668074949
+     },
+     "C": {
+      "mae": 15.973147750973766,
+      "bias": -15.94828319411534
+     }
+    },
+    "uniform_reversal_shift_m": {
+     "B": -7.17,
+     "C": -18.34
+    },
+    "within_precision": {
+     "B": true,
+     "C": true
+    }
+   },
+   "two_survey_AB": {
+    "n_pairs": 12,
+    "n_dates": 13,
+    "max_units": 18,
+    "scores": {
+     "A": {
+      "mae": 5.125531069464027,
+      "bias": -0.16958725601124933
+     },
+     "B": {
+      "mae": 5.448875778786522,
+      "bias": 5.420622932794992
+     }
+    },
+    "uniform_reversal_shift_m": {
+     "B": 0.33
+    },
+    "within_precision": {
+     "B": true
+    }
+   }
+  },
+  "MBN": {
+   "origin": "2013-09-19",
+   "n_dates": 25,
+   "n_transects_used": 15,
+   "feature_mixed_scarp": false,
+   "identical_ABC": {
+    "n_pairs": 155,
+    "n_dates": 23,
+    "max_units": 13,
+    "scores": {
+     "A": {
+      "mae": 1.6322528184145515,
+      "bias": -1.6312332481179752
+     },
+     "B": {
+      "mae": 3.2986495955715305,
+      "bias": 3.2986495955715305
+     },
+     "C": {
+      "mae": 1.100900625218847,
+      "bias": -1.0820768383875377
+     }
+    },
+    "uniform_reversal_shift_m": {
+     "B": 0.84,
+     "C": -1.5
+    },
+    "within_precision": {
+     "B": true,
+     "C": true
+    }
+   },
+   "two_survey_AB": {
+    "n_pairs": 12,
+    "n_dates": 13,
+    "max_units": 13,
+    "scores": {
+     "A": {
+      "mae": 0.8573793964213667,
+      "bias": -0.8573793964213667
+     },
+     "B": {
+      "mae": 4.732830792384873,
+      "bias": 4.732830792384873
+     }
+    },
+    "uniform_reversal_shift_m": {
+     "B": 1.94
+    },
+    "within_precision": {
+     "B": true
+    }
+   }
+  },
+  "MBS": {
+   "origin": "2015-02-24",
+   "n_dates": 18,
+   "n_transects_used": 8,
+   "feature_mixed_scarp": false,
+   "identical_ABC": {
+    "n_pairs": 76,
+    "n_dates": 17,
+    "max_units": 6,
+    "scores": {
+     "A": {
+      "mae": 5.1496431100770295,
+      "bias": -5.1496431100770295
+     },
+     "B": {
+      "mae": 0.8424316045528879,
+      "bias": -0.4516320371479496
+     },
+     "C": {
+      "mae": 1.2885552426308058,
+      "bias": -0.5624475504345174
+     }
+    },
+    "uniform_reversal_shift_m": {
+     "B": -2.76,
+     "C": -2.81
+    },
+    "within_precision": {
+     "B": true,
+     "C": true
+    }
+   },
+   "two_survey_AB": {
+    "n_pairs": 12,
+    "n_dates": 13,
+    "max_units": 7,
+    "scores": {
+     "A": {
+      "mae": 5.654195591098002,
+      "bias": -5.654195591098002
+     },
+     "B": {
+      "mae": 0.6926014352538141,
+      "bias": -0.5103615090337875
+     }
+    },
+    "uniform_reversal_shift_m": {
+     "B": -3.31
+    },
+    "within_precision": {
+     "B": true
+    }
+   }
+  },
+  "MBW": {
+   "origin": "2015-02-24",
+   "n_dates": 20,
+   "n_transects_used": 9,
+   "feature_mixed_scarp": false,
+   "identical_ABC": {
+    "n_pairs": 105,
+    "n_dates": 19,
+    "max_units": 9,
+    "scores": {
+     "A": {
+      "mae": 2.3525735783503623,
+      "bias": -2.3525735783503623
+     },
+     "B": {
+      "mae": 2.4035481114485258,
+      "bias": 2.4035481114485258
+     },
+     "C": {
+      "mae": 0.9039074477879635,
+      "bias": -0.8922912156186066
+     }
+    },
+    "uniform_reversal_shift_m": {
+     "B": 0.03,
+     "C": -1.7
+    },
+    "within_precision": {
+     "B": true,
+     "C": true
+    }
+   },
+   "two_survey_AB": {
+    "n_pairs": 12,
+    "n_dates": 13,
+    "max_units": 9,
+    "scores": {
+     "A": {
+      "mae": 2.0120416177663394,
+      "bias": -2.0120416177663394
+     },
+     "B": {
+      "mae": 3.1317924642978756,
+      "bias": 3.1317924642978756
+     }
+    },
+    "uniform_reversal_shift_m": {
+     "B": 0.56
+    },
+    "within_precision": {
+     "B": true
+    }
+   }
+  },
+  "MET": {
+   "origin": "2013-09-19",
+   "n_dates": 25,
+   "n_transects_used": 23,
+   "feature_mixed_scarp": false,
+   "identical_ABC": {
+    "n_pairs": 139,
+    "n_dates": 23,
+    "max_units": 21,
+    "scores": {
+     "A": {
+      "mae": 5.8054741271227295,
+      "bias": -5.8054741271227295
+     },
+     "B": {
+      "mae": 1.6624095740183287,
+      "bias": -0.7512875225078095
+     },
+     "C": {
+      "mae": 2.5678955895582107,
+      "bias": -2.46569242721124
+     }
+    },
+    "uniform_reversal_shift_m": {
+     "B": -3.52,
+     "C": -4.34
+    },
+    "within_precision": {
+     "B": true,
+     "C": true
+    }
+   },
+   "two_survey_AB": {
+    "n_pairs": 11,
+    "n_dates": 12,
+    "max_units": 22,
+    "scores": {
+     "A": {
+      "mae": 4.511082799899158,
+      "bias": -4.511082799899158
+     },
+     "B": {
+      "mae": 1.716135007922122,
+      "bias": 1.2434021668774706
+     }
+    },
+    "uniform_reversal_shift_m": {
+     "B": -1.75
+    },
+    "within_precision": {
+     "B": true
+    }
+   }
+  },
+  "PACM": {
+   "origin": "2014-03-13",
+   "n_dates": 22,
+   "n_transects_used": 14,
+   "feature_mixed_scarp": true,
+   "identical_ABC": {
+    "n_pairs": 107,
+    "n_dates": 19,
+    "max_units": 14,
+    "scores": {
+     "A": {
+      "mae": 6.348823525036528,
+      "bias": -6.348783095335896
+     },
+     "B": {
+      "mae": 1.7896252361860276,
+      "bias": -1.400782242365272
+     },
+     "C": {
+      "mae": 2.0622785205222005,
+      "bias": -1.7586438527747157
+     }
+    },
+    "uniform_reversal_shift_m": {
+     "B": -4.0,
+     "C": -4.17
+    },
+    "within_precision": {
+     "B": true,
+     "C": true
+    }
+   },
+   "two_survey_AB": {
+    "n_pairs": 9,
+    "n_dates": 10,
+    "max_units": 14,
+    "scores": {
+     "A": {
+      "mae": 5.914848468938685,
+      "bias": -5.914848468938685
+     },
+     "B": {
+      "mae": 0.704744278717701,
+      "bias": 0.26369076638441735
+     }
+    },
+    "uniform_reversal_shift_m": {
+     "B": -2.83
+    },
+    "within_precision": {
+     "B": true
+    }
+   }
+  },
+  "PACN": {
+   "origin": "2013-09-19",
+   "n_dates": 23,
+   "n_transects_used": 25,
+   "feature_mixed_scarp": false,
+   "identical_ABC": {
+    "n_pairs": 127,
+    "n_dates": 21,
+    "max_units": 24,
+    "scores": {
+     "A": {
+      "mae": 4.7459183066084885,
+      "bias": -4.7459183066084885
+     },
+     "B": {
+      "mae": 0.5706732808081769,
+      "bias": 0.16872660268066625
+     },
+     "C": {
+      "mae": 1.7136348915361235,
+      "bias": -1.7082170446551763
+     }
+    },
+    "uniform_reversal_shift_m": {
+     "B": -2.34,
+     "C": -3.44
+    },
+    "within_precision": {
+     "B": true,
+     "C": true
+    }
+   },
+   "two_survey_AB": {
+    "n_pairs": 10,
+    "n_dates": 11,
+    "max_units": 24,
+    "scores": {
+     "A": {
+      "mae": 4.361579262439716,
+      "bias": -4.361579262439716
+     },
+     "B": {
+      "mae": 1.5449974899117134,
+      "bias": 1.5449974899117134
+     }
+    },
+    "uniform_reversal_shift_m": {
+     "B": -1.41
+    },
+    "within_precision": {
+     "B": true
+    }
+   }
+  },
+  "PACS": {
+   "origin": "2014-11-17",
+   "n_dates": 18,
+   "n_transects_used": 8,
+   "feature_mixed_scarp": true,
+   "identical_ABC": {
+    "n_pairs": 10,
+    "n_dates": 6,
+    "max_units": 5,
+    "scores": {
+     "A": {
+      "mae": 5.606191819305794,
+      "bias": -4.691278259050193
+     },
+     "B": {
+      "mae": 2.502802161850482,
+      "bias": 0.4142235250583727
+     },
+     "C": {
+      "mae": 5.619454904297317,
+      "bias": 5.597588602771795
+     }
+    },
+    "uniform_reversal_shift_m": {
+     "B": -3.48,
+     "C": 0.01
+    },
+    "within_precision": {
+     "B": true,
+     "C": true
+    }
+   },
+   "two_survey_AB": {
+    "n_pairs": 4,
+    "n_dates": 5,
+    "max_units": 5,
+    "scores": {
+     "A": {
+      "mae": 6.954407697131865,
+      "bias": -6.954407697131865
+     },
+     "B": {
+      "mae": 2.383365868540861,
+      "bias": -2.2044054491550646
+     }
+    },
+    "uniform_reversal_shift_m": {
+     "B": -3.36
+    },
+    "within_precision": {
+     "B": true
+    }
+   }
+  },
+  "SPAL": {
+   "origin": "2014-11-17",
+   "n_dates": 21,
+   "n_transects_used": 16,
+   "feature_mixed_scarp": false,
+   "identical_ABC": {
+    "n_pairs": 56,
+    "n_dates": 14,
+    "max_units": 16,
+    "scores": {
+     "A": {
+      "mae": 2.8311220581162124,
+      "bias": -2.8311220581162124
+     },
+     "B": {
+      "mae": 2.317573262778633,
+      "bias": 2.317573262778633
+     },
+     "C": {
+      "mae": 1.8447797894103453,
+      "bias": -1.7880327956891657
+     }
+    },
+    "uniform_reversal_shift_m": {
+     "B": -0.26,
+     "C": -1.79
+    },
+    "within_precision": {
+     "B": true,
+     "C": true
+    }
+   },
+   "two_survey_AB": {
+    "n_pairs": 6,
+    "n_dates": 7,
+    "max_units": 16,
+    "scores": {
+     "A": {
+      "mae": 2.4583153348014264,
+      "bias": -2.4583153348014264
+     },
+     "B": {
+      "mae": 3.732901248844694,
+      "bias": 3.732901248844694
+     }
+    },
+    "uniform_reversal_shift_m": {
+     "B": 0.64
+    },
+    "within_precision": {
+     "B": true
+    }
+   }
+  }
+ },
+ "site_balanced": {
+  "identical_ABC": {
+   "all_sites": {
+    "n_sites": 11,
+    "sites": [
+     "BHM",
+     "BSI",
+     "GBE",
+     "MBN",
+     "MBS",
+     "MBW",
+     "MET",
+     "PACM",
+     "PACN",
+     "PACS",
+     "SPAL"
+    ],
+    "A": {
+     "mae": 4.44533516050587,
+     "bias": -4.0929264568603205
+    },
+    "B": {
+     "mae": 2.421005375613457,
+     "bias": 0.6652744886329688
+    },
+    "C": {
+     "mae": 3.9007167567153034,
+     "bias": -2.7163985504645285
+    }
+   },
+   "scarp_sites_only": {
+    "n_sites": 7,
+    "sites": [
+     "BHM",
+     "MBN",
+     "MBS",
+     "MBW",
+     "MET",
+     "PACN",
+     "SPAL"
+    ],
+    "A": {
+     "mae": 3.512151471100148,
+     "bias": -3.5120058182006373
+    },
+    "B": {
+     "mae": 1.9625605768859933,
+     "bias": 1.3754595174067805
+    },
+    "C": {
+     "mae": 1.5213729484717486,
+     "bias": -1.3096647288883907
+    }
+   }
+  },
+  "two_survey_AB": {
+   "all_sites": {
+    "n_sites": 11,
+    "sites": [
+     "BHM",
+     "BSI",
+     "GBE",
+     "MBN",
+     "MBS",
+     "MBW",
+     "MET",
+     "PACM",
+     "PACN",
+     "PACS",
+     "SPAL"
+    ],
+    "A": {
+     "mae": 3.910786500588178,
+     "bias": -2.9599702361789073
+    },
+    "B": {
+     "mae": 3.1408674935584497,
+     "bias": 2.5287971788899957
+    }
+   },
+   "scarp_sites_only": {
+    "n_sites": 7,
+    "sites": [
+     "BHM",
+     "MBN",
+     "MBS",
+     "MBW",
+     "MET",
+     "PACN",
+     "SPAL"
+    ],
+    "A": {
+     "mae": 3.1469111220238766,
+     "bias": -3.1469111220238766
+    },
+    "B": {
+     "mae": 2.7828737913533916,
+     "bias": 2.5434886791630698
+    }
+   }
+  }
+ },
+ "lead_bins_identical": {
+  "1-2 yr": {
+   "n_pairs": 464,
+   "site_balanced": {
+    "n_sites": 11,
+    "sites": [
+     "BHM",
+     "BSI",
+     "GBE",
+     "MBN",
+     "MBS",
+     "MBW",
+     "MET",
+     "PACM",
+     "PACN",
+     "PACS",
+     "SPAL"
+    ],
+    "A": {
+     "mae": 3.0381142384856727,
+     "bias": -2.557799998515982
+    },
+    "B": {
+     "mae": 1.9165924032194719,
+     "bias": 0.6705466297377247
+    },
+    "C": {
+     "mae": 2.822859919025033,
+     "bias": -1.8064298843748754
+    }
+   }
+  },
+  "2-3 yr": {
+   "n_pairs": 319,
+   "site_balanced": {
+    "n_sites": 10,
+    "sites": [
+     "BHM",
+     "GBE",
+     "MBN",
+     "MBS",
+     "MBW",
+     "MET",
+     "PACM",
+     "PACN",
+     "PACS",
+     "SPAL"
+    ],
+    "A": {
+     "mae": 5.275619599507335,
+     "bias": -5.275619599507335
+    },
+    "B": {
+     "mae": 2.446601691152933,
+     "bias": 0.22333257395236714
+    },
+    "C": {
+     "mae": 3.3902512081078284,
+     "bias": -2.90755023249443
+    }
+   }
+  },
+  "3-4 yr": {
+   "n_pairs": 213,
+   "site_balanced": {
+    "n_sites": 10,
+    "sites": [
+     "BHM",
+     "GBE",
+     "MBN",
+     "MBS",
+     "MBW",
+     "MET",
+     "PACM",
+     "PACN",
+     "PACS",
+     "SPAL"
+    ],
+    "A": {
+     "mae": 6.804056282135204,
+     "bias": -6.804056282135204
+    },
+    "B": {
+     "mae": 3.293974716170909,
+     "bias": 0.7314242975964653
+    },
+    "C": {
+     "mae": 5.675487237712734,
+     "bias": -3.2655732321402566
+    }
+   }
+  }
+ },
+ "attrition": [
+  {
+   "site": "BHM",
+   "step": "GBNERR surveys assigned",
+   "n": 20,
+   "reason": ""
+  },
+  {
+   "site": "BHM",
+   "step": "transects cast from origin survey",
+   "n": 19,
+   "reason": ""
+  },
+  {
+   "site": "BHM",
+   "step": "transects dropped",
+   "n": 0,
+   "reason": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "BHM",
+   "step": "transects dropped",
+   "n": 3,
+   "reason": "ORIENTATION_AMBIGUOUS"
+  },
+  {
+   "site": "BHM",
+   "step": "transects dropped",
+   "n": 5,
+   "reason": "AMBIGUOUS_CROSSING_ORIGIN"
+  },
+  {
+   "site": "BHM",
+   "step": "transects used",
+   "n": 11,
+   "reason": ""
+  },
+  {
+   "site": "BHM",
+   "step": "transect x survey values lost",
+   "n": 62,
+   "reason": "MISSING_CROSSING"
+  },
+  {
+   "site": "BHM",
+   "step": "transect x survey values lost",
+   "n": 27,
+   "reason": "AMBIGUOUS_CROSSING"
+  },
+  {
+   "site": "BHM",
+   "step": "candidate survey pairs",
+   "n": 190,
+   "reason": ""
+  },
+  {
+   "site": "BHM",
+   "step": "pairs dropped",
+   "n": 73,
+   "reason": "LEAD_OUTSIDE_1_4"
+  },
+  {
+   "site": "BHM",
+   "step": "pairs dropped",
+   "n": 50,
+   "reason": "TOO_FEW_UNITS"
+  },
+  {
+   "site": "BHM",
+   "step": "pairs scored (identical)",
+   "n": 59,
+   "reason": ""
+  },
+  {
+   "site": "BHM",
+   "step": "pairs scored (two_survey)",
+   "n": 8,
+   "reason": ""
+  },
+  {
+   "site": "BHM",
+   "step": "pairs moved to two-survey set",
+   "n": 0,
+   "reason": "C_UNFIT"
+  },
+  {
+   "site": "BSI",
+   "step": "GBNERR surveys assigned",
+   "n": 25,
+   "reason": ""
+  },
+  {
+   "site": "BSI",
+   "step": "transects cast from origin survey",
+   "n": 13,
+   "reason": ""
+  },
+  {
+   "site": "BSI",
+   "step": "transects dropped",
+   "n": 0,
+   "reason": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "BSI",
+   "step": "transects dropped",
+   "n": 7,
+   "reason": "ORIENTATION_AMBIGUOUS"
+  },
+  {
+   "site": "BSI",
+   "step": "transects dropped",
+   "n": 1,
+   "reason": "AMBIGUOUS_CROSSING_ORIGIN"
+  },
+  {
+   "site": "BSI",
+   "step": "transects used",
+   "n": 5,
+   "reason": ""
+  },
+  {
+   "site": "BSI",
+   "step": "transect x survey values lost",
+   "n": 73,
+   "reason": "MISSING_CROSSING"
+  },
+  {
+   "site": "BSI",
+   "step": "transect x survey values lost",
+   "n": 4,
+   "reason": "AMBIGUOUS_CROSSING"
+  },
+  {
+   "site": "BSI",
+   "step": "candidate survey pairs",
+   "n": 300,
+   "reason": ""
+  },
+  {
+   "site": "BSI",
+   "step": "pairs dropped",
+   "n": 121,
+   "reason": "LEAD_OUTSIDE_1_4"
+  },
+  {
+   "site": "BSI",
+   "step": "pairs dropped",
+   "n": 166,
+   "reason": "TOO_FEW_UNITS"
+  },
+  {
+   "site": "BSI",
+   "step": "pairs scored (identical)",
+   "n": 9,
+   "reason": ""
+  },
+  {
+   "site": "BSI",
+   "step": "pairs scored (two_survey)",
+   "n": 4,
+   "reason": ""
+  },
+  {
+   "site": "BSI",
+   "step": "pairs moved to two-survey set",
+   "n": 0,
+   "reason": "C_UNFIT"
+  },
+  {
+   "site": "GBE",
+   "step": "GBNERR surveys assigned",
+   "n": 24,
+   "reason": ""
+  },
+  {
+   "site": "GBE",
+   "step": "transects cast from origin survey",
+   "n": 27,
+   "reason": ""
+  },
+  {
+   "site": "GBE",
+   "step": "transects dropped",
+   "n": 0,
+   "reason": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "GBE",
+   "step": "transects dropped",
+   "n": 4,
+   "reason": "ORIENTATION_AMBIGUOUS"
+  },
+  {
+   "site": "GBE",
+   "step": "transects dropped",
+   "n": 2,
+   "reason": "AMBIGUOUS_CROSSING_ORIGIN"
+  },
+  {
+   "site": "GBE",
+   "step": "transects used",
+   "n": 21,
+   "reason": ""
+  },
+  {
+   "site": "GBE",
+   "step": "transect x survey values lost",
+   "n": 157,
+   "reason": "MISSING_CROSSING"
+  },
+  {
+   "site": "GBE",
+   "step": "transect x survey values lost",
+   "n": 25,
+   "reason": "AMBIGUOUS_CROSSING"
+  },
+  {
+   "site": "GBE",
+   "step": "candidate survey pairs",
+   "n": 276,
+   "reason": ""
+  },
+  {
+   "site": "GBE",
+   "step": "pairs dropped",
+   "n": 111,
+   "reason": "LEAD_OUTSIDE_1_4"
+  },
+  {
+   "site": "GBE",
+   "step": "pairs dropped",
+   "n": 0,
+   "reason": "TOO_FEW_UNITS"
+  },
+  {
+   "site": "GBE",
+   "step": "pairs scored (identical)",
+   "n": 153,
+   "reason": ""
+  },
+  {
+   "site": "GBE",
+   "step": "pairs scored (two_survey)",
+   "n": 12,
+   "reason": ""
+  },
+  {
+   "site": "GBE",
+   "step": "pairs moved to two-survey set",
+   "n": 0,
+   "reason": "C_UNFIT"
+  },
+  {
+   "site": "MBN",
+   "step": "GBNERR surveys assigned",
+   "n": 25,
+   "reason": ""
+  },
+  {
+   "site": "MBN",
+   "step": "transects cast from origin survey",
+   "n": 15,
+   "reason": ""
+  },
+  {
+   "site": "MBN",
+   "step": "transects dropped",
+   "n": 0,
+   "reason": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "MBN",
+   "step": "transects dropped",
+   "n": 0,
+   "reason": "ORIENTATION_AMBIGUOUS"
+  },
+  {
+   "site": "MBN",
+   "step": "transects dropped",
+   "n": 0,
+   "reason": "AMBIGUOUS_CROSSING_ORIGIN"
+  },
+  {
+   "site": "MBN",
+   "step": "transects used",
+   "n": 15,
+   "reason": ""
+  },
+  {
+   "site": "MBN",
+   "step": "transect x survey values lost",
+   "n": 139,
+   "reason": "MISSING_CROSSING"
+  },
+  {
+   "site": "MBN",
+   "step": "transect x survey values lost",
+   "n": 0,
+   "reason": "AMBIGUOUS_CROSSING"
+  },
+  {
+   "site": "MBN",
+   "step": "candidate survey pairs",
+   "n": 300,
+   "reason": ""
+  },
+  {
+   "site": "MBN",
+   "step": "pairs dropped",
+   "n": 121,
+   "reason": "LEAD_OUTSIDE_1_4"
+  },
+  {
+   "site": "MBN",
+   "step": "pairs dropped",
+   "n": 12,
+   "reason": "TOO_FEW_UNITS"
+  },
+  {
+   "site": "MBN",
+   "step": "pairs scored (identical)",
+   "n": 155,
+   "reason": ""
+  },
+  {
+   "site": "MBN",
+   "step": "pairs scored (two_survey)",
+   "n": 12,
+   "reason": ""
+  },
+  {
+   "site": "MBN",
+   "step": "pairs moved to two-survey set",
+   "n": 0,
+   "reason": "C_UNFIT"
+  },
+  {
+   "site": "MBS",
+   "step": "GBNERR surveys assigned",
+   "n": 18,
+   "reason": ""
+  },
+  {
+   "site": "MBS",
+   "step": "transects cast from origin survey",
+   "n": 9,
+   "reason": ""
+  },
+  {
+   "site": "MBS",
+   "step": "transects dropped",
+   "n": 0,
+   "reason": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "MBS",
+   "step": "transects dropped",
+   "n": 0,
+   "reason": "ORIENTATION_AMBIGUOUS"
+  },
+  {
+   "site": "MBS",
+   "step": "transects dropped",
+   "n": 1,
+   "reason": "AMBIGUOUS_CROSSING_ORIGIN"
+  },
+  {
+   "site": "MBS",
+   "step": "transects used",
+   "n": 8,
+   "reason": ""
+  },
+  {
+   "site": "MBS",
+   "step": "transect x survey values lost",
+   "n": 21,
+   "reason": "MISSING_CROSSING"
+  },
+  {
+   "site": "MBS",
+   "step": "transect x survey values lost",
+   "n": 23,
+   "reason": "AMBIGUOUS_CROSSING"
+  },
+  {
+   "site": "MBS",
+   "step": "candidate survey pairs",
+   "n": 153,
+   "reason": ""
+  },
+  {
+   "site": "MBS",
+   "step": "pairs dropped",
+   "n": 61,
+   "reason": "LEAD_OUTSIDE_1_4"
+  },
+  {
+   "site": "MBS",
+   "step": "pairs dropped",
+   "n": 4,
+   "reason": "TOO_FEW_UNITS"
+  },
+  {
+   "site": "MBS",
+   "step": "pairs scored (identical)",
+   "n": 76,
+   "reason": ""
+  },
+  {
+   "site": "MBS",
+   "step": "pairs scored (two_survey)",
+   "n": 12,
+   "reason": ""
+  },
+  {
+   "site": "MBS",
+   "step": "pairs moved to two-survey set",
+   "n": 0,
+   "reason": "C_UNFIT"
+  },
+  {
+   "site": "MBW",
+   "step": "GBNERR surveys assigned",
+   "n": 20,
+   "reason": ""
+  },
+  {
+   "site": "MBW",
+   "step": "transects cast from origin survey",
+   "n": 9,
+   "reason": ""
+  },
+  {
+   "site": "MBW",
+   "step": "transects dropped",
+   "n": 0,
+   "reason": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "MBW",
+   "step": "transects dropped",
+   "n": 0,
+   "reason": "ORIENTATION_AMBIGUOUS"
+  },
+  {
+   "site": "MBW",
+   "step": "transects dropped",
+   "n": 0,
+   "reason": "AMBIGUOUS_CROSSING_ORIGIN"
+  },
+  {
+   "site": "MBW",
+   "step": "transects used",
+   "n": 9,
+   "reason": ""
+  },
+  {
+   "site": "MBW",
+   "step": "transect x survey values lost",
+   "n": 16,
+   "reason": "MISSING_CROSSING"
+  },
+  {
+   "site": "MBW",
+   "step": "transect x survey values lost",
+   "n": 0,
+   "reason": "AMBIGUOUS_CROSSING"
+  },
+  {
+   "site": "MBW",
+   "step": "candidate survey pairs",
+   "n": 190,
+   "reason": ""
+  },
+  {
+   "site": "MBW",
+   "step": "pairs dropped",
+   "n": 73,
+   "reason": "LEAD_OUTSIDE_1_4"
+  },
+  {
+   "site": "MBW",
+   "step": "pairs dropped",
+   "n": 0,
+   "reason": "TOO_FEW_UNITS"
+  },
+  {
+   "site": "MBW",
+   "step": "pairs scored (identical)",
+   "n": 105,
+   "reason": ""
+  },
+  {
+   "site": "MBW",
+   "step": "pairs scored (two_survey)",
+   "n": 12,
+   "reason": ""
+  },
+  {
+   "site": "MBW",
+   "step": "pairs moved to two-survey set",
+   "n": 0,
+   "reason": "C_UNFIT"
+  },
+  {
+   "site": "MET",
+   "step": "GBNERR surveys assigned",
+   "n": 25,
+   "reason": ""
+  },
+  {
+   "site": "MET",
+   "step": "transects cast from origin survey",
+   "n": 38,
+   "reason": ""
+  },
+  {
+   "site": "MET",
+   "step": "transects dropped",
+   "n": 0,
+   "reason": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "MET",
+   "step": "transects dropped",
+   "n": 8,
+   "reason": "ORIENTATION_AMBIGUOUS"
+  },
+  {
+   "site": "MET",
+   "step": "transects dropped",
+   "n": 7,
+   "reason": "AMBIGUOUS_CROSSING_ORIGIN"
+  },
+  {
+   "site": "MET",
+   "step": "transects used",
+   "n": 23,
+   "reason": ""
+  },
+  {
+   "site": "MET",
+   "step": "transect x survey values lost",
+   "n": 221,
+   "reason": "MISSING_CROSSING"
+  },
+  {
+   "site": "MET",
+   "step": "transect x survey values lost",
+   "n": 14,
+   "reason": "AMBIGUOUS_CROSSING"
+  },
+  {
+   "site": "MET",
+   "step": "candidate survey pairs",
+   "n": 300,
+   "reason": ""
+  },
+  {
+   "site": "MET",
+   "step": "pairs dropped",
+   "n": 121,
+   "reason": "LEAD_OUTSIDE_1_4"
+  },
+  {
+   "site": "MET",
+   "step": "pairs dropped",
+   "n": 29,
+   "reason": "TOO_FEW_UNITS"
+  },
+  {
+   "site": "MET",
+   "step": "pairs scored (identical)",
+   "n": 139,
+   "reason": ""
+  },
+  {
+   "site": "MET",
+   "step": "pairs scored (two_survey)",
+   "n": 11,
+   "reason": ""
+  },
+  {
+   "site": "MET",
+   "step": "pairs moved to two-survey set",
+   "n": 0,
+   "reason": "C_UNFIT"
+  },
+  {
+   "site": "PACM",
+   "step": "GBNERR surveys assigned",
+   "n": 22,
+   "reason": ""
+  },
+  {
+   "site": "PACM",
+   "step": "transects cast from origin survey",
+   "n": 14,
+   "reason": ""
+  },
+  {
+   "site": "PACM",
+   "step": "transects dropped",
+   "n": 0,
+   "reason": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "PACM",
+   "step": "transects dropped",
+   "n": 0,
+   "reason": "ORIENTATION_AMBIGUOUS"
+  },
+  {
+   "site": "PACM",
+   "step": "transects dropped",
+   "n": 0,
+   "reason": "AMBIGUOUS_CROSSING_ORIGIN"
+  },
+  {
+   "site": "PACM",
+   "step": "transects used",
+   "n": 14,
+   "reason": ""
+  },
+  {
+   "site": "PACM",
+   "step": "transect x survey values lost",
+   "n": 59,
+   "reason": "MISSING_CROSSING"
+  },
+  {
+   "site": "PACM",
+   "step": "transect x survey values lost",
+   "n": 6,
+   "reason": "AMBIGUOUS_CROSSING"
+  },
+  {
+   "site": "PACM",
+   "step": "candidate survey pairs",
+   "n": 231,
+   "reason": ""
+  },
+  {
+   "site": "PACM",
+   "step": "pairs dropped",
+   "n": 89,
+   "reason": "LEAD_OUTSIDE_1_4"
+  },
+  {
+   "site": "PACM",
+   "step": "pairs dropped",
+   "n": 26,
+   "reason": "TOO_FEW_UNITS"
+  },
+  {
+   "site": "PACM",
+   "step": "pairs scored (identical)",
+   "n": 107,
+   "reason": ""
+  },
+  {
+   "site": "PACM",
+   "step": "pairs scored (two_survey)",
+   "n": 9,
+   "reason": ""
+  },
+  {
+   "site": "PACM",
+   "step": "pairs moved to two-survey set",
+   "n": 0,
+   "reason": "C_UNFIT"
+  },
+  {
+   "site": "PACN",
+   "step": "GBNERR surveys assigned",
+   "n": 23,
+   "reason": ""
+  },
+  {
+   "site": "PACN",
+   "step": "transects cast from origin survey",
+   "n": 26,
+   "reason": ""
+  },
+  {
+   "site": "PACN",
+   "step": "transects dropped",
+   "n": 0,
+   "reason": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "PACN",
+   "step": "transects dropped",
+   "n": 1,
+   "reason": "ORIENTATION_AMBIGUOUS"
+  },
+  {
+   "site": "PACN",
+   "step": "transects dropped",
+   "n": 0,
+   "reason": "AMBIGUOUS_CROSSING_ORIGIN"
+  },
+  {
+   "site": "PACN",
+   "step": "transects used",
+   "n": 25,
+   "reason": ""
+  },
+  {
+   "site": "PACN",
+   "step": "transect x survey values lost",
+   "n": 214,
+   "reason": "MISSING_CROSSING"
+  },
+  {
+   "site": "PACN",
+   "step": "transect x survey values lost",
+   "n": 1,
+   "reason": "AMBIGUOUS_CROSSING"
+  },
+  {
+   "site": "PACN",
+   "step": "candidate survey pairs",
+   "n": 253,
+   "reason": ""
+  },
+  {
+   "site": "PACN",
+   "step": "pairs dropped",
+   "n": 100,
+   "reason": "LEAD_OUTSIDE_1_4"
+  },
+  {
+   "site": "PACN",
+   "step": "pairs dropped",
+   "n": 16,
+   "reason": "TOO_FEW_UNITS"
+  },
+  {
+   "site": "PACN",
+   "step": "pairs scored (identical)",
+   "n": 127,
+   "reason": ""
+  },
+  {
+   "site": "PACN",
+   "step": "pairs scored (two_survey)",
+   "n": 10,
+   "reason": ""
+  },
+  {
+   "site": "PACN",
+   "step": "pairs moved to two-survey set",
+   "n": 0,
+   "reason": "C_UNFIT"
+  },
+  {
+   "site": "PACS",
+   "step": "GBNERR surveys assigned",
+   "n": 18,
+   "reason": ""
+  },
+  {
+   "site": "PACS",
+   "step": "transects cast from origin survey",
+   "n": 8,
+   "reason": ""
+  },
+  {
+   "site": "PACS",
+   "step": "transects dropped",
+   "n": 0,
+   "reason": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "PACS",
+   "step": "transects dropped",
+   "n": 0,
+   "reason": "ORIENTATION_AMBIGUOUS"
+  },
+  {
+   "site": "PACS",
+   "step": "transects dropped",
+   "n": 0,
+   "reason": "AMBIGUOUS_CROSSING_ORIGIN"
+  },
+  {
+   "site": "PACS",
+   "step": "transects used",
+   "n": 8,
+   "reason": ""
+  },
+  {
+   "site": "PACS",
+   "step": "transect x survey values lost",
+   "n": 105,
+   "reason": "MISSING_CROSSING"
+  },
+  {
+   "site": "PACS",
+   "step": "transect x survey values lost",
+   "n": 0,
+   "reason": "AMBIGUOUS_CROSSING"
+  },
+  {
+   "site": "PACS",
+   "step": "candidate survey pairs",
+   "n": 153,
+   "reason": ""
+  },
+  {
+   "site": "PACS",
+   "step": "pairs dropped",
+   "n": 57,
+   "reason": "LEAD_OUTSIDE_1_4"
+  },
+  {
+   "site": "PACS",
+   "step": "pairs dropped",
+   "n": 82,
+   "reason": "TOO_FEW_UNITS"
+  },
+  {
+   "site": "PACS",
+   "step": "pairs scored (identical)",
+   "n": 10,
+   "reason": ""
+  },
+  {
+   "site": "PACS",
+   "step": "pairs scored (two_survey)",
+   "n": 4,
+   "reason": ""
+  },
+  {
+   "site": "PACS",
+   "step": "pairs moved to two-survey set",
+   "n": 0,
+   "reason": "C_UNFIT"
+  },
+  {
+   "site": "SPAL",
+   "step": "GBNERR surveys assigned",
+   "n": 21,
+   "reason": ""
+  },
+  {
+   "site": "SPAL",
+   "step": "transects cast from origin survey",
+   "n": 16,
+   "reason": ""
+  },
+  {
+   "site": "SPAL",
+   "step": "transects dropped",
+   "n": 0,
+   "reason": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "SPAL",
+   "step": "transects dropped",
+   "n": 0,
+   "reason": "ORIENTATION_AMBIGUOUS"
+  },
+  {
+   "site": "SPAL",
+   "step": "transects dropped",
+   "n": 0,
+   "reason": "AMBIGUOUS_CROSSING_ORIGIN"
+  },
+  {
+   "site": "SPAL",
+   "step": "transects used",
+   "n": 16,
+   "reason": ""
+  },
+  {
+   "site": "SPAL",
+   "step": "transect x survey values lost",
+   "n": 118,
+   "reason": "MISSING_CROSSING"
+  },
+  {
+   "site": "SPAL",
+   "step": "transect x survey values lost",
+   "n": 0,
+   "reason": "AMBIGUOUS_CROSSING"
+  },
+  {
+   "site": "SPAL",
+   "step": "candidate survey pairs",
+   "n": 210,
+   "reason": ""
+  },
+  {
+   "site": "SPAL",
+   "step": "pairs dropped",
+   "n": 81,
+   "reason": "LEAD_OUTSIDE_1_4"
+  },
+  {
+   "site": "SPAL",
+   "step": "pairs dropped",
+   "n": 67,
+   "reason": "TOO_FEW_UNITS"
+  },
+  {
+   "site": "SPAL",
+   "step": "pairs scored (identical)",
+   "n": 56,
+   "reason": ""
+  },
+  {
+   "site": "SPAL",
+   "step": "pairs scored (two_survey)",
+   "n": 6,
+   "reason": ""
+  },
+  {
+   "site": "SPAL",
+   "step": "pairs moved to two-survey set",
+   "n": 0,
+   "reason": "C_UNFIT"
+  }
+ ],
+ "n_pairs_written": 1096
+}

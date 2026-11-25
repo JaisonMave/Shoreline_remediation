@@ -48,6 +48,8 @@ not evidence; reference = read or typed from a report; instrument = forms withou
 | EXT-PARTIAL-SPILLS | external | Partial second-spill and treatment-record sources (Bouchard 120, TROPICS, DWH CWV archive listings) | see the SOURCE.md in each folder; docs/F6_TREATMENT_RECORDS.md, docs/F7_SECOND_SPILL_INVENTORY.md | see SOURCE.md | 2026-11-14 | 6 |
 | EXT-INTL-CASES | reference | International shoreline cases: case registry, endpoint admission, B-120 stake survey, Hebei Spirit regional PAH, Amoco Cadiz recovery windows | B-120 injury report Appendix H (NOAA DIVER admin record 6406); Kim et al. 2017 ESM Table S1; Hoff 1995; NOAA Oil Spills in Marshes Appendix B; see data/external/intl_cases/SOURCE.md and source_manifest.csv | transcribed values only: the B-120 PDF (terms unclear) and the Springer supplement are not redistributed; URLs and SHA-256 in source_manifest.csv | 2026-11-25 | 6 |
 | EXT-MA-SHORELINE | external | Massachusetts Shoreline Change Project (Buzzards Bay) site extract and NWI salt-marsh polygons for protocol IV-2 | USGS Open-File Report 2012-1183 (2013 update, DSAS v4.3), https://pubs.usgs.gov/of/2012/1183/; USFWS National Wetlands Inventory MapServer layer 0 (E2EM); see data/external/ma_shoreline_change/SOURCE.md | public domain (US Government; attribute USGS and Massachusetts CZM) | 2026-11-25 | 9 |
+| EXT-GB-GPS | external | Grand Bay NERR GPS marsh shorelines 2013-2020: metadata extracts (line records, point counts per site and date, 2021 site descriptions) for protocol GB-1.0 | USGS data release doi:10.5066/P9W8TNQM (Terrano and others, 2021; edition 1.0; field data from the Grand Bay National Estuarine Research Reserve); see data/external/grand_bay_gps/SOURCE.md | USGS requests acknowledgement as originator (metadata Use_Constraints); access constraints none; no fees | 2026-11-25 | 3 |
+| EXT-GB-NWI | external | USFWS National Wetlands Inventory E2EM (salt-marsh) polygons over the Grand Bay GPS extent, for protocol GB-1.0 | USFWS National Wetlands Inventory MapServer layer 0, ATTRIBUTE LIKE 'E2EM%', padded USGS bounding box, EPSG:26916; query stored in the file; see data/external/grand_bay_gps/SOURCE.md | US Government work (USFWS) | 2026-11-25 | 1 |
 | KNOW-TABLES | reference | Knowledge tables: technologies, screening rules, habitat table (ESI), NOAA response ratings, literature notes | row-level source and status columns in each table | project; NOAA tables are US Government works | 2026-11-14 | 9 |
 | SCHEMA | derived | Common multi-site schema tables (D14) | schema.py loaders from the committed datasets | as inputs | 2026-11-14 | 6 |
 | META | metadata | Variable dictionary and planned (missing) variables | hand-written | project | 2026-11-11 | 2 |
@@ -775,6 +777,38 @@ not evidence; reference = read or typed from a report; instrument = forms withou
 | `data/external/ma_shoreline_change/site_edition_coverage.csv` | 24 | b27d1aa3fd39 |
 | `data/external/ma_shoreline_change/site_intersects.csv` | 1604 | db8c3e8d3c96 |
 | `data/external/ma_shoreline_change/site_transect_rates.csv` | 316 | 130997b4812a |
+
+## EXT-GB-GPS: Grand Bay NERR GPS marsh shorelines 2013-2020: metadata extracts (line records, point counts per site and date, 2021 site descriptions) for protocol GB-1.0
+
+- Role: external
+- Source: USGS data release doi:10.5066/P9W8TNQM (Terrano and others, 2021; edition 1.0; field data from the Grand Bay National Estuarine Research Reserve); see data/external/grand_bay_gps/SOURCE.md
+- Licence: USGS requests acknowledgement as originator (metadata Use_Constraints); access constraints none; no fees
+- Obtained: 2026-11-25
+- How obtained and read: scripts/fetch_grand_bay_gps.py (zips verified by size, SHA-256 and CRC and kept in data/raw/grand_bay_gps/; DBF read in pure Python, non-coordinate fields only)
+- Checksums: see catalogue.csv; source zips in SOURCE.md
+- Used by: validation/grand_bay_gps_benchmark.py, tests/test_grand_bay_gps.py
+- Notes: no coordinate, geometry, distance, elevation or NEAR_DIST values; the shoreline geometry is read from the raw zip by validation/grand_bay_gps_benchmark.py; regional mapped-edge comparison only
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/grand_bay_gps/line_records.csv` | 289 | 293bdcbb2aa3 |
+| `data/external/grand_bay_gps/point_site_dates.csv` | 77 | fd2a041e404c |
+| `data/external/grand_bay_gps/site_descriptions.csv` | 39 | fb05d04c567c |
+
+## EXT-GB-NWI: USFWS National Wetlands Inventory E2EM (salt-marsh) polygons over the Grand Bay GPS extent, for protocol GB-1.0
+
+- Role: external
+- Source: USFWS National Wetlands Inventory MapServer layer 0, ATTRIBUTE LIKE 'E2EM%', padded USGS bounding box, EPSG:26916; query stored in the file; see data/external/grand_bay_gps/SOURCE.md
+- Licence: US Government work (USFWS)
+- Obtained: 2026-11-25
+- How obtained and read: scripts/fetch_grand_bay_gps.py --nwi (anonymous ArcGIS REST query, fetched after the GB-1.0 freeze)
+- Checksums: see catalogue.csv
+- Used by: validation/grand_bay_gps_benchmark.py
+- Notes: habitat check and landward-side lookup only; not a Grand Bay observation
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/grand_bay_gps/nwi_e2em_grand_bay.json` |  | 613239d82cf9 |
 
 ## KNOW-TABLES: Knowledge tables: technologies, screening rules, habitat table (ESI), NOAA response ratings, literature notes
 

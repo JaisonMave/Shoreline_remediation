@@ -1,0 +1,40 @@
+Date,Site,Plot,Species 1,Percent cover 1,Species 2,Percent cover 2,Scarp/slope,Nearshore vegetation present,Vegetation notes,Tidal wrack present,Shoreline sediment type
+5/25/2021,GBE,1,Spartina alterniflora,10,,,No scarp; gradual slope,yes,sparse marsh grass on top of shoreline,25 m from shoreline,Predominantly sand mixed with shell hash
+5/25/2021,GBE,2,Spartina patens,30,,,No scarp; gradual slope,yes,sparse marsh grass on top of shoreline,25 m from shoreline,Predominantly sand mixed with shell hash
+5/25/2021,GBE,3,Borrichia frutescens,20,,,No scarp; gradual slope,yes,sparse marsh grass on top of shoreline,25 m from shoreline,Predominantly sand mixed with shell hash
+5/25/2021,GBE,4,Spartina alterniflora,15,,,Scarp,yes,marsh grass on top of scarp,25 m from shoreline,fine-grained/mud
+5/25/2021,GBE,5,Spartina alterniflora,25,,,Scarp,yes,marsh grass on top of scarp,25 m from shoreline,fine-grained/mud
+5/25/2021,MBS,1,Spartina alterniflora,65,,,Scarp,yes,marsh grass on top of scarp,10 m from shoreline,fine-grained/mud
+5/25/2021,MBS,2,Spartina alterniflora,40,,,Scarp,yes,marsh grass on top of scarp,10 m from shoreline,fine-grained/mud
+5/25/2021,MBS,3,Spartina alterniflora,30,,,Scarp,yes,marsh grass on top of scarp,10 m from shoreline,fine-grained/mud
+5/25/2021,BHM,1,Spartina alterniflora,30,,,Scarp,yes,"marsh grass on top of scarp, sparse near toe of scarp",No tidal wrack,fine-grained/mud
+5/25/2021,BHM,2,Spartina alterniflora,20,,,Scarp,yes,"marsh grass on top of scarp, sparse near toe of scarp",No tidal wrack,fine-grained/mud
+5/25/2021,BHM,3,Spartina alterniflora,40,,,Scarp,yes,"marsh grass on top of scarp, sparse near toe of scarp",No tidal wrack,fine-grained/mud
+5/25/2021,BHM,4,Juncus roemerianus,60,Spartina alterniflora,5,Scarp,yes,"marsh grass on top of scarp, sparse near toe of scarp",No tidal wrack,fine-grained/mud
+5/25/2021,MBN,1,Spartina alterniflora,30,Juncus roemerianus,40,Scarp,yes,"marsh grass on top of scarp, seagrass near toe of scarp",10 m from shoreline,fine-grained/mud
+5/25/2021,MBN,2,Spartina alterniflora,20,Juncus roemerianus,30,Scarp,yes,"marsh grass on top of scarp, seagrass near toe of scarp",10 m from shoreline,fine-grained/mud
+5/25/2021,MBN,3,Spartina alterniflora,10,Juncus roemerianus,40,Scarp,yes,"marsh grass on top of scarp, seagrass near toe of scarp",10 m from shoreline,fine-grained/mud
+5/25/2021,MBW,1,Spartina alterniflora,40,,,Scarp,yes,marsh grass on top of scarp,No tidal wrack,fine-grained/mud
+5/25/2021,MBW,2,Spartina alterniflora,15,Juncus roemerianus,20,Scarp,yes,marsh grass on top of scarp,No tidal wrack,fine-grained/mud
+5/25/2021,MBW,3,Juncus roemerianus,25,,,Scarp,yes,marsh grass on top of scarp,No tidal wrack,fine-grained/mud
+5/25/2021,SPAL,1,Spartina alterniflora,60,,,Scarp,yes,"marsh grass on top of scarp, seagrass near toe of scarp",10 m from shoreline,fine-grained/mud
+5/25/2021,SPAL,2,Spartina alterniflora,40,,,Scarp,yes,"marsh grass on top of scarp, seagrass near toe of scarp",10 m from shoreline,fine-grained/mud
+5/25/2021,SPAL,3,Spartina alterniflora,15,Juncus roemerianus,10,Scarp,yes,"marsh grass on top of scarp, seagrass near toe of scarp",10 m from shoreline,fine-grained/mud
+5/25/2021,SPAL,4,Spartina alterniflora,30,Juncus roemerianus,5,Scarp,yes,"marsh grass on top of scarp, seagrass near toe of scarp",10 m from shoreline,fine-grained/mud
+5/25/2021,MET,1,Spartina alterniflora,45,,,Scarp,yes,marsh grass on top of scarp,No tidal wrack,fine-grained/mud with shells
+5/25/2021,MET,2,Spartina alterniflora,20,,,Scarp,yes,marsh grass on top of scarp,No tidal wrack,fine-grained/mud with shells
+5/25/2021,MET,3,Spartina alterniflora,45,,,Scarp,yes,marsh grass on top of scarp,No tidal wrack,fine-grained/mud with shells
+5/25/2021,PACN,1,Spartina alterniflora,35,,,Scarp,yes,marsh grass on top of scarp,No tidal wrack,fine-grained/mud
+5/25/2021,PACN,2,Spartina alterniflora,20,,,Scarp,yes,marsh grass on top of scarp,No tidal wrack,fine-grained/mud
+5/25/2021,PACN,3,Spartina alterniflora,30,,,Scarp,yes,marsh grass on top of scarp,No tidal wrack,fine-grained/mud
+5/25/2021,BSI,1,Spartina alterniflora,15,,,Scarp,yes,marsh grass on top of scarp,in center of island,fine-grained/mud with shells
+5/25/2021,BSI,2,Spartina alterniflora,35,,,Scarp,yes,marsh grass on top of scarp,in center of island,fine-grained/mud with shells
+5/25/2021,BSI,3,Spartina patens,70,,,No scarp; gradual slope,yes,sparse marsh grass on top of shoreline,in center of island,sandy with shells
+5/25/2021,BSI,4,Spartina alterniflora,10,Spartina patens,20,No scarp; gradual slope,yes,sparse marsh grass on top of shoreline,in center of island,sandy with shells
+5/26/2021,PACM,1,Spartina alterniflora,10,,,Scarp,yes,sparse marsh grass on top of shoreline,No tidal wrack,fine-grained/mud and patches of sand
+5/26/2021,PACM,2,Spartina patens,20,Spartina alterniflora,10,No scarp; gradual slope,yes,sparse marsh grass on top of shoreline,No tidal wrack,fine-grained/mud and patches of sand
+5/26/2021,PACM,3,Spartina alterniflora,10,,,Scarp,yes,sparse marsh grass on top of shoreline,No tidal wrack,fine-grained/mud and patches of sand
+5/26/2021,PACS,1,Spartina alterniflora,30,,,Scarp,yes,sparse marsh grass on top of shoreline,30 m from shoreline,sand
+5/26/2021,PACS,2,Spartina alterniflora,15,,,Scarp,yes,sparse marsh grass on top of shoreline,31 m from shoreline,sand
+5/26/2021,PACS,3,bare (no veg),,,,No scarp; gradual slope,no,bare ground,32 m from shoreline,sand
+5/26/2021,PACS,4,bare (no veg),,,,No scarp; gradual slope,no,bare ground,33 m from shoreline,sand

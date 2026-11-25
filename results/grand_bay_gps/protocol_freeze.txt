@@ -1,0 +1,7 @@
+Protocol GB-1.0 (docs/GRAND_BAY_GPS_PROTOCOL.md), frozen 25 November 2026
+Checksummed text: the whole file, UTF-8, LF line endings (CRLF normalised to LF before hashing).
+SHA-256: 6aa0d1016d93e524b9049c96c32174e20d8580d4a57cc2389d7b6895b62f366f
+Bytes (LF): 12626
+Frozen copy: results/grand_bay_gps/protocol_GB-1.0_frozen.md
+Recorded 2026-11-25T14:31:35+00:00, before any coordinate, line geometry, displacement,
+NEAR_DIST, elevation, net-change or rate value from doi:10.5066/P9W8TNQM (or related releases) was read.

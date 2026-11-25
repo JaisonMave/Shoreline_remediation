@@ -1,0 +1,155 @@
+site,step,n,reason
+BHM,GBNERR surveys assigned,20,
+BHM,transects cast from origin survey,19,
+BHM,transects dropped,0,HABITAT_INELIGIBLE
+BHM,transects dropped,3,ORIENTATION_AMBIGUOUS
+BHM,transects dropped,5,AMBIGUOUS_CROSSING_ORIGIN
+BHM,transects used,11,
+BHM,transect x survey values lost,62,MISSING_CROSSING
+BHM,transect x survey values lost,27,AMBIGUOUS_CROSSING
+BHM,candidate survey pairs,190,
+BHM,pairs dropped,73,LEAD_OUTSIDE_1_4
+BHM,pairs dropped,50,TOO_FEW_UNITS
+BHM,pairs scored (identical),59,
+BHM,pairs scored (two_survey),8,
+BHM,pairs moved to two-survey set,0,C_UNFIT
+BSI,GBNERR surveys assigned,25,
+BSI,transects cast from origin survey,13,
+BSI,transects dropped,0,HABITAT_INELIGIBLE
+BSI,transects dropped,7,ORIENTATION_AMBIGUOUS
+BSI,transects dropped,1,AMBIGUOUS_CROSSING_ORIGIN
+BSI,transects used,5,
+BSI,transect x survey values lost,73,MISSING_CROSSING
+BSI,transect x survey values lost,4,AMBIGUOUS_CROSSING
+BSI,candidate survey pairs,300,
+BSI,pairs dropped,121,LEAD_OUTSIDE_1_4
+BSI,pairs dropped,166,TOO_FEW_UNITS
+BSI,pairs scored (identical),9,
+BSI,pairs scored (two_survey),4,
+BSI,pairs moved to two-survey set,0,C_UNFIT
+GBE,GBNERR surveys assigned,24,
+GBE,transects cast from origin survey,27,
+GBE,transects dropped,0,HABITAT_INELIGIBLE
+GBE,transects dropped,4,ORIENTATION_AMBIGUOUS
+GBE,transects dropped,2,AMBIGUOUS_CROSSING_ORIGIN
+GBE,transects used,21,
+GBE,transect x survey values lost,157,MISSING_CROSSING
+GBE,transect x survey values lost,25,AMBIGUOUS_CROSSING
+GBE,candidate survey pairs,276,
+GBE,pairs dropped,111,LEAD_OUTSIDE_1_4
+GBE,pairs dropped,0,TOO_FEW_UNITS
+GBE,pairs scored (identical),153,
+GBE,pairs scored (two_survey),12,
+GBE,pairs moved to two-survey set,0,C_UNFIT
+MBN,GBNERR surveys assigned,25,
+MBN,transects cast from origin survey,15,
+MBN,transects dropped,0,HABITAT_INELIGIBLE
+MBN,transects dropped,0,ORIENTATION_AMBIGUOUS
+MBN,transects dropped,0,AMBIGUOUS_CROSSING_ORIGIN
+MBN,transects used,15,
+MBN,transect x survey values lost,139,MISSING_CROSSING
+MBN,transect x survey values lost,0,AMBIGUOUS_CROSSING
+MBN,candidate survey pairs,300,
+MBN,pairs dropped,121,LEAD_OUTSIDE_1_4
+MBN,pairs dropped,12,TOO_FEW_UNITS
+MBN,pairs scored (identical),155,
+MBN,pairs scored (two_survey),12,
+MBN,pairs moved to two-survey set,0,C_UNFIT
+MBS,GBNERR surveys assigned,18,
+MBS,transects cast from origin survey,9,
+MBS,transects dropped,0,HABITAT_INELIGIBLE
+MBS,transects dropped,0,ORIENTATION_AMBIGUOUS
+MBS,transects dropped,1,AMBIGUOUS_CROSSING_ORIGIN
+MBS,transects used,8,
+MBS,transect x survey values lost,21,MISSING_CROSSING
+MBS,transect x survey values lost,23,AMBIGUOUS_CROSSING
+MBS,candidate survey pairs,153,
+MBS,pairs dropped,61,LEAD_OUTSIDE_1_4
+MBS,pairs dropped,4,TOO_FEW_UNITS
+MBS,pairs scored (identical),76,
+MBS,pairs scored (two_survey),12,
+MBS,pairs moved to two-survey set,0,C_UNFIT
+MBW,GBNERR surveys assigned,20,
+MBW,transects cast from origin survey,9,
+MBW,transects dropped,0,HABITAT_INELIGIBLE
+MBW,transects dropped,0,ORIENTATION_AMBIGUOUS
+MBW,transects dropped,0,AMBIGUOUS_CROSSING_ORIGIN
+MBW,transects used,9,
+MBW,transect x survey values lost,16,MISSING_CROSSING
+MBW,transect x survey values lost,0,AMBIGUOUS_CROSSING
+MBW,candidate survey pairs,190,
+MBW,pairs dropped,73,LEAD_OUTSIDE_1_4
+MBW,pairs dropped,0,TOO_FEW_UNITS
+MBW,pairs scored (identical),105,
+MBW,pairs scored (two_survey),12,
+MBW,pairs moved to two-survey set,0,C_UNFIT
+MET,GBNERR surveys assigned,25,
+MET,transects cast from origin survey,38,
+MET,transects dropped,0,HABITAT_INELIGIBLE
+MET,transects dropped,8,ORIENTATION_AMBIGUOUS
+MET,transects dropped,7,AMBIGUOUS_CROSSING_ORIGIN
+MET,transects used,23,
+MET,transect x survey values lost,221,MISSING_CROSSING
+MET,transect x survey values lost,14,AMBIGUOUS_CROSSING
+MET,candidate survey pairs,300,
+MET,pairs dropped,121,LEAD_OUTSIDE_1_4
+MET,pairs dropped,29,TOO_FEW_UNITS
+MET,pairs scored (identical),139,
+MET,pairs scored (two_survey),11,
+MET,pairs moved to two-survey set,0,C_UNFIT
+PACM,GBNERR surveys assigned,22,
+PACM,transects cast from origin survey,14,
+PACM,transects dropped,0,HABITAT_INELIGIBLE
+PACM,transects dropped,0,ORIENTATION_AMBIGUOUS
+PACM,transects dropped,0,AMBIGUOUS_CROSSING_ORIGIN
+PACM,transects used,14,
+PACM,transect x survey values lost,59,MISSING_CROSSING
+PACM,transect x survey values lost,6,AMBIGUOUS_CROSSING
+PACM,candidate survey pairs,231,
+PACM,pairs dropped,89,LEAD_OUTSIDE_1_4
+PACM,pairs dropped,26,TOO_FEW_UNITS
+PACM,pairs scored (identical),107,
+PACM,pairs scored (two_survey),9,
+PACM,pairs moved to two-survey set,0,C_UNFIT
+PACN,GBNERR surveys assigned,23,
+PACN,transects cast from origin survey,26,
+PACN,transects dropped,0,HABITAT_INELIGIBLE
+PACN,transects dropped,1,ORIENTATION_AMBIGUOUS
+PACN,transects dropped,0,AMBIGUOUS_CROSSING_ORIGIN
+PACN,transects used,25,
+PACN,transect x survey values lost,214,MISSING_CROSSING
+PACN,transect x survey values lost,1,AMBIGUOUS_CROSSING
+PACN,candidate survey pairs,253,
+PACN,pairs dropped,100,LEAD_OUTSIDE_1_4
+PACN,pairs dropped,16,TOO_FEW_UNITS
+PACN,pairs scored (identical),127,
+PACN,pairs scored (two_survey),10,
+PACN,pairs moved to two-survey set,0,C_UNFIT
+PACS,GBNERR surveys assigned,18,
+PACS,transects cast from origin survey,8,
+PACS,transects dropped,0,HABITAT_INELIGIBLE
+PACS,transects dropped,0,ORIENTATION_AMBIGUOUS
+PACS,transects dropped,0,AMBIGUOUS_CROSSING_ORIGIN
+PACS,transects used,8,
+PACS,transect x survey values lost,105,MISSING_CROSSING
+PACS,transect x survey values lost,0,AMBIGUOUS_CROSSING
+PACS,candidate survey pairs,153,
+PACS,pairs dropped,57,LEAD_OUTSIDE_1_4
+PACS,pairs dropped,82,TOO_FEW_UNITS
+PACS,pairs scored (identical),10,
+PACS,pairs scored (two_survey),4,
+PACS,pairs moved to two-survey set,0,C_UNFIT
+SPAL,GBNERR surveys assigned,21,
+SPAL,transects cast from origin survey,16,
+SPAL,transects dropped,0,HABITAT_INELIGIBLE
+SPAL,transects dropped,0,ORIENTATION_AMBIGUOUS
+SPAL,transects dropped,0,AMBIGUOUS_CROSSING_ORIGIN
+SPAL,transects used,16,
+SPAL,transect x survey values lost,118,MISSING_CROSSING
+SPAL,transect x survey values lost,0,AMBIGUOUS_CROSSING
+SPAL,candidate survey pairs,210,
+SPAL,pairs dropped,81,LEAD_OUTSIDE_1_4
+SPAL,pairs dropped,67,TOO_FEW_UNITS
+SPAL,pairs scored (identical),56,
+SPAL,pairs scored (two_survey),6,
+SPAL,pairs moved to two-survey set,0,C_UNFIT

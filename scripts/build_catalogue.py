@@ -321,6 +321,30 @@ DATASETS = [
          checksums="see catalogue.csv and SOURCE.md",
          notes="feature-proxy shoreline (high-water line / lidar MHW), not field marsh-edge stakes; external comparison only",
          used_by="validation/external_retreat_benchmark.py, intl_cases.py (IV-2 endpoints)"),
+    dict(id="EXT-GB-GPS", role="external",
+         patterns=["data/external/grand_bay_gps/line_records.csv", "data/external/grand_bay_gps/point_site_dates.csv",
+                   "data/external/grand_bay_gps/site_descriptions.csv"],
+         name="Grand Bay NERR GPS marsh shorelines 2013-2020: metadata extracts (line records, point counts per site and date, "
+              "2021 site descriptions) for protocol GB-1.0",
+         source="USGS data release doi:10.5066/P9W8TNQM (Terrano and others, 2021; edition 1.0; field data from the Grand Bay "
+                "National Estuarine Research Reserve); see data/external/grand_bay_gps/SOURCE.md",
+         licence="USGS requests acknowledgement as originator (metadata Use_Constraints); access constraints none; no fees",
+         acquired="2026-11-25",
+         method="scripts/fetch_grand_bay_gps.py (zips verified by size, SHA-256 and CRC and kept in data/raw/grand_bay_gps/; "
+                "DBF read in pure Python, non-coordinate fields only)",
+         checksums="see catalogue.csv; source zips in SOURCE.md",
+         notes="no coordinate, geometry, distance, elevation or NEAR_DIST values; the shoreline geometry is read from the raw zip "
+               "by validation/grand_bay_gps_benchmark.py; regional mapped-edge comparison only",
+         used_by="validation/grand_bay_gps_benchmark.py, tests/test_grand_bay_gps.py"),
+    dict(id="EXT-GB-NWI", role="external", patterns=["data/external/grand_bay_gps/nwi_e2em_grand_bay.json"],
+         name="USFWS National Wetlands Inventory E2EM (salt-marsh) polygons over the Grand Bay GPS extent, for protocol GB-1.0",
+         source="USFWS National Wetlands Inventory MapServer layer 0, ATTRIBUTE LIKE 'E2EM%', padded USGS bounding box, EPSG:26916; "
+                "query stored in the file; see data/external/grand_bay_gps/SOURCE.md",
+         licence="US Government work (USFWS)", acquired="2026-11-25",
+         method="scripts/fetch_grand_bay_gps.py --nwi (anonymous ArcGIS REST query, fetched after the GB-1.0 freeze)",
+         checksums="see catalogue.csv",
+         notes="habitat check and landward-side lookup only; not a Grand Bay observation",
+         used_by="validation/grand_bay_gps_benchmark.py"),
     dict(id="KNOW-TABLES", role="reference", patterns=["data/knowledge/tables/*"],
          name="Knowledge tables: technologies, screening rules, habitat table (ESI), NOAA response ratings, literature notes",
          source="row-level source and status columns in each table", licence="project; NOAA tables are US Government works",
