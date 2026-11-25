@@ -1,0 +1,5 @@
+Protocol IV-2.1, Addendum B (docs/EXTERNAL_RETREAT_PROTOCOL.md), frozen 25 November 2026
+Checksummed text: from the line "## Addendum B (" to the end of subsection B.6 (end of file at freeze), UTF-8, LF line endings.
+SHA-256: 1d9a5da6136f1cd70ef1d96009ae4f7d0c225aabf655479c494179fa1e3231db
+Frozen copy: results/intl_validation_iv2_1/protocol_IV-2.1_addendum_B_frozen.md
+Recorded before any 2010-2018 shoreline position, intersect distance or transect rate was extracted or read.

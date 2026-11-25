@@ -21,14 +21,17 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results" / "intl_validation"
 
 ALIASES = {
-    "INTL-B120-RAMISLAND": [r"Bouchard\s*(?:B-?)?120", r"\bB-?120\b", r"Ram Island", r"Buzzards?'? Bay"],
+    "INTL-B120-RAMISLAND": [r"Bouchard\s*(?:B-?)?120", r"\bB-?120\b", r"Ram Island", r"Leisure Shores", r"Buzzards?'? Bay"],
+    # IV-2 (25 Nov 2026): the 1969 barge Florida spill at West Falmouth / Wild Harbor, Massachusetts.
+    "INTL-FLORIDA-WILDHARBOR": [r"West Falmouth", r"Wild Harbo(u)?r", r"(barge|T/B)\s+Florida", r"\bFlorida\b"],
     "INTL-AMOCO-ILEGRANDE": [r"Amoco Cadiz", r"[IÎ]le[ -]Grande", r"Brittany", r"\bBaca\b", r"1987-1-459"],
     "INTL-HEBEI-TAEAN": [r"Hebei", r"Taean", r"s00244-017-0365-1", r"kiost", r"Yellow Sea"],
 }
 # Aliases that also name other incidents; their hits are kept but classified as possibly a different spill.
 AMBIGUOUS = {r"Buzzards?'? Bay": "same waterbody; check whether the row is a different spill (T/B Florida 1969, Bouchard 65 1974)",
              r"Brittany": "same region; check whether the row is a different spill (e.g. Tanio, Erika)",
-             r"\bBaca\b": "author surname of the primary study; other hits are unrelated field values (e.g. EVTHD)"}
+             r"\bBaca\b": "author surname of the primary study; other hits are unrelated field values (e.g. EVTHD)",
+             r"\bFlorida\b": "also the US state (Deepwater Horizon beaches, Gulf records); check whether the row is the 1969 barge"}
 
 # Path pattern -> (role, model or use it can affect). First match wins.
 ROLES = [
@@ -54,7 +57,9 @@ ROLES = [
 SCAN_SUFFIXES = {".csv", ".json", ".md", ".py", ".txt"}
 EXCLUDE = (r"^data/external/intl_cases/", r"^data/external/bouchard_120/", r"^results/intl_validation/",
            r"^validation/intl_", r"^src/shoreline_remediation/(intl_cases|ui_intl_cases)\.py$", r"^tests/test_intl",
-           r"^docs/INTERNATIONAL_", r"^docs/reference/", r"^scripts/transcribe_b120_stakes\.py$", r"^results/projection_baseline")
+           r"^docs/INTERNATIONAL_", r"^docs/reference/", r"^scripts/transcribe_b120_stakes\.py$", r"^results/projection_baseline",
+           r"^data/external/ma_shoreline_change/", r"^results/intl_validation_iv2/", r"^validation/external_retreat",
+           r"^docs/EXTERNAL_RETREAT", r"^scripts/fetch_ma_shoreline_change\.py$", r"^tests/test_external_retreat")
 
 
 def role_of(rel: str) -> tuple:

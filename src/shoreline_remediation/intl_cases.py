@@ -257,6 +257,57 @@ def load_evaluation(path: Path = RESULTS / "evaluation_record.json") -> dict | N
         return None
 
 
+IV2_RECORD = ROOT / "results" / "intl_validation_iv2" / "evaluation_record.json"
+IV2_VERSION = "IV-2.0"
+# Endpoint -> the (site, spill_relation) groups of the IV-2 record it shows. Fixed here, not chosen from the scores.
+IV2_ENDPOINT_GROUPS = {
+    "WH-RETREAT-PROXY": (("WILD_HARBOR", "post_spill"),),
+    "B120-RETREAT-PROXY": (("RAM_ISLAND", "spans_spill"), ("LONG_ISLAND", "spans_spill"), ("LEISURE_SHORES", "spans_spill"),
+                           ("LONG_ISLAND", "pre_spill")),
+}
+
+
+def load_iv2(path: Path = IV2_RECORD) -> dict | None:
+    """The exported record of validation/external_retreat_benchmark.py (protocol IV-2), or None when it has not been run."""
+    return load_evaluation(path)
+
+
+def iv2_scored(endpoint_id: str, rec: dict | None = None) -> dict:
+    """IV-2 result for one endpoint in the shape the case panel and export use: forecast-interval count, per-group scores (MAE
+    and signed bias in metres for rules A, B and C on identical intervals), the pairs themselves and a verdict. Empty when the
+    endpoint is not an IV-2 endpoint or the record is missing."""
+    groups = IV2_ENDPOINT_GROUPS.get(endpoint_id)
+    rec = load_iv2() if rec is None else rec
+    if not groups or not rec:
+        return {}
+    out, n = [], 0
+    for site, rel in groups:
+        g = rec["groups"].get(f"{site}|{rel}", {})
+        s = g.get("identical_ABC") or {}
+        if not s:
+            continue
+        pairs = [p for p in rec["pairs"] if p["site"] == site and p["spill_relation"] == rel and p["set"] == "identical"]
+        n += s["n_intervals"]
+        out.append({"site": site, "spill_relation": rel, "n_intervals": s["n_intervals"], "n_unit_intervals": s["n_unit_intervals"],
+                    "precision_m": s["mean_precision_m"], "scores": s["scores"], "interpretation": g.get("interpretation_identical", ""),
+                    "pairs": pairs})
+    return {"n_forecast_pairs": n, "groups": out, "benchmark_version": IV2_VERSION,
+            "scores_identical_pairs": {f"{g['site']}|{g['spill_relation']}": g["scores"] for g in out},
+            "verdict": ("evaluated_exploratory (IV-2): feature-proxy shoreline data, no agreed acceptance criterion "
+                        "(operational tolerance pending); no model status changed")}
+
+
+def scored_endpoints(evaluation: dict | None = None, iv2: dict | None = None) -> dict:
+    """Every scored or abstaining endpoint record: IV-1 entries unchanged, plus IV-2 entries for its endpoints."""
+    evaluation = load_evaluation() if evaluation is None else evaluation
+    out = dict((evaluation or {}).get("endpoints", {}))
+    for eid in IV2_ENDPOINT_GROUPS:
+        s = iv2_scored(eid, iv2)
+        if s:
+            out[eid] = s
+    return out
+
+
 def export_rows(case_id: str, evaluation: dict | None = None) -> list:
     """One row per endpoint of a case for the report/export path: case, endpoint, evidence status in words, reason, provenance
     and benchmark version. Scores are copied from the evaluation record when it holds this endpoint."""
@@ -264,7 +315,7 @@ def export_rows(case_id: str, evaluation: dict | None = None) -> list:
     c = case(case_id)
     if c is None:
         raise CaseDataError(f"unknown case {case_id!r}")
-    scored = (evaluation or {}).get("endpoints", {})
+    scored = scored_endpoints(evaluation)
     out = []
     for r in endpoints_for(case_id).itertuples():
         s = scored.get(r.endpoint_id, {})
@@ -275,7 +326,7 @@ def export_rows(case_id: str, evaluation: dict | None = None) -> list:
             "evidence_status_text": STATUSES[r.evidence_status], "reason_code": r.reason_code, "reason": r.reason,
             "citations": r.citations, "data_custodian": r.data_custodian, "access_status": r.access_status,
             "request": r.request, "location_source": c["location_source"], "point_kind": POINT_KINDS[c["point_kind"]],
-            "benchmark_version": (evaluation or {}).get("benchmark_version", "not run"),
+            "benchmark_version": s.get("benchmark_version") or (evaluation or {}).get("benchmark_version", "not run"),
             "scored_pairs": s.get("n_forecast_pairs", 0), "scores": s.get("scores_identical_pairs", {}),
             "verdict": s.get("verdict", ""),
         })

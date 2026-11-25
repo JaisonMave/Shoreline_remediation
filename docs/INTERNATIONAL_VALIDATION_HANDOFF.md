@@ -215,3 +215,306 @@ blocked):
    - Re-run `python scripts/transcribe_b120_stakes.py --download` only if the source PDF changes.
    - Add the treatment column to `b120_stakes.csv` as a separate field, keeping the original categories.
    - Re-run `python -m validation.intl_benchmark`, with the agreed criterion added before the run.
+
+---
+
+# Session IV-2 (25 November 2026): external marsh-edge retreat benchmark (UNCOMMITTED)
+
+## Starting state
+
+- **Branch:** `model_v5_5` at `1d98153` (the V5.5 baseline), tracking `origin/model_v5_5`, not advanced.
+- **Owner's items:** `.vscode/`, `AGENTS.md` and `results/projection_baseline_session6/` were left untouched.
+- **Git:** nothing was committed, pushed or merged.
+
+## Protocol
+
+- `docs/EXTERNAL_RETREAT_PROTOCOL.md`, **IV-2.0**, frozen before any candidate dataset was searched for:
+  - **Sections 1-8:** the target, sign, eligibility, the three rules, pairing, selection order, independence rules and a
+    disclosure of values already seen. SHA-256 `622d5615…`; a frozen copy and checksums are in
+    `results/intl_validation_iv2/`.
+  - **Addendum A:** fixes dataset qualification and site delineation, written after reading metadata and before any distance
+    value.
+  - **Section 9:** the results.
+- **Management decision supported:** whether an oiled marsh shore will lose enough edge in 1-5 years to justify protection,
+  replanting or monitoring.
+- **Operational tolerance:** pending. Scoring is descriptive only, and no model status changed.
+
+## Searches completed (25 Nov 2026)
+
+| Class | Searched | Result |
+| --- | --- | --- |
+| D1 field data, different spill | Web and agency searches for oiled-marsh stake/transect data outside Louisiana (MS, AL, TX, Chesapeake); Wild Harbor (barge *Florida*, 1969); WHOI/MBL archives; Culbertson et al. 2007/2008 | No public field records. Wild Harbor erosion is reported in Culbertson et al., but no data were found. Request drafted (`WH-RETREAT-FIELD`) |
+| D2 remote sensing, different spill | MA Shoreline Change Project (USGS OFR 2012-1183; ScienceBase copies of later updates returned 403) | **Qualified as feature proxy (class P)**: Wild Harbor, 2 salt-marsh transects, one post-spill interval |
+| S1 new site, same spill | B-120 admin record 6406 (injury report Table I-1 rates are marsh-level and garbled); same USGS release | Leisure Shores (73 transects) and Long Island (65), proxy only. No Leisure Shores field stakes found |
+| T1 later Ram Island | Ram Island draft RP/EA, Aug 2023 (SHA-256 `da74c533…`) | No post-2006 surveys. It cites "existing erosion and wave studies" and plans a stone sill and cobble berm (future `DISTURBED`). Proxy: 5 transects |
+
+## Results (proxy shorelines; full table in protocol section 9)
+
+| Site | Spill | Endpoint | Independence | Surveys available | Held-out intervals | Baseline (A) error | Model errors (B Bay Jimmy; C local) | Interpretation |
+| --- | --- | --- | --- | --- | --- | ---: | --- | --- |
+| Wild Harbor, North Falmouth | barge *Florida* 1969 | proxy retreat (HWL) | Different spill. Retreat held out; recovery-time row A01 is in `marsh_recovery_model` | 1845, 1895, 1938, 1975, 1994, 2009 | 1 (1994-2009, post-spill, starting about 25 years after the spill; 2 mapped marsh transects) | −7.48 m | B +24.23 m; C −7.25 m | B's absolute error 16.75 m larger than persistence (reversal would need an 8.4 m shift; combined uncertainty ±6.7 m). C 0.23 m smaller with 5 surveys over 149 years; precision alone cannot show whether that is detectable |
+| Leisure Shores, Mattapoisett | B-120 2003 | proxy retreat | New site, same spill | 1845, 1895, 1978, 1994, 2009 | 1 (spans spill; 73) | +1.43 m | B +33.14; C +4.53 | B's absolute error 31.7 m larger than persistence; C 3.1 m larger |
+| Long Island, Fairhaven | B-120 2003 | proxy retreat | New site, same spill (field stakes seen in IV-1, not scored) | 1845, 1895, 1978, 1982, 1994, 2009 | 2 (spans 65; pre-spill 38) | +1.19 / −10.50 m | B +32.91 / +16.38; C +2.81 / −9.41 | B worse in both (by 31.7 and 5.9 m; the pre-spill ranking would reverse with a 2.9 m shift); C 1.6 m larger / 1.1 m smaller |
+| Ram Island, Mattapoisett | B-120 2003 | proxy retreat | Known site (T1) | 1845, 1895, 1978, 1994, 2009 | 1 (spans spill; 5) | +7.04 m | B +38.76; C +16.80 | B's absolute error 31.7 m larger than persistence; C 9.8 m larger |
+| Wild Harbor | *Florida* | field retreat | Different spill | none public | 0 | not scored | not scored | records unavailable; request drafted |
+| Ram Island / Leisure Shores | B-120 | later field surveys | Known or new site | none public | 0 | not scored | not scored | none after 2006; request drafted |
+| Île Grande | Amoco Cadiz | total vegetation cover | Recovery windows overlap training (B03/B04) | 1982 NOAA-CNEXO report: quadrat biomass 1978-80, planting trials from 1980 | 0 | not scored | not scored | Biomass and planting outcomes are not total cover. No observation-level overlap with B03/B04. Lead recorded |
+| Taean | Hebei Spirit | station sediment PAH | Unused in training | 18 regional campaigns only | 0 | not scored | not scored | No station dictionary or sample records found. Regional series stays descriptive |
+
+**Counts:** 2 spills, 4 sites, 145 salt-marsh transects and 5 forecast intervals, all identical A/B/C comparisons.
+
+**Counts restated:** 5 intervals at 4 marshes. Three B-120 intervals span the spill and one precedes it. The +33 to +39 m
+error range applies to the three spill-spanning intervals.
+
+**Local calibration (C):** used 3-5 earlier surveys over 137-149 years, back to the 1845 T-sheets. Its differences from
+persistence were below twice the published survey uncertainty, the frozen section 5 label. That label is a reporting
+convention, not a detectability test (corrected in session IV-2.1; see `results/intl_validation_iv2/interval_table.csv`).
+
+## Files
+
+- **New:**
+  - `docs/EXTERNAL_RETREAT_PROTOCOL.md`
+  - `scripts/fetch_ma_shoreline_change.py`
+  - `validation/external_retreat_benchmark.py`
+  - `tests/test_external_retreat.py` (13 tests)
+  - `data/external/ma_shoreline_change/`: `SOURCE.md`, `site_intersects.csv`, `shoreline_dates.csv`,
+    `site_transect_rates.csv` and `nwi_e2em_{wild_harbor,leisure_shores,long_island,ram_island}.json`
+  - `results/intl_validation_iv2/`: `protocol_freeze.txt`, `protocol_IV-2.0_frozen.md`, `evaluation_record.json`,
+    `pairs.csv`, `attrition.csv`, `membership.csv` and `summary.txt`
+- **Edited:**
+  - `data/external/intl_cases/cases.csv`: new case `INTL-FLORIDA-WILDHARBOR`.
+  - `data/external/intl_cases/endpoints.csv`: `WH-RETREAT-PROXY`, `WH-RETREAT-FIELD` and `B120-RETREAT-PROXY`; the
+    `AC-COVER` reason now records the 1982 lead.
+  - `data/external/intl_cases/source_manifest.csv`: 4 sources.
+  - `src/shoreline_remediation/intl_cases.py`: IV-2 loader, `scored_endpoints`.
+  - `src/shoreline_remediation/ui_intl_cases.py`: IV-2 outcome view, merged scores in summary and export.
+  - `validation/intl_benchmark.py`: skips IV-2 endpoints and adds the missing text for `WH-RETREAT-FIELD`.
+  - `validation/intl_independence_audit.py`: Wild Harbor and Leisure Shores aliases; excludes IV-2 files.
+  - `tests/test_intl_cases.py` and `tests/test_intl_explorer.py`: five locations and IV-2 exports.
+  - `scripts/build_catalogue.py`: dataset `EXT-MA-SHORELINE`.
+  - `data/meta/catalogue.csv` (+7 rows, 3 refreshed) and `docs/DATA_CATALOGUE.md`.
+  - Regenerated `results/intl_validation/*`: IV-1 scores identical; adds the `WH-RETREAT-FIELD` abstention and refreshed
+    input hashes.
+  - `README.md`, `CHANGELOG.md` and this handoff.
+- **Local only (gitignored):** `data/raw/ma_shoreline_change/*.zip` and `data/raw/bouchard_120/` (the B-120 PDF, as before).
+
+## Commands
+
+```
+python scripts/fetch_ma_shoreline_change.py        # downloads and verifies the USGS zips; NWI cached unless --refresh-nwi
+python -m validation.external_retreat_benchmark    # IV-2 scores -> results/intl_validation_iv2/
+python -m validation.intl_benchmark                # IV-1 (unchanged scores)
+python -m validation.intl_independence_audit
+python -m pytest -q tests/test_external_retreat.py tests/test_intl_cases.py tests/test_intl_explorer.py
+python -m pytest -q tests --tb=short
+```
+
+## Verification
+
+- **Sign convention:** end-to-end retreat equals the publisher's −NSM for all 145 salt-marsh transects to within 0.011 m. It
+  agrees in sign with −LRR on 95% of transects.
+- **Tests:** IV-2 tests 13 passed; international plus IV-2 tests 59 passed.
+- **Decision reports:** the four frozen reports are byte-identical (Bay Jimmy `4da6fa96`, typed marsh `32926391`, rocky 1A
+  `d6d10541`, mangrove `658ec338`; 0 app exceptions).
+- **Browser** (Playwright Chromium, local headless `streamlit run`, 1440x1000 and 390x844):
+  - The world view draws 5 markers. A click near Wild Harbor opened Wild Harbor, and list selection works at both widths.
+  - Both Wild Harbor outcomes rendered: the IV-2 table (A, B, C with units, observed, forecast, error, uncertainty) and the
+    field "Not scored. Missing" message.
+  - The Ram Island proxy outcome and the existing IV-1 outcomes render.
+  - The JSON export labels `WH-RETREAT-PROXY` as IV-2.0.
+  - Overflow was 0 px, with no page errors and no new server-log warnings. The desktop console showed Streamlit's own
+    metrics-config fetch timing out, which is not from the app.
+- **Full suite** (`python -m pytest -q tests --tb=short -p no:cacheprovider`, Git Bash, 471 s): **1,089 collected,
+  1,085 passed, 4 failed, 0 skipped.**
+  - The failure identities are the four baseline ones: `test_data_catalogue::test_every_data_file_is_catalogued_and_unchanged`
+    and `test_p5_demo::test_model_card_has_provenance` (CRLF), and `test_habitat::test_transcription_matches_the_pdf_text` and
+    `test_v5_1_governance::test_noaa_transcription_matches_the_source_pdf_text` (NOAA `pdftotext`).
+  - The catalogue failure lists none of the new or edited data files.
+  - The 15 additional tests are the 13 IV-2 tests, a fifth location in the parametrised explorer test, and the new IV-2 outcome
+    test.
+  - The run followed every code and data change. Only README, CHANGELOG and this handoff were edited afterwards.
+
+## Unresolved issues
+
+- **Proxy only:** no field retreat dataset from a different spill was obtainable. The headline is a proxy-shoreline result with
+  about ±5 m survey uncertainty, one post-spill interval and 2 transects, starting 25 years after the spill.
+- **No early post-spill test:** every interval is beyond the 4.05-year P-RET-1 lead range, and the B-120 intervals span the
+  spill, because this release has no shoreline after 2009.
+- **Leisure Shores location:** the centre is low confidence (a renamed marina listing).
+- **B-120 Part I PDF:** `data/external/bouchard_120/shoreline_injury_assessment.pdf` was committed in an earlier session. It has
+  the same authorship (joint federal/state Trustees with contractors) and no licence statement, so its redistribution status
+  needs the same review that kept the injury report local. This is a separate provenance follow-up; it was not changed here.
+- **Unsent requests:** the drafted data requests (`WH-RETREAT-FIELD`, `B120-RETREAT-PROXY`, `AC-COVER`, `HS-PAH-STATION`)
+  have not been sent.
+
+## Next concrete task
+
+1. **Owner decision:** agree an operational error and bias tolerance for external marsh-edge retreat (metres over 1-5 years).
+2. **Later MA shoreline data:** obtain the MA Shoreline Change 2018/2021 shorelines, which ScienceBase blocked for automated
+   access, for example through a browser download into `data/raw/`. Extend `scripts/fetch_ma_shoreline_change.py` to those
+   files.
+   - This would add post-2003 B-120 cutoffs (2009 to 2014/2018) and post-spill Wild Harbor intervals within 15 years.
+   - Score them under a new protocol version (IV-2.1) recorded before the values are opened.
+3. **Field data:** send the drafted Culbertson and B-120 Trustee requests for field stake data.
+
+# Session IV-2.1 (25 November 2026): matched 1-4-year external retreat check (UNCOMMITTED)
+
+## Starting state
+
+- **Branch:** `model_v5_5` at `1d98153`, not advanced.
+- **Starting point:** the Session IV-2 work above was present and uncommitted.
+- **Owner's items:** `.vscode/`, `AGENTS.md` and `results/projection_baseline_session6/` were left untouched.
+- **Git:** nothing was committed, pushed or merged. No data request was sent.
+
+## Question and outcome
+
+**Question:** over 1-4 years at a Massachusetts salt marsh, is the frozen Bay Jimmy rate closer to the mapped change than "no
+further retreat"? The candidate was the "2018-2021" update pair.
+
+**Outcome:** no comparable 1-4-year interval exists, so nothing new was scored.
+
+| Edition | Actual survey dates | Feature | At the four marshes |
+| --- | --- | --- | --- |
+| 2013 update (IV-2.0 target) | 17 Mar 2009 | HWL from orthophotos (vegetated edge on marsh) | all four |
+| "2018 update" | USGS CMGP Post-Sandy lidar, 16 Nov 2013 to 27 Dec 2014 | MHW 0.6 m elevation contour on sheltered shores (±2 m; no proxy-datum correction) | labelled 2013 (B-120 marshes) and 2014 (Wild Harbor) |
+| "2021 update" | USACE NCMP lidar, 9 May to 5 Sep 2018 | MHW lidar | absent: in Buzzards Bay only Westport-Dartmouth (lon −71.12 to −70.93) |
+
+- **Candidates:** 13 intervals, 0 eligible (`results/intl_validation_iv2_1/candidates.csv`).
+- **2009 to 2013/14:** leads of 4.67-5.78 years (`LEAD_OUTSIDE_1_4`) and a change of feature (`FEATURE_CHANGE`).
+- **2018:** `NOT_COVERED` at all four marshes.
+- **Long Island 1978 to 1982:** year-only dates (`LEAD_UNRESOLVED`) and 0 shared transects.
+- **Statewide alternative** (other marshes with 2013/14 and 2018 lidar): excluded before extraction. Both editions are
+  elevation contours, the lidar seasons differ, per-segment dates are unavailable (2014 to 2018 spans 3.36-4.68 years), and
+  none is an oiled study site.
+
+## Protocol
+
+- **`docs/EXTERNAL_RETREAT_PROTOCOL.md`, Addendum B (IV-2.1):**
+  - SHA-256 `1d9a5da6136f1cd70ef1d96009ae4f7d0c225aabf655479c494179fa1e3231db`, recorded in
+    `results/intl_validation_iv2_1/addendum_B_freeze.txt` before any 2010-2018 position, intersect distance or rate was read.
+  - It discloses the IV-2.0 outcomes already seen.
+  - It fixes eligibility (E1 lead from survey dates, E2 same feature, E3 coverage, E4 same transects), and the transect
+    matching (seaward-most crossing, `AMBIGUOUS_CROSSING` within 50 m), EPSG:26986, the retreat sign, the aggregation, the
+    rule C window and the uncertainty treatment.
+  - **Operational tolerance:** pending. No owner-approved tolerance exists. Nothing was promoted.
+- **Section 10:** the determination and what it establishes. Section 9's wording was corrected; its scores are unchanged.
+
+## Corrections made (saved results unchanged)
+
+- **Wild Harbor:**
+  - Two mapped marsh transects. Over 1994-2009, 31.7 m forecast against 7.5 m observed. The interval starts about 25 years
+    after the 1969 spill.
+  - The local fit reduced absolute error by 0.23 m against persistence, using 5 surveys over 149 years.
+- **Counts:** 5 intervals at 4 marshes. Three B-120 intervals span the spill and one precedes it. +33 to +39 m applies to the
+  three spill-spanning intervals only.
+- **"Within measurement precision":** now described as the frozen reporting convention, not a detectability test.
+  - The new `interval_table.csv` gives each rule's change in absolute error against persistence, the shift that would reverse
+    the ranking, and the combined published uncertainty √(u_c² + u_t²), assuming independent errors and using the larger
+    published value per survey.
+  - Wild Harbor: B is 16.75 m worse (reversal shift 8.4 m); C is 0.23 m better (reversal shift 7.4 m); combined uncertainty
+    ±6.7 m.
+- **Where corrected:** README, CHANGELOG (IV-2 entry), protocol section 9, this handoff's IV-2 table, and the dashboard
+  (endpoint reasons, IV-2 table and captions).
+
+## Files
+
+**This session, new:**
+- `validation/external_retreat_qualification.py`
+- `docs/EXTERNAL_RETREAT_DATA_REQUESTS.md`
+- `data/external/ma_shoreline_change/later_editions.csv` and `site_edition_coverage.csv`
+- `results/intl_validation_iv2_1/`: `addendum_B_freeze.txt`, `protocol_IV-2.1_addendum_B_frozen.md`, `candidates.csv`,
+  `qualification_record.json` and `summary.txt`
+- `results/intl_validation_iv2/interval_table.csv`
+- Local only (gitignored): `data/raw/ma_shoreline_change/metadata/USGS.*.xml` (6 FGDC files, SHA-256 in
+  `later_editions.csv`)
+
+**This session, edited:**
+- Uncommitted IV-2 files from the previous session:
+  - `docs/EXTERNAL_RETREAT_PROTOCOL.md`: section 9 wording, Addendum B and section 10.
+  - `validation/external_retreat_benchmark.py`: `versus_persistence`, `interval_table` and the summary note.
+  - `scripts/fetch_ma_shoreline_change.py`: the `--later-editions` option.
+  - `tests/test_external_retreat.py`: 9 tests added.
+  - `data/external/ma_shoreline_change/SOURCE.md`.
+  - Regenerated `results/intl_validation_iv2/`: `evaluation_record.json` adds `versus_persistence` and a new code hash, and
+    its scores and groups are identical; `summary.txt` adds the note and the interval lines.
+- Files already modified against HEAD:
+  - `data/external/intl_cases/endpoints.csv`: the reasons and requests of the three IV-2 endpoints.
+  - `data/external/intl_cases/source_manifest.csv`: 4 sources.
+  - `src/shoreline_remediation/ui_intl_cases.py`: a `vs persistence (m)` column with help text, `iv2_comparison_text`,
+    per-interval captions and the IV-2.1 sentence.
+  - `tests/test_intl_explorer.py`.
+  - `data/meta/catalogue.csv` (2 rows inserted, 2 refreshed) and `docs/DATA_CATALOGUE.md`.
+  - `README.md`, `CHANGELOG.md` and this handoff.
+
+**Unchanged:** `run_decision()` and the decision pipeline, `models/registry.json`, the IV-1 results, and the IV-2.0 scores.
+
+## Data requests (drafts, not sent)
+
+Both are in `docs/EXTERNAL_RETREAT_DATA_REQUESTS.md`.
+1. **Wild Harbor:** to Dr Christopher M. Reddy, WHOI Marine Chemistry & Geochemistry (verified on the WHOI staff page; a
+   co-author of Culbertson et al. 2008), asking him to forward to Culbertson and Valiela.
+   - The article's corresponding-author line could not be read: the publisher and MBLWHOI repository refused automated
+     access.
+2. **B-120:** to the NOAA Restoration Center, Attn Bouchard B-120 Administrative Records Management, 28 Tarzwell Drive,
+   Narragansett, RI 02882, copied to the USFWS RP/EA contact (both from the 2023 RP/EA).
+   - It asks for post-2006 stake surveys, the ACRE (2009) Ram Island wave and alternatives study, oiling and treatment
+     history, and sill/berm dates.
+
+## Commands
+
+```
+python scripts/fetch_ma_shoreline_change.py --later-editions   # USGS metadata + MassCZM year coverage (no positions)
+python -m validation.external_retreat_qualification            # IV-2.1 -> results/intl_validation_iv2_1/
+python -m validation.external_retreat_benchmark                # IV-2.0 (scores unchanged) + interval_table.csv
+python -m pytest -q tests/test_external_retreat.py tests/test_intl_cases.py tests/test_intl_explorer.py -p no:cacheprovider
+python -m pytest -q tests --tb=line -p no:cacheprovider
+```
+
+## Verification
+
+- **IV-2 and international tests:**
+  `python -m pytest -q tests/test_external_retreat.py tests/test_intl_cases.py tests/test_intl_explorer.py -p no:cacheprovider`:
+  68 passed before the UI-test extension. The extended IV-2 outcome UI test also passes.
+- **Full suite** (`python -m pytest -q tests --tb=line -p no:cacheprovider`, Git Bash, 468 s): **1,098 collected, 1,094
+  passed, 4 failed, 0 skipped.**
+  - Against the prior 1,089 / 1,085 / 4, the +9 are the new IV-2.1 tests in `tests/test_external_retreat.py`.
+  - The failure identities are unchanged: `test_data_catalogue::test_every_data_file_is_catalogued_and_unchanged` and
+    `test_p5_demo::test_model_card_has_provenance` (CRLF), and `test_habitat::test_transcription_matches_the_pdf_text` and
+    `test_v5_1_governance::test_noaa_transcription_matches_the_source_pdf_text` (NOAA `pdftotext`).
+  - The catalogue failure lists none of the touched data files.
+- **Reproducibility:**
+  - IV-2.0 rerun: pairs (apart from the added `versus_persistence` key) and groups are identical.
+  - IV-1 rerun: endpoint scores are identical; only the `endpoints.csv` input hash changed.
+  - Addendum B checksum re-verified by the test and by the qualification run.
+- **Browser** (Playwright Chromium, local headless `streamlit run`, 1440x1000 and 390x844):
+  - The Wild Harbor proxy outcome shows the corrected reason, the `vs persistence (m)` column (16.75 and −0.23), per-interval
+    captions with rule C history ("5 surveys from 1845 (149 years)") and the IV-2.1 sentence.
+  - "within measurement precision" no longer appears.
+  - The B-120 proxy outcome shows 4 interval captions.
+  - The JSON export carries IV-2.0 with the IV-2.1 reason.
+  - Overflow was 0 px with no page errors.
+  - Found and fixed in this check: the new column was clipped at 1440 px, so the headers were shortened and given help text.
+- **Not changed:** the decision pipeline and `run_decision()` (no decision files touched), and the registry.
+
+## Unresolved issues
+
+- **No matched 1-4-year interval:** the public record has no comparable 1-4-year interval at the four marshes, so the Bay
+  Jimmy rate stays untested outside Louisiana at its development lead times (up to 4.05 years).
+- **Unverified date inference:** "2013" at the B-120 marshes is taken to mean on or after 16 Nov 2013 because of the
+  metadata's source list. The per-segment `Date_` was not readable (ScienceBase challenge).
+- **Unread contour metadata:** the Buzzards Bay contour-shoreline metadata record itself could not be located; the
+  south-coast profile record and the 2012-2014 contour description were used.
+- **Unverified contact route:** the corresponding-author line of Culbertson et al. 2008 was not verifiable.
+- **Carried over from IV-2:** the Leisure Shores location confidence, and the redistribution status of the B-120 Part I PDF.
+
+## Next precise task
+
+1. **Owner:** review and send the two requests in `docs/EXTERNAL_RETREAT_DATA_REQUESTS.md`, and decide an operational error
+   and bias tolerance for "prioritise a field resurvey".
+2. **If field edge records arrive:**
+   - Add them as class D1/S1/T1 under a new addendum written before the values are opened.
+   - Reuse `site_pairs` and `versus_persistence` in `validation/external_retreat_benchmark.py` with dated stake positions.
+3. **Optional:** download the 2018-update Buzzards Bay intersects (DSAS v5.0) from ScienceBase in a browser into
+   `data/raw/ma_shoreline_change/`.
+   - This would confirm per-segment survey dates. It cannot make the 2009 to 2013 pair eligible, because the change of
+     feature remains.

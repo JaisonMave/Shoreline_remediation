@@ -1,0 +1,3053 @@
+{
+ "protocol": "IV-2.0 + Addendum A (docs/EXTERNAL_RETREAT_PROTOCOL.md)",
+ "bay_jimmy_rate_m_per_yr": 2.1933480670967462,
+ "rules": {
+  "A": "persistence (zero additional retreat)",
+  "B": "frozen Bay Jimmy B1 rate x elapsed time",
+  "C": "local B1 rate (LS through origin of per-transect increments, surveys <= cutoff) x elapsed time"
+ },
+ "data_sha256": {
+  "data/external/ma_shoreline_change/site_intersects.csv": "db8c3e8d3c9696836f5159cd408a920ff27ccca8ceb2b9062ca7c13173e2e5f6",
+  "data/external/ma_shoreline_change/shoreline_dates.csv": "66d0a567e38464bb52da21627de01f673eef3e6c76e967e59bfe10e395fa8716",
+  "data/external/ma_shoreline_change/nwi_e2em_leisure_shores.json": "9d5e90040fb0c86d8d65958170670bde735fa5b733d0ed8312f1a0e2502c31d8",
+  "data/external/ma_shoreline_change/nwi_e2em_long_island.json": "b192182af26c90bd04e6e9cbe25a4c5778018e715876a21c9711e63996b0ef4d",
+  "data/external/ma_shoreline_change/nwi_e2em_ram_island.json": "3d019ffab7f81ffa8f29d323ecf97b8227b10bd01caf24801e4dd097f2d0e0cc",
+  "data/external/ma_shoreline_change/nwi_e2em_wild_harbor.json": "c51430930cf050c0a3e3374d724742e59ba43b5f936aa7417858455858f99917"
+ },
+ "code_sha256": {
+  "validation/external_retreat_benchmark.py": "265d0939ca5b5e5c4896da89b86783b9386ca05c5543435afa37bcbd513a9768",
+  "src/shoreline_remediation/projections/evaluation.py": "439b0a83476ced25b44b4cce447263b1f2ecc3da8ee6761884c4af9653093d87"
+ },
+ "counts": {
+  "spills": 2,
+  "sites": 4,
+  "units": 145,
+  "forecast_intervals": 5
+ },
+ "operational_tolerance": "pending (no owner-agreed error or bias limit); descriptive scoring only",
+ "attrition": [
+  {
+   "site": "WILD_HARBOR",
+   "step": "transects within 1,000 m",
+   "n": 71,
+   "reason": ""
+  },
+  {
+   "site": "WILD_HARBOR",
+   "step": "salt marsh (NWI E2EM within 20 m)",
+   "n": 2,
+   "reason": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "step": "transects in at least one scored pair",
+   "n": 2,
+   "reason": "MISSING_SURVEY or lead outside 0.25-15 yr per pair"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "step": "transects within 1,000 m",
+   "n": 105,
+   "reason": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "step": "salt marsh (NWI E2EM within 20 m)",
+   "n": 73,
+   "reason": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "step": "transects in at least one scored pair",
+   "n": 73,
+   "reason": "MISSING_SURVEY or lead outside 0.25-15 yr per pair"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "step": "transects within 1,000 m",
+   "n": 125,
+   "reason": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "step": "salt marsh (NWI E2EM within 20 m)",
+   "n": 65,
+   "reason": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "step": "transects in at least one scored pair",
+   "n": 65,
+   "reason": "MISSING_SURVEY or lead outside 0.25-15 yr per pair"
+  },
+  {
+   "site": "RAM_ISLAND",
+   "step": "transects within 1,000 m",
+   "n": 15,
+   "reason": ""
+  },
+  {
+   "site": "RAM_ISLAND",
+   "step": "salt marsh (NWI E2EM within 20 m)",
+   "n": 5,
+   "reason": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "RAM_ISLAND",
+   "step": "transects in at least one scored pair",
+   "n": 5,
+   "reason": "MISSING_SURVEY or lead outside 0.25-15 yr per pair"
+  }
+ ],
+ "groups": {
+  "WILD_HARBOR|post_spill": {
+   "identical_ABC": {
+    "n_intervals": 1,
+    "n_unit_intervals": 2,
+    "mean_precision_m": 5.1,
+    "scores": {
+     "A": {
+      "mae": 7.481981768150002,
+      "bias": -7.481981768150002
+     },
+     "B": {
+      "mae": 24.23073867630699,
+      "bias": 24.23073867630699
+     },
+     "C": {
+      "mae": 7.247309318146088,
+      "bias": -7.247309318146088
+     }
+    },
+    "units": "m (signed error = prediction - observation)"
+   },
+   "two_survey_AB": {},
+   "interpretation_identical": "B vs persistence: worse by 16.75 m (beyond 2 x 5.1 m precision); C vs persistence: difference -0.23 m, within measurement precision (2 x 5.1 m)",
+   "interpretation_two_survey": "not scored"
+  },
+  "WILD_HARBOR|spans_spill": {
+   "identical_ABC": {},
+   "two_survey_AB": {},
+   "interpretation_identical": "not scored",
+   "interpretation_two_survey": "not scored"
+  },
+  "WILD_HARBOR|pre_spill": {
+   "identical_ABC": {},
+   "two_survey_AB": {},
+   "interpretation_identical": "not scored",
+   "interpretation_two_survey": "not scored"
+  },
+  "LEISURE_SHORES|post_spill": {
+   "identical_ABC": {},
+   "two_survey_AB": {},
+   "interpretation_identical": "not scored",
+   "interpretation_two_survey": "not scored"
+  },
+  "LEISURE_SHORES|spans_spill": {
+   "identical_ABC": {
+    "n_intervals": 1,
+    "n_unit_intervals": 73,
+    "mean_precision_m": 5.1,
+    "scores": {
+     "A": {
+      "mae": 1.4253384322276712,
+      "bias": 1.4253384322276712
+     },
+     "B": {
+      "mae": 33.13805887668467,
+      "bias": 33.13805887668467
+     },
+     "C": {
+      "mae": 4.526126337956983,
+      "bias": 4.526126337956983
+     }
+    },
+    "units": "m (signed error = prediction - observation)"
+   },
+   "two_survey_AB": {},
+   "interpretation_identical": "B vs persistence: worse by 31.71 m (beyond 2 x 5.1 m precision); C vs persistence: difference +3.10 m, within measurement precision (2 x 5.1 m)",
+   "interpretation_two_survey": "not scored"
+  },
+  "LEISURE_SHORES|pre_spill": {
+   "identical_ABC": {},
+   "two_survey_AB": {},
+   "interpretation_identical": "not scored",
+   "interpretation_two_survey": "not scored"
+  },
+  "LONG_ISLAND|post_spill": {
+   "identical_ABC": {},
+   "two_survey_AB": {},
+   "interpretation_identical": "not scored",
+   "interpretation_two_survey": "not scored"
+  },
+  "LONG_ISLAND|spans_spill": {
+   "identical_ABC": {
+    "n_intervals": 1,
+    "n_unit_intervals": 65,
+    "mean_precision_m": 5.1,
+    "scores": {
+     "A": {
+      "mae": 1.194113256386155,
+      "bias": 1.194113256386155
+     },
+     "B": {
+      "mae": 32.90683370084315,
+      "bias": 32.90683370084315
+     },
+     "C": {
+      "mae": 2.8122327405821363,
+      "bias": 2.8122327405821363
+     }
+    },
+    "units": "m (signed error = prediction - observation)"
+   },
+   "two_survey_AB": {},
+   "interpretation_identical": "B vs persistence: worse by 31.71 m (beyond 2 x 5.1 m precision); C vs persistence: difference +1.62 m, within measurement precision (2 x 5.1 m)",
+   "interpretation_two_survey": "not scored"
+  },
+  "LONG_ISLAND|pre_spill": {
+   "identical_ABC": {
+    "n_intervals": 1,
+    "n_unit_intervals": 38,
+    "mean_precision_m": 5.1,
+    "scores": {
+     "A": {
+      "mae": 10.496545058235261,
+      "bias": -10.496545058235261
+     },
+     "B": {
+      "mae": 16.3760972422656,
+      "bias": 16.3760972422656
+     },
+     "C": {
+      "mae": 9.40689063970872,
+      "bias": -9.40689063970872
+     }
+    },
+    "units": "m (signed error = prediction - observation)"
+   },
+   "two_survey_AB": {},
+   "interpretation_identical": "B vs persistence: difference +5.88 m, within measurement precision (2 x 5.1 m); C vs persistence: difference -1.09 m, within measurement precision (2 x 5.1 m)",
+   "interpretation_two_survey": "not scored"
+  },
+  "RAM_ISLAND|post_spill": {
+   "identical_ABC": {},
+   "two_survey_AB": {},
+   "interpretation_identical": "not scored",
+   "interpretation_two_survey": "not scored"
+  },
+  "RAM_ISLAND|spans_spill": {
+   "identical_ABC": {
+    "n_intervals": 1,
+    "n_unit_intervals": 5,
+    "mean_precision_m": 5.1,
+    "scores": {
+     "A": {
+      "mae": 7.043448546799998,
+      "bias": 7.043448546799998
+     },
+     "B": {
+      "mae": 38.75616899125699,
+      "bias": 38.75616899125699
+     },
+     "C": {
+      "mae": 16.803154315622763,
+      "bias": 16.803154315622763
+     }
+    },
+    "units": "m (signed error = prediction - observation)"
+   },
+   "two_survey_AB": {},
+   "interpretation_identical": "B vs persistence: worse by 31.71 m (beyond 2 x 5.1 m precision); C vs persistence: difference +9.76 m, within measurement precision (2 x 5.1 m)",
+   "interpretation_two_survey": "not scored"
+  },
+  "RAM_ISLAND|pre_spill": {
+   "identical_ABC": {},
+   "two_survey_AB": {},
+   "interpretation_identical": "not scored",
+   "interpretation_two_survey": "not scored"
+  }
+ },
+ "pairs": [
+  {
+   "site": "WILD_HARBOR",
+   "site_name": "Wild Harbor River marsh, North Falmouth",
+   "spill": "barge Florida",
+   "class": "D2-proxy",
+   "set": "identical",
+   "cutoff": "1994-10-01",
+   "target": "2009-03-17",
+   "lead_years": 14.458590006844627,
+   "n_units": 2,
+   "spill_relation": "post_spill",
+   "precision_m": 5.1,
+   "flags": "BEYOND_PRET1_LEADS",
+   "c_surveys_used": 5,
+   "c_first_survey": "1845-07-01",
+   "c_history_years": 149.24845995893224,
+   "observed_m": 7.481981768150002,
+   "rates_m_per_yr": {
+    "A": 0.0,
+    "B": 2.1933480670967462,
+    "C": 0.01623065941373407
+   },
+   "predictions": {
+    "A": 0.0,
+    "B": 31.712720444456995,
+    "C": 0.2346724500039141
+   },
+   "errors": {
+    "A": -7.481981768150002,
+    "B": 24.23073867630699,
+    "C": -7.247309318146088
+   },
+   "unit_mae_m": {
+    "A": 7.481981768150002,
+    "B": 24.23073867630699,
+    "C": 7.247309318146087
+   },
+   "versus_persistence": {
+    "B": {
+     "abs_error_change_m": 16.74875690815699,
+     "reversal_shift_m": 8.374378454078496,
+     "change_uncertainty_indep_m": 6.670832032063166
+    },
+    "C": {
+     "abs_error_change_m": -0.2346724500039139,
+     "reversal_shift_m": 7.364645543148044,
+     "change_uncertainty_indep_m": 6.670832032063166
+    }
+   }
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "site_name": "Leisure Shores, Mattapoisett",
+   "spill": "Bouchard B-120",
+   "class": "S1-proxy",
+   "set": "identical",
+   "cutoff": "1994-10-01",
+   "target": "2009-03-17",
+   "lead_years": 14.458590006844627,
+   "n_units": 73,
+   "spill_relation": "spans_spill",
+   "precision_m": 5.1,
+   "flags": "BEYOND_PRET1_LEADS",
+   "c_surveys_used": 4,
+   "c_first_survey": "1845-07-01",
+   "c_history_years": 149.24845995893224,
+   "observed_m": -1.4253384322276712,
+   "rates_m_per_yr": {
+    "A": 0.0,
+    "B": 2.1933480670967462,
+    "C": 0.21445990959432518
+   },
+   "predictions": {
+    "A": 0.0,
+    "B": 31.712720444456995,
+    "C": 3.100787905729312
+   },
+   "errors": {
+    "A": 1.4253384322276712,
+    "B": 33.13805887668467,
+    "C": 4.526126337956983
+   },
+   "unit_mae_m": {
+    "A": 4.269368722232603,
+    "B": 33.13805887668466,
+    "C": 5.818224886561301
+   },
+   "versus_persistence": {
+    "B": {
+     "abs_error_change_m": 31.712720444456995,
+     "reversal_shift_m": 17.281698654456168,
+     "change_uncertainty_indep_m": 6.670832032063166
+    },
+    "C": {
+     "abs_error_change_m": 3.1007879057293115,
+     "reversal_shift_m": 2.975732385092327,
+     "change_uncertainty_indep_m": 6.670832032063166
+    }
+   }
+  },
+  {
+   "site": "LONG_ISLAND",
+   "site_name": "Long Island, Fairhaven",
+   "spill": "Bouchard B-120",
+   "class": "S1-proxy",
+   "set": "identical",
+   "cutoff": "1982-07-01",
+   "target": "1994-10-01",
+   "lead_years": 12.251882272416154,
+   "n_units": 38,
+   "spill_relation": "pre_spill",
+   "precision_m": 5.1,
+   "flags": "BEYOND_PRET1_LEADS;YEAR_ONLY",
+   "c_surveys_used": 3,
+   "c_first_survey": "1845-07-01",
+   "c_history_years": 136.99657768651608,
+   "observed_m": 10.496545058235261,
+   "rates_m_per_yr": {
+    "A": 0.0,
+    "B": 2.1933480670967462,
+    "C": 0.08893771538923331
+   },
+   "predictions": {
+    "A": 0.0,
+    "B": 26.87264230050086,
+    "C": 1.0896544185265409
+   },
+   "errors": {
+    "A": -10.496545058235261,
+    "B": 16.3760972422656,
+    "C": -9.40689063970872
+   },
+   "unit_mae_m": {
+    "A": 10.775176341414209,
+    "B": 20.151839556818143,
+    "C": 9.857572620549753
+   },
+   "versus_persistence": {
+    "B": {
+     "abs_error_change_m": 5.87955218403034,
+     "reversal_shift_m": 2.939776092015169,
+     "change_uncertainty_indep_m": 7.212489168102784
+    },
+    "C": {
+     "abs_error_change_m": -1.0896544185265409,
+     "reversal_shift_m": 9.951717848971992,
+     "change_uncertainty_indep_m": 7.212489168102784
+    }
+   }
+  },
+  {
+   "site": "LONG_ISLAND",
+   "site_name": "Long Island, Fairhaven",
+   "spill": "Bouchard B-120",
+   "class": "S1-proxy",
+   "set": "identical",
+   "cutoff": "1994-10-01",
+   "target": "2009-03-17",
+   "lead_years": 14.458590006844627,
+   "n_units": 65,
+   "spill_relation": "spans_spill",
+   "precision_m": 5.1,
+   "flags": "BEYOND_PRET1_LEADS",
+   "c_surveys_used": 5,
+   "c_first_survey": "1845-07-01",
+   "c_history_years": 149.24845995893224,
+   "observed_m": -1.194113256386155,
+   "rates_m_per_yr": {
+    "A": 0.0,
+    "B": 2.1933480670967462,
+    "C": 0.11191405824703318
+   },
+   "predictions": {
+    "A": 0.0,
+    "B": 31.712720444456995,
+    "C": 1.6181194841959814
+   },
+   "errors": {
+    "A": 1.194113256386155,
+    "B": 32.90683370084315,
+    "C": 2.8122327405821363
+   },
+   "unit_mae_m": {
+    "A": 4.888255979890769,
+    "B": 32.906833700843144,
+    "C": 5.396266063787685
+   },
+   "versus_persistence": {
+    "B": {
+     "abs_error_change_m": 31.712720444456995,
+     "reversal_shift_m": 17.050473478614652,
+     "change_uncertainty_indep_m": 6.670832032063166
+    },
+    "C": {
+     "abs_error_change_m": 1.6181194841959814,
+     "reversal_shift_m": 2.0031729984841458,
+     "change_uncertainty_indep_m": 6.670832032063166
+    }
+   }
+  },
+  {
+   "site": "RAM_ISLAND",
+   "site_name": "Ram Island, Mattapoisett",
+   "spill": "Bouchard B-120",
+   "class": "T1-proxy",
+   "set": "identical",
+   "cutoff": "1994-10-01",
+   "target": "2009-03-17",
+   "lead_years": 14.458590006844627,
+   "n_units": 5,
+   "spill_relation": "spans_spill",
+   "precision_m": 5.1,
+   "flags": "BEYOND_PRET1_LEADS",
+   "c_surveys_used": 4,
+   "c_first_survey": "1845-07-01",
+   "c_history_years": 149.24845995893224,
+   "observed_m": -7.043448546799998,
+   "rates_m_per_yr": {
+    "A": 0.0,
+    "B": 2.1933480670967462,
+    "C": 0.6750108941606731
+   },
+   "predictions": {
+    "A": 0.0,
+    "B": 31.712720444456995,
+    "C": 9.759705768822764
+   },
+   "errors": {
+    "A": 7.043448546799998,
+    "B": 38.75616899125699,
+    "C": 16.803154315622763
+   },
+   "unit_mae_m": {
+    "A": 10.778041240400004,
+    "B": 38.75616899125699,
+    "C": 16.80315431562276
+   },
+   "versus_persistence": {
+    "B": {
+     "abs_error_change_m": 31.712720444456995,
+     "reversal_shift_m": 22.899808769028496,
+     "change_uncertainty_indep_m": 6.670832032063166
+    },
+    "C": {
+     "abs_error_change_m": 9.759705768822766,
+     "reversal_shift_m": 11.92330143121138,
+     "change_uncertainty_indep_m": 6.670832032063166
+    }
+   }
+  }
+ ],
+ "membership": [
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "896",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 201.98,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "897",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 192.95,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "898",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 192.56,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "899",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 198.96,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "900",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 217.64,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "901",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 245.45,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "902",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 269.97,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "903",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 271.99,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "904",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 283.52,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "905",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 274.18,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "906",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 236.02,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "907",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 204.96,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "908",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 178.23,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "909",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 147.36,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "910",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 115.96,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "911",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 90.18,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "912",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 80.17,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "913",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 74.33,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "914",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 83.87,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "915",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 118.6,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "916",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 154.47,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "917",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 155.76,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "918",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 161.11,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "919",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 181.25,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "920",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 176.49,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "921",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 151.3,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "922",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 109.1,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "923",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 67.54,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "924",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 14.74,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "925",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 5.2,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "926",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 26.93,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "927",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 29.84,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "930",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 46.09,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "931",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 52.87,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "932",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 80.8,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "933",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 134.49,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "934",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 184.72,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "935",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 236.43,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "936",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 289.29,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "937",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 340.93,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "938",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 395.12,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "939",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 499.14,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "940",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 526.59,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "942",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 569.93,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "943",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 592.1,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "944",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 627.47,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "945",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 676.07,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "946",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 711.05,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "947",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 700.05,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "948",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 671.16,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "949",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 643.73,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "950",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 658.58,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "951",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 689.86,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "952",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 715.52,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "953",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 719.77,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "954",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 746.49,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "955",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 775.11,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "956",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 803.71,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "957",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 819.82,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "958",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 839.75,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "959",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 857.74,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "960",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 865.7,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "961",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 855.06,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "962",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 830.16,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "963",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 820.87,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "964",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 805.7,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "965",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 819.08,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "966",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 828.09,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "967",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 852.18,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "968",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 884.56,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "WILD_HARBOR",
+   "transect_id": "969",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 905.16,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "407",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 165.97,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "408",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 209.25,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "409",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 238.41,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "410",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 263.56,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "411",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 250.3,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "412",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 202.51,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "413",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 155.36,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "414",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 112.9,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "1302",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 20.83,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "2890",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "2891",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "2892",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "2893",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 1.06,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "2894",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "2895",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "2896",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.03,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "2897",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3131",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3132",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3379",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 5.64,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3380",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.97,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3381",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 5.77,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3382",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 13.7,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3383",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 17.12,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3384",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 5.7,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3385",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 9.98,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3386",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 26.1,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3387",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 8.1,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3388",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 7.39,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3389",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3390",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3391",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3392",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3393",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3394",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3395",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3396",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3397",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3398",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3399",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3400",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3401",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 1.93,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3402",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3403",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3404",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3405",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3406",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3407",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3408",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.88,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3409",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3410",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3411",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3412",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3413",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.71,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3414",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3415",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3416",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3417",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 8.22,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3418",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3419",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3420",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3421",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 1.55,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3422",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3423",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3424",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3425",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3426",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3427",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3428",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3429",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3430",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.13,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3431",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3432",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 40.46,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3433",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 79.59,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3434",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3435",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3436",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 1.14,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3437",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 12.39,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3438",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 6.8,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3439",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 36.99,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3440",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 68.36,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3448",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 109.28,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3449",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 118.95,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3450",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 127.26,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3451",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 126.96,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3452",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 117.02,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3453",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 94.28,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3454",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 49.83,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3455",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 27.43,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3456",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 44.33,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3457",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 96.87,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3458",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 143.61,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3459",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 111.73,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3460",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 84.24,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3461",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 43.82,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3462",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 40.2,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3463",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 18.52,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3464",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 10.94,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3465",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 6.15,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3466",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3467",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3468",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3469",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 48.0,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3470",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 85.53,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LEISURE_SHORES",
+   "transect_id": "3471",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 129.46,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "1221",
+   "latest_date": "1982-07-01",
+   "distance_to_e2em_m": 29.44,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "1222",
+   "latest_date": "1982-07-01",
+   "distance_to_e2em_m": 43.19,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3913",
+   "latest_date": "1982-07-01",
+   "distance_to_e2em_m": 55.42,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "366",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 103.6,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "367",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 61.5,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "368",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 75.89,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "465",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 193.59,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "466",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 146.27,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "467",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 96.77,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "468",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 45.55,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "469",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.55,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "470",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "471",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "472",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "473",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "474",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "475",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "476",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "477",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "478",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "479",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "480",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "481",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "482",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "483",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 3.38,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "484",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "2922",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 40.81,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "2923",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 36.46,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "2924",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "2925",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "2926",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "2927",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "2928",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "2929",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "2930",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 17.4,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "2966",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "2967",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "2968",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "2969",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "2970",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3161",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3162",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 33.42,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3200",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3201",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 18.14,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3202",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3203",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 26.27,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3204",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 12.86,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3484",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3485",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3486",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3487",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3488",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3489",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3490",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3491",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3492",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3493",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3494",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3495",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3496",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3497",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3498",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3499",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3500",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3501",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3502",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3503",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3517",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3518",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3519",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 16.4,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3520",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3521",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.57,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3522",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3523",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3524",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 0.0,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3525",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 69.2,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3526",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 117.65,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3527",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 38.6,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3528",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 38.38,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3556",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 72.58,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3557",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 122.0,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3558",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 172.48,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3559",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 222.92,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3560",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 245.13,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3661",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 580.5,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3662",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 535.5,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3663",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 484.21,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3664",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 437.41,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3665",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 398.29,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3666",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 362.03,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3667",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 318.16,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3668",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 273.01,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3669",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 223.54,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3670",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 167.41,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3671",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 112.69,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3672",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 162.23,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3673",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 178.41,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3674",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 230.2,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3675",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 277.5,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3676",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 316.93,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3677",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 344.2,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3683",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 355.26,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3684",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 243.88,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3685",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 191.55,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3686",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 150.19,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3687",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 106.05,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3688",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 90.58,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3689",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 79.13,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3690",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 44.0,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3691",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 43.59,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3692",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 43.52,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3693",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 20.88,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3694",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 20.33,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3695",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 12.78,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3696",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 1.21,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3697",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 2.28,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3698",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 10.72,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3699",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 29.33,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3700",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 46.89,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3701",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 71.89,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "3937",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 48.13,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "5087",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 353.62,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "5088",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 359.09,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "5089",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 328.2,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "LONG_ISLAND",
+   "transect_id": "5090",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 279.65,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "RAM_ISLAND",
+   "transect_id": "3363",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 199.44,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "RAM_ISLAND",
+   "transect_id": "3364",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 222.66,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "RAM_ISLAND",
+   "transect_id": "3365",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 212.57,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "RAM_ISLAND",
+   "transect_id": "3366",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 163.86,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "RAM_ISLAND",
+   "transect_id": "3367",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 112.38,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "RAM_ISLAND",
+   "transect_id": "3368",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 66.07,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "RAM_ISLAND",
+   "transect_id": "3369",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 38.74,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "RAM_ISLAND",
+   "transect_id": "3370",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 34.44,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "RAM_ISLAND",
+   "transect_id": "3371",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 28.64,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "RAM_ISLAND",
+   "transect_id": "3372",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 20.05,
+   "salt_marsh": false,
+   "exclusion": "HABITAT_INELIGIBLE"
+  },
+  {
+   "site": "RAM_ISLAND",
+   "transect_id": "3373",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 14.57,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "RAM_ISLAND",
+   "transect_id": "3374",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 11.43,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "RAM_ISLAND",
+   "transect_id": "3375",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 12.63,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "RAM_ISLAND",
+   "transect_id": "3376",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 6.58,
+   "salt_marsh": true,
+   "exclusion": ""
+  },
+  {
+   "site": "RAM_ISLAND",
+   "transect_id": "3377",
+   "latest_date": "2009-03-17",
+   "distance_to_e2em_m": 8.71,
+   "salt_marsh": true,
+   "exclusion": ""
+  }
+ ]
+}

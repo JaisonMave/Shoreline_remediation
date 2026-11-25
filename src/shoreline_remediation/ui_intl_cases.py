@@ -228,7 +228,7 @@ def render_world_map(selected: str | None) -> str | None:
 def summary_rows(evaluation: dict | None = None) -> list:
     """One row per location: what is held and how many endpoints were scored (all scores here are exploratory)."""
     evaluation = I.load_evaluation() if evaluation is None else evaluation
-    scored = (evaluation or {}).get("endpoints", {})
+    scored = I.scored_endpoints(evaluation)
     rows = []
     for c in I.load_cases().itertuples():
         eps = I.endpoints_for(c.case_id)
@@ -307,7 +307,7 @@ def render_endpoint(e: pd.Series, evaluation: dict | None) -> None:
     st.markdown(f"**{I.STATUSES[e['evidence_status']]}.** {e['reason']}")
     st.caption(f"Unit: {e['unit']} · Candidate model: {e['candidate_model'] or 'none'} · Scope: {e['test_scope'].replace('_', ' ')}")
     detail = ENDPOINT_VIEWS.get(e["endpoint_id"])
-    scored = ((evaluation or {}).get("endpoints") or {}).get(e["endpoint_id"], {})
+    scored = I.scored_endpoints(evaluation).get(e["endpoint_id"], {})
     if detail is not None:
         detail(e, scored)
     if scored.get("n_forecast_pairs", 0) == 0:
@@ -444,6 +444,78 @@ def _view_hebei_regional(e, scored) -> None:
                "number and identity of stations per campaign are not reported. Sand and mud stations are pooled.")
 
 
+IV2_SITE_NAMES = {"WILD_HARBOR": "Wild Harbor (barge Florida, 1969)", "RAM_ISLAND": "Ram Island (B-120, known site)",
+                  "LONG_ISLAND": "Long Island (B-120, new site)", "LEISURE_SHORES": "Leisure Shores (B-120, new site)"}
+IV2_RELATION = {"post_spill": "after the spill", "spans_spill": "spans the spill", "pre_spill": "before the spill"}
+
+
+IV2_VS_A = "vs persistence (m)"
+IV2_UNC = "± survey (m)"
+IV2_COLUMN_HELP = {IV2_VS_A: "Absolute error minus persistence's absolute error, in metres. Negative means closer to the mapped "
+                             "change than assuming no further retreat. Not a significance test.",
+                   IV2_UNC: "Larger published positional uncertainty of the two surveys (USGS metadata), in metres."}
+
+
+def iv2_table(scored: dict) -> pd.DataFrame:
+    """One row per rule and scored interval of an IV-2 endpoint: site, interval, transects, observed and forecast retreat (m)."""
+    names = {"A": "A. Persistence (no further retreat)", "B": "B. Bay Jimmy rate, unchanged", "C": "C. Local rate (earlier surveys)"}
+    rows = []
+    for g in scored.get("groups", []):
+        for p in g["pairs"]:
+            for rule in ("A", "B", "C"):
+                if rule not in p["predictions"]:
+                    continue
+                vs = p.get("versus_persistence", {}).get(rule)
+                rows.append({"Site": IV2_SITE_NAMES.get(p["site"], p["site"]), "Interval": f"{p['cutoff'][:7]} to {p['target'][:7]}",
+                             "Relation": IV2_RELATION[p["spill_relation"]], "Years": round(p["lead_years"], 1),
+                             "Transects": p["n_units"], "Rule": names[rule], "Rate (m/yr)": round(p["rates_m_per_yr"][rule], 3),
+                             "Forecast (m)": round(p["predictions"][rule], 2), "Observed (m)": round(p["observed_m"], 2),
+                             "Error (m)": round(p["errors"][rule], 2),
+                             IV2_VS_A: float("nan") if vs is None else round(vs["abs_error_change_m"], 2),
+                             IV2_UNC: round(p["precision_m"], 1)})
+    return pd.DataFrame(rows)
+
+
+def iv2_comparison_text(pair: dict) -> str:
+    """Plain-language rule comparison for one interval: change in absolute error against persistence and how far the true
+    change would have to differ from the mapped one for that ranking to reverse (Addendum B.5). No threshold is applied."""
+    vs = pair.get("versus_persistence") or {}
+    if not vs:
+        return ""
+    unc = next(iter(vs.values()))["change_uncertainty_indep_m"]
+    parts = []
+    for rule, label in (("B", "Bay Jimmy rate"), ("C", "local rate")):
+        if rule in vs:
+            v = vs[rule]
+            word = "larger" if v["abs_error_change_m"] > 0 else "smaller"
+            parts.append(f"{label}: absolute error {abs(v['abs_error_change_m']):.2f} m {word} than persistence; the ranking "
+                         f"reverses only if the true change differs from the mapped change by {v['reversal_shift_m']:.1f} m or more")
+    return ("; ".join(parts) + f". Combined published uncertainty of the mapped change: about ±{unc:.1f} m if the two surveys' "
+            "errors are independent (less if they share georeferencing errors); its confidence level is not stated, so this "
+            "is context, not a significance test.")
+
+
+def _view_iv2_retreat(e, scored) -> None:
+    t = iv2_table(scored)
+    if t.empty:
+        return
+    st.dataframe(t, hide_index=True, width="stretch",
+                 column_config={k: st.column_config.NumberColumn(k, help=v) for k, v in IV2_COLUMN_HELP.items()},
+                 alt="Forecast and observed shoreline retreat for persistence, the Bay Jimmy rate and a local rate")
+    for g in scored.get("groups", []):
+        for p in g["pairs"]:
+            hist = (f" Rule C used {p['c_surveys_used']} surveys from {p['c_first_survey'][:4]} ({p['c_history_years']:.0f} years)."
+                    if "c_surveys_used" in p else "")
+            st.caption(f"{IV2_SITE_NAMES.get(g['site'], g['site'])}, {p['cutoff'][:7]} to {p['target'][:7]} "
+                       f"({IV2_RELATION[g['spill_relation']]}): {iv2_comparison_text(p)}{hist}")
+    st.caption("Positive retreat means the shoreline moved landward; error is forecast minus observation. The shoreline is a mapped "
+               "high-water line (on marsh shores, the outer edge of emergent vegetation): proxy positions with a published "
+               "uncertainty of ±5.1 m (1982, 1994) and ±2.3-4.3 m (2009), not field stakes. Each interval exceeds the 4-year range "
+               "tested at Bay Jimmy. No later shoreline gives a comparable 1-4-year interval at these marshes (protocol IV-2.1): "
+               "the 2013-2014 lidar shoreline is an elevation contour surveyed at least 4.7 years after 2009, and the 2018 "
+               "shoreline does not reach them. No acceptance criterion has been agreed; nothing here changes a model's status.")
+
+
 def _view_bay_jimmy(e, scored) -> None:
     st.caption("Bay Jimmy results are shown in the Louisiana detail view and in docs/REMEDIATION_MODEL_VALIDATION.md and "
                "docs/PROJECTION_RETREAT_PROTOCOL.md. They are within-site, not external validation.")
@@ -453,6 +525,7 @@ ENDPOINT_VIEWS = {
     "B120-RETREAT-B1-REFIT": _view_b120_retreat, "B120-RETREAT-BJRATE": _view_b120_retreat,
     "B120-TRAMPLING-CONTRAST": _view_b120_contrast, "AC-RECOVERY-TIME": _view_amoco_time,
     "HS-PAH-REGIONAL": _view_hebei_regional, "BJ-RETREAT": _view_bay_jimmy, "BJ-CONTRAST": _view_bay_jimmy,
+    "WH-RETREAT-PROXY": _view_iv2_retreat, "B120-RETREAT-PROXY": _view_iv2_retreat,
 }
 
 
@@ -470,7 +543,8 @@ def export_payload(case_id: str, evaluation: dict | None) -> dict:
         "benchmark": {"version": (evaluation or {}).get("benchmark_version", "not run"),
                       "protocol": (evaluation or {}).get("protocol"),
                       "data_sha256": (evaluation or {}).get("data_sha256", {}),
-                      "endpoints": {k: v for k, v in ((evaluation or {}).get("endpoints") or {}).items() if k in eps}},
+                      "endpoints": {k: v for k, v in I.scored_endpoints(evaluation).items() if k in eps},
+                      "external_retreat_protocol": I.IV2_VERSION if eps & set(I.IV2_ENDPOINT_GROUPS) else None},
         "sources": m[m.case_id == case_id].to_dict("records"),
     }
 

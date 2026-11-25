@@ -1,0 +1,13 @@
+site,step,n,reason
+WILD_HARBOR,"transects within 1,000 m",71,
+WILD_HARBOR,salt marsh (NWI E2EM within 20 m),2,HABITAT_INELIGIBLE
+WILD_HARBOR,transects in at least one scored pair,2,MISSING_SURVEY or lead outside 0.25-15 yr per pair
+LEISURE_SHORES,"transects within 1,000 m",105,
+LEISURE_SHORES,salt marsh (NWI E2EM within 20 m),73,HABITAT_INELIGIBLE
+LEISURE_SHORES,transects in at least one scored pair,73,MISSING_SURVEY or lead outside 0.25-15 yr per pair
+LONG_ISLAND,"transects within 1,000 m",125,
+LONG_ISLAND,salt marsh (NWI E2EM within 20 m),65,HABITAT_INELIGIBLE
+LONG_ISLAND,transects in at least one scored pair,65,MISSING_SURVEY or lead outside 0.25-15 yr per pair
+RAM_ISLAND,"transects within 1,000 m",15,
+RAM_ISLAND,salt marsh (NWI E2EM within 20 m),5,HABITAT_INELIGIBLE
+RAM_ISLAND,transects in at least one scored pair,5,MISSING_SURVEY or lead outside 0.25-15 yr per pair

@@ -46,6 +46,7 @@ MISSING = {  # what exactly is missing for each unscored endpoint (shown in the 
     "HS-PAH-REGIONAL": "station counts and station identity per campaign (regional summaries only)",
     "BJ-RETREAT": "an independent site (Bay Jimmy is the development site)",
     "BJ-CONTRAST": "an independent site (Bay Jimmy is the development site)",
+    "WH-RETREAT-FIELD": "field marsh-edge records (stake or transect IDs, dates, reference points, units) for the oiled Wild Harbor marsh",
 }
 
 
@@ -125,6 +126,8 @@ def evaluate() -> dict:
     endpoints = {"B120-RETREAT-B1-REFIT": endpoint_result("B120-RETREAT-B1-REFIT", rows, "B1_refit"),
                  "B120-RETREAT-BJRATE": endpoint_result("B120-RETREAT-BJRATE", rows, "BJ_rate")}
     for e in I.load_endpoints().itertuples():
+        if e.endpoint_id in I.IV2_ENDPOINT_GROUPS:       # scored under protocol IV-2 (validation/external_retreat_benchmark.py)
+            continue
         if e.endpoint_id not in endpoints:
             endpoints[e.endpoint_id] = {"endpoint_id": e.endpoint_id, "status": e.evidence_status, "reason_code": e.reason_code,
                                         "n_forecast_pairs": 0, "missing": MISSING.get(e.endpoint_id, e.reason),

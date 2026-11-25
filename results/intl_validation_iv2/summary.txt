@@ -1,0 +1,59 @@
+External retreat benchmark IV-2.0 + Addendum A (docs/EXTERNAL_RETREAT_PROTOCOL.md)
+Bay Jimmy rate (frozen, live-checked): 2.193348 m/yr
+Counts: {'spills': 2, 'sites': 4, 'units': 145, 'forecast_intervals': 5}
+Operational tolerance: pending (no owner-agreed error or bias limit); descriptive scoring only
+
+  WILD_HARBOR     transects within 1,000 m                 71
+  WILD_HARBOR     salt marsh (NWI E2EM within 20 m)         2
+  WILD_HARBOR     transects in at least one scored pair     2
+  LEISURE_SHORES  transects within 1,000 m                105
+  LEISURE_SHORES  salt marsh (NWI E2EM within 20 m)        73
+  LEISURE_SHORES  transects in at least one scored pair    73
+  LONG_ISLAND     transects within 1,000 m                125
+  LONG_ISLAND     salt marsh (NWI E2EM within 20 m)        65
+  LONG_ISLAND     transects in at least one scored pair    65
+  RAM_ISLAND      transects within 1,000 m                 15
+  RAM_ISLAND      salt marsh (NWI E2EM within 20 m)         5
+  RAM_ISLAND      transects in at least one scored pair     5
+
+WILD_HARBOR|post_spill       A,B,C identical  intervals   1 unit-intervals     2 precision 5.1 m | A: MAE 7.48 bias -7.48  B: MAE 24.23 bias +24.23  C: MAE 7.25 bias -7.25
+                                             B vs persistence: worse by 16.75 m (beyond 2 x 5.1 m precision); C vs persistence: difference -0.23 m, within measurement precision (2 x 5.1 m)
+WILD_HARBOR|post_spill       A,B two-survey   not scored: no eligible interval
+WILD_HARBOR|spans_spill      A,B,C identical  not scored: no eligible interval
+WILD_HARBOR|spans_spill      A,B two-survey   not scored: no eligible interval
+WILD_HARBOR|pre_spill        A,B,C identical  not scored: no eligible interval
+WILD_HARBOR|pre_spill        A,B two-survey   not scored: no eligible interval
+LEISURE_SHORES|post_spill    A,B,C identical  not scored: no eligible interval
+LEISURE_SHORES|post_spill    A,B two-survey   not scored: no eligible interval
+LEISURE_SHORES|spans_spill   A,B,C identical  intervals   1 unit-intervals    73 precision 5.1 m | A: MAE 1.43 bias +1.43  B: MAE 33.14 bias +33.14  C: MAE 4.53 bias +4.53
+                                             B vs persistence: worse by 31.71 m (beyond 2 x 5.1 m precision); C vs persistence: difference +3.10 m, within measurement precision (2 x 5.1 m)
+LEISURE_SHORES|spans_spill   A,B two-survey   not scored: no eligible interval
+LEISURE_SHORES|pre_spill     A,B,C identical  not scored: no eligible interval
+LEISURE_SHORES|pre_spill     A,B two-survey   not scored: no eligible interval
+LONG_ISLAND|post_spill       A,B,C identical  not scored: no eligible interval
+LONG_ISLAND|post_spill       A,B two-survey   not scored: no eligible interval
+LONG_ISLAND|spans_spill      A,B,C identical  intervals   1 unit-intervals    65 precision 5.1 m | A: MAE 1.19 bias +1.19  B: MAE 32.91 bias +32.91  C: MAE 2.81 bias +2.81
+                                             B vs persistence: worse by 31.71 m (beyond 2 x 5.1 m precision); C vs persistence: difference +1.62 m, within measurement precision (2 x 5.1 m)
+LONG_ISLAND|spans_spill      A,B two-survey   not scored: no eligible interval
+LONG_ISLAND|pre_spill        A,B,C identical  intervals   1 unit-intervals    38 precision 5.1 m | A: MAE 10.50 bias -10.50  B: MAE 16.38 bias +16.38  C: MAE 9.41 bias -9.41
+                                             B vs persistence: difference +5.88 m, within measurement precision (2 x 5.1 m); C vs persistence: difference -1.09 m, within measurement precision (2 x 5.1 m)
+LONG_ISLAND|pre_spill        A,B two-survey   not scored: no eligible interval
+RAM_ISLAND|post_spill        A,B,C identical  not scored: no eligible interval
+RAM_ISLAND|post_spill        A,B two-survey   not scored: no eligible interval
+RAM_ISLAND|spans_spill       A,B,C identical  intervals   1 unit-intervals     5 precision 5.1 m | A: MAE 7.04 bias +7.04  B: MAE 38.76 bias +38.76  C: MAE 16.80 bias +16.80
+                                             B vs persistence: worse by 31.71 m (beyond 2 x 5.1 m precision); C vs persistence: difference +9.76 m, within measurement precision (2 x 5.1 m)
+RAM_ISLAND|spans_spill       A,B two-survey   not scored: no eligible interval
+RAM_ISLAND|pre_spill         A,B,C identical  not scored: no eligible interval
+RAM_ISLAND|pre_spill         A,B two-survey   not scored: no eligible interval
+
+Note: 'within measurement precision' is the frozen section 5 label (difference below twice the larger published
+survey uncertainty). It is a reporting convention, not a detectability test: rules are scored against the same
+mapped change, so see interval_table.csv for each rule's change in absolute error, the shift in the true change
+that would reverse its ranking against persistence, and the combined change uncertainty (independent errors).
+
+One row per interval (interval_table.csv):
+  WILD_HARBOR     1994-10-01 to 2009-03-17 (post_spill, 14.46 yr, 2 transects) obs +7.48 | B 31.71 (+16.75 vs A, reversal 8.37) | C 0.23 (-0.23 vs A, reversal 7.36) | change uncertainty 6.67
+  LEISURE_SHORES  1994-10-01 to 2009-03-17 (spans_spill, 14.46 yr, 73 transects) obs -1.43 | B 31.71 (+31.71 vs A, reversal 17.28) | C 3.10 (+3.10 vs A, reversal 2.98) | change uncertainty 6.67
+  LONG_ISLAND     1982-07-01 to 1994-10-01 (pre_spill, 12.25 yr, 38 transects) obs +10.50 | B 26.87 (+5.88 vs A, reversal 2.94) | C 1.09 (-1.09 vs A, reversal 9.95) | change uncertainty 7.21
+  LONG_ISLAND     1994-10-01 to 2009-03-17 (spans_spill, 14.46 yr, 65 transects) obs -1.19 | B 31.71 (+31.71 vs A, reversal 17.05) | C 1.62 (+1.62 vs A, reversal 2.00) | change uncertainty 6.67
+  RAM_ISLAND      1994-10-01 to 2009-03-17 (spans_spill, 14.46 yr, 5 transects) obs -7.04 | B 31.71 (+31.71 vs A, reversal 22.90) | C 9.76 (+9.76 vs A, reversal 11.92) | change uncertainty 6.67

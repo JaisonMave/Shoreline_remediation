@@ -1,0 +1,20 @@
+External retreat qualification IV-2.1 (docs/EXTERNAL_RETREAT_PROTOCOL.md, Addendum B)
+Addendum B SHA-256: 1d9a5da6136f1cd70ef1d96009ae4f7d0c225aabf655479c494179fa1e3231db
+Lead window: 1.0-4.0 years (whole possible lead)
+Operational tolerance: pending (no owner-approved error or bias tolerance); descriptive scoring only
+Candidates: 13; eligible: 0
+Determination: no eligible interval: nothing extracted or scored under IV-2.1
+
+WILD_HARBOR     2009-03-17 (HWL)         -> 2013 label (MHW_LIDAR_2013_2014)     lead  4.67- 4.79 yr  excluded: LEAD_OUTSIDE_1_4;FEATURE_CHANGE;NOT_COVERED
+WILD_HARBOR     2009-03-17 (HWL)         -> 2014 label (MHW_LIDAR_2013_2014)     lead  4.79- 5.78 yr  excluded: LEAD_OUTSIDE_1_4;FEATURE_CHANGE
+WILD_HARBOR     2009-03-17 (HWL)         -> 2018 label (MHW_LIDAR_2018)          lead  9.14- 9.47 yr  excluded: LEAD_OUTSIDE_1_4;FEATURE_CHANGE;NOT_COVERED
+LEISURE_SHORES  2009-03-17 (HWL)         -> 2013 label (MHW_LIDAR_2013_2014)     lead  4.67- 4.79 yr  excluded: LEAD_OUTSIDE_1_4;FEATURE_CHANGE
+LEISURE_SHORES  2009-03-17 (HWL)         -> 2014 label (MHW_LIDAR_2013_2014)     lead  4.79- 5.78 yr  excluded: LEAD_OUTSIDE_1_4;FEATURE_CHANGE;NOT_COVERED
+LEISURE_SHORES  2009-03-17 (HWL)         -> 2018 label (MHW_LIDAR_2018)          lead  9.14- 9.47 yr  excluded: LEAD_OUTSIDE_1_4;FEATURE_CHANGE;NOT_COVERED
+LONG_ISLAND     1978-07-01 (HWL)         -> 1982-07-01 (HWL)                     lead  3.00- 5.00 yr  excluded: LEAD_UNRESOLVED;NO_SHARED_TRANSECTS
+LONG_ISLAND     2009-03-17 (HWL)         -> 2013 label (MHW_LIDAR_2013_2014)     lead  4.67- 4.79 yr  excluded: LEAD_OUTSIDE_1_4;FEATURE_CHANGE
+LONG_ISLAND     2009-03-17 (HWL)         -> 2014 label (MHW_LIDAR_2013_2014)     lead  4.79- 5.78 yr  excluded: LEAD_OUTSIDE_1_4;FEATURE_CHANGE;NOT_COVERED
+LONG_ISLAND     2009-03-17 (HWL)         -> 2018 label (MHW_LIDAR_2018)          lead  9.14- 9.47 yr  excluded: LEAD_OUTSIDE_1_4;FEATURE_CHANGE;NOT_COVERED
+RAM_ISLAND      2009-03-17 (HWL)         -> 2013 label (MHW_LIDAR_2013_2014)     lead  4.67- 4.79 yr  excluded: LEAD_OUTSIDE_1_4;FEATURE_CHANGE
+RAM_ISLAND      2009-03-17 (HWL)         -> 2014 label (MHW_LIDAR_2013_2014)     lead  4.79- 5.78 yr  excluded: LEAD_OUTSIDE_1_4;FEATURE_CHANGE;NOT_COVERED
+RAM_ISLAND      2009-03-17 (HWL)         -> 2018 label (MHW_LIDAR_2018)          lead  9.14- 9.47 yr  excluded: LEAD_OUTSIDE_1_4;FEATURE_CHANGE;NOT_COVERED

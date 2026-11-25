@@ -47,6 +47,7 @@ not evidence; reference = read or typed from a report; instrument = forms withou
 | EXT-EVOS-BIOREM | external (metadata only) | Prince William Sound lingering-oil bioremediation pilot: metadata record only | see data/external/evos_bioremediation_pilot/SOURCE.md | data tables access-controlled | 2026-11-14 | 1 |
 | EXT-PARTIAL-SPILLS | external | Partial second-spill and treatment-record sources (Bouchard 120, TROPICS, DWH CWV archive listings) | see the SOURCE.md in each folder; docs/F6_TREATMENT_RECORDS.md, docs/F7_SECOND_SPILL_INVENTORY.md | see SOURCE.md | 2026-11-14 | 6 |
 | EXT-INTL-CASES | reference | International shoreline cases: case registry, endpoint admission, B-120 stake survey, Hebei Spirit regional PAH, Amoco Cadiz recovery windows | B-120 injury report Appendix H (NOAA DIVER admin record 6406); Kim et al. 2017 ESM Table S1; Hoff 1995; NOAA Oil Spills in Marshes Appendix B; see data/external/intl_cases/SOURCE.md and source_manifest.csv | transcribed values only: the B-120 PDF (terms unclear) and the Springer supplement are not redistributed; URLs and SHA-256 in source_manifest.csv | 2026-11-25 | 6 |
+| EXT-MA-SHORELINE | external | Massachusetts Shoreline Change Project (Buzzards Bay) site extract and NWI salt-marsh polygons for protocol IV-2 | USGS Open-File Report 2012-1183 (2013 update, DSAS v4.3), https://pubs.usgs.gov/of/2012/1183/; USFWS National Wetlands Inventory MapServer layer 0 (E2EM); see data/external/ma_shoreline_change/SOURCE.md | public domain (US Government; attribute USGS and Massachusetts CZM) | 2026-11-25 | 9 |
 | KNOW-TABLES | reference | Knowledge tables: technologies, screening rules, habitat table (ESI), NOAA response ratings, literature notes | row-level source and status columns in each table | project; NOAA tables are US Government works | 2026-11-14 | 9 |
 | SCHEMA | derived | Common multi-site schema tables (D14) | schema.py loaders from the committed datasets | as inputs | 2026-11-14 | 6 |
 | META | metadata | Variable dictionary and planned (missing) variables | hand-written | project | 2026-11-11 | 2 |
@@ -747,10 +748,33 @@ not evidence; reference = read or typed from a report; instrument = forms withou
 | --- | --- | --- |
 | `data/external/intl_cases/amoco_recovery_windows.csv` | 3 | 712bd7057f69 |
 | `data/external/intl_cases/b120_stakes.csv` | 369 | 01a6bcfcabb5 |
-| `data/external/intl_cases/cases.csv` | 4 | 3654bed18f76 |
-| `data/external/intl_cases/endpoints.csv` | 10 | f8ac71b25d8c |
+| `data/external/intl_cases/cases.csv` | 5 | 56a15e5c348e |
+| `data/external/intl_cases/endpoints.csv` | 13 | cc6ba06ddced |
 | `data/external/intl_cases/hebei_regional_pah.csv` | 72 | 687018b0fcbd |
-| `data/external/intl_cases/source_manifest.csv` | 6 | bc4db9bdd456 |
+| `data/external/intl_cases/source_manifest.csv` | 14 | c7007e1780f3 |
+
+## EXT-MA-SHORELINE: Massachusetts Shoreline Change Project (Buzzards Bay) site extract and NWI salt-marsh polygons for protocol IV-2
+
+- Role: external
+- Source: USGS Open-File Report 2012-1183 (2013 update, DSAS v4.3), https://pubs.usgs.gov/of/2012/1183/; USFWS National Wetlands Inventory MapServer layer 0 (E2EM); see data/external/ma_shoreline_change/SOURCE.md
+- Licence: public domain (US Government; attribute USGS and Massachusetts CZM)
+- Obtained: 2026-11-25
+- How obtained and read: scripts/fetch_ma_shoreline_change.py (zips verified by SHA-256 and kept in data/raw/; DBF read in pure Python; NWI REST query)
+- Checksums: see catalogue.csv and SOURCE.md
+- Used by: validation/external_retreat_benchmark.py, intl_cases.py (IV-2 endpoints)
+- Notes: feature-proxy shoreline (high-water line / lidar MHW), not field marsh-edge stakes; external comparison only
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/ma_shoreline_change/later_editions.csv` | 6 | 97805ac739e4 |
+| `data/external/ma_shoreline_change/nwi_e2em_leisure_shores.json` |  | 9d5e90040fb0 |
+| `data/external/ma_shoreline_change/nwi_e2em_long_island.json` |  | b192182af26c |
+| `data/external/ma_shoreline_change/nwi_e2em_ram_island.json` |  | 3d019ffab7f8 |
+| `data/external/ma_shoreline_change/nwi_e2em_wild_harbor.json` |  | c51430930cf0 |
+| `data/external/ma_shoreline_change/shoreline_dates.csv` | 17 | 66d0a567e384 |
+| `data/external/ma_shoreline_change/site_edition_coverage.csv` | 24 | b27d1aa3fd39 |
+| `data/external/ma_shoreline_change/site_intersects.csv` | 1604 | db8c3e8d3c96 |
+| `data/external/ma_shoreline_change/site_transect_rates.csv` | 316 | 130997b4812a |
 
 ## KNOW-TABLES: Knowledge tables: technologies, screening rules, habitat table (ESI), NOAA response ratings, literature notes
 

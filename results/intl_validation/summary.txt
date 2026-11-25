@@ -23,3 +23,4 @@ AC-RECOVERY-TIME: not scored: PUBLICATION_OVERLAP; missing: an independent recov
 AC-COVER: not scored: RECORDS_UNAVAILABLE; missing: survey dates, transect/quadrat IDs and total cover by marsh and treatment (primary study blocked, HTTP 403)
 HS-PAH-STATION: not scored: RECORDS_UNAVAILABLE; missing: station-by-date PAH records with sediment type, depth, compound list and first-value anchors
 HS-PAH-REGIONAL: not scored: GROUP_SUMMARY_ONLY; missing: station counts and station identity per campaign (regional summaries only)
+WH-RETREAT-FIELD: not scored: RECORDS_UNAVAILABLE; missing: field marsh-edge records (stake or transect IDs, dates, reference points, units) for the oiled Wild Harbor marsh

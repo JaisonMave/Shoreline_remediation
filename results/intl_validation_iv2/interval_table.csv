@@ -1,0 +1,6 @@
+site,spill,class,spill_relation,cutoff,target,lead_years,n_transects,flags,observed_m,A_forecast_m,A_error_m,A_abs_error_m,B_forecast_m,B_error_m,B_abs_error_m,C_forecast_m,C_error_m,C_abs_error_m,B_abs_error_change_vs_A_m,B_reversal_shift_m,C_abs_error_change_vs_A_m,C_reversal_shift_m,change_uncertainty_indep_m,C_surveys_used,C_first_survey,C_history_years
+WILD_HARBOR,barge Florida,D2-proxy,post_spill,1994-10-01,2009-03-17,14.46,2,BEYOND_PRET1_LEADS,7.48,0.0,-7.48,7.48,31.71,24.23,24.23,0.23,-7.25,7.25,16.75,8.37,-0.23,7.36,6.67,5,1845-07-01,149.2
+LEISURE_SHORES,Bouchard B-120,S1-proxy,spans_spill,1994-10-01,2009-03-17,14.46,73,BEYOND_PRET1_LEADS,-1.43,0.0,1.43,1.43,31.71,33.14,33.14,3.1,4.53,4.53,31.71,17.28,3.1,2.98,6.67,4,1845-07-01,149.2
+LONG_ISLAND,Bouchard B-120,S1-proxy,pre_spill,1982-07-01,1994-10-01,12.25,38,BEYOND_PRET1_LEADS;YEAR_ONLY,10.5,0.0,-10.5,10.5,26.87,16.38,16.38,1.09,-9.41,9.41,5.88,2.94,-1.09,9.95,7.21,3,1845-07-01,137.0
+LONG_ISLAND,Bouchard B-120,S1-proxy,spans_spill,1994-10-01,2009-03-17,14.46,65,BEYOND_PRET1_LEADS,-1.19,0.0,1.19,1.19,31.71,32.91,32.91,1.62,2.81,2.81,31.71,17.05,1.62,2.0,6.67,5,1845-07-01,149.2
+RAM_ISLAND,Bouchard B-120,T1-proxy,spans_spill,1994-10-01,2009-03-17,14.46,5,BEYOND_PRET1_LEADS,-7.04,0.0,7.04,7.04,31.71,38.76,38.76,9.76,16.8,16.8,31.71,22.9,9.76,11.92,6.67,4,1845-07-01,149.2

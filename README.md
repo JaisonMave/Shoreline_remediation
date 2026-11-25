@@ -25,6 +25,28 @@ Only the Ram Island stake survey could be scored, as an **exploratory** comparis
   evaluated interval (April to October 2006). A local refit is a separate exploratory comparison, and no model was promoted.
 - The other external outcomes abstain with documented gaps.
 
+**External retreat benchmark (IV-2, 25 Nov 2026, uncommitted):** the frozen Bay Jimmy retreat rate was tested at a fifth
+location, Wild Harbor (West Falmouth, MA, barge *Florida* spill of 1969), and at three B-120 marshes. The test used public USGS
+shoreline-change transects, which are a proxy shoreline with about ±5 m survey uncertainty, not field stakes.
+- **Coverage:** IV-2 evaluated 5 intervals at 4 Massachusetts marshes. Three B-120 intervals span the 2003 spill and one
+  precedes it.
+- **Wild Harbor** (two mapped marsh transects; the interval begins about 25 years after the 1969 spill): over 1994-2009 the
+  rate forecast 31.7 m of retreat against 7.5 m observed, an error of +24.2 m. Assuming no further retreat was off by −7.5 m.
+- **Three spill-spanning B-120 intervals:** the rate's error was +33 to +39 m.
+- **Persistence was never beaten.**
+  - A locally fitted rate, using 3-5 surveys back to 1845, reduced absolute error by 0.2 m at Wild Harbor.
+  - The ±5 m map precision alone cannot show whether so small a difference is detectable.
+- **No model was promoted.** See [protocol IV-2](docs/EXTERNAL_RETREAT_PROTOCOL.md) and reproduce with
+  `python -m validation.external_retreat_benchmark`.
+
+**Matched 1-4-year check (IV-2.1, 25 Nov 2026, uncommitted):** no comparable interval exists in the public Massachusetts
+record for these marshes, so nothing new was scored.
+- The "2018 update" shoreline is a lidar elevation contour surveyed Nov 2013 to Dec 2014, at least 4.7 years after 2009 and a
+  different feature from the 2009 vegetated edge.
+- The "2021 update" 2018 shoreline does not reach these marshes.
+- Run `python -m validation.external_retreat_qualification`. Unsent field-data requests are in
+  [docs/EXTERNAL_RETREAT_DATA_REQUESTS.md](docs/EXTERNAL_RETREAT_DATA_REQUESTS.md).
+
 See [the handoff](docs/INTERNATIONAL_VALIDATION_HANDOFF.md), [the protocol and results](docs/INTERNATIONAL_VALIDATION_PROTOCOL.md)
 and `data/external/intl_cases/SOURCE.md`. Reproduce with `python -m validation.intl_independence_audit` and
 `python -m validation.intl_benchmark`.

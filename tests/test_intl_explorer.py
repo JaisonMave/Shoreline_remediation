@@ -8,6 +8,7 @@ import json
 import sys
 from pathlib import Path
 
+import pandas as pd
 import pytest
 import streamlit as st
 from streamlit.testing.v1 import AppTest
@@ -18,7 +19,7 @@ APP = str(ROOT / "src" / "shoreline_remediation" / "dashboard.py")
 
 from src.shoreline_remediation import intl_cases as I, map_sites as M, site_view as SV, ui_intl_cases as U  # noqa: E402
 
-ALL = (I.LOCAL_CASE, "INTL-B120-RAMISLAND", "INTL-AMOCO-ILEGRANDE", "INTL-HEBEI-TAEAN")
+ALL = (I.LOCAL_CASE, "INTL-B120-RAMISLAND", "INTL-AMOCO-ILEGRANDE", "INTL-HEBEI-TAEAN", "INTL-FLORIDA-WILDHARBOR")
 
 
 def world_app() -> AppTest:
@@ -38,13 +39,13 @@ def test_home_defaults_to_the_unchanged_louisiana_view():
     assert at.selectbox(key="map_basin").value == "barataria" and any(b.key == "home_run" for b in at.button)
 
 
-def test_world_view_lists_all_four_locations_without_the_map():
+def test_world_view_lists_all_five_locations_without_the_map():
     at = world_app()
     assert at.selectbox(key=U.CASE).options == [U._label(c) for c in ALL]
     assert at.selectbox(key=U.CASE).value is None
     assert at.get("deck_gl_json_chart")
     assert not any(b.key == "home_run" for b in at.button)              # the Louisiana panel is not drawn in the world view
-    assert len(at.dataframe[0].value) == 4
+    assert len(at.dataframe[0].value) == 5
 
 
 @pytest.mark.parametrize("case_id", ALL)
@@ -125,7 +126,9 @@ def test_exports_carry_case_endpoint_status_provenance_and_benchmark():
     for cid in ALL:
         p = json.loads(json.dumps(U.export_payload(cid, ev), default=str))
         assert p["case"]["case_id"] == cid and p["endpoints"]
-        assert all(e["evidence_status_text"] and e["benchmark_version"] == "IV-1" for e in p["endpoints"])
+        assert all(e["evidence_status_text"] for e in p["endpoints"])
+        for e in p["endpoints"]:                         # IV-2 endpoints carry their own protocol version
+            assert e["benchmark_version"] == ("IV-2.0" if e["endpoint_id"] in I.IV2_ENDPOINT_GROUPS else "IV-1")
         assert set(p["benchmark"]["endpoints"]) == set(I.endpoints_for(cid).endpoint_id)
         csv_text = U.export_csv(cid, ev)
         assert csv_text.splitlines()[0].startswith("case_id,case,spill") and len(csv_text.splitlines()) == len(p["endpoints"]) + 1
@@ -134,7 +137,32 @@ def test_exports_carry_case_endpoint_status_provenance_and_benchmark():
 
 def test_summary_counts_only_exploratory_scores():
     rows = {r["Location"]: r for r in U.summary_rows()}
-    assert rows["Ram Island, Buzzards Bay"]["Scored"] == 2
+    assert rows["Ram Island, Buzzards Bay"]["Scored"] == 3     # IV-1 x2 + IV-2 proxy
     assert rows["Île Grande, Brittany"]["Scored"] == 0
     assert rows["Taean coast, Yellow Sea"]["Scored"] == 0
     assert rows["Bay Jimmy, Louisiana"]["Scored"] == 0
+    assert rows["Wild Harbor, West Falmouth"]["Scored"] == 1  # IV-2 proxy only
+
+
+def test_iv2_outcome_shows_all_three_rules_with_units_and_the_abstaining_field_endpoint():
+    s = I.iv2_scored("WH-RETREAT-PROXY")
+    tab = U.iv2_table(s)
+    assert list(tab.Rule.str[:2]) == ["A.", "B.", "C."] and set(tab.Interval) == {"1994-10 to 2009-03"}
+    assert (tab["Error (m)"] - (tab["Forecast (m)"] - tab["Observed (m)"])).abs().max() < 0.02
+    d = tab.set_index(tab.Rule.str[:1])[U.IV2_VS_A]
+    assert pd.isna(d["A"]) and d["B"] == pytest.approx(16.75, abs=0.02) and d["C"] == pytest.approx(-0.23, abs=0.01)
+    text = U.iv2_comparison_text(s["groups"][0]["pairs"][0])
+    assert "local rate: absolute error 0.23 m smaller than persistence" in text
+    assert "not a significance test" in text and "within measurement precision" not in text
+    at = world_app()
+    at.selectbox(key=U.CASE).set_value("INTL-FLORIDA-WILDHARBOR").run()
+    at.segmented_control(key="intl_ep_INTL-FLORIDA-WILDHARBOR").set_value("WH-RETREAT-PROXY").run()
+    assert not at.exception, at.exception
+    caps = " ".join(c.value for c in at.caption)
+    assert "Rule C used 5 surveys from 1845 (149 years)" in caps and "protocol IV-2.1" in caps
+    at = world_app()
+    at.selectbox(key=U.CASE).set_value("INTL-FLORIDA-WILDHARBOR").run()
+    at.segmented_control(key="intl_ep_INTL-FLORIDA-WILDHARBOR").set_value("WH-RETREAT-FIELD").run()
+    assert not at.exception, at.exception
+    assert any("Not scored. Missing:" in i.value for i in at.info)
+    assert any(b.key == "intl_screen_INTL-FLORIDA-WILDHARBOR" for b in at.button)    # light oil, heavy oiling: marsh screening

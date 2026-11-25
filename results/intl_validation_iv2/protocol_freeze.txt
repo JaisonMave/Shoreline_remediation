@@ -1,0 +1,8 @@
+protocol: docs/EXTERNAL_RETREAT_PROTOCOL.md
+version: IV-2.0
+frozen: 2026-11-25 (before any candidate external retreat dataset was searched for or opened)
+sha256 (whole file at freeze; sections 1-8 only, section 9 absent): 622d5615e96bed2783464ade81a429c4da57a62f8ba3760662e7a1b1f688fe9a
+bay_jimmy_rate_at_freeze_m_per_yr: 2.1933480670967462
+evaluation.py sha256: 439b0a83476ced25b44b4cce447263b1f2ecc3da8ee6761884c4af9653093d87
+zengel2022_griidc_erosion.xlsx sha256: e1615f1317dc21c006529ad517d536ee52da5a5b5b97d346aa3ca97e47fe86d0
+addendum A file sha256: fa756feb55e105f3bf2c3dd0ffa5817b3ecac0a65fee55a3e1691dd8e772936f

@@ -3,8 +3,8 @@
   "protocol": "docs/INTERNATIONAL_VALIDATION_PROTOCOL.md",
   "data_sha256": {
     "data/external/intl_cases/b120_stakes.csv": "01a6bcfcabb5e893f66b50c406bd94b0c643feee402a84be0e20350d383de934",
-    "data/external/intl_cases/cases.csv": "3654bed18f761af1b3aadc3ed3d46fbfc0bc4875001b5043030dac697e959a1e",
-    "data/external/intl_cases/endpoints.csv": "f8ac71b25d8c9c6d8bf2d0999abc0762d47f19c66ba852fe87e0500eef2504fd",
+    "data/external/intl_cases/cases.csv": "56a15e5c348ed6498642544ca9ca9ac128dfa284f6c69c82db7f076351f0d662",
+    "data/external/intl_cases/endpoints.csv": "cc6ba06ddceddb6a788028208ac945cab998cf72ca16ac4e70823d999b2c69d8",
     "data/external/zengel2022/zengel2022_griidc_erosion.xlsx": "e1615f1317dc21c006529ad517d536ee52da5a5b5b97d346aa3ca97e47fe86d0"
   },
   "source_pdf": {
@@ -17,9 +17,9 @@
     "note": "not redistributed; fetch with python scripts/transcribe_b120_stakes.py --download"
   },
   "code_sha256": {
-    "validation/intl_benchmark.py": "26aeb2fd789bdb654cd1601bf68a4ebaf4db44ac3176d3077fb24232b54b7681",
+    "validation/intl_benchmark.py": "37a0f0c93d24b101182b6db970e8b63377be1329abab10b972f25eec2fb32c91",
     "src/shoreline_remediation/projections/evaluation.py": "439b0a83476ced25b44b4cce447263b1f2ecc3da8ee6761884c4af9653093d87",
-    "src/shoreline_remediation/intl_cases.py": "2461dec1c3b440c1edb3f7dd02ef3dfde0951a3c77003a2bfe18504094075d6f"
+    "src/shoreline_remediation/intl_cases.py": "ddacfedcb063d0268f95dcc5dddce44fb27c329322c5c6fa3415f5dc652b0d42"
   },
   "frozen_settings": {
     "ft_to_m": 0.3048,
@@ -519,6 +519,14 @@
       "n_forecast_pairs": 0,
       "missing": "station counts and station identity per campaign (regional summaries only)",
       "verdict": "not scored: GROUP_SUMMARY_ONLY"
+    },
+    "WH-RETREAT-FIELD": {
+      "endpoint_id": "WH-RETREAT-FIELD",
+      "status": "unavailable_records",
+      "reason_code": "RECORDS_UNAVAILABLE",
+      "n_forecast_pairs": 0,
+      "missing": "field marsh-edge records (stake or transect IDs, dates, reference points, units) for the oiled Wild Harbor marsh",
+      "verdict": "not scored: RECORDS_UNAVAILABLE"
     }
   }
 }

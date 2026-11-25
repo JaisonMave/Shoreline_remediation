@@ -12,6 +12,70 @@ Computer (no account needed).
 ---
 
 
+## 2026-11-25 (uncommitted): Matched 1-4-year external retreat check IV-2.1, and IV-2 wording corrections
+
+- **Question:** over a 1-4-year interval at a Massachusetts salt marsh, is the Bay Jimmy rate closer to the mapped change than
+  "no further retreat"?
+- **Protocol:** Addendum B (IV-2.1) in `docs/EXTERNAL_RETREAT_PROTOCOL.md`. Its SHA-256 (`1d9a5da6…`) was recorded before any
+  new shoreline position was extracted.
+  - Eligibility rules: a whole possible lead of 1-4 years from survey dates, the same feature, coverage, and the same
+    transects.
+  - It records the matching, sign, aggregation, local-fit window and uncertainty method. Operational tolerance is pending.
+- **Survey dates verified** from USGS FGDC metadata and the MassCZM Shoreline Change service:
+  - The "2018 update" shoreline is USGS CMGP Post-Sandy lidar flown 16 Nov 2013 to 27 Dec 2014. It is an MHW 0.6 m elevation
+    contour in sheltered Buzzards Bay.
+  - The "2021 update" shoreline is USACE lidar flown 9 May to 5 Sep 2018. In Buzzards Bay it reaches only Westport and
+    Dartmouth.
+- **Result:** 13 candidate intervals, 0 eligible.
+  - 2009 to 2013/14: leads of at least 4.67 years and a change of feature, at all four marshes.
+  - 2018: absent at all four.
+  - Long Island 1978 to 1982: year-only dates and no shared transects.
+  - Nothing new was extracted or scored, and no model status changed.
+- **Corrections** (README, protocol section 9, handoff, dashboard):
+  - Wild Harbor had two mapped marsh transects, and its interval begins about 25 years after the spill.
+  - +33 to +39 m applies to the three spill-spanning B-120 intervals only.
+  - The local fit at Wild Harbor reduced absolute error by 0.23 m, using 5 surveys over 149 years.
+  - "Within measurement precision" is a reporting convention, not a detectability test.
+- **New outputs:**
+  - `results/intl_validation_iv2/interval_table.csv`: one row per interval, with each rule's change in absolute error against
+    persistence and the shift that would reverse that ranking. The IV-2.0 scores are unchanged.
+  - `results/intl_validation_iv2_1/`.
+- **Dashboard:** the IV-2 outcome table gains an "absolute error vs persistence" column and per-interval comparison captions,
+  and records the IV-2.1 finding.
+- **Data requests:** send-ready drafts with verified contact routes are in `docs/EXTERNAL_RETREAT_DATA_REQUESTS.md`. They have
+  not been sent.
+- **Details:** `docs/INTERNATIONAL_VALIDATION_HANDOFF.md`, session IV-2.1.
+
+## 2026-11-25 (uncommitted): External marsh-edge retreat benchmark IV-2
+
+- **Question:** does the frozen Bay Jimmy retreat rate (2.193 m/yr) predict marsh-shore retreat at an independent site outside
+  Louisiana? It is compared with persistence (no further retreat) and with a locally calibrated rate.
+- **Protocol:** `docs/EXTERNAL_RETREAT_PROTOCOL.md`, IV-2.0. It was checksummed before any candidate dataset was searched for.
+  Addendum A fixes site delineation before any distance value was read.
+- **Data:**
+  - No public field stake data were found for a different-spill marsh.
+  - The public-domain Massachusetts Shoreline Change Project (USGS OFR 2012-1183, Buzzards Bay) qualified as a
+    **feature-proxy** dataset: high-water line, about ±5 m.
+  - Salt-marsh transects were selected with USFWS NWI E2EM polygons.
+  - Sites: Wild Harbor (barge *Florida* 1969, a different spill); Leisure Shores and Long Island (B-120, new sites); Ram Island
+    (B-120, known site).
+- **Sign convention:** checked against the publisher's net shoreline movement for all 145 transects.
+- **Results** (5 intervals, all identical A/B/C comparisons, all longer than the 4.05-year leads tested at Bay Jimmy):
+  - At Wild Harbor, 1994-2009 (post-spill, 2 transects), the Bay Jimmy rate's error was +24.2 m, against −7.5 m for
+    persistence and −7.3 m for the local rate.
+  - On the three B-120 intervals that span the spill (1994-2009) it overpredicted by 33-39 m.
+  - It never beat persistence. The local rate's differences from persistence were below twice the published survey
+    uncertainty everywhere. That is a reporting convention, not a detectability test (corrected in IV-2.1).
+  - Operational tolerance is pending. No model status changed.
+- **Dashboard:**
+  - Wild Harbor appears as a fifth study location, with an IV-2 outcome table and a field-data request.
+  - The Ram Island case gains a B-120 proxy-retreat outcome.
+  - IV-1 scores are unchanged.
+- **Secondary tasks:**
+  - Île Grande: a 1982 NOAA-CNEXO report holds quadrat biomass and planting trials, not total cover. It is recorded as a lead.
+  - Taean: no station-level data; the regional series stays descriptive.
+- **Details:** `docs/INTERNATIONAL_VALIDATION_HANDOFF.md`, session IV-2.
+
 ## 2026-11-25: Platform V5.5 — international study locations and external benchmark IV-1
 
 - **Version:** platform V5.5, on branch `model_v5_5` (renamed from `codex/scenario-prediction-plan`). V5.5 is a platform and

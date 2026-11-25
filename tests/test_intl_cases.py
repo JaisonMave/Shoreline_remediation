@@ -18,7 +18,7 @@ from src.shoreline_remediation import intl_cases as I, map_sites as M  # noqa: E
 from src.shoreline_remediation.projections import evaluation as E  # noqa: E402
 from validation import intl_benchmark as B  # noqa: E402
 
-EXTERNAL = ("INTL-B120-RAMISLAND", "INTL-AMOCO-ILEGRANDE", "INTL-HEBEI-TAEAN")
+EXTERNAL = ("INTL-B120-RAMISLAND", "INTL-AMOCO-ILEGRANDE", "INTL-HEBEI-TAEAN", "INTL-FLORIDA-WILDHARBOR")   # Wild Harbor: IV-2
 
 
 @pytest.fixture(scope="module")
@@ -28,7 +28,7 @@ def record():
 
 # ------------------------------------------------------------------ cases, IDs and coordinates
 
-def test_four_locations_with_distinct_prefixed_ids():
+def test_five_locations_with_distinct_prefixed_ids():
     c = I.load_cases()
     assert list(c.case_id) == [I.LOCAL_CASE, *EXTERNAL]
     for cid in c.case_id:
@@ -69,7 +69,7 @@ def test_a_coordinate_without_provenance_stays_list_only(tmp_path):
     d = I.load_cases.__wrapped__(str(p)).set_index("case_id")
     assert not d.at["INTL-HEBEI-TAEAN", "mappable"] and not d.at["INTL-AMOCO-ILEGRANDE", "mappable"]
     assert d.at["INTL-B120-RAMISLAND", "mappable"]
-    assert len(d) == 4                                                           # still listed
+    assert len(d) == 5                                                           # still listed
 
 
 # ------------------------------------------------------------------ observations: provenance, duplicates, units, treatment
@@ -177,6 +177,9 @@ def test_independence_audit_finds_the_training_rows_and_no_use_of_the_other_case
     hits = pd.DataFrame(A.audit())
     amoco = hits[(hits.case_id == "INTL-AMOCO-ILEGRANDE") & (hits.role == "training_data") & (hits.ambiguity == "")]
     assert set(amoco.file) == {"data/marsh_recovery_cases.csv"}
+    wh = hits[(hits.case_id == "INTL-FLORIDA-WILDHARBOR") & hits.role.isin(["training_data", "model_card"]) & (hits.ambiguity == "")]
+    assert set(wh.file) == {"data/marsh_recovery_cases.csv"}                    # row A01: recovery time, not retreat
+    assert wh.excerpt.str.contains("T/B Florida").all()
     for cid in ("INTL-B120-RAMISLAND", "INTL-HEBEI-TAEAN"):
         used = hits[(hits.case_id == cid) & hits.role.isin(["training_data", "evidence_or_prior", "model_card"]) & (hits.ambiguity == "")]
         assert used.empty, used[["file", "line", "excerpt"]].to_string()
@@ -241,7 +244,9 @@ def test_registry_states_are_unchanged_by_the_external_work():
 def test_export_rows_carry_status_provenance_and_benchmark_version(record):
     rows = I.export_rows("INTL-B120-RAMISLAND", record)
     by = {r["endpoint_id"]: r for r in rows}
-    assert set(by) == {"B120-RETREAT-B1-REFIT", "B120-RETREAT-BJRATE", "B120-TRAMPLING-CONTRAST", "B120-VEG-STEMS"}
+    assert set(by) == {"B120-RETREAT-B1-REFIT", "B120-RETREAT-BJRATE", "B120-TRAMPLING-CONTRAST", "B120-VEG-STEMS",
+                       "B120-RETREAT-PROXY"}
+    assert by["B120-RETREAT-PROXY"]["benchmark_version"] == "IV-2.0" and by["B120-RETREAT-PROXY"]["scored_pairs"] == 4
     r = by["B120-RETREAT-B1-REFIT"]
     assert r["benchmark_version"] == "IV-1" and r["scored_pairs"] == 1 and "B1_refit" in r["scores"]
     assert r["evidence_status_text"].startswith("Evaluated as an exploratory transfer")

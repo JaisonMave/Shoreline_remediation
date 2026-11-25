@@ -13,6 +13,10 @@ INTL-AMOCO-ILEGRANDE,training_data,marsh_recovery_model (AFT recovery-time model
 INTL-B120-RAMISLAND,ambiguous_alias,"same waterbody; check whether the row is a different spill (T/B Florida 1969, Bouchard 65 1974)",5,manual check: likely a different spill,data/knowledge/treatment_evidence_untested.csv; data/marsh_recovery_cases.csv; results/recovery/case_predictions.csv
 INTL-B120-RAMISLAND,catalogue,data catalogue metadata,4,catalogue entry only,scripts/build_catalogue.py
 INTL-B120-RAMISLAND,documentation,documentation,10,documentation mention,docs/DATA_CATALOGUE.md; docs/F6_F7_PLAN.md; docs/F7_SECOND_SPILL_INVENTORY.md; docs/FINDINGS_V4.md
+INTL-FLORIDA-WILDHARBOR,ambiguous_alias,"also the US state (Deepwater Horizon beaches, Gulf records); check whether the row is the 1969 barge",77,manual check: likely a different spill,data/external/huettel2018/SOURCE.md; data/external/scat_dwh_mobile/SOURCE.md; data/knowledge/literature_effects.csv; data/knowledge/literature_effects/part_B_washing.csv; data/knowledge/literature_effects/part_D_beach_natural.csv; data/knowledge/literature_effects/sources_D_beach_natural.csv; data/knowledge/literature_sources.csv; data/marsh_recovery_cases.csv ...
+INTL-FLORIDA-WILDHARBOR,derived_output,derived results (text echoed from evidence tables),1,text echoed from evidence tables; not a model input,results/recovery/case_predictions.csv
+INTL-FLORIDA-WILDHARBOR,evidence_or_prior,evidence catalogue and notes,1,"cannot independently validate this evidence, prior or rule; may illustrate it",data/knowledge/treatment_evidence_untested.csv
+INTL-FLORIDA-WILDHARBOR,training_data,marsh_recovery_model (AFT recovery-time model) and validation/recovery_validation,1,cannot independently validate this model; may illustrate it,data/marsh_recovery_cases.csv
 INTL-HEBEI-TAEAN,catalogue,data catalogue,1,catalogue entry only,data/meta/catalogue.csv
 INTL-HEBEI-TAEAN,catalogue,data catalogue metadata,1,catalogue entry only,scripts/build_catalogue.py
 INTL-HEBEI-TAEAN,code,scripts,1,"check whether the code uses the case (model selection, thresholds)",scripts/walkthrough_deck/gen.py
