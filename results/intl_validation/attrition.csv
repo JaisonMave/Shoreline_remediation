@@ -1,0 +1,5 @@
+step,n_stakes,exclusion_reason
+source stakes (Table H-3),41,
+location RI,37,other marsh excluded (LOCATION_DIFFERENT_MARSH)
+category C,9,other trampling categories excluded (TREATMENT_DISTURBED)
+value at every survey,9,missing stake or not assessed (MISSING_SURVEY)

@@ -12,6 +12,45 @@ Computer (no account needed).
 ---
 
 
+## 2026-11-25: Platform V5.5 — international study locations and external benchmark IV-1
+
+- **Version:** platform V5.5, on branch `model_v5_5` (renamed from `codex/scenario-prediction-plan`). V5.5 is a platform and
+  dashboard version, not a model promotion. Every scientific model keeps its recorded registry state.
+- **What:** the Map page gains **Explore study locations**, a world view of Bay Jimmy and three external spill cases:
+  - Bouchard B-120 at Ram Island, 2003.
+  - Amoco Cadiz at Île Grande, 1978.
+  - Hebei Spirit on the Taean coast, 2007.
+- **Case panel:** a marker or an accessible list opens it. For each outcome it shows the evidence status, reason, missing
+  record and data request, plus sources and a JSON/CSV export. Habitat screening for the two marsh cases runs through
+  `run_decision()` with no site record.
+- **Why:** to show where the Louisiana models can and cannot be tested elsewhere, without implying transfer.
+- **Data:** in `data/external/intl_cases/`:
+  - The B-120 stake survey: Table H-3 transcribed by script and checked against Table H-1. One printed median contradicts the
+    report's raw data, and this is recorded.
+  - Hebei Spirit regional PAH summaries (Table S1).
+  - Amoco Cadiz published recovery windows.
+  - The source manifest, case registry and admission table.
+- **Independence audit:** Amoco Cadiz recovery windows are already training rows B03/B04 of `marsh_recovery_model` and
+  literature evidence A014. B-120 and Hebei Spirit are unused.
+- **Result (protocol IV-1, written before scoring):** two exploratory Ram Island retreat comparisons on one pair.
+  - B1 refitted: error −0.061 m against −0.078 m for persistence, which is within recording precision.
+  - The Bay Jimmy rate applied unchanged overpredicted Ram Island retreat by 1.027 m over the evaluated interval (April to
+    October 2006), about 14-fold. The local refit is a separate exploratory comparison.
+  - No acceptance criterion was agreed, so nothing passes.
+  - Eight endpoints abstain with documented gaps. No registry state changed, and the frozen decision reports are
+    byte-identical.
+- **Status:** implemented and tested; exploratory, not validated.
+- **Verification:**
+  - 44 new tests.
+  - Full suite: 1,074 collected, 1,070 passed and 4 known environment failures (CRLF and NOAA `pdftotext`).
+  - Browser checks at 1440 and 390 px and with tiles blocked.
+- **Reproduce:**
+  - `python scripts/transcribe_b120_stakes.py --download` (needs `pdftotext`). The B-120 PDF is not committed because its
+    redistribution terms are unclear. The script fetches it from NOAA DIVER and verifies its SHA-256.
+  - `python -m validation.intl_independence_audit`.
+  - `python -m validation.intl_benchmark`.
+- **Details:** `docs/INTERNATIONAL_VALIDATION_HANDOFF.md`.
+
 ## 2026-11-17: Retain only continuous trajectories in Assessment
 
 - Removed the older recovery-view and synthetic-demonstration sections from the rendered Assessment; retained the continuous trajectory section, its three outcome tabs, observed points, uncertainty, parameter table and diagnostics. Existing theme unchanged.

@@ -1,0 +1,524 @@
+{
+  "benchmark_version": "IV-1",
+  "protocol": "docs/INTERNATIONAL_VALIDATION_PROTOCOL.md",
+  "data_sha256": {
+    "data/external/intl_cases/b120_stakes.csv": "01a6bcfcabb5e893f66b50c406bd94b0c643feee402a84be0e20350d383de934",
+    "data/external/intl_cases/cases.csv": "3654bed18f761af1b3aadc3ed3d46fbfc0bc4875001b5043030dac697e959a1e",
+    "data/external/intl_cases/endpoints.csv": "f8ac71b25d8c9c6d8bf2d0999abc0762d47f19c66ba852fe87e0500eef2504fd",
+    "data/external/zengel2022/zengel2022_griidc_erosion.xlsx": "e1615f1317dc21c006529ad517d536ee52da5a5b5b97d346aa3ca97e47fe86d0"
+  },
+  "source_pdf": {
+    "url": [
+      "https://pub-data.diver.orr.noaa.gov/admin-record/6406/B-120_ShorelineInjury%20Report_06_23_08%20Draft%20Final.pdf"
+    ],
+    "sha256": [
+      "4236f3b838b02dcde278cd308bed1b45f87d595995b8a2f315936e8f415f97b2"
+    ],
+    "note": "not redistributed; fetch with python scripts/transcribe_b120_stakes.py --download"
+  },
+  "code_sha256": {
+    "validation/intl_benchmark.py": "26aeb2fd789bdb654cd1601bf68a4ebaf4db44ac3176d3077fb24232b54b7681",
+    "src/shoreline_remediation/projections/evaluation.py": "439b0a83476ced25b44b4cce447263b1f2ecc3da8ee6761884c4af9653093d87",
+    "src/shoreline_remediation/intl_cases.py": "2461dec1c3b440c1edb3f7dd02ef3dfde0951a3c77003a2bfe18504094075d6f"
+  },
+  "frozen_settings": {
+    "ft_to_m": 0.3048,
+    "survey_time": "midpoint of the survey month; elapsed days / 365.25",
+    "bay_jimmy_rate_m_per_yr": 2.1933480670967462,
+    "bay_jimmy_rate_cutoff": "2016-10-05",
+    "panel": "Ram Island (RI), category C, value at every survey",
+    "acceptance_criteria": "none agreed (protocol section 5)"
+  },
+  "attrition": [
+    {
+      "step": "source stakes (Table H-3)",
+      "n_stakes": 41,
+      "exclusion_reason": ""
+    },
+    {
+      "step": "location RI",
+      "n_stakes": 37,
+      "exclusion_reason": "other marsh excluded (LOCATION_DIFFERENT_MARSH)"
+    },
+    {
+      "step": "category C",
+      "n_stakes": 9,
+      "exclusion_reason": "other trampling categories excluded (TREATMENT_DISTURBED)"
+    },
+    {
+      "step": "value at every survey",
+      "n_stakes": 9,
+      "exclusion_reason": "missing stake or not assessed (MISSING_SURVEY)"
+    }
+  ],
+  "exclusions": [
+    {
+      "station_id": "B120-LI-01",
+      "location": "LI",
+      "category": "C",
+      "reason": "LOCATION_DIFFERENT_MARSH",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-LI-02",
+      "location": "LI",
+      "category": "C",
+      "reason": "LOCATION_DIFFERENT_MARSH",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-LI-03",
+      "location": "LI",
+      "category": "C",
+      "reason": "LOCATION_DIFFERENT_MARSH",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-LI-04",
+      "location": "LI",
+      "category": "C",
+      "reason": "LOCATION_DIFFERENT_MARSH",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-05",
+      "location": "RI",
+      "category": "TU",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-06",
+      "location": "RI",
+      "category": "TU",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-08",
+      "location": "RI",
+      "category": "TU",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-10",
+      "location": "RI",
+      "category": "TR",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": "MS: missing stake"
+    },
+    {
+      "station_id": "B120-RI-11",
+      "location": "RI",
+      "category": "TU",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-12",
+      "location": "RI",
+      "category": "TU",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-19",
+      "location": "RI",
+      "category": "TU",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-20",
+      "location": "RI",
+      "category": "TU",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": "NA: not assessed"
+    },
+    {
+      "station_id": "B120-RI-21",
+      "location": "RI",
+      "category": "TR",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-22",
+      "location": "RI",
+      "category": "TU",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-23",
+      "location": "RI",
+      "category": "TU",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-24",
+      "location": "RI",
+      "category": "TU",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-25",
+      "location": "RI",
+      "category": "TU",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-26",
+      "location": "RI",
+      "category": "TR",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-27",
+      "location": "RI",
+      "category": "TR",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-28",
+      "location": "RI",
+      "category": "TR",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-29",
+      "location": "RI",
+      "category": "TU",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-30",
+      "location": "RI",
+      "category": "TU",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-31",
+      "location": "RI",
+      "category": "TR",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-32",
+      "location": "RI",
+      "category": "TR",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-33",
+      "location": "RI",
+      "category": "TR",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-34",
+      "location": "RI",
+      "category": "TU",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-35",
+      "location": "RI",
+      "category": "TR",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-36",
+      "location": "RI",
+      "category": "TU",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-38",
+      "location": "RI",
+      "category": "TU",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-39",
+      "location": "RI",
+      "category": "TU",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-40",
+      "location": "RI",
+      "category": "TR",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    },
+    {
+      "station_id": "B120-RI-41",
+      "location": "RI",
+      "category": "TU",
+      "reason": "TREATMENT_DISTURBED",
+      "quality_flags": ""
+    }
+  ],
+  "endpoints": {
+    "B120-RETREAT-B1-REFIT": {
+      "endpoint_id": "B120-RETREAT-B1-REFIT",
+      "status": "evaluated_exploratory",
+      "candidate_rule": "B1_refit",
+      "rule_text": {
+        "B0": "persistence: zero further retreat (P-RET-1 B0)",
+        "B1_refit": "P-RET-1 B1 refitted on the Ram Island stakes surveyed on or before the cutoff"
+      },
+      "unit": "m",
+      "n_forecast_pairs": 1,
+      "n_stakes": 9,
+      "pairs": [
+        {
+          "cutoff": "2006-04-15",
+          "target": "2006-10-16",
+          "lead_years": 0.5037645448323067,
+          "n_stakes": 9,
+          "n_forecasts": 1,
+          "observed_increment_m": 0.07789333333333334,
+          "observed_increment_ft": 0.2555555555555556,
+          "rates_m_per_yr": {
+            "B0": 0.0,
+            "BJ_rate": 2.1933480670967462,
+            "B1_refit": 0.034170718232044324
+          },
+          "predictions": {
+            "B0": 0.0,
+            "BJ_rate": 1.1049309906798122,
+            "B1_refit": 0.017213996316758812
+          },
+          "errors": {
+            "B0": -0.07789333333333334,
+            "BJ_rate": 1.0270376573464788,
+            "B1_refit": -0.06067933701657453
+          },
+          "stake_mae_m": {
+            "B0": 0.07789333333333334,
+            "BJ_rate": 1.0270376573464788,
+            "B1_refit": 0.07259400040924903
+          },
+          "identical_pair": true
+        }
+      ],
+      "scores_identical_pairs": {
+        "B0": {
+          "mae": 0.07789333333333334,
+          "bias": -0.07789333333333334
+        },
+        "B1_refit": {
+          "mae": 0.06067933701657453,
+          "bias": -0.06067933701657453
+        }
+      },
+      "supplementary_pairs": [],
+      "scores_supplementary_pairs": {},
+      "beats_persistence_on_identical_pairs": true,
+      "verdict": "evaluated_exploratory: no agreed error criterion, so the rule cannot pass; lower MAE than persistence on one pair; registry state unchanged"
+    },
+    "B120-RETREAT-BJRATE": {
+      "endpoint_id": "B120-RETREAT-BJRATE",
+      "status": "evaluated_exploratory",
+      "candidate_rule": "BJ_rate",
+      "rule_text": {
+        "B0": "persistence: zero further retreat (P-RET-1 B0)",
+        "BJ_rate": "P-RET-1 B1 fitted to all seven Bay Jimmy untreated surveys, transferred unchanged"
+      },
+      "unit": "m",
+      "n_forecast_pairs": 1,
+      "n_stakes": 9,
+      "pairs": [
+        {
+          "cutoff": "2006-04-15",
+          "target": "2006-10-16",
+          "lead_years": 0.5037645448323067,
+          "n_stakes": 9,
+          "n_forecasts": 1,
+          "observed_increment_m": 0.07789333333333334,
+          "observed_increment_ft": 0.2555555555555556,
+          "rates_m_per_yr": {
+            "B0": 0.0,
+            "BJ_rate": 2.1933480670967462,
+            "B1_refit": 0.034170718232044324
+          },
+          "predictions": {
+            "B0": 0.0,
+            "BJ_rate": 1.1049309906798122,
+            "B1_refit": 0.017213996316758812
+          },
+          "errors": {
+            "B0": -0.07789333333333334,
+            "BJ_rate": 1.0270376573464788,
+            "B1_refit": -0.06067933701657453
+          },
+          "stake_mae_m": {
+            "B0": 0.07789333333333334,
+            "BJ_rate": 1.0270376573464788,
+            "B1_refit": 0.07259400040924903
+          },
+          "identical_pair": true
+        }
+      ],
+      "scores_identical_pairs": {
+        "B0": {
+          "mae": 0.07789333333333334,
+          "bias": -0.07789333333333334
+        },
+        "BJ_rate": {
+          "mae": 1.0270376573464788,
+          "bias": 1.0270376573464788
+        }
+      },
+      "supplementary_pairs": [
+        {
+          "cutoff": "2005-10-16",
+          "target": "2006-04-15",
+          "lead_years": 0.49555099247091033,
+          "n_stakes": 9,
+          "n_forecasts": 1,
+          "observed_increment_m": 0.016933333333333335,
+          "observed_increment_ft": 0.05555555555555556,
+          "rates_m_per_yr": {
+            "B0": 0.0,
+            "BJ_rate": 2.1933480670967462
+          },
+          "predictions": {
+            "B0": 0.0,
+            "BJ_rate": 1.0869158114839454
+          },
+          "errors": {
+            "B0": -0.016933333333333335,
+            "BJ_rate": 1.0699824781506122
+          },
+          "stake_mae_m": {
+            "B0": 0.016933333333333335,
+            "BJ_rate": 1.0699824781506124
+          },
+          "identical_pair": false
+        },
+        {
+          "cutoff": "2005-10-16",
+          "target": "2006-10-16",
+          "lead_years": 0.999315537303217,
+          "n_stakes": 9,
+          "n_forecasts": 1,
+          "observed_increment_m": 0.09482666666666667,
+          "observed_increment_ft": 0.3111111111111111,
+          "rates_m_per_yr": {
+            "B0": 0.0,
+            "BJ_rate": 2.1933480670967462
+          },
+          "predictions": {
+            "B0": 0.0,
+            "BJ_rate": 2.191846802163757
+          },
+          "errors": {
+            "B0": -0.09482666666666667,
+            "BJ_rate": 2.0970201354970905
+          },
+          "stake_mae_m": {
+            "B0": 0.09482666666666667,
+            "BJ_rate": 2.0970201354970905
+          },
+          "identical_pair": false
+        }
+      ],
+      "scores_supplementary_pairs": {
+        "B0": {
+          "mae": 0.05588,
+          "bias": -0.05588
+        },
+        "BJ_rate": {
+          "mae": 1.5835013068238513,
+          "bias": 1.5835013068238513
+        }
+      },
+      "beats_persistence_on_identical_pairs": false,
+      "verdict": "evaluated_exploratory: no agreed error criterion, so the rule cannot pass; does not beat persistence; registry state unchanged"
+    },
+    "BJ-RETREAT": {
+      "endpoint_id": "BJ-RETREAT",
+      "status": "development_site",
+      "reason_code": "IN_SAMPLE",
+      "n_forecast_pairs": 0,
+      "missing": "an independent site (Bay Jimmy is the development site)",
+      "verdict": "not scored: IN_SAMPLE"
+    },
+    "BJ-CONTRAST": {
+      "endpoint_id": "BJ-CONTRAST",
+      "status": "development_site",
+      "reason_code": "IN_SAMPLE",
+      "n_forecast_pairs": 0,
+      "missing": "an independent site (Bay Jimmy is the development site)",
+      "verdict": "not scored: IN_SAMPLE"
+    },
+    "B120-TRAMPLING-CONTRAST": {
+      "endpoint_id": "B120-TRAMPLING-CONTRAST",
+      "status": "incompatible_endpoint",
+      "reason_code": "TECHNIQUE_NOT_DOCUMENTED",
+      "n_forecast_pairs": 0,
+      "missing": "a documented cleanup technique per stake and a matched oiled untreated arm",
+      "verdict": "not scored: TECHNIQUE_NOT_DOCUMENTED"
+    },
+    "B120-VEG-STEMS": {
+      "endpoint_id": "B120-VEG-STEMS",
+      "status": "incompatible_endpoint",
+      "reason_code": "ENDPOINT_MISMATCH",
+      "n_forecast_pairs": 0,
+      "missing": "total vegetation cover with a reference marsh (only planted-transect stem counts exist)",
+      "verdict": "not scored: ENDPOINT_MISMATCH"
+    },
+    "AC-RECOVERY-TIME": {
+      "endpoint_id": "AC-RECOVERY-TIME",
+      "status": "training_overlap",
+      "reason_code": "PUBLICATION_OVERLAP",
+      "n_forecast_pairs": 0,
+      "missing": "an independent recovery-time record (the published windows are training rows B03/B04 and evidence A014)",
+      "verdict": "not scored: PUBLICATION_OVERLAP"
+    },
+    "AC-COVER": {
+      "endpoint_id": "AC-COVER",
+      "status": "unavailable_records",
+      "reason_code": "RECORDS_UNAVAILABLE",
+      "n_forecast_pairs": 0,
+      "missing": "survey dates, transect/quadrat IDs and total cover by marsh and treatment (primary study blocked, HTTP 403)",
+      "verdict": "not scored: RECORDS_UNAVAILABLE"
+    },
+    "HS-PAH-STATION": {
+      "endpoint_id": "HS-PAH-STATION",
+      "status": "unavailable_records",
+      "reason_code": "RECORDS_UNAVAILABLE",
+      "n_forecast_pairs": 0,
+      "missing": "station-by-date PAH records with sediment type, depth, compound list and first-value anchors",
+      "verdict": "not scored: RECORDS_UNAVAILABLE"
+    },
+    "HS-PAH-REGIONAL": {
+      "endpoint_id": "HS-PAH-REGIONAL",
+      "status": "summary_display_only",
+      "reason_code": "GROUP_SUMMARY_ONLY",
+      "n_forecast_pairs": 0,
+      "missing": "station counts and station identity per campaign (regional summaries only)",
+      "verdict": "not scored: GROUP_SUMMARY_ONLY"
+    }
+  }
+}

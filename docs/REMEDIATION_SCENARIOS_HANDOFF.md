@@ -855,3 +855,8 @@ R9 files: `docs/REMEDIATION_MODEL_VALIDATION.md`, `validation/remediation_benchm
 - `python -m pytest -q tests --tb=short`: 1,030 collected, 1,026 passed, 2 failed and 2 skipped. Both failures compare file bytes on this CRLF checkout. A read-only hash check confirmed 82 catalogue files matched directly, the remaining 102 matched after CRLF-to-LF normalization, and all 12 P5 training-file hashes matched after normalization.
 - PowerShell skipped the two NOAA PDF checks because its PATH has no `pdftotext`. Adding Git's xpdf directory to the test process PATH and running `python -m pytest -q tests/test_habitat.py::test_transcription_matches_the_pdf_text tests/test_v5_1_governance.py::test_noaa_transcription_matches_the_source_pdf_text --tb=short` reproduced both failures. Human source verification remains open.
 - Next research task: obtain the independent site-and-treatment records specified in the R9 protocol, establish comparability and agree the useful error margin before scoring. The current numerical futures remain conditional.
+
+## Continued in the international study-locations handoff (25 November 2026)
+
+The R9/R10 next task (independent site and treatment records) continues in `docs/INTERNATIONAL_VALIDATION_HANDOFF.md`. That
+handoff covers three external spill cases, protocol IV-1 and the Explore study locations map. No R1-R10 result was changed.

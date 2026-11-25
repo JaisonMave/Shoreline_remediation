@@ -302,6 +302,16 @@ DATASETS = [
          source="see the SOURCE.md in each folder; docs/F6_TREATMENT_RECORDS.md, docs/F7_SECOND_SPILL_INVENTORY.md",
          licence="see SOURCE.md", acquired="2026-11-14", method="direct download", checksums="see catalogue.csv",
          notes="inventory only; not used by any model", used_by="none"),
+    dict(id="EXT-INTL-CASES", role="reference", patterns=["data/external/intl_cases/*"],
+         name="International shoreline cases: case registry, endpoint admission, B-120 stake survey, Hebei Spirit regional PAH, Amoco Cadiz recovery windows",
+         source="B-120 injury report Appendix H (NOAA DIVER admin record 6406); Kim et al. 2017 ESM Table S1; Hoff 1995; NOAA Oil Spills in "
+                "Marshes Appendix B; see data/external/intl_cases/SOURCE.md and source_manifest.csv",
+         licence="transcribed values only: the B-120 PDF (terms unclear) and the Springer supplement are not redistributed; "
+                 "URLs and SHA-256 in source_manifest.csv", acquired="2026-11-25",
+         method="scripts/transcribe_b120_stakes.py (pdftotext + regex, checked against Table H-1); Table S1 parsed from the .docx XML",
+         checksums="see catalogue.csv and source_manifest.csv",
+         notes="external comparison and display only; no model is fitted on these files (docs/INTERNATIONAL_VALIDATION_PLAN.md)",
+         used_by="intl_cases.py, ui_intl_cases.py, validation/intl_benchmark.py"),
     dict(id="KNOW-TABLES", role="reference", patterns=["data/knowledge/tables/*"],
          name="Knowledge tables: technologies, screening rules, habitat table (ESI), NOAA response ratings, literature notes",
          source="row-level source and status columns in each table", licence="project; NOAA tables are US Government works",

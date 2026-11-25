@@ -18,3 +18,18 @@ Downloaded 14 November 2026.
   returned HTTP 404 on 14 Nov 2026.
 - **Verdict:** partial (oiling characterisation in a PDF; treatment/outcome
   tables not found as open GIS).
+
+## Shoreline injury report (draft final, 23 June 2008): added 25 November 2026
+
+- **File:** `b120_shoreline_injury_report_2008.pdf` (5,387,591 bytes). It is **not in this folder and not committed**.
+  - **Why:** redistribution terms are unclear. It is a joint federal/state Trustee draft with contractor authors and no licence
+    statement.
+  - **Where it is kept:** locally at `data/raw/bouchard_120/` (gitignored).
+  - **How to fetch it:** `python scripts/transcribe_b120_stakes.py --download`, which verifies the SHA-256 below.
+  - The Part I report above, committed in an earlier session, has not been re-reviewed against this standard.
+- **SHA-256:** 4236f3b838b02dcde278cd308bed1b45f87d595995b8a2f315936e8f415f97b2
+- **URL (HTTP 200):** https://pub-data.diver.orr.noaa.gov/admin-record/6406/B-120_ShorelineInjury%20Report_06_23_08%20Draft%20Final.pdf
+- **What it is:** the Trustees' shoreline injury report. Appendix H, the Ram Island erosion study, includes Table H-3 with raw
+  stake values. Appendix I describes the methods for oiled and eroding marshes.
+- **Used by:** `scripts/transcribe_b120_stakes.py` → `data/external/intl_cases/b120_stakes.csv`. See
+  `data/external/intl_cases/SOURCE.md` for the checks and the source inconsistencies.

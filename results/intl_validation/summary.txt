@@ -1,0 +1,25 @@
+International external benchmark IV-1 (docs/INTERNATIONAL_VALIDATION_PROTOCOL.md)
+
+  source stakes (Table H-3)     41
+  location RI                   37  other marsh excluded (LOCATION_DIFFERENT_MARSH)
+  category C                     9  other trampling categories excluded (TREATMENT_DISTURBED)
+  value at every survey          9  missing stake or not assessed (MISSING_SURVEY)
+
+B120-RETREAT-B1-REFIT: 1 identical pair(s), 9 stakes
+    B0        MAE 0.0779 m  bias -0.0779 m
+    B1_refit  MAE 0.0607 m  bias -0.0607 m
+    verdict: evaluated_exploratory: no agreed error criterion, so the rule cannot pass; lower MAE than persistence on one pair; registry state unchanged
+B120-RETREAT-BJRATE: 1 identical pair(s), 9 stakes
+    B0        MAE 0.0779 m  bias -0.0779 m
+    BJ_rate   MAE 1.0270 m  bias +1.0270 m
+    supplementary B0        MAE 0.0559 m  bias -0.0559 m (2 pairs)
+    supplementary BJ_rate   MAE 1.5835 m  bias +1.5835 m (2 pairs)
+    verdict: evaluated_exploratory: no agreed error criterion, so the rule cannot pass; does not beat persistence; registry state unchanged
+BJ-RETREAT: not scored: IN_SAMPLE; missing: an independent site (Bay Jimmy is the development site)
+BJ-CONTRAST: not scored: IN_SAMPLE; missing: an independent site (Bay Jimmy is the development site)
+B120-TRAMPLING-CONTRAST: not scored: TECHNIQUE_NOT_DOCUMENTED; missing: a documented cleanup technique per stake and a matched oiled untreated arm
+B120-VEG-STEMS: not scored: ENDPOINT_MISMATCH; missing: total vegetation cover with a reference marsh (only planted-transect stem counts exist)
+AC-RECOVERY-TIME: not scored: PUBLICATION_OVERLAP; missing: an independent recovery-time record (the published windows are training rows B03/B04 and evidence A014)
+AC-COVER: not scored: RECORDS_UNAVAILABLE; missing: survey dates, transect/quadrat IDs and total cover by marsh and treatment (primary study blocked, HTTP 403)
+HS-PAH-STATION: not scored: RECORDS_UNAVAILABLE; missing: station-by-date PAH records with sediment type, depth, compound list and first-value anchors
+HS-PAH-REGIONAL: not scored: GROUP_SUMMARY_ONLY; missing: station counts and station identity per campaign (regional summaries only)

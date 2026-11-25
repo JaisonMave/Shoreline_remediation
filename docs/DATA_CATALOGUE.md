@@ -46,6 +46,7 @@ not evidence; reference = read or typed from a report; instrument = forms withou
 | EXT-EVTHD | external | Exxon Valdez Trustee Hydrocarbon Database (EVTHD), CSV export | Gulf of Alaska DataONE member node; see data/external/evthd_goa/SOURCE.md | see SOURCE.md | 2026-11-14 | 7 |
 | EXT-EVOS-BIOREM | external (metadata only) | Prince William Sound lingering-oil bioremediation pilot: metadata record only | see data/external/evos_bioremediation_pilot/SOURCE.md | data tables access-controlled | 2026-11-14 | 1 |
 | EXT-PARTIAL-SPILLS | external | Partial second-spill and treatment-record sources (Bouchard 120, TROPICS, DWH CWV archive listings) | see the SOURCE.md in each folder; docs/F6_TREATMENT_RECORDS.md, docs/F7_SECOND_SPILL_INVENTORY.md | see SOURCE.md | 2026-11-14 | 6 |
+| EXT-INTL-CASES | reference | International shoreline cases: case registry, endpoint admission, B-120 stake survey, Hebei Spirit regional PAH, Amoco Cadiz recovery windows | B-120 injury report Appendix H (NOAA DIVER admin record 6406); Kim et al. 2017 ESM Table S1; Hoff 1995; NOAA Oil Spills in Marshes Appendix B; see data/external/intl_cases/SOURCE.md and source_manifest.csv | transcribed values only: the B-120 PDF (terms unclear) and the Springer supplement are not redistributed; URLs and SHA-256 in source_manifest.csv | 2026-11-25 | 6 |
 | KNOW-TABLES | reference | Knowledge tables: technologies, screening rules, habitat table (ESI), NOAA response ratings, literature notes | row-level source and status columns in each table | project; NOAA tables are US Government works | 2026-11-14 | 9 |
 | SCHEMA | derived | Common multi-site schema tables (D14) | schema.py loaders from the committed datasets | as inputs | 2026-11-14 | 6 |
 | META | metadata | Variable dictionary and planned (missing) variables | hand-written | project | 2026-11-11 | 2 |
@@ -730,6 +731,26 @@ not evidence; reference = read or typed from a report; instrument = forms withou
 | `data/external/dwh_treatment/CWV_Feb2011_FieldObservations.tar` |  | fa0150aea175 |
 | `data/external/dwh_treatment/CWV_Spring2011_ArchivePackageContents.txt` |  | 866c5c09d8ce |
 | `data/external/tropics/TROPICS40_final.pdf` |  | 18e9ffe82be1 |
+
+## EXT-INTL-CASES: International shoreline cases: case registry, endpoint admission, B-120 stake survey, Hebei Spirit regional PAH, Amoco Cadiz recovery windows
+
+- Role: reference
+- Source: B-120 injury report Appendix H (NOAA DIVER admin record 6406); Kim et al. 2017 ESM Table S1; Hoff 1995; NOAA Oil Spills in Marshes Appendix B; see data/external/intl_cases/SOURCE.md and source_manifest.csv
+- Licence: transcribed values only: the B-120 PDF (terms unclear) and the Springer supplement are not redistributed; URLs and SHA-256 in source_manifest.csv
+- Obtained: 2026-11-25
+- How obtained and read: scripts/transcribe_b120_stakes.py (pdftotext + regex, checked against Table H-1); Table S1 parsed from the .docx XML
+- Checksums: see catalogue.csv and source_manifest.csv
+- Used by: intl_cases.py, ui_intl_cases.py, validation/intl_benchmark.py
+- Notes: external comparison and display only; no model is fitted on these files (docs/INTERNATIONAL_VALIDATION_PLAN.md)
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/intl_cases/amoco_recovery_windows.csv` | 3 | 712bd7057f69 |
+| `data/external/intl_cases/b120_stakes.csv` | 369 | 01a6bcfcabb5 |
+| `data/external/intl_cases/cases.csv` | 4 | 3654bed18f76 |
+| `data/external/intl_cases/endpoints.csv` | 10 | f8ac71b25d8c |
+| `data/external/intl_cases/hebei_regional_pah.csv` | 72 | 687018b0fcbd |
+| `data/external/intl_cases/source_manifest.csv` | 6 | bc4db9bdd456 |
 
 ## KNOW-TABLES: Knowledge tables: technologies, screening rules, habitat table (ESI), NOAA response ratings, literature notes
 

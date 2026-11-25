@@ -8,10 +8,12 @@ from html import escape
 
 import streamlit as st
 
-from src.shoreline_remediation import ui_components as C, ui_map, ui_site_panel, ui_theme as T
+from src.shoreline_remediation import ui_components as C, ui_intl_cases, ui_map, ui_site_panel, ui_theme as T
 from src.shoreline_remediation.site_view import habitat_coverage
 
 COVERAGE_LINE = "Mapped sites are historical Louisiana salt-marsh cells (Deepwater Horizon, 2010)."
+WORLD_LINE = ("Bay Jimmy and three external spill cases. External points are approximate study areas; outcome eligibility is set "
+              "per outcome.")
 COVERAGE_TITLE = "Geographic and habitat coverage"
 NO_DATA = "No site data could be read from the repository."
 
@@ -53,9 +55,16 @@ def render_landing(on_open_site: Callable, on_navigate: Callable) -> None:
     """Map page: the map, the place and scenario panel with the one Run button, one coverage line and one collapsed coverage
     section. `on_open_site` and `on_navigate` are kept for the caller's signature; the panel's Run button is the only way in."""
     line, legend_btn = st.columns([6, 1.4], vertical_alignment="center")
-    line.markdown(f'<p class="sr-coverline">{escape(COVERAGE_LINE)}</p>', unsafe_allow_html=True)
+    with line:
+        view = ui_intl_cases.render_view_switch()
+        cover = COVERAGE_LINE if view == ui_intl_cases.LOUISIANA else WORLD_LINE
+        st.markdown(f'<p class="sr-coverline">{escape(cover)}</p>', unsafe_allow_html=True)
     if legend_btn.button("How evidence is graded", key="sr_act_hero_platform_evidence", type="tertiary", icon=":material/info:"):
         C.evidence_dialog()
+
+    if view == ui_intl_cases.WORLD:
+        ui_intl_cases.render_explorer()
+        return
 
     map_col, panel_col = st.columns([2, 1], gap="medium")
     with map_col:

@@ -10,6 +10,25 @@ comparison with natural recovery for total vegetation cover, soil tPAH and cumul
 measurements with n and 90% intervals, not forecasts. Other techniques show their screening status and the evidence they
 lack. Below that, adjust the end date and the assumed retreat rate, optionally change the rate on a second date, and download the scenario inputs or resulting series. The curve describes the nine untreated Bay Jimmy plots under the selected assumptions. For techniques that screening allows (manual removal and passive sorbents in the Bay Jimmy case), you can then add a **User-defined what-if**: an intervention period and a signed change from the natural-recovery retreat rate. It is drawn beside natural recovery and labelled as your assumption, not a measured effect. The downloaded what-if JSON is a replayable scenario: `python -m src.shoreline_remediation.projections run --scenario <file> --output <new folder>` re-runs the assessment, re-screens the technique and recomputes both curves from the inputs (docs/REMEDIATION_SCENARIOS_HANDOFF.md, Session R5). Switch **Future outcome** to **Vegetation cover** for the same kind of what-if on total cover: the natural-recovery scenario holds cover at the last untreated survey (September 2016, 70.0%, 5 plots) and a user-entered, temporary peak change rises to its peak and returns to zero; its JSON download replays the same way (Session R6). **Soil tPAH** works the same way: it starts from the last untreated measurement (September 2012, 112 mg/kg, nine plots, 0-10 cm cores), holds it or applies a user-assumed half-life (zero long-term background), and applies a user-entered one-time percentage reduction in soil concentration on an intervention date (Session R7). The long-term endpoint has no independent forecast validation.
 
+**International study locations (platform V5.5, branch `model_v5_5`, 25 Nov 2026):** on the Map page, switch to **Explore study locations** for a world view of
+Bay Jimmy and three external spill cases:
+- Bouchard B-120 at Ram Island, Massachusetts (2003).
+- Amoco Cadiz at Île Grande, Brittany (1978).
+- Hebei Spirit on the Taean coast, Korea (2007).
+
+Choose a marker or a name in the list to open the case panel. It shows the spill, the recorded cleanup and the source of each
+location, and for each outcome its evidence status, its reason, the record that is missing and a JSON/CSV export. The
+external points are approximate study areas, not stations.
+
+Only the Ram Island stake survey could be scored, as an **exploratory** comparison with no agreed acceptance criterion:
+- The Bay Jimmy retreat rate does not transfer. Applied unchanged, it overpredicted Ram Island retreat by 1.027 m over the
+  evaluated interval (April to October 2006). A local refit is a separate exploratory comparison, and no model was promoted.
+- The other external outcomes abstain with documented gaps.
+
+See [the handoff](docs/INTERNATIONAL_VALIDATION_HANDOFF.md), [the protocol and results](docs/INTERNATIONAL_VALIDATION_PROTOCOL.md)
+and `data/external/intl_cases/SOURCE.md`. Reproduce with `python -m validation.intl_independence_audit` and
+`python -m validation.intl_benchmark`.
+
 Add `--figures` to a version-2 replay to save the dashboard PNG and SVG alongside the CSV. To reproduce the historical comparison of manual removal with natural recovery, run `python -m validation.remediation_benchmark`. The [validation protocol and results](docs/REMEDIATION_MODEL_VALIDATION.md) give the error in each outcome's own units and identify the independent data needed for a treatment forecast.
 
 **Current dashboard (17 Nov 2026, branch `model_v5_1`):** map-first assessment with continuous experimental recovery trajectories. Start with
@@ -38,7 +57,10 @@ For continuation or review, read these in order:
 
 The validated numerical scope is limited to heavily oiled northern Gulf salt-marsh edge loss (held out by Louisiana basin) and DWH soil PAH-sum decline, within the documented scopes. Other habitats are screening/literature-only or experimental. The process model failed its held-out comparison gate and stays illustrative, outside the decision path. The experimental scenario composer still fails its heavy-cell bias gate after D32 scaling.
 
-F11 historical replay agreed with active versus natural recovery in 2 of 6 cases, compared with 5 of 6 for an always-active baseline. The older legacy replay's 5 of 6 is that same always-active baseline (the legacy model chose an active method in every case), so neither figure shows skill; see `docs/V5_1_VALIDATION.md`. The sample is small and the disagreements need human review. Ten expert-review reports are prepared, but no expert responses have been collected. There is no qualifying second spill for whole-spill validation and no usable public segment-level DWH cleanup-treatment record. Do not claim cross-spill transfer, expert endorsement, operational readiness, or a v4.0 release.
+F11 historical replay agreed with active versus natural recovery in 2 of 6 cases, compared with 5 of 6 for an always-active baseline. The older legacy replay's 5 of 6 is that same always-active baseline (the legacy model chose an active method in every case), so neither figure shows skill; see `docs/V5_1_VALIDATION.md`. The sample is small and the disagreements need human review. Ten expert-review reports are prepared, but no expert responses have been collected. There is no qualifying second spill for whole-spill validation and no usable public segment-level DWH cleanup-treatment record. The three international cases (`docs/INTERNATIONAL_VALIDATION_PROTOCOL.md`) do not change this:
+- Ram Island supports one exploratory retreat comparison only.
+- Amoco Cadiz recovery windows are already training data.
+- Hebei Spirit station records are not public. Do not claim cross-spill transfer, expert endorsement, operational readiness, or a v4.0 release.
 
 See [`docs/F0_F1_SCOPE_AND_DECISIONS.md`](docs/F0_F1_SCOPE_AND_DECISIONS.md), [`models/registry.json`](models/registry.json), and [`docs/ROADMAP_STATUS.md`](docs/ROADMAP_STATUS.md) for precise scope and status.
 
