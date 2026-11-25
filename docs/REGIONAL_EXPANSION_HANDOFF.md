@@ -473,6 +473,503 @@ available email client and rerun the frozen gate when the response arrives.
 For a separate Grand Bay study, qualify the source metadata and freeze a new
 mapped-shoreline protocol before opening outcomes or scoring.
 
+## Grand Bay GPS acquisition, GB-1.0 freeze and scoring: 25 November 2026
+
+Executed sessions 1-3 of `reports/Public data for shoreline transfer.md` for Grand Bay. Starting state: branch
+`model_v5_5`, commit `2a369b0`. Untracked user files (`.vscode/`, `AGENTS.md`, the report, `research_notes/`,
+`results/projection_baseline_session6/`, `shoreline-iv21.bundle`) were preserved unread except the report and AGENTS.md.
+CWV-1.0 and its checksum are unchanged; the CWV stop remains in force.
+
+**Acquisition (session 1).** Anonymous USGS downloads from doi:10.5066/P9W8TNQM (HTTP 200, no redirect):
+`Shorelines_GPS_2013_2020.zip` (228,058 bytes, SHA-256 `e4ada4c3…5161d`), the labelled GPS point ZIP and the 2021 site
+descriptions, plus their metadata. Stored in gitignored `data/raw/grand_bay_gps/`, with a retrieval log. All ZIP CRCs pass.
+Manifest, terms and metadata findings are in `data/external/grand_bay_gps/SOURCE.md`. Key facts:
+- RTK-GPS vegetation-water boundary at 11 GBNERR sites, 35 exact survey dates, NAD83 UTM 16N.
+- `Accuracy` = 5 m is a borrowed aerial-imagery value; operator interpretation error is unquantified.
+- The line file has no site field, so site identity was resolved by geometry after the freeze.
+- The point DBF has swapped `Northing`/`Easting` labels.
+- DWH exposure, treatment and disturbance are not established by the source.
+
+**Protocol (session 2).** `docs/GRAND_BAY_GPS_PROTOCOL.md` (GB-1.0) was frozen before any coordinate or outcome was read.
+Hash: SHA-256 `6aa0d1016d93e524b9049c96c32174e20d8580d4a57cc2389d7b6895b62f366f`, LF-normalised, stored in
+`results/grand_bay_gps/protocol_freeze.txt` with a frozen copy. It specifies:
+- site assignment rules;
+- GBNERR-only surveys;
+- origin-cast 10 m transects with NWI-based landward sign;
+- crossing rules;
+- a whole-interval 1-4-year window;
+- at least 3 transects per pair;
+- rules A, B and C reusing the IV-2 code;
+- site-balanced metrics;
+- a uniform-shift sensitivity check for shared survey error.
+
+Tolerance is pending, so the protocol is **descriptive only**.
+
+**Scoring (session 3).** `python -m validation.grand_bay_gps_benchmark`. A source-label defect (swapped point coordinates)
+was found from extents only and fixed before scoring. It is recorded in the code and `docs/GRAND_BAY_GPS_RESULTS.md`.
+- Grand Bay **qualified**: 1,096 pairs (996 identical A/B/C, 100 two-survey A/B) at 11 sites, 155 transects and 26 dates.
+- Site-balanced MAE / bias on the identical set:
+  - persistence 4.45 / −4.09 m;
+  - Bay Jimmy rate 2.42 / +0.67 m;
+  - local rate 3.90 / −2.72 m.
+- On the 7 scarp-only sites: 3.51, 1.96 and 1.52 m respectively.
+- B had a lower MAE than persistence at 7 of 11 sites. Every difference is within the 2 × 5 m convention.
+- At 10 of 11 sites a single survey offset smaller than 5 m would reverse the B-versus-persistence ranking.
+
+**Claim supported:** at Grand Bay NERR (11 Mississippi salt-marsh sites), over 1-4 years in 2013-2020, the GPS-mapped
+edge retreated at rates of the same order as the frozen Bay Jimmy rate, so persistence was biased low. This is descriptive,
+regional, mapped-edge agreement in magnitude. It is **not** validation of the Bay Jimmy rule, `edge_loss_v1`, any oiling
+effect or any treatment effect. No model or registry state changed.
+
+**Alaska (session 4, started).** EVTHD integrity was verified against `data/external/evthd_goa/SOURCE.md`:
+- six CSVs match byte-for-byte;
+- `metadata_EML.xml` matches only after CRLF→LF normalisation. Git stores it as LF; `core.autocrlf` converted the working
+  copy, and the content is unchanged.
+
+No concentration, station or sample row was read. No Alaska protocol exists yet.
+
+**Files added (all untracked; nothing committed or pushed):**
+- `scripts/fetch_grand_bay_gps.py`
+- `validation/grand_bay_gps_benchmark.py`
+- `tests/test_grand_bay_gps.py`
+- `docs/GRAND_BAY_GPS_PROTOCOL.md`
+- `docs/GRAND_BAY_GPS_RESULTS.md`
+- `data/external/grand_bay_gps/` (`SOURCE.md`, `line_records.csv`, `point_site_dates.csv`, `site_descriptions.csv`,
+  `nwi_e2em_grand_bay.json`)
+- `results/grand_bay_gps/` (`protocol_freeze.txt`, `protocol_GB-1.0_frozen.md`, `site_assignment.csv`, `transects.csv`,
+  `positions.csv`, `pairs.csv`, `site_summary.csv`, `attrition.csv`, `evaluation_record.json`, `summary.txt`)
+
+**File modified:** this handoff only. README, CHANGELOG and roadmap were not updated.
+
+**Tests.** Shell: Git Bash for targeted runs and Windows PowerShell 5.1 for the full suite; Python 3.11.9.
+- `python -m pytest -q tests/test_grand_bay_gps.py tests/test_external_retreat.py`: 42 passed, 0 failed, 0 skipped. This
+  includes 20 GB-1.0 tests on labelled synthetic fixtures (shapefile readers included), covering:
+  - duplicate surveys;
+  - future-data leakage into rule C;
+  - an empty eligible set;
+  - ambiguous and missing crossings;
+  - landward sign;
+  - inclusive lead bounds;
+  - a hand-calculated scoring example;
+  - freeze integrity;
+  - real-archive verification.
+- Full suite, `python -m pytest -q tests` (Windows PowerShell 5.1.26100.9818, Python 3.11.9; run before the 20th GB test
+  was added): **1,113 passed, 2 failed, 2 skipped** (468.97 s; 2,932 warnings). Baseline: 1,093 passed, 3 failed, 2 skipped.
+  - `test_data_catalogue.py::test_every_data_file_is_catalogued_and_unchanged` failed for two reasons. One is pre-existing:
+    102 existing files hash differently in this `core.autocrlf=true` checkout. The other is new: the 4 tracked files in
+    `data/external/grand_bay_gps/` are not in the catalogue. `scripts/build_catalogue.py` was **not** rerun, because it
+    would overwrite the 102 recorded hashes with CRLF values. Register the 4 new rows only, or rebuild from an LF checkout,
+    with owner approval.
+  - `test_p5_demo.py::test_model_card_has_provenance` is the pre-existing CRLF hash mismatch, unchanged.
+  - `test_protocol_sections_1_to_8_are_unchanged_since_the_freeze`, which failed in the baseline, now passes. This is
+    consistent with the `.gitattributes` change in `2a369b0`.
+  - The 2 skips are the PDF-transcription tests, as in the baseline.
+
+**Known limitations.**
+- The 5 m survey uncertainty is a borrowed value.
+- 33 lines could not be assigned to a labelled site.
+- BSI and PACS have few pairs (9-10 identical) because of missing crossings.
+- Overlapping pairs mean no interval is presented as forecast skill.
+- The 11 sites share one reserve and storm climate.
+
+**Next executable task:** session 4, the Alaska metadata audit, without reading concentrations.
+1. Join `Sample.csv` to `CollectionMethods.csv` and `Non-EVOS_SINs.csv`, reading only identifier, matrix, habitat, depth,
+   date, location and exclusion columns.
+2. Tabulate station repeats, matrix/habitat (marsh or intertidal sediment), depth, units and basis, analyte panel against
+   `models/pah_decline_v1.json`, censoring codes, oil source and class, and years since 1989.
+3. Check station and publication overlap with PAH-model development data.
+4. Freeze a separate chemistry protocol, distinguishing a full-model replay from a fixed-rate test, before opening `PAH.csv`
+   concentrations.
+
+If an owner tolerance for resurvey prioritisation is agreed, record it in a new GB version before any re-scoring. Do not
+re-score GB-1.0.
+
+## Grand Bay catalogue registration: 25 November 2026
+
+Scope: catalogue integrity only. Branch `model_v5_5`, commit `2a369b0`. Nothing staged, committed or pushed. Git settings
+were not changed; `core.autocrlf=true` comes from system-level config.
+
+**Baseline before editing** (read-only; builder `build()` against saved `data/meta/catalogue.csv`):
+- saved 199 unique rows; on disk 203 files;
+- missing from the catalogue: exactly the 4 Grand Bay files (all `UNCATALOGUED`); unexpected catalogue paths: none;
+- 102 historical SHA-256 mismatches (CRLF working copies; none in `grand_bay_gps`).
+
+**Changes:**
+- `scripts/build_catalogue.py`: two `DATASETS` entries.
+  - `EXT-GB-GPS` covers the three USGS-derived metadata CSVs (doi:10.5066/P9W8TNQM; GBNERR field data; USGS acknowledgement
+    terms).
+  - `EXT-GB-NWI` covers the USFWS NWI E2EM habitat lookup (US Government work; queried after the GB-1.0 freeze).
+  - Existing `SKIP` (`SOURCE.md`) and `data/raw/` exclusions apply unchanged.
+- `data/meta/catalogue.csv`: 4 rows inserted, generated with the builder's `dataset_of`, `sha256`, `shape` and file size.
+  - Insertion was textual, so every existing line is byte-identical.
+  - Rows follow the file's established case-sensitive POSIX path order. `sorted(rglob)` on Windows sorts case-insensitively
+    and does not match the saved order.
+  - The full builder was not run against the live catalogue.
+- `docs/DATA_CATALOGUE.md`: regenerated by the existing `write_docs()` with `ROOT` redirected to a scratch directory, from
+  the merged catalogue read with `keep_default_na=False`.
+  - Check first: the same procedure on the pre-edit catalogue and DATASETS reproduced the live file byte-for-byte.
+  - Result: 34 added lines (the two dataset entries); no other change.
+  - The scratch `VARIABLE_DICTIONARY.md` was discarded. `data/meta/variable_dictionary.csv` and
+    `docs/VARIABLE_DICTIONARY.md` are unchanged (SHA-256 verified).
+- `.gitattributes`: `-text` for exactly `line_records.csv`, `point_site_dates.csv` and `site_descriptions.csv`.
+  - Why: a fresh-checkout simulation (temporary `GIT_INDEX_FILE`, `git checkout-index`; real index untouched) showed all three
+    would otherwise be checked out with CRLF and different hashes.
+  - After the attribute, all three keep their bytes. The JSON contains no newline and was unaffected either way, so no
+    attribute was added for it.
+- This handoff.
+
+**Independent verification (`python -`, not pytest):**
+- Catalogue: 203 unique rows, exactly the 4 intended paths added, none removed. All six fields of all 199 pre-existing rows
+  are identical, in the same relative order.
+- New files:
+  - `line_records.csv` → `EXT-GB-GPS`: 62,921 bytes, 289 rows, 9 columns.
+  - `point_site_dates.csv` → `EXT-GB-GPS`: 1,435 bytes, 77 rows.
+  - `site_descriptions.csv` → `EXT-GB-GPS`: 5,529 bytes, 39 rows.
+  - `nwi_e2em_grand_bay.json` → `EXT-GB-NWI`: 2,780,024 bytes, no rows/columns by builder convention.
+  - SHA-256, bytes, rows and columns all match `build()`.
+- Before/after: missing, unexpected and uncatalogued sets are now empty. The 102 mismatch paths are identical to the
+  baseline, with no Grand Bay path. Every `DATASETS` entry with patterns has files.
+
+**Tests** (Windows PowerShell 5.1.26100.9818, Python 3.11.9):
+- `python -m pytest -q tests/test_data_catalogue.py tests/test_grand_bay_gps.py --tb=short`: 77 passed, 1 failed, 0 skipped.
+  - The failure is `test_every_data_file_is_catalogued_and_unchanged`.
+  - It now passes its file-set and `UNCATALOGUED` assertions and stops at the SHA-256 assertion.
+- `python -m pytest -q tests --tb=short`: **1,114 passed, 2 failed, 2 skipped** (461.91 s; 2,933 warnings). The previous run
+  was 1,113 / 2 / 2, before the 20th Grand Bay test existed.
+  - `test_data_catalogue.py::test_every_data_file_is_catalogued_and_unchanged`: its reported path list was parsed and equals
+    the 102-path baseline set exactly. This is historical CRLF mismatch only; the Grand Bay omission is resolved.
+  - `test_p5_demo.py::test_model_card_has_provenance`: historical CRLF hash mismatch, unchanged.
+  - 2 skips: PDF-transcription tests, unchanged.
+- `git diff --check`: exit 0 (only Git's line-ending conversion warnings).
+
+**Outstanding historical failures:** the 102 catalogue mismatches and the `p5_edge_loss_v1` provenance hash. Both come from
+CRLF working copies under `core.autocrlf=true`. Resolve them by verifying from an LF checkout, or with owner-approved
+per-path attributes. Do not rebuild hashes on this checkout.
+
+**Verdict:** all four Grand Bay files are registered, with correct dataset IDs and builder-consistent metadata. No
+pre-existing catalogue row changed.
+
+## EVTHD (Exxon Valdez) metadata qualification for the DWH PAH model: 25 November 2026
+
+Scope: a metadata-only eligibility decision for an external test of `pah-decline-v1`. Branch `model_v5_5`, commit
+`2a369b0`. Nothing was staged, committed or pushed, and Grand Bay work was preserved. Full record:
+`docs/EVTHD_PAH_QUALIFICATION.md`.
+
+**Bytes.**
+- All seven EVTHD files verify against `data/external/evthd_goa/SOURCE.md`.
+- The six CSVs match as working-copy bytes. They are CRLF in the source, and the blob is identical.
+- `metadata_EML.xml` matches only as the committed blob (`git cat-file blob HEAD:...`, 142,895 bytes). The audit uses the
+  blob, and the recorded hashes are unchanged.
+
+**What was read.**
+- `Sample.csv`: all columns; none is a concentration.
+- `CollectionMethods.csv`, `Non-EVOS_SINs.csv` and the EML.
+- `PAH.csv` header names, plus only `Funding, Sin, type, Rep, LAB, strMAT, AnalysisType, Units`.
+- From the DWH side, only the `t` column of `results/pah_decline/station_campaign.csv`.
+
+No concentration, summary or trend was read.
+
+**DWH model trace.**
+- Prediction rule: `ln y(anchor) − k[SCAT class] × Δt`, with M0 = anchor.
+- Outcome: the 58-compound dry-weight sum.
+- Time support: 0.969-3.644 years after the spill.
+- TOC and campaign enter only the Tobit non-detect imputation; the model card's wording implies otherwise.
+- k is available only as class summaries. Imputation coefficients and proxy limits are not persisted.
+- A frozen full replay at an unseen campaign is therefore not possible.
+
+**Decision: not eligible.**
+- **A, full frozen model:** 0 stations. 16 of the 58 compounds are absent. There is no SCAT class, no MDL or censoring, no
+  TOC and no soil depth interval, and the imputation cannot be replayed.
+- **B, frozen class rate against persistence:** 0 strict stations and 0 repeat visits.
+  - Provisional cohort if every unknown were resolved: 437 proxy stations, 137 with at least two in-window visits, 242
+    repeat visits.
+  - Even then it would be a subset-sum redefinition with no defensible class k.
+- **C, blocking fields:**
+  - the analyte panel (incompatible);
+  - unknown: oiling class, salt-marsh habitat (none indicated in the window), dry/wet basis (none stated for any sediment
+    sample), detection limits, depth interval;
+  - no persistent station id; `SIN` is a sample id.
+- **Reuse:**
+  - None in model development.
+  - Literature: 14 of 90 sources and 35 of 144 effects are Exxon Valdez studies. D011/D012 (Short et al., gravel-beach oil
+    loss) are potentially non-independent of EVTHD.
+
+**Files added (untracked):**
+- `validation/evthd_qualification.py`
+- `tests/test_evthd_qualification.py`
+- `docs/EVTHD_PAH_QUALIFICATION.md`
+- `results/evthd_qualification/` (`attrition.csv`, `panel_crosswalk.csv`, `field_audit.csv`, `qualification_record.json`,
+  `summary.txt`)
+
+**File modified:** this handoff.
+
+**Commands and results** (Windows PowerShell 5.1.26100.9818, Python 3.11.9; the audit was also run in Git Bash):
+- `python -m validation.evthd_qualification`: completed; outputs as above.
+- `python -m pytest -q tests/test_evthd_qualification.py tests/test_grand_bay_gps.py tests/test_data_catalogue.py --tb=line`:
+  92 passed, 1 failed. The failure is `test_every_data_file_is_catalogued_and_unchanged`, the historical 102 CRLF
+  mismatches. The 15 new EVTHD tests use labelled synthetic fixtures and cover:
+  - duplicate visits and aliquots;
+  - the exclusion join;
+  - an empty eligible cohort;
+  - unknown versus incompatible;
+  - units;
+  - the time window;
+  - the panel crosswalk;
+  - blob fallback;
+  - real-file verification;
+  - the DWH trace.
+- `python -m pytest -q tests --tb=line` (PowerShell): **1,129 passed, 2 failed, 2 skipped** (463.81 s). The previous run was
+  1,114 / 2 / 2; the difference is the 15 new tests. The 2 failures are the historical CRLF-hash failures, unchanged:
+  - `test_data_catalogue.py::test_every_data_file_is_catalogued_and_unchanged`;
+  - `test_p5_demo.py::test_model_card_has_provenance`.
+
+  The 2 skips are the PDF-transcription tests.
+
+**Next session (decided by this result):** do not build an EVTHD chemistry protocol on the CSV export. Choose one of:
+1. Try the anonymous route to the 2014 Access database and its lexicon (NOAA InPort 17283). Re-run this audit only if
+   that route supplies dry/wet basis, MDL or censoring flags, habitat or station keys and oiling evidence.
+2. Move to the report's fallback for spill chemistry: the Refugio all-chemistry ZIP. Verify bytes and integrity, then run
+   the same metadata audit for marsh or soil matrices before reading any concentration.
+
+## Chemistry transfer track: Alaska closed, Refugio audited, track stopped (25 November 2026)
+
+**Path selected from the recorded decision.** The EVTHD record (`docs/EVTHD_PAH_QUALIFICATION.md`) shows that neither A
+(full model) nor B (class rate) qualifies. Per the instruction, Alaska is closed for the documented reasons and Refugio was
+audited as the next metadata-only candidate. No protocol was frozen, and no concentration was read, fitted or scored. No
+registry state changed. Branch `model_v5_5`, commit `2a369b0`; nothing staged, committed or pushed.
+
+**Alaska closure reasons (unchanged):**
+- 16 of the 58 DWH compounds are absent.
+- There is no persistent station id and no salt-marsh habitat in the support window.
+- No dry/wet basis is stated for any sediment sample.
+- There are no detection limits, no oiling class, no TOC and no soil depth interval.
+- The DWH imputation step cannot be replayed.
+
+**Refugio** (`docs/REFUGIO_PAH_QUALIFICATION.md`).
+- **Source:** anonymous NOAA DIVER ZIP, 959,957 bytes, SHA-256 `96e36282…f0834c`, CRCs OK. Stored in gitignored
+  `data/raw/refugio_diver/` with a retrieval log. It uses the same DIVER schema as the DWH training data. `Analysis_Result`
+  was never read.
+- **Compatible:** persistent `Station-Site`, dry µg/kg, detection limits and qualifiers, TOC, depth intervals, and the full
+  58-compound panel (25 of 25 sediment samples).
+- **Attrition:**
+  - 504 PAH samples → 25 sediment (11 stations).
+  - Of those, 20 are explicitly beach or subtidal, and 5 have undefined habitat.
+  - Those 5 all date from May-June 2015, outside the DWH support, which leaves 0.
+  - Ignoring habitat and class entirely: 11 in-support samples at 6 stations, 0 repeat visits.
+- **Decisions:** A no; B no (0 stations, 0 repeat visits). Blocking: `Habitat_Type` (no salt marsh, no Soil matrix), no
+  in-support repeat visits, no oiling class.
+- **Reuse:** none in model development or literature evidence (repository search for Refugio, Plains, Line 901).
+
+**Data gap recorded; chemistry track stopped.** No anonymous public file available to this project supplies all of:
+- repeated, dated salt-marsh soil PAH measurements at persistent stations after a spill other than DWH;
+- within 1-3.6 years of that spill;
+- on the 58-compound dry-weight panel;
+- with detection limits and an oiling class.
+
+Under the report's rules, Guadalete (geography) and Brazil (visible oil) answer different questions and were not used.
+`pah-decline-v1` remains validated **within DWH only**, as its card states. No external chemistry result exists.
+
+**Files.**
+- Added (untracked): `validation/refugio_qualification.py`, `tests/test_refugio_qualification.py`,
+  `docs/REFUGIO_PAH_QUALIFICATION.md`, `results/refugio_qualification/` (`attrition.csv`, `field_audit.csv`,
+  `panel_by_sample.csv`, `qualification_record.json`, `summary.txt`).
+- Modified:
+  - `validation/evthd_qualification.py`: `attrition()` takes an optional repeat-summary function and start note so DIVER
+    station ids can be used. The default behaviour is unchanged, and the EVTHD rerun reproduced every recorded count.
+  - `results/evthd_qualification/*`: regenerated with identical counts.
+  - This handoff.
+
+**Commands and results** (Windows PowerShell 5.1.26100.9818, Python 3.11.9; the audits were also run in Git Bash):
+- `python -m validation.refugio_qualification` and `python -m validation.evthd_qualification`: completed.
+- `python -m pytest -q tests/test_refugio_qualification.py tests/test_evthd_qualification.py --tb=short`: 25 passed,
+  0 failed, 0 skipped. The 10 new Refugio tests use labelled synthetic rows with no result column. They cover:
+  - one row per sample;
+  - visit collapsing;
+  - the marsh, other-habitat and undefined distinction;
+  - matrix and basis;
+  - the time window;
+  - panel completeness;
+  - an empty eligible cohort;
+  - no PAH rows;
+  - real-archive verification without the result column.
+- `python -m pytest -q tests --tb=line` (PowerShell): **1,139 passed, 2 failed, 2 skipped** (469.59 s). The previous run
+  was 1,129 / 2 / 2; the difference is the 10 new Refugio tests. The 2 failures are the historical CRLF-hash failures,
+  unchanged:
+  - `test_data_catalogue.py::test_every_data_file_is_catalogued_and_unchanged`;
+  - `test_p5_demo.py::test_model_card_has_provenance`.
+
+  The 2 skips are the PDF-transcription tests.
+
+**Next task:** none on chemistry transfer unless the owner supplies or approves a new source meeting the gap above. A
+candidate is the NOAA InPort 17283 Access database, which still needs an anonymous download route. The highest-value open
+item elsewhere is the owner's operational error tolerance for Grand Bay resurvey prioritisation. Record it in a new GB
+protocol version before any re-scoring.
+
+## Guadalete estuary (Spain) qualification for the Bay Jimmy retreat rule: 25 November 2026
+
+Scope: metadata-only qualification for an independent geographic test over 1-4 years. Branch `model_v5_5`, commit
+`2a369b0`. Nothing was staged, committed or pushed. The Grand Bay tolerance stays unset and the Alaska/Refugio chemistry
+track stays closed. Record: `docs/GUADALETE_QUALIFICATION.md`.
+
+**Decision: pending a specific check.** **5 candidate year pairs** lie wholly within 1-4 years under the frozen IV-2.1
+year-only rule: 2008→2010, 2010→2013, 2013→2016, 2016→2019 and 2019→2022. They come from dated habitat polygons, not from
+the DSAS package.
+
+**Sources and checks.** Zenodo 10.5281/zenodo.24279815, CC BY 4.0, published 2026-11-16, no version string. Downloaded
+anonymously (HTTP 200) and kept in gitignored `data/raw/guadalete/` with `retrieval_log.json`:
+- the DSAS ZIP (602,458 bytes);
+- `02_Processed_GIS_Layers.zip` (233,254,481 bytes);
+- `04_Data_Tables_Scripts.zip` (477,699 bytes);
+- the README;
+- the record JSON for this record and the companion 10.5281/zenodo.24278232.
+
+Every file matched Zenodo's size and MD5 and passed the ZIP CRC check; SHA-256 values are in the record and code. The
+3.04 GB raw imagery was not downloaded. The Zenodo container-listing API returned 403.
+
+**Findings.**
+- **DSAS:** two runs (1956/2022 and 1978/2022) with exactly 2 positions per transect, year-only dates and 10 m
+  uncertainty. 0 of 3 pairs fall within 1-4 years.
+- **Habitat polygons:** 10 years (1956, 1978, 1990, 2004, 2008, 2010, 2013, 2016, 2019, 2022) with consistent categories,
+  all labelled low tide, EPSG:25829, year-only.
+- **Uncertainty:** published only for 1956, 1978 and 2022 (3.19, 3.07 and 5.03 m).
+- **Pairs:** of 45 year pairs, 5 are OK, 1 is unresolved (2004→2008) and 39 fall outside 1-4 years.
+- **Independence:** geographically and source-independent of earlier benchmarks. There is no documented spill, so this
+  would be a geography-only, unoiled test.
+- **Not blind:** the companion report abstract gives a long-term mean retreat of 2.4 m/yr and contraction percentages.
+- **Not read:** geometry, coordinates, DSAS distances, rates and areas.
+
+**Files added (untracked):**
+- `validation/guadalete_qualification.py`
+- `tests/test_guadalete_qualification.py`
+- `docs/GUADALETE_QUALIFICATION.md`
+- `results/guadalete_qualification/` (`layer_inventory.csv`, `candidate_pairs.csv`, `qualification_record.json`,
+  `summary.txt`)
+
+**File modified:** this handoff.
+
+**Commands and results** (PowerShell 5.1.26100.9818, Python 3.11.9; the audit was also run in Git Bash with
+`PYTHONIOENCODING=utf-8`):
+- `python -m validation.guadalete_qualification`: completed.
+- `python -m pytest -q tests/test_guadalete_qualification.py --tb=short`: 6 passed, 0 failed, 0 skipped. The tests cover:
+  - year-only lead bounds (OK, unresolved, outside, adjacent years);
+  - the source/feature-mix block;
+  - empty survey lists;
+  - hash rejection;
+  - real-archive counts.
+- `python -m pytest -q tests --tb=line` (PowerShell): **1,145 passed, 2 failed, 2 skipped** (494.27 s). The previous run
+  was 1,139 / 2 / 2; the difference is the 6 new tests. The 2 failures are the historical CRLF-hash failures, unchanged:
+  - `test_data_catalogue.py::test_every_data_file_is_catalogued_and_unchanged`;
+  - `test_p5_demo.py::test_model_card_has_provenance`.
+
+  The 2 skips are the PDF-transcription tests.
+
+**Next executable task:** write and hash a new protocol, GV-1.0, before extracting any position. It must fix:
+- the marsh-edge definition from the polygons (seaward boundary of low marsh, or of any marsh, against mudflat or channel;
+  channel-interior boundaries excluded);
+- category-stability checks for 2008-2022;
+- cutoff-safe transects (cast from each pair's cutoff year or from 2008 only);
+- the landward sign;
+- crossing and ambiguity rules;
+- year-only date handling (`YEAR_ONLY` on every pair unless anonymous PNOA flight dates are found);
+- uncertainty for 2008-2019 (unpublished; fix a rule before scoring);
+- rules A/B/C reusing the existing implementations, with C limited to polygon years up to the cutoff;
+- site-level descriptive metrics;
+- disclosure of the 2.4 m/yr published outcome.
+
+Then score once.
+
+## GV-1.0 Guadalete mapped marsh-edge transfer test: 25-26 November 2026
+
+Scope: freeze, then score once, the descriptive geographic test of the frozen Bay Jimmy rule at the Guadalete estuary.
+Branch `model_v5_5`, base commit `2a369b0`. The Grand Bay tolerance stays unset; the chemistry track stays closed. The
+registry and the production pathway are unchanged.
+
+**Protocol.** `docs/GUADALETE_GV_1_0_PROTOCOL.md` was frozen before any geometry was read: SHA-256
+`d8ed54589b8d1dff638558d6c97e6e5048f2a27a4878158919af6325f92e60c9` (LF-normalised), recorded with input hashes in
+`results/guadalete_gv/protocol_freeze.txt`. The evaluator checks the freeze, then verifies the inputs (zip, extracted
+GeoPackage, uncertainty zip), and only then reads geometry. Key settings:
+- **Feature:** outer, river-facing boundary of combined low + medium marsh against mapped mudflat or channel, measured by
+  0.25 m point classification. No polygon union and no new dependency.
+- **Smoothing and exclusions:** 1 m seam smoothing. Interior creeks, holes, seams and fragments are excluded as
+  `AMBIGUOUS_CROSSING` or `NOT_OUTER_EDGE`; clip edges as `CLIP_OR_UNMAPPED`.
+- **Transects:** cast from cutoff-year rings only (10 m, ±50 m), with ≥5 units per pair.
+- **Dates:** `YEAR_ONLY` with nominal 1 July; date sensitivity over 1 Jan-31 Dec with shared years kept consistent
+  (64 assignments).
+- **Uncertainty:** unknown for 2008-2019; 5.03 m for 2022 only.
+- **Rules:** A, B and C reuse the IV-2 code unchanged.
+- **Disclosure:** the companion report's 2.4 m/yr aggregate rate was seen before the freeze.
+
+**Result** (`docs/GUADALETE_GV_1_0_RESULTS.md`).
+- All five pairs were scored, with 1,025-1,138 transects each.
+- Observed mean mapped displacement was −0.38 to +0.24 m. B forecast 4.38-6.58 m (errors +4.73 to +6.96 m). A was closer
+  at every pair and under all 64 date assignments.
+- Rule C (local rates 0.018-0.027 m/yr) stayed within 0.1 m of A and beat it only at 2016→2019 (by 0.08 m).
+- Pooled: A MAE 0.26 m; B MAE 6.30 m (5.86-6.74 m across date assignments).
+- 2019→2022: B's ranking lies within the published 2022 error alone. The other pairs cannot be compared with survey error.
+- **Post-scoring descriptive diagnostic** (labelled; changes no score): the median transect displacement is 0 and 49-65%
+  of transects are unchanged at the 0.25 m step. Map editions reuse edges, so a stable *physical* edge is not established.
+- **Supported claim:** the Bay Jimmy rate does not transfer as a forecast of this mapped feature at this estuary over
+  2-3-year intervals (one estuary, descriptive, unoiled).
+
+**Files.**
+- Added:
+  - `docs/GUADALETE_GV_1_0_PROTOCOL.md`
+  - `docs/GUADALETE_GV_1_0_RESULTS.md`
+  - `validation/guadalete_gv_benchmark.py`
+  - `tests/test_guadalete_gv.py`
+  - `results/guadalete_gv/` (`protocol_freeze.txt`, `protocol_GV-1.0_frozen.md`, `transects.csv`, `positions.csv`,
+    `attrition.csv`, `pairs.csv`, `date_sensitivity.csv`, `combined_date_sensitivity.csv`,
+    `displacement_distribution.csv`, `evaluation_record.json`, `summary.txt`)
+- Modified: this handoff.
+
+**Commands and results** (Git Bash for runs; PowerShell 5.1.26100.9818 for the full suite; Python 3.11.9):
+- Eligibility-only stage: counts only, no offsets printed. All 5 pairs qualified. Run from a scratch script.
+- `python -u -m validation.guadalete_gv_benchmark`: about 42 min, exit 0.
+- `python -m validation.guadalete_gv_benchmark --diagnostics-only`: wrote `displacement_distribution.csv`.
+- `python -m pytest -q tests/test_guadalete_gv.py --tb=short`: 18 passed. The tests use labelled synthetic fixtures and
+  cover:
+  - landward sign;
+  - internal low/medium reclassification with no edge movement;
+  - an interior creek (ambiguous) against a smoothed seam;
+  - clip/unmapped and conflict cases;
+  - transects built from the cutoff layer only;
+  - rule-C leakage;
+  - year-only timing and date-ordering flips;
+  - an empty eligible set;
+  - a hand-calculated displacement and forecast error;
+  - WKB parsing;
+  - equivalence of the segment filter;
+  - uncertainty notes;
+  - shared-year date combinations;
+  - the diagnostic.
+- `python -m pytest -q tests --tb=line` (PowerShell): **1,163 passed, 2 failed, 2 skipped** (469.34 s). The pre-GV
+  baseline was 1,145 / 2 / 2; the difference is the 18 new GV tests. The 2 failures are the historical CRLF-hash failures,
+  unchanged:
+  - `test_data_catalogue.py::test_every_data_file_is_catalogued_and_unchanged`: no file missing, unexpected or
+    uncatalogued, and its mismatch set equals the recorded 102-path baseline exactly;
+  - `test_p5_demo.py::test_model_card_has_provenance`.
+
+  The 2 skips are the PDF-transcription tests.
+- `git diff --check`: exit 0 (Git's line-ending conversion warnings only).
+
+**Publication (owner-authorised commit and push to `model_v5_5`).**
+- **Commits:**
+  - `3d1c650`: plan and research notes.
+  - `f25a242`: Grand Bay GB-1.0 and catalogue registration.
+  - `5f235e4`: EVTHD and Refugio qualifications; chemistry track closed.
+  - `1607f23`: Guadalete qualification and GV-1.0.
+  - This handoff in a final commit.
+- **Pre-commit checks:** `git diff --cached --check` passed for each commit. The staged blobs match their recorded SHA-256:
+  - the GB-1.0 and GV-1.0 protocols and frozen copies, against their freeze records;
+  - the four catalogued Grand Bay files, against `data/meta/catalogue.csv`.
+- **Intentionally left out:**
+  - local items: `.vscode/`, the untracked `AGENTS.md`, `shoreline-iv21.bundle`, `results/projection_baseline_session6/`;
+  - all ignored raw downloads under `data/raw/` (Grand Bay, Refugio, Guadalete, including extracted GeoPackages).
+
+**Next task:** none required for GV-1.0. A follow-up would need a separately frozen GV version. One example is restricting
+to edges that changed between editions or using the DSAS edge lines; that is a different estimand and must not replace
+GV-1.0.
+
 ## Work completed in the initial screen
 
 - Starting state: branch `model_v5_5`, commit `84f840d`; worktree was clean before this screen's documentation updates.
