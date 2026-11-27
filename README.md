@@ -2,6 +2,33 @@
 
 An evidence-led prototype for screening oil-spill shoreline response options. It combines SCAT/shoreline inputs, feasibility rules, field and literature evidence, and scoped prediction components. It is a research prototype—not an operational response recommendation system.
 
+## Current status (27 Nov 2026, branch `model_v5_5`)
+
+- **Continue from:** [docs/V5_5_UPGRADE_HANDOFF.md](docs/V5_5_UPGRADE_HANDOFF.md) (stage table and open-task register),
+  then [docs/ROADMAP_STATUS.md](docs/ROADMAP_STATUS.md).
+- **Implemented and tested software:**
+  - the Bay Jimmy assessment with replayable what-if scenarios (retreat, vegetation cover, soil tPAH);
+  - the international study-location explorer;
+  - the external benchmark scripts IV-1, IV-2, IV-2.1, GB-1.0 and GV-1.0;
+  - the hashing policy ([docs/HASH_POLICY.md](docs/HASH_POLICY.md)).
+- **Validated scope is unchanged:** `edge_loss_v1` and `pah_decline_v1`, within Deepwater Horizon only.
+  - The external benchmarks are descriptive or exploratory.
+  - None has an agreed operational tolerance, and none promoted a model.
+  - Persistence was not beaten at Wild Harbor or Guadalete.
+  - At Grand Bay the frozen Bay Jimmy rate had the lowest site-balanced error, but that ranking is sensitive to survey
+    offsets and is not validation of `edge_loss_v1`.
+- **Blocked:**
+  - CWV-1.0 metadata qualification, before any outcome access ([matrix](docs/CWV_QUALIFICATION_MATRIX.md));
+  - field-record requests for the Massachusetts marshes (drafted, unsent);
+  - human verification of the NOAA rating transcription;
+  - expert review (no responses collected).
+- **Closed:** the Alaska/Refugio chemistry-transfer track. Neither source can test `pah_decline_v1`.
+- **Tests:** 1,278 passed, 0 failed, 2 skipped (PowerShell, 27 Nov 2026).
+- **Report provenance:** each report states its source commit and whether relevant files had uncommitted changes
+  (clean, modified or unknown). A clean status alone does not make a report reproducible.
+- **Browser:** the stakeholder journey was checked in Chromium at 1440 and 390 px (V5.5 upgrade Stage 5).
+  This is software verification, not scientific validation and not an operational release. Software checks are not model validation.
+
 ## Start here
 
 On the scenario branch, select **Use Bay Jimmy**, run the assessment, and open **Explore future scenarios**
@@ -55,13 +82,51 @@ exploration was authorized; redistribution terms remain unresolved. Five alterna
 qualified under CWV-1.0. No new model was fitted, scored or promoted. See the
 [candidate screen and handoff](docs/REGIONAL_EXPANSION_HANDOFF.md).
 
+**Grand Bay GB-1.0 (Mississippi, scored once 25 Nov 2026):** a descriptive regional test of mapped marsh-edge retreat using
+GBNERR RTK-GPS vegetation-water boundary lines.
+- **Coverage:** 11 sites, 155 transects and 26 survey dates; 1,096 site-level comparison pairs, 996 of them in the set that
+  allows all three rules.
+- **Site-balanced MAE, identical set:**
+  - persistence: 4.45 m;
+  - frozen Bay Jimmy rate: 2.42 m;
+  - local cutoff rate: 3.90 m.
+- **Interpretation:**
+  - Metrics weight each site equally; repeated transects and intervals are not counted as independent site
+    replications. The 11 sites lie within one reserve and are spatially correlated.
+  - The ranking is sensitive to survey offsets and the uncertainty convention.
+  - Oiling is not established by the source.
+  - This is descriptive mapped-edge agreement, not validation of the Bay Jimmy rule, `edge_loss_v1`, an oiling effect,
+    a treatment effect or operational performance.
+- See [docs/GRAND_BAY_GPS_RESULTS.md](docs/GRAND_BAY_GPS_RESULTS.md); reproduce with
+  `python -m validation.grand_bay_gps_benchmark`.
+
+**Guadalete GV-1.0 (Cadiz Bay, Spain, scored once 26 Nov 2026):** a descriptive geographic test at one unoiled estuary.
+It used the outer edge of published low/medium-marsh habitat polygons.
+- **Pooled MAE over five year pairs (2008-2022):**
+  - persistence: 0.26 m;
+  - frozen Bay Jimmy rate: 6.30 m.
+- **Limits:**
+  - Map dates are year-only. Under every combined date assignment, the rate was never closer than persistence.
+  - Positional uncertainty is unpublished for several map years.
+  - Edges reused between map editions limit physical interpretation.
+- See [docs/GUADALETE_GV_1_0_RESULTS.md](docs/GUADALETE_GV_1_0_RESULTS.md).
+
+**Dashboard:** on the Map page, **Explore study locations** now also lists Grand Bay (GB-1.0) and Guadalete (GV-1.0) as
+research benchmark locations. Each panel shows the main finding first, then methods, counts, uncertainty and provenance, and
+offers derived-summary JSON/CSV downloads. They are evidence only: no site record, screening run or forecast.
+
+**Chemistry-transfer track (closed 25 Nov 2026):** metadata-only audits of the Exxon Valdez EVTHD and Refugio DIVER chemistry
+found no eligible external test of `pah_decline_v1`. No concentration was read, fitted or scored. See
+[docs/EVTHD_PAH_QUALIFICATION.md](docs/EVTHD_PAH_QUALIFICATION.md) and
+[docs/REFUGIO_PAH_QUALIFICATION.md](docs/REFUGIO_PAH_QUALIFICATION.md).
+
 See [the handoff](docs/INTERNATIONAL_VALIDATION_HANDOFF.md), [the protocol and results](docs/INTERNATIONAL_VALIDATION_PROTOCOL.md)
 and `data/external/intl_cases/SOURCE.md`. Reproduce with `python -m validation.intl_independence_audit` and
 `python -m validation.intl_benchmark`.
 
 Add `--figures` to a version-2 replay to save the dashboard PNG and SVG alongside the CSV. To reproduce the historical comparison of manual removal with natural recovery, run `python -m validation.remediation_benchmark`. The [validation protocol and results](docs/REMEDIATION_MODEL_VALIDATION.md) give the error in each outcome's own units and identify the independent data needed for a treatment forecast.
 
-**Current dashboard (17 Nov 2026, branch `model_v5_1`):** map-first assessment with continuous experimental recovery trajectories. Start with
+**Dashboard history (V5.4, 17 Nov 2026, branch `model_v5_1`; still the base of the current Assessment view):** map-first assessment with continuous experimental recovery trajectories. Start with
 [`docs/V5_4_RECOVERY_VIEW.md`](docs/V5_4_RECOVERY_VIEW.md) (continuous trajectory equations, sources, recovery-plot fixes and scientific limits) and
 [`docs/V5_4_PLOT_FIRST_HANDOFF.md`](docs/V5_4_PLOT_FIRST_HANDOFF.md) (assessment and treatment comparisons).
 The older recovery-view and synthetic-demonstration sections are no longer displayed; their source helpers remain for reproducibility.
@@ -72,16 +137,18 @@ site forecasts or treatment-effect estimates, and do not change screening, compa
 For architecture/governance history see [`docs/V5_1_HANDOFF.md`](docs/V5_1_HANDOFF.md); for interpretation of validation results see
 [`docs/V5_1_VALIDATION.md`](docs/V5_1_VALIDATION.md).
 
-Latest (V5, 14 Nov 2026, branch `model_v4`): [`docs/FINDINGS_V5.md`](docs/FINDINGS_V5.md) (plain summary at the top; four gated tests, three failed or experimental) and [`docs/HANDOFF.md`](docs/HANDOFF.md) (how to restore the work and what to do next).
+Historical (V5, 14 Nov 2026, branch `model_v4`): [`docs/FINDINGS_V5.md`](docs/FINDINGS_V5.md) (plain summary at the top; four gated tests, three failed or experimental) and [`docs/HANDOFF.md`](docs/HANDOFF.md) (how to restore the work and what to do next).
 
 For continuation or review, read these in order:
 
-1. [`docs/HANDOFF.md`](docs/HANDOFF.md) — current state, owner actions, blockers and commands.
-2. [`docs/ROADMAP_STATUS.md`](docs/ROADMAP_STATUS.md) — current milestone status; this supersedes older summary rows in the historical roadmap.
-3. [`docs/TRACK_F_BRIEF.md`](docs/TRACK_F_BRIEF.md) — concise AI-agent continuation instructions and guardrails.
-4. [`docs/FINDINGS_V4.md`](docs/FINDINGS_V4.md) — evidence and results (sections 34–42; V5 continues in `docs/FINDINGS_V5.md`).
-5. [`docs/ROADMAP.md`](docs/ROADMAP.md) — historical roadmap and decision register; retain historical entries.
-6. [`CHANGELOG.md`](CHANGELOG.md) and [`docs/WRAP_UP.md`](docs/WRAP_UP.md) — change trail and documentation close-out.
+1. [`docs/V5_5_UPGRADE_HANDOFF.md`](docs/V5_5_UPGRADE_HANDOFF.md) — current stage, open tasks, next actions and blockers.
+2. [`docs/ROADMAP_STATUS.md`](docs/ROADMAP_STATUS.md) — current status by track; supersedes older summary rows in the historical roadmap.
+3. [`docs/REGIONAL_EXPANSION_HANDOFF.md`](docs/REGIONAL_EXPANSION_HANDOFF.md) and [`docs/INTERNATIONAL_VALIDATION_HANDOFF.md`](docs/INTERNATIONAL_VALIDATION_HANDOFF.md) — detailed V5.5 benchmark records.
+4. [`docs/TRACK_F_BRIEF.md`](docs/TRACK_F_BRIEF.md) — concise AI-agent continuation instructions and guardrails.
+5. [`docs/FINDINGS_V4.md`](docs/FINDINGS_V4.md) and [`docs/FINDINGS_V5.md`](docs/FINDINGS_V5.md) — historical evidence and results (sections 34–51).
+6. [`docs/HANDOFF.md`](docs/HANDOFF.md) — historical V5 state and owner actions.
+7. [`docs/ROADMAP.md`](docs/ROADMAP.md) — historical roadmap and decision register; retain historical entries.
+8. [`CHANGELOG.md`](CHANGELOG.md) and [`docs/WRAP_UP.md`](docs/WRAP_UP.md) — change trail and documentation close-out.
 
 ## Current scope and limitations
 
@@ -120,8 +187,10 @@ python -m pytest tests
 
 The historical full-suite record was 371 passing tests on 15 Nov 2026 with Python 3.11.15 (327 on 14 Nov with Python 3.13 before V5.1).
 Current recovery-change acceptance: 107 passing tests across recovery trajectories, recovery view, comparison, V5.4 results and decision board.
-The later 25 Nov 2026 full-suite baseline was 1,093 passed, 3 failed and 2 skipped; the three failures were consistent
-with CRLF-sensitive hashes in the Windows checkout. The full suite was not rerun for this documentation change.
+Current full suite (27 Nov 2026, Windows PowerShell, `python -m pytest -q tests --tb=line`): 1,278 passed, 0 failed,
+2 skipped. The earlier CRLF-hash failures are resolved by [docs/HASH_POLICY.md](docs/HASH_POLICY.md); no recorded digest
+was changed. The 2 skips are the NOAA PDF-transcription checks, which need `pdftotext`. With Git Bash's xpdf
+`pdftotext` they run and fail on layout parsing (first recorded in R10), so the transcription remains unverified.
 Passing tests are software checks, not model validation.
 Some validation checks require local, git-ignored DIVER/SCAT data; consult `docs/DATA_ACQUISITION.md` and the relevant plan first.
 

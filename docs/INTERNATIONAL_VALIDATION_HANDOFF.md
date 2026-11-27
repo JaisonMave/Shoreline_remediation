@@ -218,7 +218,7 @@ blocked):
 
 ---
 
-# Session IV-2 (25 November 2026): external marsh-edge retreat benchmark (UNCOMMITTED)
+# Session IV-2 (25 November 2026): external marsh-edge retreat benchmark (uncommitted at session end; later committed in `84f840d`)
 
 ## Starting state
 
@@ -357,7 +357,7 @@ python -m pytest -q tests --tb=short
    - Score them under a new protocol version (IV-2.1) recorded before the values are opened.
 3. **Field data:** send the drafted Culbertson and B-120 Trustee requests for field stake data.
 
-# Session IV-2.1 (25 November 2026): matched 1-4-year external retreat check (UNCOMMITTED)
+# Session IV-2.1 (25 November 2026): matched 1-4-year external retreat check (uncommitted at session end; later committed in `84f840d`)
 
 ## Starting state
 

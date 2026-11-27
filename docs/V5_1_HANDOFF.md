@@ -1,7 +1,8 @@
 # V5.1 handoff
 
 For later V5.5 regional-expansion work and its unresolved CWV qualification gate,
-see the [regional expansion handoff](./REGIONAL_EXPANSION_HANDOFF.md). This
+see the [regional expansion handoff](./REGIONAL_EXPANSION_HANDOFF.md). For the current V5.5
+upgrade stages, start with the [V5.5 upgrade handoff](./V5_5_UPGRADE_HANDOFF.md). This
 document remains the historical V5.1 record.
 
 Updated 15 November 2026, end of **Session 3, Stage 5** (ESI 1A/8A headline wording, five-part answer card, option-card wording).

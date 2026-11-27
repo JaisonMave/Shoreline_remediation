@@ -1,6 +1,17 @@
 # Regional shoreline-model expansion: candidate screen and handoff
 
-**Status:** a field-transect protocol is frozen and source qualification remains pending. No new site model has been fitted, validated, registered, or added to the production decision pathway.
+**Current status (27 November 2026):**
+- **CWV-1.0:** frozen and **blocked** at metadata qualification, before outcome access. The current matrix, minimum
+  material and refined, unsent custodian request are in [CWV_QUALIFICATION_MATRIX.md](./CWV_QUALIFICATION_MATRIX.md).
+  The local CWV store `data/external/diver_dwh/cwv_2011_2013/` is absent from the current checkout.
+- **GB-1.0** (Grand Bay) and **GV-1.0** (Guadalete): each scored once and descriptive only (see their sections below).
+- **Chemistry-transfer track:** closed.
+- **Models:** no new site model has been fitted for production, validated, registered or added to the production
+  decision pathway.
+- **Open tasks:** next actions and blockers are in the [V5.5 upgrade handoff](./V5_5_UPGRADE_HANDOFF.md#open-task-register).
+  Sections below are dated session records; their "next task" lines are historical unless repeated there.
+
+**Update, 27 November 2026:** the two "historical CRLF-hash failures" recorded throughout this handoff are resolved by the hashing policy in [HASH_POLICY.md](./HASH_POLICY.md). No digest was rewritten. Current upgrade status: [V5.5 upgrade handoff](./V5_5_UPGRADE_HANDOFF.md).
 
 ## Purpose and claim boundary
 
@@ -92,6 +103,8 @@ target. The separate DWH overlap concerns for `pah_decline_v1` and vegetation ev
 and the treatment/control and treatment-history restrictions above, remain unchanged.
 
 ### Draft request — not sent
+
+*Superseded on 27 Nov 2026 by the refined request in [CWV_QUALIFICATION_MATRIX.md](./CWV_QUALIFICATION_MATRIX.md), section 5. Kept as history.*
 
 **To:** NCEI Customer Engagement Branch, `ncei.orders@noaa.gov`, or
 [NCEI contact form](https://www.ncei.noaa.gov/contact), requesting referral to

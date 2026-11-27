@@ -1,13 +1,29 @@
-# Roadmap status snapshot (14 November 2026, V5)
+# Roadmap status (current V5.5 summary; historical V5 snapshot of 14 November 2026 below)
 
-## V5.5 regional expansion update (25 November 2026)
+## Current status: V5.5 (27 November 2026, branch `model_v5_5`)
 
-CWV-1.0 is frozen, but its metadata qualification gate remains blocked before
-outcome access. Five alternatives were screened; none meets that protocol.
-Grand Bay may support a separately specified mapped-shoreline study, subject to
-source qualification. No new model was fitted, scored or promoted. The approved
-metadata-only CWV custodian request remains unsent. Details and next steps are in
-the [regional expansion handoff](./REGIONAL_EXPANSION_HANDOFF.md).
+Next actions and blockers for every open item are in the
+[V5.5 upgrade handoff](./V5_5_UPGRADE_HANDOFF.md#open-task-register). Numbers come from the committed `results/`
+artifacts named below. "Implemented and tested" is a software statement; scientific validation is stated separately.
+
+| Track | Software | Scientific status | Source |
+| --- | --- | --- | --- |
+| Bay Jimmy what-if scenarios (retreat, cover, soil tPAH) and JSON replay (R5-R10) | Implemented and tested; real-browser checks at 1440 and 390 px in R10 | Conditional on user assumptions. No independent forecast validation; R9 found no endpoint able to advance a statistical challenger | `docs/REMEDIATION_SCENARIOS_HANDOFF.md`, `docs/REMEDIATION_MODEL_VALIDATION.md` |
+| International study locations and IV-1 | Implemented and tested (map explorer and case panels) | Exploratory: Ram Island only. The Bay Jimmy rate overpredicted by 1.027 m; the other outcomes abstain | `docs/INTERNATIONAL_VALIDATION_PROTOCOL.md`, `results/intl_validation/` |
+| IV-2 Massachusetts mapped shorelines | Benchmark script tested | Exploratory. Persistence was never beaten; Wild Harbor rate error +24.2 m | `results/intl_validation_iv2/` |
+| IV-2.1 matched 1-4-year check | Qualification script tested | No comparable interval exists; nothing scored | `results/intl_validation_iv2_1/` |
+| GB-1.0 Grand Bay GPS edge | Benchmark script tested; protocol frozen and matched | Descriptive. 11 sites and 996 identical-set pairs; site-balanced MAE 4.45 (persistence), 2.42 (Bay Jimmy rate) and 3.90 m (local). The ranking is offset-sensitive; this is not validation of `edge_loss_v1`, oiling or treatment effects | `results/grand_bay_gps/summary.txt`, `docs/GRAND_BAY_GPS_RESULTS.md` |
+| Guadalete qualification and GV-1.0 | Scripts tested; protocol frozen and matched | Descriptive, one unoiled estuary. Pooled MAE 0.26 (persistence) vs 6.30 m (Bay Jimmy rate) over 5 pairs; dates are year-only | `results/guadalete_gv/summary.txt`, `docs/GUADALETE_GV_1_0_RESULTS.md` |
+| CWV-1.0 Mississippi/Alabama field transects | Protocol frozen (raw-byte SHA-256, unchanged) | **Blocked before outcome access** (Stage 4 matrix, 27 Nov): 9 metadata prerequisites unresolved and none failed; local archive store absent; refined metadata-only request unsent | `docs/CWV_QUALIFICATION_MATRIX.md` |
+| Chemistry transfer (EVTHD, Refugio) for `pah_decline_v1` | Qualification scripts tested | **Closed**: neither source is eligible. Nothing read, fitted or scored | `results/evthd_qualification/`, `results/refugio_qualification/` |
+| Hashing policy and Windows reproducibility | Implemented and tested (V5.5 upgrade Stage 1) | Software integrity only | `docs/HASH_POLICY.md` |
+| Benchmark evidence in the dashboard (GB-1.0, GV-1.0) | Implemented and tested (upgrade Stage 3): research benchmark panels in Explore study locations; real-browser check in Stage 5 (Chromium, 1440 and 390 px) | Presents stored evidence only; no forecast, screening or recommendation change (recommendation and evidence payloads identical to the frozen baseline) | `src/shoreline_remediation/benchmark_evidence.py`, `docs/V5_5_UPGRADE_HANDOFF.md` |
+
+**Model registry:** unchanged. `edge_loss_v1` and `pah_decline_v1` are validated within Deepwater Horizon scope only;
+everything else stays experimental or gated. No V5.5 benchmark has an agreed operational tolerance.
+
+**Tests:** `python -m pytest -q tests --tb=line` (Windows PowerShell, 27 Nov 2026): 1,278 passed, 0 failed, 2 skipped. Stage 5 browser journey verified in Chromium at 1440 and 390 px. Decision reports match the frozen baseline except for three added version-block provenance fields; recommendation and evidence payloads are identical.
+The skips are the NOAA PDF-transcription checks (no `pdftotext`).
 
 The remainder is the historical V5 snapshot and is not a current V5.5 milestone
 list.

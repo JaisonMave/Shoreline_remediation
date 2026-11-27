@@ -1,5 +1,8 @@
 # Roadmap and milestones (status on 14 November 2026)
 
+**Historical document.** Current V5.5 status is in [ROADMAP_STATUS.md](./ROADMAP_STATUS.md) and open tasks in the
+[V5.5 upgrade handoff](./V5_5_UPGRADE_HANDOFF.md). The milestone history and decision register below are retained unchanged.
+
 Status words: Not started, In progress, Awaiting data, Under validation, Completed, On hold.
 A milestone is Completed only when it is validated and documented, not when code exists.
 

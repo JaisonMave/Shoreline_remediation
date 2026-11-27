@@ -11,6 +11,98 @@ Computer (no account needed).
 
 ---
 
+## 2026-11-27: Stakeholder-journey verification and fixes (V5.5 upgrade Stage 5)
+
+- **Browser:** the full journey was run in Chromium (Playwright, headless) at 1440×900 and 390×844, with every screenshot inspected.
+  - Covers: Bay Jimmy assessment and report; retreat, cover and tPAH what-ifs, downloaded and replayed through the CLI with 0 differing cells; both benchmark panels and their downloads; mangrove abstention; page round trips; keyboard selection.
+  - Final runs had 0 page errors and no page overflow; the final server log had 0 tracebacks.
+- **Fixes:**
+  - The marsh report's scope limits wrongly said there was no soil-chemistry model, though the report uses `pah_decline_v1`. This was pre-existing.
+  - Overlapping and clipped world-map labels.
+  - "None" shown for undefined rules, now "not defined".
+  - A hidden 11th table row, and the counts table on mobile.
+  - An Arrow serialisation fallback.
+  - A pre-existing Streamlit policy warning on `site_habitat`.
+- **Wording:**
+  - Grand Bay independence ("metrics weight each site equally …").
+  - Benchmark map points are "approximate study-area location, not a sampling station"; the ±4 km is removed.
+  - CWV R11 now separates owner authorisation from source permission.
+- **Unchanged:** `run_decision()` reports, byte-identical to `results/projection_baseline` (only the documented future-scenarios expander differs in the controls summary); the registry, `results/`, protocols and data.
+- **Tests:** 1,251 passed, 0 failed, 2 skipped (PowerShell). Remaining UI limitations are listed in [the upgrade handoff](docs/V5_5_UPGRADE_HANDOFF.md).
+
+## 2026-11-27: CWV-1.0 qualification matrix (V5.5 upgrade Stage 4)
+
+- **What:** one current matrix, [docs/CWV_QUALIFICATION_MATRIX.md](docs/CWV_QUALIFICATION_MATRIX.md). It contains:
+  - an evidence inventory;
+  - 13 requirements, each with required evidence, available evidence, status, consequence and next action;
+  - the minimum metadata needed to unblock each one;
+  - a refined metadata-only custodian request. It supersedes the 25 Nov draft and was **not sent**.
+- **Findings:**
+  - Nine CWV-1.0 data prerequisites are unresolved; none failed.
+  - The owner's local-use authorisation is documented, but it is not a source licence; source-use permission and
+    redistribution are unresolved.
+  - The Git-ignored local CWV store is absent from this checkout, so recorded findings cannot be re-verified.
+  - The committed `data/external/dwh_treatment/CWV_*` manifests belong to the Louisiana `CWV-MarshResponseCleanupAreas` workplan, not the MS/AL target packages.
+- **Decision:** no-go for outcome access is retained. The CWV-1.0 protocol and checksum are unchanged.
+- **Status:** documentation and qualification only. Nothing was downloaded, opened, fitted, scored or sent.
+
+## 2026-11-27: Grand Bay and Guadalete benchmark evidence in the study-location explorer (V5.5 upgrade Stage 3)
+
+- **What:** GB-1.0 and GV-1.0 appear as research benchmark locations in Map → Explore study locations: a distinct marker, the same location list, and an evidence panel.
+  - Each panel shows the main finding, comparator MAE with units and aggregation, and supported and unsupported claims.
+  - Expanders hold the endpoint and methods, counts and independence, per-site or per-interval tables, uncertainty, and protocol/result/source references.
+  - Downloads are derived-summary JSON and CSV only.
+- **Data access:** `src/shoreline_remediation/benchmark_evidence.py` (no Streamlit import) reads only the committed `results/grand_bay_gps/` and `results/guadalete_gv/` records.
+  - Before display it checks each record against its freeze SHA-256 and recomputes its site-balanced or pooled aggregation.
+  - A missing or malformed artifact gives an explicit unavailable state. Missing uncertainty shows as "not published", never zero.
+- **Not changed:** `run_decision()`, the registry, protocols, scores, `data/external/intl_cases/` (pinned by the IV-1 record) and the existing case panels.
+  - The four reference decision reports recaptured with `scripts/capture_projection_baseline.py` are byte-identical to `results/projection_baseline`.
+- **Status:** implemented and tested with automated UI tests and an agent-API run of the live app. No real-browser check yet (Stage 5). Details: [V5.5 upgrade handoff](docs/V5_5_UPGRADE_HANDOFF.md).
+
+## 2026-11-27: Hashing policy and Windows reproducibility (V5.5 upgrade Stage 1)
+
+- **Problem:** two integrity tests failed on Windows `core.autocrlf=true` checkouts: 102 catalogue paths and 12 `p5_edge_loss_v1` training-file digests.
+- **Diagnosis:** CRLF conversion only, checked against the Git blobs. Every blob matched its recorded digest; no content change and no stale record.
+- **Change:** named hashing policies in `src/shoreline_remediation/integrity.py` (`raw-bytes`, `portable-text-v1`), explicit per-file designation in `scripts/build_catalogue.py`, and `-text` for 27 verbatim acquisition extracts. The policy is documented in [docs/HASH_POLICY.md](docs/HASH_POLICY.md).
+- **Unchanged:** no recorded digest, observation, benchmark score, frozen protocol, model card or registry status. Frozen protocols keep their own conventions.
+- **Status:** implemented and tested (software integrity, not scientific validation). Details: [V5.5 upgrade handoff](docs/V5_5_UPGRADE_HANDOFF.md).
+
+## 2026-11-26: Guadalete qualification and GV-1.0 mapped marsh-edge transfer test (commit `1607f23`)
+
+- **Question:** does the frozen Bay Jimmy retreat rate describe 2-3-year change of a mapped marsh edge at an unoiled European estuary?
+- **Data:** Guadalete (Cadiz Bay) habitat polygons, Zenodo 10.5281/zenodo.24279815 (CC BY 4.0). The outer edge of combined low and medium marsh was used. The publisher's DSAS package had no eligible 1-4-year pair.
+- **Result** (`results/guadalete_gv/summary.txt`), over five year pairs from 2008 to 2022:
+  - pooled MAE: persistence 0.26 m, Bay Jimmy rate 6.30 m;
+  - across 64 combined date assignments, the rate was never closer than persistence.
+- **Limits:**
+  - map dates are year-only;
+  - positional uncertainty is unpublished for 1990-2019;
+  - edges reused between editions limit physical interpretation;
+  - one estuary, with no independent geographic replicates.
+- **Status:** descriptive; no tolerance; no model status changed. The GV-1.0 protocol and freeze record are in `results/guadalete_gv/`.
+
+## 2026-11-25: Chemistry-transfer track closed: EVTHD and Refugio qualification (commit `5f235e4`)
+
+- **Question:** can external chemistry test `pah_decline_v1` (DWH soil PAH-sum decline)?
+- **Exxon Valdez EVTHD:** not eligible.
+  - 16 of 58 compounds are absent.
+  - There is no persistent station, oiling class, detection limits, TOC or depth interval, and no salt-marsh support.
+- **Refugio DIVER:** not eligible.
+  - Of 504 PAH samples, 25 are sediment.
+  - None is salt-marsh soil inside the DWH time support.
+- **Status:** closed. Metadata only; no concentration read, fitted or scored; no registry change. See `docs/EVTHD_PAH_QUALIFICATION.md` and `docs/REFUGIO_PAH_QUALIFICATION.md`.
+
+## 2026-11-25: Grand Bay GB-1.0 mapped marsh-edge benchmark and catalogue registration (commit `f25a242`)
+
+- **Question:** at a Mississippi reserve, how does the frozen Bay Jimmy rate compare with persistence and a local cutoff rate for RTK-GPS vegetation-water boundary lines?
+- **Coverage:** 11 sites, 155 transects and 26 survey dates; 1,096 pairs, 996 in the identical A/B/C set.
+- **Result** (`results/grand_bay_gps/summary.txt`): site-balanced MAE, persistence 4.45 m, Bay Jimmy rate 2.42 m, local rate 3.90 m.
+  - On the 7 scarp-only sites, the local rate was lowest (1.52 m).
+  - The ranking is sensitive to survey offsets and the uncertainty convention.
+- **Not shown:** this is not validation of the Bay Jimmy rule, `edge_loss_v1`, an oiling effect, a treatment effect or operational performance. Oiling is not established by the source, and no tolerance is agreed.
+- **Catalogue:** 4 Grand Bay files registered (`EXT-GB-GPS`, `EXT-GB-NWI`); no existing row changed.
+- **Status:** descriptive; no model status changed.
+
 ## 2026-11-25: Regional expansion metadata qualification
 
 - **Question:** is there a sufficiently open and independent oil-affected salt-marsh dataset for a new location-specific model?
