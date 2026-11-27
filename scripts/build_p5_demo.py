@@ -9,7 +9,6 @@ Needs the analysis requirements (statsmodels). Writes:
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import sys
 from datetime import date
@@ -34,7 +33,10 @@ RAW = ["water_1km_2010", "water_250m_2010", "fetch_mean_m", "pre_rate"]
 
 
 def sha(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    """Training-file provenance digest: portable-text-v1 (docs/HASH_POLICY.md), so a Windows CRLF checkout records
+    the same digest as the LF Git blob. tests/test_p5_demo.py verifies under the same policy."""
+    from src.shoreline_remediation.integrity import PORTABLE_TEXT_V1, file_sha256
+    return file_sha256(path, PORTABLE_TEXT_V1)
 
 
 def fit_m1(d: pd.DataFrame):

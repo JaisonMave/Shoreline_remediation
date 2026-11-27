@@ -4,3 +4,33 @@ CWV_FIELD_TRANSECT_PROTOCOL.md -text whitespace=cr-at-eol
 data/external/grand_bay_gps/line_records.csv -text
 data/external/grand_bay_gps/point_site_dates.csv -text
 data/external/grand_bay_gps/site_descriptions.csv -text
+# Preserve the exact acquired bytes of verbatim external text files (raw-bytes policy, docs/HASH_POLICY.md). Each
+# Git blob below matches its SOURCE.md acquisition checksum and data/meta/catalogue.csv; core.autocrlf would
+# otherwise check them out with CRLF and different bytes.
+data/external/chandeleur_shoreline/2012_OCT29.qpj -text
+data/external/chandeleur_shoreline/2014_11NOV26.qpj -text
+data/external/chandeleur_shoreline/2015_AUG25.qpj -text
+data/external/chandeleur_shoreline/2017_09SEP08.qpj -text
+data/external/chandeleur_shoreline/ACERShorelines.qpj -text
+data/external/chandeleur_shoreline/Baselines.qpj -text
+data/external/chandeleur_shoreline/Sites.qpj -text
+data/external/chandeleur_shoreline/Transects.qpj -text
+data/external/crms/crms_marsh_site_year.csv -text
+data/external/crms/hurricane_site_events.csv -text
+data/external/dwh_treatment/CWV_Fall2011_ArchivePackageContents.txt -text
+data/external/dwh_treatment/CWV_Feb2011_ArchivePackageContents.txt -text
+data/external/dwh_treatment/CWV_Spring2011_ArchivePackageContents.txt -text
+data/external/evos_bioremediation_pilot/metadata_EML_df35f.14.20.xml -text
+data/external/evos_lingering_oil/2015_survey/metadata_ISO19115_rw1k1h.xml -text
+data/external/evos_lingering_oil/synthesis_2015_2025/Data_Dictionary_rw1kaio.xml -text
+data/external/evos_lingering_oil/synthesis_2015_2025/metadata_rw1kaio_20260611.xml -text
+data/external/evthd_goa/metadata_EML.xml -text
+data/external/ma_shoreline_change/later_editions.csv -text
+data/external/ma_shoreline_change/nwi_e2em_leisure_shores.json -text
+data/external/ma_shoreline_change/nwi_e2em_long_island.json -text
+data/external/ma_shoreline_change/nwi_e2em_ram_island.json -text
+data/external/ma_shoreline_change/nwi_e2em_wild_harbor.json -text
+data/external/ma_shoreline_change/shoreline_dates.csv -text
+data/external/ma_shoreline_change/site_edition_coverage.csv -text
+data/external/ma_shoreline_change/site_intersects.csv -text
+data/external/ma_shoreline_change/site_transect_rates.csv -text

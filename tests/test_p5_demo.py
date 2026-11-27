@@ -94,9 +94,10 @@ def test_model_card_has_provenance():
     for key in ("target", "algorithm", "training_cells", "interval_method", "validation", "training_files_sha256",
                 "measurement_note", "built"):
         assert m[key]
-    import hashlib
+    # Recorded digests are of the LF Git blobs; verified under portable-text-v1 (docs/HASH_POLICY.md).
+    from src.shoreline_remediation.integrity import PORTABLE_TEXT_V1, file_sha256
     for rel, digest in m["training_files_sha256"].items():
-        assert hashlib.sha256((ROOT / "data" / "external" / "p2" / rel).read_bytes()).hexdigest() == digest
+        assert file_sha256(ROOT / "data" / "external" / "p2" / rel, PORTABLE_TEXT_V1) == digest, rel
 
 
 @pytest.fixture(scope="module")
