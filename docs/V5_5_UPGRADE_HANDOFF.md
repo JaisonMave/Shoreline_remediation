@@ -1,5 +1,15 @@
 # V5.5 upgrade handoff
 
+## Continuation after the V5.5 upgrade
+
+The reviewed upgrade is committed in `1a4c2a1`, `690efaa`, `0700e20` and `5dc500e`.
+The stage table and session references to uncommitted work below describe their historical
+pre-commit state. Stage 5 records the completed browser checks.
+New product work starts at the [Scenario Studio handoff](./SCENARIO_STUDIO_HANDOFF.md)
+and [roadmap](./SCENARIO_STUDIO_ROADMAP.md). The open-task register here continues to own
+legacy scientific/QA follow-ups; they do not gate hypothetical scenario creation.
+
+
 Current continuation record for the five-stage V5.5 upgrade. Historical records:
 - [V5.1 handoff](./V5_1_HANDOFF.md)
 - [regional expansion handoff](./REGIONAL_EXPANSION_HANDOFF.md): GB-1.0, GV-1.0, CWV, chemistry track

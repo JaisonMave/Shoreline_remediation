@@ -1,5 +1,10 @@
 # Foundation architecture (design only; 12 November 2026)
 
+**Historical design.** The planned scenario-first architecture is in
+[Scenario Studio roadmap](./SCENARIO_STUDIO_ROADMAP.md#4-planned-architecture).
+The new route is planned; the current assessment pathway remains unchanged.
+
+
 Status: **every decision here (D14 to D20) is Proposed.** Nothing in this document is built. It says what
 to build, in what order, and what must be true before each part is worth building. Written after the
 proof of concept (P1 to P6) and the Stage 2 inventory, so it is shaped by what the data can support.

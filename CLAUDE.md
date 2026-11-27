@@ -4,19 +4,27 @@ Shoreline Remediation Decision Support Platform
 
 1. Project identity
 
-This repository develops a scientifically defensible, evidence-led decision-support platform for coastal and marine shoreline remediation.
+This repository is transitioning to a scenario-first shoreline exploration platform.
+The primary planned workflow is Scenario Studio: create hypothetical futures at multiple
+shoreline points in existing or custom locations. Evidence is optional context and a source
+of explicitly adopted inputs, not a prerequisite for creating a hypothetical scenario.
+
+The existing Evidence Assessment workflow remains available for evidence-led screening
+and scoped recommendations. Its scientific validation limits remain unchanged.
 
 The platform must support:
 
-- Shoreline environmental characterisation.
-- Habitat-specific contamination and damage assessment.
-- Evidence-based remediation option screening.
-- Comparison of intervention strategies against natural recovery.
-- Recovery assessment where sufficient validated evidence exists.
-- Transparent uncertainty and model limitations.
-- Traceable recommendations for scientists, emergency responders, environmental managers and funding stakeholders.
+- Detailed location and point views comparable in usability to the Louisiana workspace.
+- User-defined initial conditions, rates, interventions, dates and comparison scenarios.
+- Explicit observed, derived, evidence-adopted and user-assumed input origins.
+- Transparent equations, sensitivity ranges, reproducible replay and traceable exports.
+- Optional observations and literature where available, with visible gaps elsewhere.
+- Evidence-based assessment through the existing authoritative decision pathway.
 
-The platform is intended to become a generalisable multi-location decision-support system. Generalisability must be demonstrated through evidence and validation, never assumed.
+A location can support hypothetical calculations without supporting a validated forecast.
+Geographic availability of Scenario Studio does not establish scientific generalisability.
+This direction is authorized; its implementation is planned, not already delivered.
+Start with docs/SCENARIO_STUDIO_ROADMAP.md and docs/SCENARIO_STUDIO_HANDOFF.md.
 
 2. Your role
 
@@ -46,9 +54,9 @@ Preserve existing work
 - Do not delete useful legacy modules without demonstrating that they are obsolete and documenting the reason.
 - Do not silently change established data schemas or interfaces.
 
-One authoritative decision pathway
+Separate scenario calculation from assessment authority
 
-The intended production pathway is:
+The authoritative Evidence Assessment pathway remains:
 
 "dashboard.py → site_view.py → ui_pipeline.py → decision_pipeline.py"
 
@@ -56,7 +64,12 @@ The intended production pathway is:
 
 Legacy pathways may be retained for historical comparison, testing or research, but must not silently drive production recommendations.
 
-Evidence before prediction
+Explicit assumptions before hypothetical calculation
+
+Scenario Studio must extend reusable projections/ equations behind a new versioned contract.
+Do not silently remove screening from existing version-1/version-2 replay. The new
+scenario route must not require run_decision() or a recognised observational site.
+It must not assign recommendation categories from user-assumed benefits.
 
 The platform must distinguish:
 
@@ -66,6 +79,7 @@ The platform must distinguish:
 4. Rule-based decision outputs.
 5. Literature-supported recommendations.
 6. Insufficient-evidence outcomes.
+7. Hypothetical scenario outputs conditional on explicit user assumptions.
 
 Never present a screening result as a validated prediction.
 
@@ -82,7 +96,13 @@ The system must be able to say:
 - Natural recovery should remain the reference option.
 - Further monitoring or assessment is necessary.
 
-An evidence-based decision not to recommend an intervention is a valid platform outcome.
+An evidence-based decision not to recommend an intervention is a valid assessment outcome.
+Missing evidence alone must not block a mathematically supported hypothetical scenario.
+Missing required assumptions, invalid inputs or unsupported equations must block calculation
+with actionable reasons. Never silently fill gaps with Louisiana values.
+Evidence Assessment exclusions remain authoritative there. Scenario Studio may explore an
+explicit counterfactual assumption while displaying any known exclusion or harm warning;
+that exploration does not override screening or grant operational permission.
 
 4. Scientific integrity and validation
 
@@ -137,9 +157,21 @@ Do not describe heuristic confidence scores as calibrated probabilities.
 
 Every displayed prediction interval must identify its method, level, validation status and scope.
 
-5. Decision-engine requirements
+5. Scenario and assessment engine requirements
 
-The decision engine should:
+Scenario Studio must:
+
+- Model multiple named points with stable IDs and explicit coordinate provenance.
+- Distinguish hypothetical points from observed stations and study-area centroids.
+- Require initial conditions and equation parameters with units, dates and origins.
+- Compare a user-defined no-intervention reference with assumed interventions.
+- Label intervention effects as assumptions unless supported for the exact use.
+- Present parameter sensitivity as scenario ranges, not prediction intervals.
+- Save equations, inputs, evidence references and runtime provenance for replay.
+- Preserve point-level outputs; aggregation requires an explicit weighting rule.
+- Keep available evidence optional and require deliberate adoption of evidence values.
+
+The retained Evidence Assessment engine should:
 
 1. Characterise the site.
 2. Evaluate hard constraints.
@@ -196,14 +228,14 @@ Core user journey
 
 A stakeholder should be able to:
 
-1. Enter the platform.
-2. Explore available shoreline locations and habitats.
-3. Select a site.
-4. Understand environmental conditions and available observations.
-5. Compare natural recovery with eligible interventions.
-6. Understand why interventions are recommended, conditional or excluded.
-7. Inspect supporting evidence and model limitations.
-8. Generate a traceable report.
+1. Open Scenario Studio and select an existing or custom location.
+2. Select, add and compare several shoreline points.
+3. Inspect available observations or enter clearly labelled hypothetical conditions.
+4. Configure reference and intervention assumptions over a chosen horizon.
+5. Inspect trajectories, differences and sensitivity ranges at each point.
+6. Inspect optional evidence and deliberately adopt compatible values.
+7. Save, replay and export the scenario and its assumptions.
+8. Open Evidence Assessment separately for screening and scoped recommendations.
 
 Dashboard functionality rules
 
@@ -212,7 +244,7 @@ Dashboard functionality rules
 - Never use placeholder metrics as real measurements.
 - Clearly label unavailable data.
 - Do not silently substitute synthetic observations.
-- Ensure visualisations use actual data from the intended source.
+- Ensure visualisations use the declared source or scenario calculation; label assumed trajectories explicitly.
 - Preserve access to technical evidence and validation details without overwhelming the main stakeholder interface.
 
 7. Demonstration locations
@@ -233,7 +265,13 @@ Mangrove shoreline
 
 Demonstrate how the platform communicates limited evidence, uncertainty and abstention.
 
-Do not force every demonstration location to produce a numerical intervention forecast.
+Do not force every location to produce an evidence-backed intervention forecast.
+Hypothetical numerical scenarios are allowed with explicit assumptions and supported equations,
+including at rocky or mangrove points; this does not expand validated habitat scope.
+
+Grand Bay is the first multi-point Scenario Studio pilot. Guadalete and other study areas
+follow through the same components. Custom points must work without observational records.
+Do not infer measured point histories from a study-area marker or aggregate benchmark score.
 
 8. Engineering and maintainability
 
@@ -312,7 +350,8 @@ Keep the following documentation accurate:
 - Changelog.
 - Architecture documentation.
 - Model and validation documentation.
-- V5.1 implementation and handoff documentation.
+- Scenario Studio roadmap and current handoff.
+- V5.5 implementation record; retain V5.1 documents as historical records.
 
 Maintain a clear distinction between implemented, tested, validated, experimental and planned functionality.
 
@@ -323,7 +362,7 @@ Work in small, independently verifiable stages.
 At the beginning of each session:
 
 1. Inspect Git status, branch and latest commit.
-2. Read the current V5.1 handoff document.
+2. Read docs/SCENARIO_STUDIO_HANDOFF.md and the roadmap; consult the V5.5 handoff for the implemented baseline.
 3. Identify completed and incomplete work.
 4. Select the highest-priority unfinished task.
 5. Avoid repeating completed audits.
@@ -356,4 +395,7 @@ A polished dashboard must never conceal weak scientific evidence.
 
 A sophisticated model must never be promoted beyond its demonstrated validation scope.
 
-A successful release is one in which the user can understand not only what the platform recommends, but also why it recommends it, what evidence supports it, where it is uncertain and when it should abstain.
+Success means a user can create and replay detailed multi-point hypothetical scenarios,
+understand which assumptions drive their differences, and inspect available evidence.
+The retained assessment explains recommendations, uncertainty and abstention separately.
+Software correctness, hypothetical exploration and scientific validation are distinct.
