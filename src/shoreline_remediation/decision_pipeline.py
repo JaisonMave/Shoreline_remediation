@@ -16,7 +16,6 @@ import hashlib
 import json
 import math
 import re
-import subprocess
 import sys
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -26,7 +25,7 @@ import numpy as np
 import pandas as pd
 
 from . import habitat as hab
-from . import knowledge, registry
+from . import knowledge, provenance, registry
 from . import scenario_composer as sc
 from . import site_evidence as se
 from .data_model import Scenario, TREATMENT_LIBRARY
@@ -255,14 +254,10 @@ def _technology() -> dict:
     return {r.code: r.secondary_impacts for r in knowledge.load_technology().itertuples()}
 
 
-@lru_cache(maxsize=1)
 def _git_commit() -> dict:
-    try:
-        out = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, timeout=5)
-        commit = out.stdout.strip() if out.returncode == 0 else None
-    except (OSError, subprocess.SubprocessError):
-        commit = None
-    return {"git_commit": commit or None}
+    """Version-block provenance: the commit plus the relevant working-tree status (provenance.py). Not cached, so a changed
+    working tree is never reported stale; never raises. Metadata only: no decision input depends on it."""
+    return provenance.source_provenance()
 
 
 @lru_cache(maxsize=1)

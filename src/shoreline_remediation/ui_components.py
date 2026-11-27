@@ -17,6 +17,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
 
+from . import provenance
 from . import ui_evidence as E
 from . import ui_theme as T
 from .decision_pipeline import CATEGORY_LABELS
@@ -506,6 +507,7 @@ def render_sources_and_decisions(view, extra_text: str | None = None) -> None:
             st.markdown("**Version block:** pipeline " + str(E.field(version, "pipeline_version", "?"))
                         + (f", code commit {str(version['git_commit'])[:9]}" if E.field(version, "git_commit") else "")
                         + (f", random seed {version['seed']}, {version['n_draws']} Monte Carlo draws" if "seed" in version else "") + ".")
+            st.caption(provenance.revision_text(version))
             if models:
                 st.dataframe(pd.DataFrame([{"Model": k, "State": E.field(v, "state", ""), "Version": E.field(v, "version", "")}
                                            for k, v in models.items()]), hide_index=True, width="stretch")

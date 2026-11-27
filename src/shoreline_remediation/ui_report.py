@@ -8,6 +8,7 @@ from __future__ import annotations
 from datetime import date
 from html import escape
 
+from . import provenance
 from . import ui_evidence as E
 from . import ui_theme as T
 
@@ -78,6 +79,7 @@ def build_html(view, title: str = "Shoreline Remediation Decision Support", habi
 <style>body{{font-family:system-ui,sans-serif;max-width:1000px;margin:2rem auto;padding:0 1rem;color:#1B2A30}}
 table{{border-collapse:collapse;width:100%;font-size:.9rem}}th,td{{border-bottom:1px solid #ccc;padding:.35rem .5rem;text-align:left;vertical-align:top}}</style></head>
 <body><h1>{escape(title)}</h1><p class="sr-muted">Report date {date.today().isoformat()}. {escape(ver)}</p>
+<p class="sr-muted">{escape(provenance.revision_text(version))}</p>
 <h2>Recommendation</h2><p class="sr-answer">{escape(view.headline)}</p>
 <p>Evidence behind this recommendation: {T.grade_html(view.headline_grade, view.headline_grade_text)}
  Scope for this input: {T.grade_html(view.tier_grade, view.tier_text)}</p><p>{escape(view.scope_message)}</p>

@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+from src.shoreline_remediation import provenance
 from src.shoreline_remediation import ui_components as C
 from src.shoreline_remediation import ui_compare, ui_decision_board, ui_evidence as E, ui_pipeline as P, ui_report, ui_results, ui_theme as T
 from src.shoreline_remediation.site_evidence import (FEATURE_LABELS, FEATURES, STATUS_TEXT, load_model, load_sites,
@@ -166,6 +167,7 @@ def _trace_expander(report) -> None:
         st.markdown(f"Pipeline {version.get('pipeline_version', '?')}"
                     + (f", code commit {str(version['git_commit'])[:9]}" if version.get("git_commit") else "")
                     + (f", random seed {version['seed']}, {version['n_draws']} Monte Carlo draws" if "seed" in version else "") + ".")
+        st.caption(provenance.revision_text(version))
         if report.trace:
             st.dataframe(pd.DataFrame([{"Step": t.get("step"), "Name": str(t.get("name", "")).replace("_", " "),
                                         "Sources": "; ".join(map(str, t.get("sources", []) or []))} for t in report.trace]),
