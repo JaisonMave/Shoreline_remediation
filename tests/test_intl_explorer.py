@@ -41,7 +41,8 @@ def test_home_defaults_to_the_unchanged_louisiana_view():
 
 def test_world_view_lists_all_five_locations_without_the_map():
     at = world_app()
-    assert at.selectbox(key=U.CASE).options == [U._label(c) for c in ALL]
+    # Spill cases, then the two research benchmark locations (evidence only; see tests/test_benchmark_evidence.py).
+    assert at.selectbox(key=U.CASE).options == [U._label(c) for c in ALL + tuple(U.BE.location_ids())]
     assert at.selectbox(key=U.CASE).value is None
     assert at.get("deck_gl_json_chart")
     assert not any(b.key == "home_run" for b in at.button)              # the Louisiana panel is not drawn in the world view

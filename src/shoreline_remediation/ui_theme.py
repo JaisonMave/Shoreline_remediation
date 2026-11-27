@@ -226,7 +226,9 @@ SCOPE_LIMITS = {
         "Associations, not proven causes: heavy oiling and the cleanup that followed are mixed together in the edge-loss data.",
         "Treatment differences come from one site (Bay Jimmy), 5 to 9 plots per group, and are the same at every heavily oiled site. "
         "The scenario composer that makes them is experimental.",
-        "Physical (edge loss) and biological (vegetation) recovery only. There is no soil or sediment chemistry model, so no chemical recovery forecast.",
+        "Physical (edge loss) and biological (vegetation) recovery, plus one soil-chemistry model: the PAH-sum decline (pah_decline_v1), "
+        "validated within Deepwater Horizon only. It describes the PAH sum falling in soil (physical loss plus degradation; "
+        "degradation itself is not shown), has no treatment variable and is not a full chemical-recovery forecast.",
         "Out of scope: active river delta, water-dominated or plume areas where land and water mapping fails, and any non-salt-marsh shoreline.",
         "AI-proposed ranges (shown hatched) come from an AI reading of the literature. They are not field evidence and have not been reviewed by a person.",
     ],

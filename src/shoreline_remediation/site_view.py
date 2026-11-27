@@ -966,6 +966,9 @@ def render_site_evidence(lead: Callable[[], None] | None = None) -> None:
     else:
         holder = st.container()
     with holder:
-        key = st.segmented_control("Habitat", [h.key for h in HABITATS], default="marsh", required=True, key="site_habitat",
+        # Default through Session State only: other pages set this key, and a widget default as well makes Streamlit log a
+        # policy warning (seen in the V5.5 Stage 5 server log). The default stays salt marsh.
+        st.session_state.setdefault("site_habitat", "marsh")
+        key = st.segmented_control("Habitat", [h.key for h in HABITATS], required=True, key="site_habitat",
                                    format_func=lambda k: HABITAT_BY_KEY[k].label, label_visibility="collapsed", wrap=True)
     HABITAT_BY_KEY[key].render()

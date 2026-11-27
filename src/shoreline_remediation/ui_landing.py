@@ -12,8 +12,8 @@ from src.shoreline_remediation import ui_components as C, ui_intl_cases, ui_map,
 from src.shoreline_remediation.site_view import habitat_coverage
 
 COVERAGE_LINE = "Mapped sites are historical Louisiana salt-marsh cells (Deepwater Horizon, 2010)."
-WORLD_LINE = ("Bay Jimmy and three external spill cases. External points are approximate study areas; outcome eligibility is set "
-              "per outcome.")
+WORLD_LINE = ("Bay Jimmy, external spill cases and research benchmark locations. External points are approximate study areas; "
+              "outcome eligibility is set per outcome, and benchmark locations are evidence only.")
 COVERAGE_TITLE = "Geographic and habitat coverage"
 NO_DATA = "No site data could be read from the repository."
 
