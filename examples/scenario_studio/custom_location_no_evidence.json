@@ -1,0 +1,58 @@
+{
+  "schema_version": "shoreline-scenario-workspace/1",
+  "workspace_id": "demo-custom-location",
+  "title": "Custom location demonstration: points without observations or evidence",
+  "description": "DEMONSTRATION FIXTURE. A user-defined location outside the study catalogue with two hypothetical points. There are no observations and no evidence references; every value is a user assumption. Coordinates are illustrative and imply no site record.",
+  "demonstration": true,
+  "location": {
+    "location_id": "custom-shoreline-example",
+    "name": "Custom shoreline (illustrative)",
+    "origin": "custom",
+    "crs": "EPSG:4326",
+    "context": {"lat": 44.6, "lon": -63.5, "kind": "user_defined"},
+    "bbox": [-63.6, 44.5, -63.4, 44.7]
+  },
+  "points": [
+    {
+      "point_id": "custom-pt-1",
+      "name": "Marsh edge A",
+      "lat": 44.61,
+      "lon": -63.52,
+      "habitat": "salt_marsh",
+      "designation": "hypothetical",
+      "coordinate_provenance": {"method": "user_placed"}
+    },
+    {
+      "point_id": "custom-pt-2",
+      "name": "Mangrove fringe B",
+      "lat": 44.58,
+      "lon": -63.47,
+      "habitat": "mangrove",
+      "designation": "hypothetical",
+      "coordinate_provenance": {"method": "user_placed"},
+      "note": "Habitat chosen to show that hypothetical arithmetic is allowed where Evidence Assessment evidence is limited; validated scope is unchanged."
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "custom-reference-only",
+      "name": "User-defined no-intervention reference",
+      "point_ids": ["custom-pt-1", "custom-pt-2"],
+      "endpoint": "cumulative_shoreline_retreat",
+      "equation": "retreat_piecewise_rate/1",
+      "start_date": "2026-06-01",
+      "end_date": "2046-06-01",
+      "cadence": "quarterly",
+      "initial_conditions": {
+        "custom-pt-1": {"initial_cumulative_retreat": {"value": 0.0, "unit": "m", "origin": "user_assumption"}},
+        "custom-pt-2": {"initial_cumulative_retreat": {"value": 0.0, "unit": "m", "origin": "user_assumption"}}
+      },
+      "reference": {
+        "parameters": {
+          "custom-pt-1": {"retreat_rate": {"value": 0.8, "unit": "m/yr", "origin": "user_assumption"}},
+          "custom-pt-2": {"retreat_rate": {"value": 0.3, "unit": "m/yr", "origin": "user_assumption"}}
+        }
+      }
+    }
+  ]
+}

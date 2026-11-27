@@ -1,0 +1,91 @@
+{
+  "schema_version": "shoreline-scenario-workspace/1",
+  "workspace_id": "demo-grand-bay-three-points",
+  "title": "Grand Bay demonstration: three hypothetical shoreline points",
+  "description": "DEMONSTRATION FIXTURE. Three user-placed hypothetical points near the Grand Bay study area with illustrative retreat-rate assumptions and one assumed temporary rate change. No value here is a Grand Bay measurement, a GB-1.0 benchmark result or the frozen Bay Jimmy rate. Any output a future runner produces from this file is hypothetical and conditional on these assumptions.",
+  "demonstration": true,
+  "location": {
+    "location_id": "grand-bay",
+    "name": "Grand Bay, Mississippi",
+    "origin": "existing_study",
+    "study_ref": "BENCH-GRANDBAY-GB1",
+    "crs": "EPSG:4326",
+    "context": {"lat": 30.359, "lon": -88.4188, "kind": "study_area_centroid"},
+    "description": "Study-area point from the GB-1.0 benchmark catalogue (mean of transect anchors). A map marker, not a sampling station."
+  },
+  "points": [
+    {
+      "point_id": "gb-pt-north",
+      "name": "North edge (hypothetical)",
+      "lat": 30.3712,
+      "lon": -88.4105,
+      "habitat": "salt_marsh",
+      "designation": "hypothetical",
+      "coordinate_provenance": {"method": "user_placed", "note": "Illustrative position for the demonstration; not a surveyed station or transect anchor."}
+    },
+    {
+      "point_id": "gb-pt-west",
+      "name": "West edge (hypothetical)",
+      "lat": 30.3551,
+      "lon": -88.4362,
+      "habitat": "salt_marsh",
+      "designation": "hypothetical",
+      "coordinate_provenance": {"method": "user_placed", "note": "Illustrative position for the demonstration; not a surveyed station or transect anchor."}
+    },
+    {
+      "point_id": "gb-pt-south",
+      "name": "South edge (hypothetical, no linked evidence)",
+      "lat": 30.3476,
+      "lon": -88.4198,
+      "habitat": "salt_marsh",
+      "designation": "hypothetical",
+      "coordinate_provenance": {"method": "user_placed", "note": "Illustrative position for the demonstration; not a surveyed station or transect anchor."}
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "gb-retreat-temporary-change",
+      "name": "Reference versus an assumed temporary rate change",
+      "description": "User-defined no-intervention reference (constant illustrative rates) and an assumed signed rate change from 2027 to 2030.",
+      "point_ids": ["gb-pt-north", "gb-pt-west", "gb-pt-south"],
+      "endpoint": "cumulative_shoreline_retreat",
+      "equation": "retreat_piecewise_rate/1",
+      "start_date": "2026-01-01",
+      "end_date": "2036-01-01",
+      "cadence": "annual",
+      "initial_conditions": {
+        "gb-pt-north": {"initial_cumulative_retreat": {"value": 0.0, "unit": "m", "origin": "demonstration_fixture", "note": "Measured from this point's own reference line at the start date."}},
+        "gb-pt-west": {"initial_cumulative_retreat": {"value": 0.0, "unit": "m", "origin": "demonstration_fixture"}},
+        "gb-pt-south": {"initial_cumulative_retreat": {"value": 0.0, "unit": "m", "origin": "demonstration_fixture"}}
+      },
+      "reference": {
+        "parameters": {
+          "gb-pt-north": {"retreat_rate": {"value": 1.0, "unit": "m/yr", "origin": "demonstration_fixture", "note": "Illustrative value, not a measured rate."}},
+          "gb-pt-west": {"retreat_rate": {"value": 2.5, "unit": "m/yr", "origin": "demonstration_fixture", "note": "Illustrative value, not a measured rate."}},
+          "gb-pt-south": {"retreat_rate": {"value": 0.4, "unit": "m/yr", "origin": "demonstration_fixture", "note": "Illustrative value, not a measured rate."}}
+        }
+      },
+      "intervention": {
+        "intervention_id": "assumed-edge-protection",
+        "name": "Assumed temporary edge protection",
+        "start_date": "2027-01-01",
+        "end_date": "2030-01-01",
+        "basis": "Demonstration sensitivity assumption only; no measured treatment effect exists for these points.",
+        "parameters": {
+          "gb-pt-north": {"rate_change": {"value": -0.5, "unit": "m/yr", "origin": "demonstration_fixture"}},
+          "gb-pt-west": {"rate_change": {"value": -1.0, "unit": "m/yr", "origin": "demonstration_fixture"}},
+          "gb-pt-south": {"rate_change": {"value": 0.0, "unit": "m/yr", "origin": "demonstration_fixture", "note": "An entered zero: the arms coincide at this point."}}
+        }
+      },
+      "evidence_refs": ["gb-benchmark-context"]
+    }
+  ],
+  "evidence_refs": [
+    {
+      "ref_id": "gb-benchmark-context",
+      "kind": "study_location",
+      "target": "BENCH-GRANDBAY-GB1",
+      "citation": "GB-1.0 Grand Bay mapped-edge benchmark (research context only; no value adopted)"
+    }
+  ]
+}
