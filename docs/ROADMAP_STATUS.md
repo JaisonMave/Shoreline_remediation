@@ -1,5 +1,18 @@
 # Roadmap status (current V5.5 summary; historical V5 snapshot of 14 November 2026 below)
 
+## Next upgrade: Scenario Studio
+
+Direction and agent instructions updated. S1 (workspace contract `shoreline-scenario-workspace/1`),
+S2 (multi-point retreat calculation), S3 (Scenario Studio page), S4 (optional evidence and deliberate adoption) and S5
+(hypothetical vegetation-cover and soil-concentration scenarios) and S6 (one-input-at-a-time sensitivity, compatible
+comparisons, opt-in weighted summaries, HTML report and analysis replay) and S7 (command-line replay, run-folder
+contract, verification against browser downloads, consolidated journey) are implemented, tested and browser-checked at
+1440 and 390 px. The upgrade is **ready for owner review**, not an operationally validated release.
+The [Scenario Studio roadmap](./SCENARIO_STUDIO_ROADMAP.md) defines the new primary
+workflow and acceptance gates. Continue from its [handoff](./SCENARIO_STUDIO_HANDOFF.md).
+The V5.5 functionality and scientific limits below remain the implemented baseline.
+
+
 ## Current status: V5.5 (27 November 2026, branch `model_v5_5`)
 
 Next actions and blockers for every open item are in the

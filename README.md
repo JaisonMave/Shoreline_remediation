@@ -1,6 +1,31 @@
 # Shoreline Remediation Decision Support
 
-An evidence-led prototype for screening oil-spill shoreline response options. It combines SCAT/shoreline inputs, feasibility rules, field and literature evidence, and scoped prediction components. It is a research prototype—not an operational response recommendation system.
+## Next product direction: Scenario Studio (planned)
+
+The next upgrade makes hypothetical multi-point shoreline scenarios the primary workflow,
+with optional evidence and a separate retained Evidence Assessment mode. It will support
+custom points and detailed location views without requiring observational datasets.
+This is an authorized roadmap, not expanded model validation. Stages S1-S7 are implemented
+([docs/SCENARIO_STUDIO_WORKSPACE.md](docs/SCENARIO_STUDIO_WORKSPACE.md)): the **Scenario Studio** page (navigation
+"Scenario Studio", `?page=studio`) lets you open a labelled Grand Bay demonstration or a custom location, manage
+several points, enter assumptions, compare a user-defined no-intervention reference with one assumed intervention,
+and download, re-import and replay the workspace. Evidence is optional: Grand Bay GB-1.0 local rates and transect
+anchors can be inspected and deliberately adopted (adopted values stay labelled assumptions), and other study locations
+show context only. Besides retreat, scenarios can model total vegetation cover (a constant reference plus an assumed
+temporary change in percentage points, kept within 0-100 %) and a soil contaminant concentration (first-order decline to
+a stated background with an explicit analyte, matrix, depth and basis, plus an assumed instantaneous reduction of the
+excess). These are hypothetical arithmetic, not recovery forecasts or chemical fate models. Optional S6 tools add
+one-input-at-a-time sensitivity over user-chosen bounds (a span of evaluated perturbations, not an interval or a
+probability), compatibility-checked comparisons, opt-in weighted summaries with disclosed weights, and a downloadable
+HTML report with a replayable analysis export. A command line replays a downloaded analysis into a new run folder and
+verifies it against the browser downloads (`python -m src.shoreline_remediation.scenario_studio run --input <analysis
+export> --output <new folder> --reference <downloads>`). The upgrade is ready for owner review; it is not an operationally
+validated release, and assumed interventions are not screened in Scenario Studio.
+Start with the [roadmap](docs/SCENARIO_STUDIO_ROADMAP.md) and
+[current implementation handoff](docs/SCENARIO_STUDIO_HANDOFF.md).
+
+
+The implemented V5.5 baseline is an evidence-led prototype for screening oil-spill shoreline response options. It combines SCAT/shoreline inputs, feasibility rules, field and literature evidence, and scoped prediction components. It is a research prototype—not an operational response recommendation system.
 
 ## Current status (27 Nov 2026, branch `model_v5_5`)
 

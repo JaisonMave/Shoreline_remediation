@@ -1,5 +1,164 @@
 # Changelog
 
+## 2026-11-27: Scenario Studio S7 command-line replay, run folders and verification
+
+- `python -m src.shoreline_remediation.scenario_studio` with `validate`, `run` and `verify` (`scenario_studio/__main__.py`).
+  Documented exit codes: 0, 1 failed, 2 invalid or over limits, 3 incomplete, 4 output exists, 5 verification mismatch.
+  The CLI imports no Streamlit, dashboard or assessment module and needs no network.
+- `scenario_studio/replay.py`:
+  - one evaluation and artifact builder shared by the page and the CLI;
+  - the run-folder contract `shoreline-scenario-run/1` (running → completed/failed manifest, digests, versions, code
+    and dependency identity, requested versus completed work, artifact checksums);
+  - verification against downloaded files with no tolerance. Only listed runtime fields and the delimited report
+    runtime block may differ, and the source recheck is reported separately.
+- **Integration fixes:**
+  - unevaluated ranges no longer drop out of the sensitivity table;
+  - explicit event-state checks in comparison alignment;
+  - keyed weighted means;
+  - the report bundle is evaluated from the snapshot, fixing a stale sensitivity identity found in the browser;
+  - expanders no longer collapse while in use (start/import, add a point, evidence, result check);
+  - a text status summary for scenarios that are not calculated;
+  - scrollable report tables at 390 px;
+  - explicit "not screened" wording for assumed interventions.
+- The consolidated S3-S6 browser journey was run at 1440×900 and 390×844. The actual browser downloads were replayed by
+  the CLI and verified as matching. Evidence Assessment's journey and report download are unchanged.
+
+## 2026-11-27: Scenario Studio S6 sensitivity, comparisons, weighted summaries and report
+
+- New optional analysis document `shoreline-scenario-analysis/1` (`scenario_studio/analysis.py`), separate from the
+  workspace. It holds sensitivity ranges, comparisons and weighted summaries, with its own identity
+  (`scenario-analysis-identity/1`) and export (`shoreline-scenario-analysis-export/1`). The workspace schema, input
+  identities and calculation IDs are unchanged, and S1-S5 files import with an empty analysis.
+- `scenario_studio/sensitivity.py`: "One-input-at-a-time scenario sensitivity."
+  - Explicit user bounds only; nothing is defaulted.
+  - Each bound is evaluated through the unchanged runner and domain checks.
+  - Every perturbation gets a status and nothing is clipped or dropped; failures mark the analysis INCOMPLETE.
+  - Bounds equal to the central value reuse the central result.
+  - Records the exact changed field, signed changes and evaluated min/max.
+  - Unranked incomplete inputs, envelopes labelled as spanning the evaluated perturbations, and workload limits shown
+    before running.
+  - JSON/CSV exports and a replay check.
+- `scenario_studio/compare.py`:
+  - **Comparisons:** same endpoint, equation and unit only; chemistry also needs the same analyte, matrix, depth and
+    basis. Shared dates only, with event pre/post order kept. Cross-point absolute retreat is refused.
+  - **Weighted summaries:** explicit weights, basis and normalisation. A missing positive-weight point withholds the
+    summary unless the available case is chosen and disclosed. Summary sensitivity is computed per evaluated run.
+- `scenario_studio/report.py`: standalone, escaped HTML report of the calculated snapshot, with identities, inputs and
+  origins, central results, sensitivity runs, comparisons, weights, source recheck, runtime provenance and limitations.
+- Page: an optional "Sensitivity, comparisons and summaries" section with keyed expanders.
+  - Stale-result invalidation by sensitivity identity, and a frozen report snapshot.
+  - Analysis import and export.
+  - Numbers-first tables for 390 px.
+- No probability, confidence or prediction interval, treatment ranking or validation claim is introduced.
+
+## 2026-11-27: Scenario Studio S5 vegetation cover and soil concentration
+
+- Added two hypothetical equations:
+  - `cover_temporary_change/1` (`scenario_studio/cover.py`, reusing `projections.cover.difference`): a constant
+    reference plus a temporary percentage-point change. It keeps cover within 0-100 % at every event boundary, never
+    clips, and reports violations with the new status `domain_error`.
+  - `concentration_first_order/1` (`scenario_studio/concentration.py`, new because `projections.pah` uses a different
+    reduction convention): first-order decline of the excess above an explicit background, or explicit no decay, with an
+    instantaneous reduction of the excess on an event date. The event date gets pre- and post-event rows.
+- Chemistry scenarios require analyte, matrix, depth interval and unit, mass basis, concentration unit and decay choice.
+  No unit, basis or analyte conversion is done; changing the unit clears the values.
+- Contract additions are backward compatible and written only when present: `endpoint_metadata`,
+  `intervention.peak_date`, and an empty `end_date` for instantaneous events. Parameter domains are enforced. S1-S4
+  documents, identities and retreat calculation IDs are unchanged (a pre-S5 calculation ID is reproduced in a test).
+- The runner dispatches by equation, with a runner version per equation. Each scenario gets one status, and endpoints
+  never read each other.
+- Page:
+  - endpoint chooser and endpoint switch, which carries no values across;
+  - endpoint-specific inputs, chemistry metadata form and intervention dates;
+  - results tables grouped by endpoint and unit, endpoint-specific chart axes and a vertical concentration step;
+  - Grand Bay rate evidence offered only for retreat;
+  - scenario-level widget revisions.
+- Docs: the Grand Bay 100 m on-site threshold is documented as an operational matching convention, not a validated
+  transfer threshold. The Bay Jimmy observation adapter and the Evidence Assessment annotations remain deferred.
+- Tests: 37 endpoint tests and 7 AppTest page tests. Three tests that used vegetation as the example of a planned
+  endpoint now use `soil_tpah`. Real-browser journeys ran at 1440×900 and 390×844, plus the S3 regression. No model
+  status, result or frozen artifact changed.
+
+## 2026-11-27: Scenario Studio S4 optional evidence and adoption
+
+- Added `scenario_studio/evidence.py`, read-only adapters with no Streamlit:
+  - **Grand Bay:** 996 GB-1.0 rule-C local-rate records, one per site, cutoff and target, never flattened or
+    preselected. Also 155 transect anchors converted from UTM 16N, matching `pyproj` to under 1 mm. Integrity is
+    checked through `benchmark_evidence` and the record's counts.
+  - **Context only:** Guadalete (GV-1.0 map-edition stability is never a rate) and the international cases.
+  - **Custom locations:** no adapter.
+- Compatibility checks hard-block endpoint, unit, sign and metadata mismatches. Temporal, spatial, habitat and location
+  mismatches need an explicit transfer assumption, recorded with the value.
+- Added editor operations: preview, `adopt_rate`, `adopt_coordinates`, re-verification and study-location workspaces.
+  An adopted value stays an assumption. Editing it makes it `user_assumption`, with the record kept as context. A moved
+  point becomes user-placed again. Nothing updates automatically when a source changes.
+- Additive contract extension: an optional `adoption` record on inputs and coordinate provenance, written only when
+  present. S1-S3 identities are unchanged.
+- The page gained a "Study location" start option and an "Evidence (optional)" section.
+- Browser-found defect fixed: widget keys now carry a revision, so programmatic changes cannot be overwritten by stale
+  browser values. Map-click selection was verified in a real browser.
+- Tests: 32 evidence tests and 5 AppTest page tests added. S4 journeys plus S3 regression journeys were run in headless
+  Chromium at 1440×900 and 390×844. Frozen artifacts, protocols, registry states and projection behaviour are
+  unchanged. No model status changed.
+
+## 2026-11-27: Scenario Studio S3 page
+
+- Added the **Scenario Studio** page (navigation "Scenario Studio", page id `studio`, `ui_scenario_studio.py`). It
+  offers:
+  - a labelled Grand Bay demonstration, a custom location or a workspace import;
+  - points added by coordinates and selected in the list or on the map, which can be renamed, moved and removed
+    (removal also drops their scenario inputs);
+  - per-point assumptions with origins and "not entered" reasons;
+  - scenario variants and one assumed intervention per scenario;
+  - per-scenario statuses, a point-level end-of-horizon table with no totals, and a trajectory chart;
+  - workspace, results CSV, manifest and snapshot downloads, plus an in-app replay check.
+- Added `scenario_studio/editor.py`, which keeps all edits pure with no Streamlit, and the additive
+  `retreat.run_csv_text` and `retreat.compare_record`.
+- Added 14 editor tests and 14 AppTest page tests. `tests/test_ui_stage3.py` and `tests/test_v54_shell.py` now expect
+  the added page; no existing page id or label changed. Full suite: 1,402 passed, 0 failed, 2 skipped.
+- Browser-checked in headless Chromium at 1440×900 and 390×844: a 13-step journey including download, import,
+  recalculation, identical CSV and a matching replay check.
+- The calculation never calls the Evidence Assessment pathway. Evidence Assessment recommendations are unchanged against
+  the frozen decision baseline. No model status or result changed.
+
+## 2026-11-27: Scenario Studio S2 multi-point retreat calculation
+
+- Added `scenario_studio/retreat.py`. It calculates the user-defined no-intervention reference and one assumed
+  intervention for every point of a scenario under `retreat_piecewise_rate/1`.
+  - It reuses the unchanged `projections.projection` kernels and calendar decimal-year time.
+  - It runs per scenario and gives each scenario one status: `calculated`, `missing_inputs`,
+    `endpoint_not_implemented`, `unknown_scenario` or `calculation_error`.
+  - A scenario that is not calculated returns no rows.
+  - Row ordering is deterministic, rows carry the hypothetical label, and the calculation identity is
+    kept separate from runtime provenance.
+- Added additive `workspace.scenario_input_sha256()`, 30 hand-calculated tests and the S2 section of
+  `docs/SCENARIO_STUDIO_WORKSPACE.md`.
+- Python API only: no Scenario Studio screen, CLI or saved run (S3+). Projections, v1/v2 identities and Evidence
+  Assessment are unchanged. No model status or result changed.
+
+## 2026-11-27: Scenario Studio S1 workspace contract
+
+- Added `src/shoreline_remediation/scenario_studio/` with the versioned workspace contract
+  `shoreline-scenario-workspace/1`: locations, stable point IDs, explicit input origins,
+  scenarios with a user-defined no-intervention reference and one assumed intervention,
+  optional evidence references, validation, deterministic serialisation, safe import with
+  limits, input identity separate from runtime provenance, and per-scenario readiness.
+- Added labelled demonstration fixtures (`examples/scenario_studio/`), 64 focused tests and
+  `docs/SCENARIO_STUDIO_WORKSPACE.md`.
+- Contract only: no hypothetical calculation, runner or UI (S2-S3). The research projection
+  package, its v1/v2 specs, run IDs and code hash are unchanged. No model status or result changed.
+
+## 2026-11-27: Scenario-first product direction and implementation roadmap
+
+- Updated AGENTS.md and CLAUDE.md to make planned Scenario Studio the primary workflow,
+  retaining Evidence Assessment and its scientific boundaries.
+- Added a staged multi-location, multi-point roadmap and implementation handoff, including
+  versioned contracts, reusable equations, optional evidence, replay and acceptance gates.
+- Linked current summaries and the historical architecture/roadmap to the new direction.
+- Documentation only: no application behavior, model status, source data, frozen protocol
+  or benchmark result changed. Application stages S1-S7 are not started.
+
+
 Current platform work is on `model_v5_5`; V5.1 dashboard entries below describe historical state. Earlier historical entries were made on `model_v4` or `process-model-audit` relative to `main` (commit 4b0c118). Newest first.
 Each entry gives what changed, why, where it lives, the result, and its status. Statuses follow
 `docs/ROADMAP.md`: Completed means validated and documented, not just coded. Decisions are numbered as in
