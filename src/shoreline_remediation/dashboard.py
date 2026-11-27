@@ -1,7 +1,8 @@
 """Shoreline Remediation Decision Support: Streamlit entry point (decision D40).
 
 Run: streamlit run src/shoreline_remediation/dashboard.py
-Pages (ui_nav.PAGES; short labels Map, Assessment, Evidence, Models, Research): Home (landing: map, site and spill scenario panel, one collapsed coverage section), Site assessment (real data, habitat switcher,
+Pages (ui_nav.PAGES; short labels Map, Scenario Studio, Assessment, Evidence, Models, Research): Home (landing: map, site and spill scenario panel, one collapsed coverage section),
+Scenario Studio (S3: hypothetical multi-point retreat scenarios, ui_scenario_studio; no assessment call), Site assessment (real data, habitat switcher,
 decision pipeline), Evidence explorer and Model validation (V5.2: ui_evidence_explorer, ui_models), Legacy and research (legacy rule
 screening and illustrative process model, kept for comparison; it does not drive production recommendations).
 Only the selected page runs on each click.
@@ -23,6 +24,7 @@ st.set_page_config(page_title="Shoreline Remediation Decision Support", page_ico
 from src.shoreline_remediation import ui_components as C, ui_evidence_explorer, ui_intl_cases, ui_landing, ui_map, ui_models, ui_nav, ui_site_panel  # noqa: E402
 from src.shoreline_remediation.site_view import HABITAT_BY_KEY, render_site_evidence, scenario_state_keys, select_site  # noqa: E402
 from src.shoreline_remediation.ui_scenario import render_scenario_view  # noqa: E402
+from src.shoreline_remediation.ui_scenario_studio import render_studio  # noqa: E402
 
 LEGACY_WARNING = ("This is the legacy scenario screening and illustrative process model. It is kept for comparison and research "
                   "and does not drive production recommendations.")
@@ -50,6 +52,8 @@ def main() -> None:
     page = ui_nav.render_nav()
     if page == "landing":
         ui_landing.render_landing(on_open_site=open_site, on_navigate=ui_nav.go)
+    elif page == "studio":
+        render_studio(on_navigate=ui_nav.go)
     elif page == "site":
         st.markdown('<div id="assessment"></div>', unsafe_allow_html=True)
         with st.sidebar:

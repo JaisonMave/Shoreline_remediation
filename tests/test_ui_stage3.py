@@ -28,9 +28,11 @@ from src.shoreline_remediation.site_evidence import load_sites  # noqa: E402
 
 APP = str(ROOT / "src" / "shoreline_remediation" / "dashboard.py")
 DRAWS = 400
-PAGE_IDS = ["landing", "site", "evidence", "models", "legacy"]
-PAGE_LABELS = {"landing": "Map", "site": "Assessment", "evidence": "Evidence", "models": "Models", "legacy": "Research"}   # V5.4 short labels
-PAGE_TITLES = {"landing": "Home", "site": "Site assessment", "evidence": "Evidence explorer", "models": "Model validation",
+# Scenario Studio S3 (27 Nov 2026) added the "studio" page; every earlier page id, label and title is unchanged.
+PAGE_IDS = ["landing", "studio", "site", "evidence", "models", "legacy"]
+PAGE_LABELS = {"landing": "Map", "studio": "Scenario Studio", "site": "Assessment", "evidence": "Evidence", "models": "Models",
+               "legacy": "Research"}   # V5.4 short labels
+PAGE_TITLES = {"landing": "Home", "studio": "Scenario Studio (hypothetical scenarios)", "site": "Site assessment", "evidence": "Evidence explorer", "models": "Model validation",
                "legacy": "Legacy and research"}
 OPENABLE_HABITATS = ["marsh", "mangrove", "beach_fine", "beach_coarse", "beach_mixed", "beach_gravel",
                     "esi_1A", "esi_8A"]

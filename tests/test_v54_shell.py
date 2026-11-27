@@ -15,8 +15,9 @@ APP = str(ROOT / "src" / "shoreline_remediation" / "dashboard.py")
 
 from src.shoreline_remediation import map_sites as M, site_view as SV, ui_nav, ui_site_panel  # noqa: E402
 
-PAGE_IDS = ["landing", "site", "evidence", "models", "legacy"]
-SHORT_LABELS = ["Map", "Assessment", "Evidence", "Models", "Research"]
+# Scenario Studio S3 (27 Nov 2026) added the "studio" page; every earlier page id and label is unchanged.
+PAGE_IDS = ["landing", "studio", "site", "evidence", "models", "legacy"]
+SHORT_LABELS = ["Map", "Scenario Studio", "Assessment", "Evidence", "Models", "Research"]
 FORBIDDEN_INPUTS = re.compile(r"volume|spill age|age of|weather|barrels|gallons|tonnes", re.I)
 
 

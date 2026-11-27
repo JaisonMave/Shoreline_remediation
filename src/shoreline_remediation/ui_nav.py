@@ -8,9 +8,11 @@ from __future__ import annotations
 import streamlit as st
 
 # Visible labels are short so the navigation fits beside the brand; the page ids (and ?page= routing) are unchanged.
-PAGES = {"landing": "Map", "site": "Assessment", "evidence": "Evidence", "models": "Models", "legacy": "Research"}
+# "studio" (Scenario Studio, S3, 27 Nov 2026) is the hypothetical-scenario workflow; "site" stays the Evidence Assessment.
+PAGES = {"landing": "Map", "studio": "Scenario Studio", "site": "Assessment", "evidence": "Evidence", "models": "Models",
+         "legacy": "Research"}
 # Full page names, shown in the navigation tooltip (the page headers use them too).
-PAGE_TITLES = {"landing": "Home", "site": "Site assessment", "evidence": "Evidence explorer", "models": "Model validation",
+PAGE_TITLES = {"landing": "Home", "studio": "Scenario Studio (hypothetical scenarios)", "site": "Site assessment", "evidence": "Evidence explorer", "models": "Model validation",
                "legacy": "Legacy and research"}
 BRAND_NAME = "Shoreline Remediation"
 BRAND_TAGLINE = "Scientific decision support for oil spill response"
