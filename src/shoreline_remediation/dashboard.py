@@ -24,7 +24,8 @@ st.set_page_config(page_title="Shoreline Remediation Decision Support", page_ico
 from src.shoreline_remediation import ui_components as C, ui_evidence_explorer, ui_intl_cases, ui_landing, ui_map, ui_models, ui_nav, ui_site_panel  # noqa: E402
 from src.shoreline_remediation.site_view import HABITAT_BY_KEY, render_site_evidence, scenario_state_keys, select_site  # noqa: E402
 from src.shoreline_remediation.ui_scenario import render_scenario_view  # noqa: E402
-from src.shoreline_remediation.ui_scenario_studio import render_studio  # noqa: E402
+from src.shoreline_remediation.ui_scenario_studio import MODE as STUDIO_MODE, render_studio  # noqa: E402
+from src.shoreline_remediation import ui_scenario_quick  # noqa: E402
 
 LEGACY_WARNING = ("This is the legacy scenario screening and illustrative process model. It is kept for comparison and research "
                   "and does not drive production recommendations.")
@@ -48,7 +49,7 @@ def _back_home() -> None:
 def main() -> None:
     C.inject_css()
     ui_nav.keep_alive(("site_habitat", "site_mode") + SITE_PICKER_KEYS + ui_map.STATE_KEYS + ui_site_panel.STATE_KEYS + scenario_state_keys() + ui_evidence_explorer.STATE_KEYS
-                      + ui_models.STATE_KEYS + ui_intl_cases.STATE_KEYS)
+                      + ui_models.STATE_KEYS + ui_intl_cases.STATE_KEYS + (STUDIO_MODE,) + ui_scenario_quick.STATE_KEYS)
     page = ui_nav.render_nav()
     if page == "landing":
         ui_landing.render_landing(on_open_site=open_site, on_navigate=ui_nav.go)

@@ -35,7 +35,9 @@ from src.shoreline_remediation.scenario_studio import (analysis as AN, compare a
 DRAFT, GEN, POINT, SCEN, RESULT, FLASH, MAP_LAST, REV = ("ss_draft", "ss_gen", "ss_point", "ss_scenario", "ss_result",
                                                          "ss_flash", "ss_map_last", "ss_rev")
 ANALYSIS, SENS, REPORT, ANEXT = "ss_analysis", "ss_sens", "ss_report", "ss_an_next"          # S6
-STATE_KEYS = (DRAFT, GEN, POINT, SCEN, RESULT, FLASH, MAP_LAST, REV, ANALYSIS, SENS, REPORT, ANEXT)
+MODE = "ss_mode"                                                                              # S8
+MODE_LABELS = {"quick": "Quick scenario: click the map", "workspace": "Workspace editor (multi-point, advanced)"}
+STATE_KEYS = (DRAFT, GEN, POINT, SCEN, RESULT, FLASH, MAP_LAST, REV, ANALYSIS, SENS, REPORT, ANEXT, MODE)
 TEAL, BLUE, HIGHLIGHT = T.PALETTE["teal"], T.PALETTE["blue"], T.PALETTE["highlight"]
 HABITATS = {"salt_marsh": "Salt marsh (ESI 10A)", "mangrove": "Mangrove (ESI 10D)", "tidal_flat": "Tidal flat (ESI 9A)",
             "sand_beach": "Fine-medium sand beach (ESI 3A)", "coarse_sand_beach": "Coarse sand beach (ESI 4)",
@@ -62,6 +64,18 @@ PARAM_TEXT = {
     "rate_change": ("Assumed rate change during the intervention (m/yr)",
                     "Signed change to the reference rate while the intervention is in effect. Negative = slower retreat. "
                     "This is your assumption, not a measured treatment effect. 0 draws identical arms."),
+    "background_rate": ("Long-run retreat rate (m/yr)",
+                        "Retreat rate the reference settles to once the extra early retreat has faded. Positive = landward."),
+    "excess_rate": ("Extra retreat rate at the start (m/yr)",
+                    "Additional retreat rate on the start date (for example faster erosion just after oiling). It halves "
+                    "every half-life; 0 gives a constant rate."),
+    "excess_half_life": ("Half-life of the extra retreat (years)", "Time for the extra retreat rate to halve. Above 0."),
+    "target_cover": ("Target vegetation cover (%)", "Cover the reference recovers towards; above the initial cover."),
+    "recovery_rate": ("Recovery rate (per year)",
+                      "Logistic rate of the reference: larger is faster. 0 means no recovery."),
+    "recovery_rate_change": ("Assumed recovery-rate change during the intervention (per year)",
+                             "Signed change to the recovery rate while the intervention acts. Positive = faster recovery. "
+                             "This is your assumption, not a measured effect."),
     "initial_cover": ("Initial vegetation cover (%)", "Total vegetation cover on the start date, 0-100 % of ground area."),
     "peak_change": ("Assumed peak change (percentage points)",
                     "Signed change at the peak date in percentage points: 40 % + 10 points = 50 % (not 44 %). It rises from "
@@ -78,6 +92,12 @@ PARAM_TEXT = {
                            "to background. Your assumption, not a demonstrated treatment effect."),
 }
 ENDPOINT_TEXT = {
+    EQ.RETREAT_DECAY_EQUATION: ("The reference retreats at a long-run rate plus an extra early rate that halves every "
+                                "half-life, so it is fast at first and then slows. The intervention adds your assumed rate "
+                                "change while it acts. An assumed curve shape, not fitted to this point."),
+    EQ.COVER_LOGISTIC_EQUATION: ("The reference recovers along a logistic curve from the initial cover towards the target. "
+                                 "The intervention changes the recovery rate while it acts. An assumed curve shape, not a "
+                                 "fitted or validated recovery model."),
     EQ.COVER_ENDPOINT: ("The reference holds the initial cover. The intervention adds your assumed change, rising linearly to "
                         "the peak and falling back to 0 at the effect end, so the curves rejoin: an assumed temporary effect, "
                         "not persistent recovery. Cover must stay within 0-100 % at every date; nothing is clipped."),
@@ -346,6 +366,11 @@ def _calculate() -> None:
                                 "run": run, "record": RT.result_record(run), "csv": RT.run_csv_text(run)}
 
 
+def _set_mode(mode: str) -> None:
+    """Switch between the quick view and the workspace editor (callback: runs before the selector is drawn again)."""
+    st.session_state[MODE] = mode
+
+
 def _problem_text(problems: list, limit: int = 8) -> str:
     shown = "; ".join(f"{p}: {m}" for p, m in problems[:limit])
     more = f" (and {len(problems) - limit} more)" if len(problems) > limit else ""
@@ -367,7 +392,14 @@ def render_studio(on_navigate) -> None:
         st.button("Open Evidence Assessment", key="ss_nav_assessment", on_click=on_navigate, args=("site",),
                   icon=":material/fact_check:", help="Evidence-led screening and scoped recommendations (a separate workflow)")
         st.caption("Evidence Assessment is a separate workflow with its own screening and scope. Nothing here changes it.")
+    st.session_state.setdefault(MODE, "quick")
+    st.segmented_control("View", list(MODE_LABELS), key=MODE, format_func=MODE_LABELS.get, required=True,
+                         label_visibility="collapsed")
     _flash()
+    if st.session_state.get(MODE) == "quick":
+        from src.shoreline_remediation import ui_scenario_quick
+        ui_scenario_quick.render_quick(_set_mode, on_navigate)
+        return
     if d is None:
         _start_panel(expanded=True)
         return
@@ -594,7 +626,8 @@ def _point_detail(d: dict, pid: str | None) -> None:
     if pid not in s.get("point_ids", []):
         st.caption("This point is not selected in this scenario. Select it in the scenario settings below.")
         return
-    st.caption(f"{EQ.ENDPOINT_LABELS[contract.endpoint]}. " + ENDPOINT_TEXT.get(contract.endpoint, SIGN_TEXT))
+    st.caption(f"{EQ.ENDPOINT_LABELS[contract.endpoint]}. "
+               + ENDPOINT_TEXT.get(contract.equation_id, ENDPOINT_TEXT.get(contract.endpoint, SIGN_TEXT)))
     md = s.get("endpoint_metadata") or {}
     for role in EQ.ROLES:
         if role == "intervention" and not s.get("intervention"):
@@ -1065,7 +1098,8 @@ def _comparison_retreat(items, names, snames) -> None:
             d_in = r.inputs[pid].get("intervention", {}).get("rate_change", {})
             rows.append({"Point": names.get(pid, pid), "Point ID": pid, "Scenario": snames.get(r.scenario_id),
                          "Status": STATUS_LABELS[r.status],
-                         "Reference rate (m/yr)": r.inputs[pid]["reference"]["retreat_rate"]["value"],
+                         "Reference rate (m/yr)": (r.inputs[pid]["reference"].get("retreat_rate")
+                                                   or r.inputs[pid]["reference"].get("background_rate") or {}).get("value"),
                          "Rate change (m/yr)": d_in.get("value"),
                          "Reference at end (m)": ref["value"] if ref else None,
                          "Intervention at end (m)": itv["value"] if itv else None,
@@ -1147,7 +1181,13 @@ def _trajectory(ws, run, names, snames) -> None:
 
 def _chart_caption(s) -> str:
     ref = "Dashed blue: the user-defined no-intervention reference."
-    if s.endpoint == EQ.COVER_ENDPOINT:
+    if s.equation == EQ.COVER_LOGISTIC_EQUATION:
+        body = (" Cover in percent, recovering along an assumed logistic curve towards the target; the intervention changes "
+                "the recovery rate while it acts.")
+    elif s.equation == EQ.RETREAT_DECAY_EQUATION:
+        body = (" Cumulative retreat of the point's own reference line: fast at first, slowing to the long-run rate as the "
+                "extra early retreat fades. Positive = landward.")
+    elif s.endpoint == EQ.COVER_ENDPOINT:
         body = " Cover in percent; the assumed change is temporary and the curves rejoin after the effect end."
     elif s.endpoint == EQ.CONC_ENDPOINT:
         body = (" Concentration only, in the stated unit and basis. The intervention drops at once on the event date (a "
@@ -1160,8 +1200,10 @@ def _chart_caption(s) -> str:
     return ref + body + tail
 
 
-def _chart(rows: pd.DataFrame, s, y_title: str, unit: str, diff_unit: str) -> alt.Chart:
-    lines = alt.Chart(rows).mark_line(point=alt.OverlayMarkDef(size=28), strokeWidth=2.5).encode(
+def _chart(rows: pd.DataFrame, s, y_title: str, unit: str, diff_unit: str, markers: bool = True) -> alt.Chart:
+    """`markers=False` draws plain lines (the S8 quick view: monthly rows would otherwise look like a dotted line)."""
+    mark = dict(point=alt.OverlayMarkDef(size=28)) if markers else {}
+    lines = alt.Chart(rows).mark_line(strokeWidth=2.5, **mark).encode(
         x=alt.X("date:T", title="Date"),
         y=alt.Y("value:Q", title=y_title),
         order=alt.Order("seq:Q"),

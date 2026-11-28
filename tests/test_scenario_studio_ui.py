@@ -21,8 +21,10 @@ GB = "gb-retreat-temporary-change"
 
 
 def studio() -> AppTest:
+    """Scenario Studio in its workspace-editor mode (S3-S7). S8 made the quick view the default; its tests are at the end."""
     at = AppTest.from_file(APP, default_timeout=300).run()
     at.segmented_control(key="page").set_value("studio").run()
+    at.segmented_control(key=UI.MODE).set_value("workspace").run()
     assert not at.exception, at.exception
     return at
 
@@ -707,3 +709,117 @@ def test_report_bundle_records_the_current_snapshot_after_an_unrelated_scenario_
 def _ws_and_analysis(at):
     ws = ED.check(draft(at))[0]
     return ws, AN.from_dict(at.session_state[UI.ANALYSIS])
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# S8 quick view: click a point, choose a shoreline type, see the habitat screening and three hypothetical trajectories
+
+def quick(point=(36.53, -6.29), habitat="beach_fine") -> AppTest:
+    from src.shoreline_remediation import ui_scenario_quick as QV
+    at = AppTest.from_file(APP, default_timeout=600).run()
+    at.segmented_control(key="page").set_value("studio").run()
+    assert at.segmented_control(key=UI.MODE).value == "quick"           # the default view
+    at.session_state[QV.POINT] = point                                 # what a map click stores (ui_click_map callback)
+    at.run()
+    at.selectbox(key=QV.HABITAT).set_value(habitat).run()
+    return ok(at)
+
+
+def test_quick_view_is_default_and_asks_for_a_point():
+    at = AppTest.from_file(APP, default_timeout=300).run()
+    at.segmented_control(key="page").set_value("studio").run()
+    ok(at)
+    assert at.segmented_control(key=UI.MODE).value == "quick"
+    assert any("Click a shoreline on the map" in i.value for i in at.info)
+
+
+def test_quick_view_shows_screening_and_three_process_tabs():
+    at = quick()
+    assert [t.label for t in at.tabs][:3] == ["Shoreline retreat", "Vegetation cover", "Soil contaminant concentration"]
+    text = " ".join(m.value for m in at.markdown) + " ".join(c.value for c in at.caption)
+    assert "Overall recommendation (Evidence Assessment)" in text
+    assert "not location-specific" in text and "not screened" in text
+    assert "Remediation assessment" in text                            # the Assessment page's results view (ui_results)
+    assert any("not vegetated" in i.value for i in at.info)            # sand beach: no cover trajectory
+    labels = [m.label for m in at.metric]
+    assert labels.count("Reference at end") == 2                       # retreat and concentration
+
+
+def test_quick_view_edit_recalculates_and_never_changes_the_screening():
+    from src.shoreline_remediation import site_view as SV, ui_scenario_quick as QV
+    at = quick()
+    before = SV.BOARD_RUN_KEY in at.session_state and at.session_state[SV.BOARD_RUN_KEY]
+    m0 = [m.value for m in at.metric if m.label == "Reference at end"][0]
+    wkey = "qs_in|0|cumulative_shoreline_retreat|reference|background_rate"     # S8.2 default: decaying excess
+    at.number_input(key=wkey).set_value(1.0).run()
+    ok(at)
+    m1 = [m.value for m in at.metric if m.label == "Reference at end"][0]
+    assert m0.startswith("10.59") and m1.startswith("15.59"), (m0, m1)       # 10 b + 5.5904 m of fading extra retreat
+    assert at.session_state[QV.OVER] == {("cumulative_shoreline_retreat", "reference", "background_rate"): 1.0}
+    after = SV.BOARD_RUN_KEY in at.session_state and at.session_state[SV.BOARD_RUN_KEY]
+    assert before == after                                             # no run record is stored by the quick view
+    at.button(key="qs_reset").click().run()
+    ok(at)
+    assert [m.value for m in at.metric if m.label == "Reference at end"][0].startswith("10.59")
+
+
+def test_quick_view_rocky_shore_asks_for_a_retreat_rate():
+    at = quick(point=(43.37, -8.40), habitat="esi_1A")
+    assert any("no starter value for this shoreline type" in w.value for w in at.warning)
+
+
+def test_quick_view_opens_in_workspace_editor():
+    at = quick()
+    at.button(key="qs_open_editor").click().run()
+    ok(at)
+    assert at.segmented_control(key=UI.MODE).value == "workspace"
+    d = draft(at)
+    assert d["points"][0]["lat"] == 36.53 and d["points"][0]["designation"] == "hypothetical"
+    assert {s["endpoint"] for s in d["scenarios"]} == {"cumulative_shoreline_retreat", "soil_contaminant_concentration"}
+
+
+
+def test_quick_view_compares_techniques_with_screening_labels():
+    from src.shoreline_remediation import ui_scenario_quick as QV
+    at = quick(habitat="marsh")
+    ms = at.multiselect(key=QV.TECHS)
+    assert len(ms.options) >= 2, "the screening's technique list should be offered"
+    at.multiselect(key=QV.TECHS).set_value(["manual_removal", "mechanical_removal"]).run()
+    ok(at)
+    lines = [d.value for d in at.dataframe if "Line" in d.value.columns]
+    assert lines and {"Manual removal", "Mechanical removal"} <= set(lines[0]["Line"]), lines
+    text = " ".join(c.value for c in at.caption) + " ".join(w.value for w in at.warning)
+    assert "annotation only" in text
+    assert any("excluded by the screening" in w.value for w in at.warning)   # mechanical removal is excluded for marsh
+
+
+def test_quick_view_ranges_and_drivers_are_shown():
+    at = quick()
+    text = " ".join(c.value for c in at.caption) + " ".join(m.value for m in at.markdown)
+    assert "not a prediction interval" in text
+    assert "What drives this" in text
+    assert any("End value change (m)" in d.value.columns for d in at.dataframe)
+
+
+def test_quick_view_shared_link_places_the_point():
+    from src.shoreline_remediation import ui_scenario_quick as QV
+    at = AppTest.from_file(APP, default_timeout=600)
+    at.query_params["page"] = "studio"
+    at.query_params["qlat"] = "43.37"
+    at.query_params["qlon"] = "-8.4"
+    at.query_params["qshore"] = "esi_1A"
+    at.run()
+    ok(at)
+    assert at.session_state[QV.POINT] == (43.37, -8.4)
+    assert at.session_state[QV.HABITAT] == "esi_1A"
+
+
+
+def test_quick_view_curve_shape_switch():
+    at = quick(habitat="marsh")
+    sel = at.selectbox(key="qs_shape|cumulative_shoreline_retreat")
+    assert sel.value == "retreat_decaying_excess/1"
+    sel.set_value("retreat_piecewise_rate/1").run()
+    ok(at)
+    assert [m.value for m in at.metric if m.label == "Reference at end"][0].startswith("10.00")   # 1.0 m/yr x 10 yr
+    assert at.selectbox(key="qs_shape|total_vegetation_cover").value == "cover_logistic_recovery/1"
