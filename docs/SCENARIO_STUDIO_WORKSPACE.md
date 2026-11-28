@@ -709,6 +709,109 @@ sensitivity workload limits (30 ranges, 40 runs, 1,000,000 rows) are checked bef
 - **Wording:** the intervention settings and the report state that assumed interventions are not screened here (no
   Evidence Assessment exclusion or harm annotations yet).
 
+## Quick view: click any point (Stage S8)
+
+Owner request (28 Nov 2026): select any point on a map and get a scenario there in the simple format of the Louisiana map
+journey, with an overall recommendation and continuous trajectories of the three processes.
+
+**Page.** The Scenario Studio page has two views: **Quick scenario: click the map** (default, `ui_scenario_quick.py`)
+and **Workspace editor** (the unchanged S3-S7 page). Flow: click the map or type a coordinate → choose the shoreline type
+(and, for screening, oil category, oiling class, wave exposure) → read the screening and three tabs (Shoreline retreat,
+Vegetation cover, Soil contaminant concentration) → edit any assumption → optionally open it in the workspace editor,
+download it, or open the full assessment.
+
+**Map (`ui_click_map.py`).** `st.pydeck_chart` reports only clicked objects, never a click on empty map, so the quick view
+uses a small Streamlit Components v2 element: plain JavaScript drawing OpenStreetMap raster tiles darkened by a CSS
+filter, with drag, wheel and button zoom, arrow-key panning, and Enter to place the point at the centre. It loads no
+third-party script and adds no Python dependency. Carto's keyless raster tiles now return an "API key required" image,
+so they are not used. OpenStreetMap's tile policy allows light interactive use with attribution. A public or heavy
+deployment should set `ui_click_map.TILE_URL` to its own tile service. If tiles fail, a coordinate grid remains, clicks
+still work, and typed coordinates are always available.
+
+**Workspace (`scenario_studio/quick.py`).** `build(QuickRequest)` makes an ordinary `shoreline-scenario-workspace/1`
+draft, only through `editor`. It has one custom location and one hypothetical, user-placed point. The workspace ID comes
+from the coordinate and shoreline type, so it is deterministic. There is one scenario per applicable process, at monthly
+cadence. `run()` is `retreat.run`. There is no schema change, and the CLI replays a downloaded quick workspace to the
+same rows (tested).
+- **Starter assumptions `quick-starter/1`.** These are round illustrative values. Each input has origin `user_assumption`
+  and a note saying it is a starter, not measured and not from any site:
+  - retreat: 0 m initial, 1.0 m/yr reference, −0.3 m/yr during years 1-6;
+  - cover: 60 % initial, −20 points peaking at year 2, back by year 4;
+  - concentration: total PAH (illustrative analyte), shoreline soil 0-10 cm dry mg/kg; initial 100, background 10,
+    half-life 2 yr, half the excess removed at year 1.
+
+  An edited value gets the note "Entered by the user". A cleared value is null with a reason, never zero.
+- **Applicability.** Vegetation cover is calculated only for salt marsh and mangrove. Elsewhere it is "not calculated"
+  with a reason. Rocky shores (ESI 1A, 8A) get no retreat-rate or rate-change starter, so retreat reports
+  `missing_inputs` until the user enters values (CLAUDE.md section 7).
+- **Mapping.** Assessment shoreline keys map to Studio habitat names (`HABITAT_FOR_ASSESSMENT`). Tidal flat has no
+  Assessment entry and is not offered.
+
+**Overall recommendation.** This is the Evidence Assessment's own result, not a Scenario Studio output:
+- It is built with `site_view.marsh_run_request` (new-site path), `screening_run_request` or `mangrove_run_request`.
+- It comes from the cached `run_decision` call and is drawn by `ui_results.render_results`, as on the Assessment page.
+- The breadcrumb names the hypothetical point "(no site record)", and the page labels the screening habitat-level and not
+  location-specific. Mangrove shows the Panama evidence basis and its abstention.
+- No quick-view value reaches the run request. Tests check that the quick calculation never imports the assessment
+  modules and that editing assumptions stores no run record. The assumed intervention is free text, is not mapped to a
+  technique, and is labelled not screened.
+
+**S8.1 additions (28 Nov 2026):**
+- **Assumption ranges.** `quick.ranges(req, spread)` moves every non-zero input one at a time to ±spread
+  (default 50 %; cover clamped to 0-100 %, fractions to 0-1). It runs the workspace for each bound and returns:
+  - a band per line: the min/max over the central result and the evaluated perturbations;
+  - a "what drives this" table: the end-value change per input and line;
+  - every perturbation that could not be calculated, listed instead of clipped.
+
+  Shared inputs move the reference and every arm; an arm's effects move only that arm. The page labels the bands as an
+  assumption range, not a prediction interval, probability or joint range. The bands are cached per request.
+- **Treatment comparison.** The user can choose up to `MAX_ARMS` = 3 techniques from the screening's own option list
+  (`ui_results.option_rows`). The natural-recovery reference is not offered, because it is the reference line.
+  - Each technique is one arm (`QuickRequest.arms`) with its own assumed effects in an editable table. Every effect starts
+    from the same starter value, because there is no technique-specific effect for an arbitrary point. All arms share the
+    point's initial and reference inputs.
+  - The screening status and reason are shown next to each technique as an annotation only. They are not stored in any
+    identity.
+  - An excluded technique can be drawn as an explicit counterfactual with its exclusion shown (CLAUDE.md section 3).
+  - The scenario's intervention basis records the explicitly chosen technique code. A technique is never inferred from
+    free text.
+- **Timing.** Intervention start, peak and end are editable in whole years (`QuickRequest.timing`). They are checked for
+  order and for starting before the horizon, and are capped at the horizon.
+- **Summary.** `quick.summary_html` produces escaped HTML with no script. It holds the point, the screening outcome label,
+  end values per process and arm with each arm's screening annotation, every assumption with its origin, the drivers
+  table, failed perturbations and the limitations.
+- **Shareable link.** The address bar carries `?page=studio&qlat=&qlon=&qshore=`, and opening it places the point and
+  shoreline type once per session. Values, treatments and timing are not encoded in the link.
+
+**S8.2 recovery-shaped equations (28 Nov 2026).** There are two new equation versions, added as second versions of their
+endpoints. The first versions stay the defaults outside the quick view, so every existing workspace, identity and replay
+is unchanged.
+- **`retreat_decaying_excess/1`:**
+  - rate(t) = b + E·exp(−kτ), with k = ln 2 / half-life;
+  - reference(t) = R0 + bτ + (E/k)(1 − e^(−kτ));
+  - the intervention adds d·overlap(t), as in the constant-rate version;
+  - E = 0 reproduces `retreat_piecewise_rate/1` (tested).
+- **`cover_logistic_recovery/1`:**
+  - the log-odds are u(t) = ln(C0/(K − C0)) + rτ + d·overlap(t), and cover = K/(1 + e^(−u)), evaluated with `tanh`, so it
+    cannot overflow;
+  - this is the exact solution of the logistic with a rate that changes while the intervention acts;
+  - cover stays strictly between 0 and K, so nothing is clipped;
+  - 0 < C0 < K is required, otherwise that process alone gets `domain_error`.
+
+Both have hand-calculated tests, are independent of the output cadence, and give identical arms when the effect is
+zero. Implementation: `scenario_studio/recovery.py`, runner `scenario-studio-recovery-runner/1`. `editor.set_equation`
+switches a scenario's version and clears its values.
+
+The quick view now defaults to these shapes, with starter set `quick-starter/2`:
+- retreat: long-run 0.5 m/yr, extra 2 m/yr fading with a 2-year half-life, intervention −0.3 m/yr in years 1-6;
+- cover: 30 % → target 80 % at 0.6/yr, intervention +0.3/yr in years 1-4.
+
+A **Curve shape** selector in each tab switches between versions, and each version uses its own inputs and starters. These
+are assumed shapes, not fitted to the point and not validated recovery models.
+
+**Not in S8 or S8.1:**
+- One point per quick scenario. More points go through the workspace editor.
+
 ## Not yet implemented
 
 - No sampling, corner combinations or joint sensitivity.

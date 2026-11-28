@@ -1,5 +1,47 @@
 # Changelog
 
+## 2026-11-28: Scenario Studio S8.2 recovery-shaped curves
+
+- New equation versions:
+  - `retreat_decaying_excess/1`: fast early retreat that slows to a long-run rate;
+  - `cover_logistic_recovery/1`: cover recovers along a logistic curve towards a target, and an intervention changes the
+    recovery rate.
+
+  Both are added after the existing versions, so existing workspaces and identities are unchanged.
+- The quick view defaults to these shapes, with a per-process **Curve shape** selector and starter set `quick-starter/2`.
+  They are assumed shapes, not fitted or validated recovery models.
+- Tests: 15 new builder tests (hand calculations, zero-excess equivalence, bounds, the domain error, cadence independence,
+  CLI replay) and 1 AppTest. Browser-checked at 1440×900 and 390×844.
+
+## 2026-11-28: Scenario Studio S8.1 quick-view improvements
+
+- **Assumption-range bands and a "what drives this" table.** Inputs are moved one at a time; perturbations that fail are
+  listed. They are labelled as ranges, not prediction intervals.
+- **Treatment comparison.** Choose up to three techniques from the screening's option list. Each is drawn as a line with
+  its own assumed effect and the same reference, with its screening status shown as an annotation. Excluded techniques
+  show their exclusion.
+- **Editable intervention timing, a one-page HTML summary and a shareable link** (point and shoreline type).
+- Tests: 15 more builder tests and 3 more AppTests. Browser-checked at 1440×900 and 390×844, 14 of 14 checks each. The
+  browser check found that the range bands were not drawn (a shared colour encoding on the band layer); they are now
+  drawn as one coloured layer per line.
+
+## 2026-11-28: Scenario Studio S8 quick view (click any point)
+
+- The new default view of Scenario Studio is **Quick scenario: click the map**. Click anywhere on Earth (or type a
+  coordinate), choose the shoreline type, and see two outputs at that point:
+  - the Evidence Assessment's **habitat-level screening** (the same `run_decision` result and results view as the
+    Assessment page, labelled not location-specific);
+  - **three hypothetical trajectories**: shoreline retreat, vegetation cover (vegetated shores only) and soil
+    contaminant concentration.
+- `scenario_studio/quick.py` builds an ordinary workspace from labelled illustrative starter assumptions
+  (`quick-starter/1`, origin `user_assumption`, never measurements or site values). There are no retreat-rate starters
+  on rocky shores. Every value can be edited; open the result in the workspace editor or replay it with the CLI.
+- `ui_click_map.py`: a Components v2 click-anywhere map (OpenStreetMap tiles, darkened). pydeck cannot report empty-map
+  clicks, and Carto raster tiles now require a key. It has keyboard support, and typed coordinates are an alternative.
+- `ui_scenario_studio._chart` gained `markers=False` for monthly lines. The workspace editor is unchanged.
+- Tests: `tests/test_scenario_quick.py` (41 tests) and 5 quick-view AppTests. The existing page tests now select the
+  workspace view first. Browser-checked at 1440×900 and 390×844 (29 of 29 checks each).
+
 ## 2026-11-27: Scenario Studio S7 command-line replay, run folders and verification
 
 - `python -m src.shoreline_remediation.scenario_studio` with `validate`, `run` and `verify` (`scenario_studio/__main__.py`).

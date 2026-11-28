@@ -21,6 +21,11 @@ HTML report with a replayable analysis export. A command line replays a download
 verifies it against the browser downloads (`python -m src.shoreline_remediation.scenario_studio run --input <analysis
 export> --output <new folder> --reference <downloads>`). The upgrade is ready for owner review; it is not an operationally
 validated release, and assumed interventions are not screened in Scenario Studio.
+**S8 quick view** (the page's default view): click anywhere on the map (or type a coordinate), choose the shoreline type,
+and see the Evidence Assessment's habitat-level screening next to three hypothetical trajectories at that point (shoreline
+retreat, vegetation cover where the shore is vegetated, soil contaminant concentration). The trajectories start from a
+labelled set of illustrative starter assumptions (`quick-starter/1`, not measurements) that you can edit; the screening is
+not location-specific, and nothing in the trajectories feeds it.
 Start with the [roadmap](docs/SCENARIO_STUDIO_ROADMAP.md) and
 [current implementation handoff](docs/SCENARIO_STUDIO_HANDOFF.md).
 

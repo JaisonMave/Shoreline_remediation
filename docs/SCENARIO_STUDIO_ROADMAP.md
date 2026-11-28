@@ -111,7 +111,8 @@ vegetation-cover and soil-concentration scenarios) and S6 (one-input-at-a-time s
 opt-in weighted summaries, HTML report, analysis export/import/replay) are **implemented and tested**, browser-checked
 at 1440 and 390 px ([SCENARIO_STUDIO_WORKSPACE.md](./SCENARIO_STUDIO_WORKSPACE.md)). S7 (command-line replay into a
 run folder, verification against browser downloads, consolidated S3-S6 journey) is **implemented and browser-verified**;
-the upgrade awaits owner review. Still deferred: the Bay Jimmy observation adapter and Evidence Assessment
+S8 (owner request, 28 Nov 2026: a quick view where any clicked map point gets a scenario, with the habitat-level
+screening shown beside it) is **implemented and browser-checked**. The upgrade awaits owner review. Still deferred: the Bay Jimmy observation adapter and Evidence Assessment
 exclusion and harm annotations. Evidence Assessment is otherwise the unchanged V5.5 baseline. Execute small stages; update the handoff after each.
 
 | Stage | Deliverable | Acceptance gate |
@@ -123,8 +124,9 @@ exclusion and harm annotations. Evidence Assessment is otherwise the unchanged V
 | S5 Vegetation and soil chemistry | Explicit equation contracts and reuse of suitable cover/PAH kernels | Bounded/physical-domain checks; zero effect; endpoint-specific units; hand-calculated fixtures; no unsupported cross-endpoint inference |
 | S6 Sensitivity and comparisons | Parameter ranges, per-point differences, explicit aggregation and detailed export report | Ranges labelled hypothetical; point weights disclosed; ties preserved; missing points reported; no probability or treatment ranking implied |
 | S7 Integration and release review | Complete journey, provenance/replay hardening, compatibility regression, documentation | Browser journeys at 1440 and 390 px; downloaded workspace CLI replay; legacy assessment baseline preserved; full suite reported; owner review before release |
+| S8 Quick view (click any point) | Click-anywhere map; one-point workspace of three processes from labelled starter assumptions; Evidence Assessment habitat-level screening beside it | Any coordinate builds a valid workspace; every value `user_assumption` with its starter note; no cover on unvegetated shores and no retreat-rate starter on rocky shores; trajectories never feed the screening; CLI replay identical; browser check at 1440 and 390 px |
 
-Dependencies: S1 -> S2 -> S3 -> S4 -> S5 -> S6 -> S7. The first usable retreat milestone
+Dependencies: S1 -> S2 -> S3 -> S4 -> S5 -> S6 -> S7 -> S8. The first usable retreat milestone
 is S3; ship no claim that S4-S7 are complete at that point. Review scope after S3 rather
 than expanding into transport/process-model development.
 

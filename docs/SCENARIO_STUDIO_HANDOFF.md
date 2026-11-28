@@ -1,6 +1,147 @@
 # Scenario Studio implementation handoff
 
-## Current state
+## S8 quick view: click any point (28 Nov 2026, uncommitted)
+
+The owner asked for this: select any map point and get a hypothetical scenario there in the simple format of the
+Louisiana map journey, with an overall recommendation and continuous trajectories of the three processes.
+
+Owner decisions taken in plan review:
+1. **Starter values:** editable starter assumptions per shoreline type, labelled illustrative, not measured.
+2. **Overall recommendation:** the Evidence Assessment habitat-level screening (`run_decision`), labelled not
+   location-specific. Nothing from the trajectories feeds it.
+
+Design, contract and limits: [SCENARIO_STUDIO_WORKSPACE.md, Stage S8](./SCENARIO_STUDIO_WORKSPACE.md#quick-view-click-any-point-stage-s8).
+
+**Startup.** Branch `model_v5_5`, HEAD `4caa1b7`; S1-S7 are committed. Untracked `.vscode/`, `shoreline-iv21.bundle` and
+`results/projection_baseline_session6/` were left alone. Nothing was staged, committed or pushed.
+
+**Created:**
+- `src/shoreline_remediation/scenario_studio/quick.py`: the pure builder, starter set `quick-starter/1`, applicability and
+  habitat mapping.
+- `src/shoreline_remediation/ui_click_map.py`: the Components v2 click-anywhere map.
+- `src/shoreline_remediation/ui_scenario_quick.py`: the quick view.
+- `tests/test_scenario_quick.py` (41 tests).
+
+**Modified:**
+- `ui_scenario_studio.py`:
+  - the view switch (`MODE`, default quick);
+  - `_set_mode`;
+  - `_chart(markers=...)`.
+- `dashboard.py`: keep-alive of the view and the quick-view keys.
+- `tests/test_scenario_studio_ui.py`:
+  - `studio()` now selects the workspace view;
+  - 5 quick-view AppTests.
+- Docs: this handoff, `SCENARIO_STUDIO_WORKSPACE.md`, `SCENARIO_STUDIO_ROADMAP.md`, `README.md`, `ROADMAP_STATUS.md`,
+  `CHANGELOG.md`.
+- Unchanged: `workspace.py`, `equations.py`, `retreat.py`, `editor.py`, `projections/`, `decision_pipeline.py`, every
+  fixture, result and registry.
+
+**Tests:**
+- `python -m pytest -q tests/test_scenario_quick.py tests/test_scenario_studio_ui.py tests/test_ui_stage3.py
+  tests/test_v54_shell.py -p no:cacheprovider`: 165 passed.
+- Full suite in PowerShell, `python -m pytest -q tests --tb=line -p no:cacheprovider -rs`:
+  - **1,615 executed: 1,613 passed, 0 failed, 2 skipped** (572.49 s);
+  - the skips are the two NOAA PDF checks, as in every baseline;
+  - the docs changed during the run, so `tests/test_current_status_docs.py` was rerun afterwards: 27 passed.
+
+**Decision baseline** (`python -W ignore scripts/capture_projection_baseline.py --out <scratchpad>/baseline_s8`):
+- The four reports differ only in the `version.source_tree*` provenance fields.
+- `summary.json` differs only in the normalized hashes and the pre-existing "Explore future scenarios" expander.
+- Classes and outcomes are identical.
+
+**Browser verification.** Headless Chromium via Playwright, `streamlit run … --server.port 8770`, at **1440×900** and
+**390×844**: **29 of 29 checks at each width**. Every screenshot had 0 exceptions and overflow 0, with no page or console
+errors. Screenshots were inspected. Steps:
+1. The map mounts and its tiles load.
+2. A click on the Louisiana coast placed 29.8795, -89.9636. Salt marsh showed the habitat-level assessment and three tabs.
+   The retreat chart showed 10.00 / 8.50 / -1.50 m.
+3. Jump to Western Europe, click, then sand beach: the cover tab reads "not vegetated".
+4. Reference rate 2 gave 20.00 m, labelled "Your value", and the assumptions section stayed open.
+5. Exposed rocky shore asked for a retreat rate.
+6. Mangrove showed the abstention.
+7. Typed coordinates placed -33.86, 151.21 (Sydney).
+8. "Open in the workspace editor" opened the editor.
+9. "Open the full assessment" opened `?page=site`.
+
+**Defects found in the browser and fixed:**
+- Carto raster tiles return an "API key required" image (they answer HTTP 200). The map now uses darkened OpenStreetMap
+  tiles; the tile URL is `ui_click_map.TILE_URL`.
+- The assumptions expander collapsed after an edit, because its label contained a changing count. The label is now
+  constant.
+- Monthly point markers made the lines look dotted. The quick view draws plain lines.
+- The intervention-timing note listed cover on unvegetated shores.
+
+**Not verified:**
+- real touch devices, browsers other than Chromium, and screen readers;
+- OpenStreetMap tile-policy compliance for a public deployment (an owner decision).
+
+**Limits:**
+- The cover reference is constant: there is no recovery-curve equation.
+- Intervention timing is fixed in the quick view and edited in the workspace editor.
+- One point per quick scenario.
+- The screening is habitat-level only.
+
+**S8.1 (same day, owner request "do everything"):**
+- **Done:**
+  - one-at-a-time assumption-range bands and a drivers table;
+  - treatment comparison of up to 3 techniques from the screening list, with status annotations and exclusion warnings;
+  - editable intervention timing;
+  - a one-page HTML summary;
+  - a shareable link.
+- **Files:** `scenario_studio/quick.py` (arms, timing, `ranges`, `summary_html`) and `ui_scenario_quick.py` (rewritten
+  page); 18 new tests in `tests/test_scenario_quick.py` and `tests/test_scenario_studio_ui.py`.
+- **Tests:** `python -m pytest -q tests/test_scenario_quick.py tests/test_scenario_studio_ui.py -k quick -p
+  no:cacheprovider`: 63 passed. The full-suite result is recorded below once finished.
+- **Browser:** `browser_s81.py` (scratchpad) at 1440×900 and 390×844 passed 14 of 14 checks at each width:
+  - the shared link placed the point and shoreline type;
+  - the range note, bands and drivers table appear;
+  - manual removal and mechanical removal were compared, with the exclusion warning;
+  - the summary download had no script and contained the excluded status;
+  - the ranges can be hidden.
+- **Defect found and fixed:** the range bands were not drawn while they shared a colour encoding. A stale server also hid
+  the fix until it was restarted, so restart Streamlit after editing the component or chart modules.
+- **Not done:**
+  - recovery-shaped equations: logistic cover recovery and decaying excess retreat. They need new equation contracts in
+    `equations.py`, runner dispatch, domain checks, hand-calculated fixtures and analysis compatibility, and they were
+    deliberately not rushed;
+  - two points side by side.
+
+**S8.2 recovery-shaped curves (same day):**
+- **Done:**
+  - `equations.py`: `RETREAT_DECAYING_EXCESS` and `COVER_LOGISTIC_RECOVERY`, `EQUATION_LABELS`;
+  - `recovery.py` (new);
+  - `retreat._dispatch`;
+  - `workspace.readiness` notes;
+  - `editor.set_equation` and the `equation` argument of `_new_scenario`;
+  - `ui_scenario_studio.py`: `PARAM_TEXT`, `ENDPOINT_TEXT`, `_chart_caption`, and a tolerant rate column in the retreat
+    comparison;
+  - quick view: `quick.py` (shapes, `EQUATION_STARTERS`, `quick-starter/2`) and the shape selector in
+    `ui_scenario_quick.py`.
+- **Hand checks:**
+  - retreat: 10.590443 m reference and 9.090443 m with the intervention at 10 years;
+  - cover: 79.6709 % and 79.8659 %.
+- **Earlier S8 and S8.1 tests:** they now pin the first equation versions (`LIN`) explicitly. The edit AppTest uses
+  `background_rate` (10.59 → 15.59 m).
+- **Tests:** `python -m pytest -q tests/test_scenario_quick.py tests/test_scenario_studio_ui.py -k quick -p
+  no:cacheprovider`: 77 passed.
+- **Browser** (`browser_s82.py`, scratchpad), at 1440 and 390:
+  - the default curves are recovery-shaped (10.59 m; 79.67 %);
+  - switching to the constant rate gives 10.00 m;
+  - the workspace editor opens with the new equations;
+  - no exceptions, overflow or page errors.
+  - Two script checks could not read the selected shape (it lives in the input value). The shape labels were confirmed
+    from the screenshots.
+- **Not changed:**
+  - evidence adoption still targets only `retreat_piecewise_rate/1`; it reports an `equation` incompatibility for the
+    decaying version;
+  - the workspace editor has no shape selector, so new equations arrive through the quick view or an import.
+
+**Next precise task:**
+1. Owner review of S8, S8.1 and S8.2 in the browser; commit only on authorisation.
+2. Optional: a curve-shape selector in the workspace editor, and two points side by side in the quick view.
+3. Then the existing deferred item: Evidence Assessment exclusion and harm annotations.
+
+## Earlier state (S1-S7)
 
 Direction authorized 27 November 2026; roadmap and instruction updates complete.
 **S1-S7 are implemented and tested** (27 Nov 2026, uncommitted):

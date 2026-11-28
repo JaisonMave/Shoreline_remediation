@@ -7,7 +7,9 @@ S2 (multi-point retreat calculation), S3 (Scenario Studio page), S4 (optional ev
 (hypothetical vegetation-cover and soil-concentration scenarios) and S6 (one-input-at-a-time sensitivity, compatible
 comparisons, opt-in weighted summaries, HTML report and analysis replay) and S7 (command-line replay, run-folder
 contract, verification against browser downloads, consolidated journey) are implemented, tested and browser-checked at
-1440 and 390 px. The upgrade is **ready for owner review**, not an operationally validated release.
+1440 and 390 px. S8 (quick view: click any map point, habitat-level screening plus three hypothetical trajectories
+from editable illustrative starter assumptions) is implemented, tested and browser-checked at 1440 and 390 px.
+The upgrade is **ready for owner review**, not an operationally validated release.
 The [Scenario Studio roadmap](./SCENARIO_STUDIO_ROADMAP.md) defines the new primary
 workflow and acceptance gates. Continue from its [handoff](./SCENARIO_STUDIO_HANDOFF.md).
 The V5.5 functionality and scientific limits below remain the implemented baseline.
