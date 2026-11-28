@@ -1132,6 +1132,12 @@ def readiness(ws: Workspace) -> list:
         if c.equation_id == EQ.COVER_EQUATION:
             notes.append("Cover: the reference holds the initial cover; the intervention is an assumed temporary change that "
                          "returns to the reference after its end date. This is not a recovery or succession forecast.")
+        if c.equation_id == EQ.COVER_LOGISTIC_EQUATION:
+            notes.append("Cover (logistic): the reference recovers from the initial cover towards the stated target at the "
+                         "stated rate. This is an assumed curve shape, not a fitted or validated recovery model.")
+        if c.equation_id == EQ.RETREAT_DECAY_EQUATION:
+            notes.append("Retreat (decaying excess): the reference rate is a background rate plus an excess that halves every "
+                         "half-life. This is an assumed curve shape, not fitted to this point.")
         if c.equation_id == EQ.CONC_EQUATION:
             notes.append("Concentration only: a decline towards background is not degradation, destruction, mass removal or "
                          "ecological recovery. No dry/wet or analyte conversion is done.")

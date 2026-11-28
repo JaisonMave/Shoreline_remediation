@@ -84,9 +84,12 @@ def blank(name: str, lat: float, lon: float, *, token: str | None = None, today:
 
 
 def _new_scenario(sid: str, name: str, point_ids: list, start: dt.date, end: dt.date,
-                  endpoint: str = EQ.RETREAT_ENDPOINT) -> dict:
-    """An empty scenario for one endpoint: every input not entered. Retreat scenarios are built exactly as before S5."""
-    equation = EQ.ENDPOINT_EQUATIONS[endpoint][0]
+                  endpoint: str = EQ.RETREAT_ENDPOINT, equation: str | None = None) -> dict:
+    """An empty scenario for one endpoint: every input not entered. Retreat scenarios are built exactly as before S5.
+    `equation` (S8.2) picks another supported version of the endpoint; the default is the endpoint's first version."""
+    equation = equation or EQ.ENDPOINT_EQUATIONS[endpoint][0]
+    if equation not in EQ.ENDPOINT_EQUATIONS[endpoint]:
+        raise KeyError(f"{equation!r} is not a version of {endpoint!r}")
     s = {"scenario_id": sid, "name": name, "point_ids": list(point_ids), "endpoint": endpoint, "equation": equation,
          "start_date": start.isoformat(), "end_date": end.isoformat(), "cadence": "annual",
          "initial_conditions": {}, "reference": {"parameters": {}}, "intervention": None, "evidence_refs": []}
@@ -258,6 +261,20 @@ def set_endpoint(draft: dict, sid: str, endpoint: str) -> None:
         return
     start, end = dt.date.fromisoformat(s["start_date"]), dt.date.fromisoformat(s["end_date"])
     new = _new_scenario(sid, s.get("name", sid), s.get("point_ids", []), start, end, endpoint)
+    new.update(cadence=s.get("cadence", "annual"), description=s.get("description", ""))
+    s.clear()
+    s.update(new)
+
+
+def set_equation(draft: dict, sid: str, equation: str) -> None:
+    """S8.2: switch a scenario to another equation version of the same endpoint. Inputs and the intervention are replaced
+    by empty ones for the new contract (a constant rate is not a background rate); name, dates, cadence and points are
+    kept."""
+    s = scenario(draft, sid)
+    if s.get("equation") == equation:
+        return
+    start, end = dt.date.fromisoformat(s["start_date"]), dt.date.fromisoformat(s["end_date"])
+    new = _new_scenario(sid, s.get("name", sid), s.get("point_ids", []), start, end, s["endpoint"], equation)
     new.update(cadence=s.get("cadence", "annual"), description=s.get("description", ""))
     s.clear()
     s.update(new)

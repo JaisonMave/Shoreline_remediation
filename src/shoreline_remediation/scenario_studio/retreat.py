@@ -38,7 +38,8 @@ from dataclasses import dataclass, field
 
 from src.shoreline_remediation.projections import projection as P
 from src.shoreline_remediation.recovery_trajectories import decimal_year
-from src.shoreline_remediation.scenario_studio import concentration as CC, cover as CV, equations as EQ, workspace as WS
+from src.shoreline_remediation.scenario_studio import (concentration as CC, cover as CV, equations as EQ, recovery as RC,
+                                                       workspace as WS)
 
 RUNNER_VERSION = "scenario-studio-retreat-runner/1"
 CALCULATION_POLICY = "scenario-studio-calculation-identity/1"
@@ -205,6 +206,10 @@ def _dispatch(ws: WS.Workspace, s: WS.Scenario, calc_id: str) -> tuple:
                 "status_label": WS.HYPOTHETICAL_LABEL}
     if s.equation == EQ.COVER_EQUATION:
         rows, notes = CV.calculate(ws, s, calc_id, base_row), ()
+    elif s.equation == EQ.RETREAT_DECAY_EQUATION:
+        rows, notes = RC.calculate_retreat(ws, s, calc_id, base_row), ()
+    elif s.equation == EQ.COVER_LOGISTIC_EQUATION:
+        rows, notes = RC.calculate_cover(ws, s, calc_id, base_row), ()
     else:
         rows, notes = CC.calculate(ws, s, calc_id, base_row)
     for r in rows:

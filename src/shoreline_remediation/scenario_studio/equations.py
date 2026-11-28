@@ -173,9 +173,71 @@ CONCENTRATION_FIRST_ORDER = EquationContract(
     runner_version="scenario-studio-concentration-runner/1",
 )
 
-CONTRACTS = {c.equation_id: c for c in (RETREAT_PIECEWISE_RATE, COVER_TEMPORARY_CHANGE, CONCENTRATION_FIRST_ORDER)}
-ENDPOINT_EQUATIONS = {RETREAT_ENDPOINT: (RETREAT_EQUATION,), COVER_ENDPOINT: (COVER_EQUATION,),
+# S8.2 (28 Nov 2026): recovery-shaped equations. They are added as second versions of their endpoints, so every existing
+# workspace, default and identity is unchanged (editor and the endpoint chooser still start from the first version). Both are
+# assumed curve shapes on user-stated parameters: neither is fitted to a site, and neither is a validated recovery model.
+RETREAT_DECAY_EQUATION = "retreat_decaying_excess/1"
+COVER_LOGISTIC_EQUATION = "cover_logistic_recovery/1"
+
+RETREAT_DECAYING_EXCESS = EquationContract(
+    equation_id=RETREAT_DECAY_EQUATION,
+    endpoint=RETREAT_ENDPOINT,
+    unit="m",
+    parameters=(
+        Parameter("initial_cumulative_retreat", "m", "initial",
+                  "cumulative landward retreat of the point's own reference line at the scenario start date (often 0)"),
+        Parameter("background_rate", "m/yr", "reference",
+                  "long-run retreat rate that the reference approaches (positive = landward)"),
+        Parameter("excess_rate", "m/yr", "reference",
+                  "additional retreat rate at the scenario start that decays away (for example faster erosion just after "
+                  "oiling); 0 reproduces a constant rate"),
+        Parameter("excess_half_life", "yr", "reference", "time for the excess rate to halve", lo=0.0, lo_open=True),
+        Parameter("rate_change", "m/yr", "intervention",
+                  "assumed signed change to the retreat rate while the intervention is in effect"),
+    ),
+    formula=("rate(t) = b + E * exp(-k (t - t0)), k = ln 2 / half-life; reference(t) = R0 + b (t - t0) + (E / k) (1 - "
+             "exp(-k (t - t0))); intervention(t) = reference(t) + d * max(0, min(t, e) - max(s, t0)), with b background_rate, "
+             "E excess_rate, R0 initial_cumulative_retreat, d rate_change and s/e the intervention start/end"),
+    sign_convention="positive = landward retreat; a negative rate means an assumed seaward advance; negative d = slower retreat",
+    time_convention=("calendar decimal years from actual dates; the gained or lost distance is kept after the effect end; "
+                     "rate_change 0 reproduces the reference; excess_rate 0 reproduces retreat_piecewise_rate/1"),
+    implemented_by="scenario_studio.recovery (Stage S8.2)",
+    runner_version="scenario-studio-recovery-runner/1",
+)
+
+COVER_LOGISTIC_RECOVERY = EquationContract(
+    equation_id=COVER_LOGISTIC_EQUATION,
+    endpoint=COVER_ENDPOINT,
+    unit="%",
+    parameters=(
+        Parameter("initial_cover", "%", "initial", "total vegetation cover at the scenario start date (above 0 and below the "
+                  "target)", lo=0.0, hi=100.0, lo_open=True),
+        Parameter("target_cover", "%", "reference", "cover that the reference recovers towards (above the initial cover)",
+                  lo=0.0, hi=100.0, lo_open=True),
+        Parameter("recovery_rate", "1/yr", "reference", "logistic recovery rate of the reference (0 = no recovery)", lo=0.0),
+        Parameter("recovery_rate_change", "1/yr", "intervention",
+                  "assumed signed change to the recovery rate while the intervention is in effect"),
+    ),
+    formula=("u(t) = ln(C0 / (K - C0)) + r (t - t0) + d * max(0, min(t, e) - max(s, t0)); cover(t) = K / (1 + exp(-u(t))); "
+             "reference has d = 0. C0 initial_cover, K target_cover, r recovery_rate, d recovery_rate_change"),
+    sign_convention="cover in percent (0-100); a positive rate change means faster recovery, a negative one slower recovery",
+    time_convention=("calendar decimal years from actual dates; the logistic is solved exactly in its log-odds form, so a "
+                     "piecewise rate needs no time stepping. Cover stays strictly between 0 and the target; the initial "
+                     "cover must be below the target. After the effect end the reference rate resumes and the gained or "
+                     "lost progress is kept; recovery_rate_change 0 reproduces the reference"),
+    implemented_by="scenario_studio.recovery (Stage S8.2)",
+    runner_version="scenario-studio-recovery-runner/1",
+)
+
+CONTRACTS = {c.equation_id: c for c in (RETREAT_PIECEWISE_RATE, COVER_TEMPORARY_CHANGE, CONCENTRATION_FIRST_ORDER,
+                                        RETREAT_DECAYING_EXCESS, COVER_LOGISTIC_RECOVERY)}
+ENDPOINT_EQUATIONS = {RETREAT_ENDPOINT: (RETREAT_EQUATION, RETREAT_DECAY_EQUATION),
+                      COVER_ENDPOINT: (COVER_EQUATION, COVER_LOGISTIC_EQUATION),
                       CONC_ENDPOINT: (CONC_EQUATION,)}
+EQUATION_LABELS = {RETREAT_EQUATION: "Constant rate", RETREAT_DECAY_EQUATION: "Fast at first, then slowing (decaying excess)",
+                   COVER_EQUATION: "Constant reference with a temporary change",
+                   COVER_LOGISTIC_EQUATION: "Recovery towards a target (logistic)",
+                   CONC_EQUATION: "First-order decline to background"}
 ENDPOINT_LABELS = {RETREAT_ENDPOINT: "Cumulative shoreline retreat", COVER_ENDPOINT: "Total vegetation cover",
                    CONC_ENDPOINT: "Soil contaminant concentration"}
 
