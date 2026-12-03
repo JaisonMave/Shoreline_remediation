@@ -20,7 +20,8 @@ Rules carried into the UI:
 - Selecting a case never changes the Louisiana cell selection. Returning to the Louisiana view restores the selected cell's
   site picker and drops a stored run that belongs to an external case.
 - V6 Session 1: every catalogued location (cases and benchmarks) offers "Open in Scenario Studio workspace" (studio_action),
-  a hypothetical workspace at the study-area marker with no points or values. Only Grand Bay records are adoptable there.
+  a hypothetical workspace at the study-area marker with no points or values. Only Grand Bay and (V6 Session 3) Bay Jimmy
+  plot-group records are adoptable there.
 """
 from __future__ import annotations
 
@@ -353,8 +354,9 @@ def _actions(case_id: str, c: dict) -> None:
 
 
 def studio_action(study_id: str) -> None:
-    """One-click hand-off to a Scenario Studio workspace at this study location (V6 Session 1). Only Grand Bay records can be
-    adopted there; every other location's evidence is context only. Nothing is calculated or adopted by the click."""
+    """One-click hand-off to a Scenario Studio workspace at this study location (V6 Session 1). Grand Bay and (V6 S3) Bay
+    Jimmy records can be adopted there; every other location's evidence is context only. Nothing is calculated or adopted
+    by the click."""
     from src.shoreline_remediation import ui_scenario_studio as SS
     from src.shoreline_remediation.scenario_studio import editor as ED, evidence as EV
     if study_id not in ED.study_locations():
@@ -363,6 +365,8 @@ def studio_action(study_id: str) -> None:
               on_click=SS.open_study_location, args=(study_id,), width="stretch",
               help="Opens a hypothetical multi-point workspace at this study-area marker, with no points or values.")
     adopt = ("Grand Bay records can be inspected there and adopted deliberately." if study_id == EV.GB_ID else
+             "Bay Jimmy plot-group records can be inspected there and adopted deliberately, never as the NAIP edge cell."
+             if study_id == EV.BJ_ID else
              "Evidence for this location is context only there; no value can be adopted from it.")
     replace = " It replaces the open workspace, so save that first." if st.session_state.get(SS.DRAFT) else ""
     st.caption(f"Scenario Studio: the workspace starts at the study-area marker, which is not a sampling station. {adopt}"

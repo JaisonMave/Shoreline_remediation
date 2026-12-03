@@ -884,3 +884,44 @@ def test_workspace_curve_shape_switch_keeps_compatible_inputs_only_when_asked(no
     assert ED.get_input(draft(at), GB, "reference", "gb-pt-north", "background_rate")["value"] is None
     assert any("curve shape 'Fast at first" in s_.value and "kept" in s_.value for s_ in at.success)
     assert no_assessment == []
+
+
+def test_bay_jimmy_records_are_adopted_one_input_at_a_time(no_assessment):
+    from src.shoreline_remediation.scenario_studio import equations as EQ, evidence as EV
+    at = studio()
+    at.selectbox(key="ss_study_pick").select(EV.BJ_ID).run()
+    at.button(key="ss_open_study").click().run()
+    at.text_input(key=k(ok(at), "add_name")).set_value("Edge A")
+    at.number_input(key=k(at, "add_lat")).set_value(29.44)
+    at.number_input(key=k(at, "add_lon")).set_value(-89.89)
+    at.button(key=k(at, "add_btn")).click().run()
+    assert any(e.label == "Inspect and adopt Bay Jimmy records" for e in ok(at).expander)
+    ep = EQ.RETREAT_ENDPOINT
+    at.segmented_control(key=k(at, "bj_mode", ep)).set_value("coordinates").run()
+    at.selectbox(key=k(at, "bj_xy_group")).select("untreated_heavy").run()
+    at.selectbox(key=k(at, "ev_anchor", "untreated_heavy")).select("bj-plot-edge:3_L").run()
+    at.button(key=k(at, "ev_adopt_xy", "pt-1", "bj-plot-edge:3_L")).click().run()
+    assert ED.point(draft(ok(at)), "pt-1")["transect_id"] == "3_L"
+    at.segmented_control(key=k(at, "bj_mode", ep)).set_value("rate").run()
+    at.selectbox(key=k(at, "bj_target", "sc-1", "rate")).select("reference|retreat_rate").run()
+    at.selectbox(key=k(at, "bj_group", "rate")).select("unoiled_reference").run()
+    ref = "bj-rate:unoiled_reference:2016-10-05"
+    at.selectbox(key=k(at, "bj_rec", "rate", "unoiled_reference")).select(ref).run()
+    assert "assumes the point is in that condition" in text(ok(at))
+    assert at.button(key=k(at, "bj_adopt", "sc-1", "reference", "pt-1", "retreat_rate", ref)).disabled
+    at.selectbox(key=k(at, "bj_group", "rate")).select("untreated_heavy").run()
+    rec = "bj-rate:untreated_heavy:2016-10-05"
+    at.selectbox(key=k(at, "bj_rec", "rate", "untreated_heavy")).select(rec).run()
+    before = json.loads(json.dumps(draft(ok(at))))
+    at.button(key=k(at, "bj_adopt", "sc-1", "reference", "pt-1", "retreat_rate", rec)).click().run()
+    d = draft(ok(at))
+    inp = ED.get_input(d, "sc-1", "reference", "pt-1", "retreat_rate")
+    assert inp["origin"] == "evidence_adopted" and inp["value"] == pytest.approx(2.193348067, abs=1e-8)
+    assert ED.get_input(d, "sc-1", "initial", "pt-1", "initial_cumulative_retreat") == \
+        ED.get_input(before, "sc-1", "initial", "pt-1", "initial_cumulative_retreat")             # nothing else changed
+    assert at.number_input(key=ik(at, "sc-1", "reference", "pt-1", "retreat_rate", "value")).value == inp["value"]
+    at.number_input(key=ik(at, "sc-1", "initial", "pt-1", "initial_cumulative_retreat", "value")).set_value(0.0).run()
+    calc(ok(at))
+    assert table(at, "Calculation ID")["Status"].tolist() == ["Calculated"]
+    assert table(at, "Source check")["Source check"].tolist() == ["matches", "matches"]
+    assert no_assessment == []

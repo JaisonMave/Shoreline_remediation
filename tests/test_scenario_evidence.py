@@ -317,7 +317,7 @@ def test_a_changed_source_is_reported_and_never_applied(gb, tmp_path):
 
 # ---- other locations, no evidence, and boundaries -----------------------------------------------------------------------
 
-@pytest.mark.parametrize("study", ["BENCH-GUADALETE-GV1", "INTL-HEBEI-TAEAN", "INTL-B120-RAMISLAND", "LOCAL-BAYJIMMY"])
+@pytest.mark.parametrize("study", ["BENCH-GUADALETE-GV1", "INTL-HEBEI-TAEAN", "INTL-B120-RAMISLAND"])
 def test_other_study_locations_are_context_only_and_still_calculate(study):
     d = ED.study_workspace(study, token="t", today=__import__("datetime").date(2026, 1, 1))
     assert d["location"]["origin"] == "existing_study" and d["location"]["context"]["kind"] == "study_area_centroid"
@@ -354,5 +354,198 @@ def test_adoption_path_loads_no_assessment_screening_or_streamlit():
             "'scenario_runner', 'dashboard', 'site_view', 'assessment_screening', 'inventory') "
             "or m.startswith('streamlit') or m.split('.')[-1].startswith('ui_')))")
     out = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True, timeout=120)
+    assert out.returncode == 0, out.stderr
+    assert out.stdout.strip() == "[]"
+# ---- V6 S3: Bay Jimmy plot-group evidence ----------------------------------------------------------------------------
+
+import datetime as _dt  # noqa: E402
+
+BJ_SOURCES = (EV.BJ_EROSION, EV.BJ_VEG, EV.BJ_TPAH, EV.GB_RECORD)
+BJ_FROZEN = {r: sha(ROOT / r) for r in BJ_SOURCES}
+UNTREATED_ANCHOR = "bj-plot-edge:3_L"                               # plot 3 is an untreated, heavily oiled plot
+
+
+@pytest.fixture(scope="module")
+def bj():
+    s = EV.bay_jimmy()
+    assert s.status == "available", s.reason
+    return s
+
+
+def bj_ws(bj, *, name="A", anchor=UNTREATED_ANCHOR, start="2016-10-10"):
+    d = ED.study_workspace(EV.BJ_ID, token="t", today=_dt.date(2026, 1, 1))
+    pid = ED.add_point(d, name, 29.44, -89.89, "salt_marsh")
+    if anchor:
+        a = bj.candidate(anchor)
+        ED.adopt_coordinates(d, pid, a, EV.assess_coordinates(a, d["location"]))
+    ED.set_scenario_field(d, "sc-1", "start_date", start)
+    ED.set_scenario_field(d, "sc-1", "end_date", "2026-10-10")
+    return d, pid
+
+
+def assess(bj, d, cid, role, param, sid="sc-1", pid="pt-1"):
+    c = bj.candidate(cid)
+    return c, EV.assess_value(c, bj, d["location"], ED.scenario(d, sid), ED.point(d, pid), role, param)
+
+
+def chem_scenario(d, *, analyte="tPAH (43-45)", depth=(0.0, 10.0), unit="cm", basis="dry", start="2012-10-01"):
+    from src.shoreline_remediation.scenario_studio import equations as EQ
+    sid = ED.add_scenario(d, "chem", endpoint=EQ.CONC_ENDPOINT)
+    for f, v in (("analyte", analyte), ("matrix", "marsh soil"), ("depth_top", depth[0]), ("depth_bottom", depth[1]),
+                 ("depth_unit", unit), ("mass_basis", basis), ("decay", "none")):
+        ED.set_metadata(d, sid, f, v)
+    ED.set_scenario_field(d, sid, "start_date", start)
+    return sid
+
+
+def test_bay_jimmy_records_reproduce_the_independent_loaders_and_rule_b(bj):
+    from src.shoreline_remediation import recovery_trajectories as T
+    from src.shoreline_remediation.projections import catalogue as PC
+    gid = {g.loader_key: g.group_id for g in PC.SITES[EV.BJ_SITE].plot_groups.values()}
+    pos = T.field_positions()
+    pos = pos[pos.t0.abs() < 1e-9]
+    for c in bj.records("rate"):
+        q = pos[(pos.key == next(k for k, v in gid.items() if v == c.site)) & (pos.date <= c.cutoff)]
+        assert c.value == pytest.approx((q.t * q.inc).sum() / (q.t ** 2).sum(), abs=1e-12), c.candidate_id
+        assert c.n_units == q.pid.nunique() and c.surveys_used == q.date.nunique()
+    final = max(bj.records("rate", EV.BJ_UNTREATED), key=lambda c: c.cutoff)
+    record = json.loads((ROOT / EV.GB_RECORD).read_text(encoding="utf-8"))
+    assert final.value == pytest.approx(record["bay_jimmy_rate_m_per_yr"], abs=1e-9)
+    assert {c.site for c in bj.records("rate")} == {"untreated_heavy", "manual_removal_heavy", "unoiled_reference"}
+    assert all(not c.adoptable and c.fills == () for c in bj.records("rate", "manual_removal_heavy"))
+    assert not bj.records("position", "mechanical_removal_heavy")                  # no 2010 origin: never invented
+    veg = T.vegetation_plots().groupby(["key", "Year"]).cover.mean()
+    for c in bj.records("cover"):
+        key = next(k for k, v in gid.items() if v == c.site)
+        assert c.value == pytest.approx(veg[(key, int(c.candidate_id.rsplit(":", 1)[1]))], abs=1e-12)
+    with open(ROOT / EV.BJ_TPAH, encoding="utf-8-sig", newline="") as f:
+        rows = [r for r in csv.DictReader(f) if r["study"] == "main" and r["metric"] == "tPAH (mg/kg)" and r["mean"]]
+    name = {g.group_id: g.zengel2015_name for g in PC.SITES[EV.BJ_SITE].plot_groups.values()}
+    for c in bj.records("concentration"):
+        r = next(r for r in rows if r["treatment"] == name[c.site] and r["year"] == c.candidate_id.rsplit(":", 1)[1])
+        assert (c.value, c.se, c.n_units) == (float(r["mean"]), float(r["se"]), int(r["n"]))
+        assert (c.depth, c.mass_basis, c.unit) == ("0-10 cm cores", "not recorded", "mg/kg")
+    assert len(bj.records("coordinates")) == 50 and sum(map(len, bj.site_anchors.values())) == 50
+    assert any("equal to the GB-1.0 frozen rule-B rate" in x.text for x in bj.context)
+    assert {r: sha(ROOT / r) for r in BJ_SOURCES} == BJ_FROZEN                      # read only
+
+
+def test_bay_jimmy_rate_and_position_adopt_directly_and_round_trip(bj):
+    d, pid = bj_ws(bj)
+    c, comp = assess(bj, d, "bj-rate:untreated_heavy:2016-10-05", "reference", "retreat_rate")
+    assert comp.status == "direct"
+    ED.adopt_value(d, "sc-1", "reference", pid, "retreat_rate", c, comp)
+    p, pcomp = assess(bj, d, "bj-position:untreated_heavy:2016-10-05", "initial", "initial_cumulative_retreat")
+    assert pcomp.status == "direct"
+    ED.adopt_value(d, "sc-1", "initial", pid, "initial_cumulative_retreat", p, pcomp)
+    inp = ED.get_input(d, "sc-1", "reference", pid, "retreat_rate")
+    assert (inp["origin"], inp["value"], inp["unit"], inp["as_of"]) == ("evidence_adopted", c.value, "m/yr", "2016-10-05")
+    assert inp["adoption"]["adapter"] == EV.BJ_ADAPTER and inp["adoption"]["transfer"] == []
+    refs = {r["ref_id"]: r for r in d["evidence_refs"]}
+    assert refs[inp["source_ref"]]["kind"] == "projection_evidence"
+    assert ED.point(d, pid)["designation"] == "study_context"
+    ws, problems = ED.check(d)
+    assert problems == [] and RT.run(ws).statuses == {"sc-1": "calculated"}
+    back = ED.import_text(ED.dumps(d))
+    assert WS.input_identity(ED.check(back)[0]) == WS.input_identity(ws)
+    assert {i["status"] for i in ED.reverify(back)} == {"matches"}
+
+
+def test_a_point_identified_with_the_naip_edge_cell_or_an_observed_station_is_blocked(bj):
+    d, _ = bj_ws(bj, anchor=None)
+    p2 = ED.add_point(d, f"NAIP cell {EV.BJ_NAIP_CELL}", 29.4443, -89.8883, "salt_marsh")
+    for cid, role, param in (("bj-rate:untreated_heavy:2016-10-05", "reference", "retreat_rate"),
+                             ("bj-position:untreated_heavy:2016-10-05", "initial", "initial_cumulative_retreat")):
+        _c, comp = assess(bj, d, cid, role, param, pid=p2)
+        assert comp.status == "incompatible" and "spatial_support" in comp.transfer_codes
+        with pytest.raises(ED.AdoptionError):
+            ED.adopt_value(d, "sc-1", role, p2, param, _c, comp, accept_transfer=True)
+    station = dict(ED.point(d, p2), name="S", designation="observed_station", station_id="LA-001")
+    c = bj.candidate("bj-rate:untreated_heavy:2016-10-05")
+    comp = EV.assess_value(c, bj, d["location"], ED.scenario(d, "sc-1"), station, "reference", "retreat_rate")
+    assert [code for code, _ in comp.issues] == ["spatial_support"]
+
+
+@pytest.mark.parametrize("analyte,depth,unit,codes", [
+    ("58-PAH", (0.0, 2.0), "cm", {"analyte", "depth"}),                            # DIVER chemistry
+    ("16 PAH", (0.0, 10.0), "cm", {"analyte"}),
+    ("PAH", (0.0, 10.0), "cm", {"analyte"}),                                        # compound count not stated
+    ("tPAH (43-45)", (0.0, 5.0), "cm", {"depth"}),
+    ("tPAH (43-45)", (0.0, 0.1), "m", set()),                                       # same depth in metres
+])
+def test_tpah_records_need_matching_analyte_and_depth_and_never_have_a_verified_basis(bj, analyte, depth, unit, codes):
+    d, pid = bj_ws(bj)
+    sid = chem_scenario(d, analyte=analyte, depth=depth, unit=unit)
+    c, comp = assess(bj, d, "bj-tpah:untreated_heavy:2012", "initial", "initial_concentration", sid=sid)
+    if codes:
+        assert comp.status == "incompatible" and set(comp.transfer_codes) == codes
+        return
+    assert comp.status == "transfer_required" and comp.transfer_codes == ("basis_unverified",)
+    with pytest.raises(ED.AdoptionError):
+        ED.adopt_value(d, sid, "initial", pid, "initial_concentration", c, comp)
+    ED.adopt_value(d, sid, "initial", pid, "initial_concentration", c, comp, accept_transfer=True)
+    inp = ED.get_input(d, sid, "initial", pid, "initial_concentration")
+    assert inp["adoption"]["transfer"] == ["basis_unverified"] and inp["value"] == 112.0
+    assert ED.check(d)[1] == []
+
+
+def test_other_plot_groups_and_dates_need_an_explicit_transfer(bj):
+    from src.shoreline_remediation.scenario_studio import equations as EQ
+    d, pid = bj_ws(bj)
+    _c, comp = assess(bj, d, "bj-rate:unoiled_reference:2016-10-05", "reference", "retreat_rate")
+    assert set(comp.transfer_codes) == {"group_condition", "spatial_offsite"}        # reference plots, not plot 3
+    _c, comp = assess(bj, d, "bj-position:untreated_heavy:2013-09-08", "initial", "initial_cumulative_retreat")
+    assert comp.transfer_codes == ("observation_date_differs",)
+    _c, comp = assess(bj, d, "bj-rate:manual_removal_heavy:2016-10-05", "reference", "retreat_rate")
+    assert comp.status == "incompatible" and comp.transfer_codes[0] == "not_adoptable"
+    ED.set_scenario_field(d, "sc-1", "start_date", "2016-01-01")
+    _c, comp = assess(bj, d, "bj-rate:untreated_heavy:2016-10-05", "reference", "retreat_rate")
+    assert comp.transfer_codes == ("temporal_before_availability",)
+    ED.set_equation(d, "sc-1", EQ.RETREAT_DECAY_EQUATION)
+    c, comp = assess(bj, d, "bj-rate:unoiled_reference:2015-09-30", "reference", "background_rate")
+    assert comp.transfer_codes == ()                                               # condition mode: any plot transect
+    assert EV.fill_targets(c, ED.scenario(d, "sc-1")) == [("reference", "background_rate", "condition")]
+    _c, comp = assess(bj, d, "bj-rate:untreated_heavy:2015-09-30", "reference", "background_rate")
+    assert comp.status == "incompatible" and "parameter" in comp.transfer_codes
+
+
+def test_bay_jimmy_reverify_reports_unavailable_and_changed_sources(bj, tmp_path):
+    d, pid = bj_ws(bj)
+    sid = chem_scenario(d, analyte="tPAH (43-45)")
+    c, comp = assess(bj, d, "bj-tpah:untreated_heavy:2012", "initial", "initial_concentration", sid=sid)
+    ED.adopt_value(d, sid, "initial", pid, "initial_concentration", c, comp, accept_transfer=True)
+    assert EV.bay_jimmy(tmp_path).status == "unavailable"
+    assert {i["status"] for i in ED.reverify(d, root=tmp_path)} == {"unavailable"}
+    for r in BJ_SOURCES:
+        (tmp_path / r).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / r, tmp_path / r)
+    p = tmp_path / EV.BJ_TPAH
+    p.write_bytes(p.read_bytes() + b"# appended\n")
+    checks = {i["candidate_id"]: i for i in ED.reverify(d, root=tmp_path)}
+    assert checks["bj-tpah:untreated_heavy:2012"]["status"] == "source_changed"
+    assert checks[UNTREATED_ANCHOR]["status"] == "matches"                         # the erosion workbook is unchanged
+    assert ED.get_input(d, sid, "initial", pid, "initial_concentration")["value"] == 112.0
+    ED.set_input(d, sid, "reference", pid, "background", value=0.0)
+    ws, problems = ED.check(d)
+    assert problems == [] and RT.run(ws).statuses[sid] == "calculated"
+
+
+def test_bay_jimmy_adoption_loads_no_assessment_screening_or_streamlit():
+    code = ("import sys, datetime; import src.shoreline_remediation; before = set(sys.modules); "
+            "from src.shoreline_remediation.scenario_studio import editor as ED, evidence as EV, retreat as RT; "
+            "d = ED.study_workspace('LOCAL-BAYJIMMY', token='t', today=datetime.date(2026, 1, 1)); "
+            "pid = ED.add_point(d, 'A', 29.44, -89.89, 'salt_marsh'); e = EV.bay_jimmy(); "
+            "a = e.candidate('bj-plot-edge:3_L'); ED.adopt_coordinates(d, pid, a, EV.assess_coordinates(a, d['location'])); "
+            "ED.set_scenario_field(d, 'sc-1', 'start_date', '2016-10-10'); "
+            "ED.set_scenario_field(d, 'sc-1', 'end_date', '2026-10-10'); "
+            "c = e.candidate('bj-rate:untreated_heavy:2016-10-05'); "
+            "ED.adopt_value(d, 'sc-1', 'reference', pid, 'retreat_rate', c, EV.assess_value(c, e, d['location'], "
+            "ED.scenario(d, 'sc-1'), ED.point(d, pid), 'reference', 'retreat_rate')); ED.reverify(d); "
+            "added = set(sys.modules) - before; "
+            "print(sorted(m for m in added if m.split('.')[-1] in ('decision_pipeline', 'decision_framework', "
+            "'scenario_runner', 'dashboard', 'site_view', 'assessment_screening', 'inventory') "
+            "or m.startswith('streamlit') or m.split('.')[-1].startswith('ui_')))")
+    out = subprocess.run([sys.executable, "-W", "ignore", "-c", code], cwd=ROOT, capture_output=True, text=True,
+                         timeout=180)
     assert out.returncode == 0, out.stderr
     assert out.stdout.strip() == "[]"

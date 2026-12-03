@@ -40,10 +40,10 @@ Prior delivered baselines: [SCENARIO_STUDIO_HANDOFF.md](./SCENARIO_STUDIO_HANDOF
 
 | Session | Deliverable | Status | Output / Evidence Path |
 | --- | --- | --- | --- |
-| **Session 1** | Unified Map & Scenario Studio shell + `?page=studio` URL/nav aliasing | **Complete (uncommitted, awaiting owner commit authorization)** | `ui_nav.py`, `ui_landing.py`, `ui_intl_cases.py`, `ui_scenario_studio.py`, `ui_theme.py`; record below |
-| **Session 2** | Visible provenance badges, identical-starter banner, workspace curve-shape selector & screening exclusion/harm annotations | **Complete (uncommitted, awaiting owner commit authorization)** | `scenario_studio/{badges,screening,workspace,editor,quick,report,replay}.py`, `technique_screening.json`, `scripts/build_technique_screening.py`, `ui_scenario_*.py`; record below |
-| **Session 3** | Bay Jimmy observation adapter (`Zengel 2015/2022`) + paired treatment schema / `OR&R 42` crosswalk validator & readiness matrix | **Not started (next)** | `scenario_studio/evidence.py`, `treatment_records.py`, `results/ml_benchmarks/treatment_data_readiness.*` |
-| **Session 4** | Process model v3 (`adr_shoreline_transport_v1_2` erosion/burial/depth-operator ablations + per-fold empirical `k` refit) | Not started | `shoreline_transport.py`, `validation/f5_process_v3.py`, `results/f5_process_v3/`, `models/process_model_v3.json` |
+| **Session 1** | Unified Map & Scenario Studio shell + `?page=studio` URL/nav aliasing | **Complete; committed on `model_v6` (`f5d2a6a` docs, `77641f5` code; not pushed)** | `ui_nav.py`, `ui_landing.py`, `ui_intl_cases.py`, `ui_scenario_studio.py`, `ui_theme.py`; record below |
+| **Session 2** | Visible provenance badges, identical-starter banner, workspace curve-shape selector & screening exclusion/harm annotations | **Complete; committed on `model_v6` (`77641f5`; not pushed)** | `scenario_studio/{badges,screening,workspace,editor,quick,report,replay}.py`, `technique_screening.json`, `scripts/build_technique_screening.py`, `ui_scenario_*.py`; record below |
+| **Session 3** | Bay Jimmy observation adapter (`Zengel 2015/2022`) + paired treatment schema / `OR&R 42` crosswalk validator & readiness matrix | **Complete (uncommitted on `model_v6` atop `77641f5`, awaiting owner review)** | `scenario_studio/evidence.py`, `treatment_records.py`, `validation/treatment_data_readiness.py`, `results/ml_benchmarks/treatment_data_readiness.*`; record below |
+| **Session 4** | Process model v3 (`adr_shoreline_transport_v1_2` erosion/burial/depth-operator ablations + per-fold empirical `k` refit) | Not started (next) | `shoreline_transport.py`, `validation/f5_process_v3.py`, `results/f5_process_v3/`, `models/process_model_v3.json` |
 | **Session 5** | Multi-model ML & GP residual benchmark Part A: Marsh-edge loss (`ML-T1` LOBO + block GP + monotone L1/quantile boosting/GAM) & sand-beach diagnostic (`ML-T3`) | Not started | `ml_benchmark.py`, `validation/ml_edge_loss_benchmark.py`, `results/ml_benchmarks/edge_loss_*` |
 | **Session 6** | Multi-model ML & Hybrid Process+GP benchmark Part B: Soil PAH (`ML-T2` exact station GP on process/empirical OOF residuals) + `Models` page readout & synthesis report | Not started | `validation/ml_pah_hybrid_benchmark.py`, `ui_models.py`, `docs/V6_ML_AND_PROCESS_FINDINGS.md`, `results/ml_benchmarks/pah_*` |
 | **Session 7** | Unified three-outcome scenario card/report (Phase A/B), gated coupling check (Phase C), full regression + Chromium journeys at `1440×900` & `390×844` | Not started | `scenario_studio/`, `README.md`, `CHANGELOG.md`, `docs/ROADMAP_STATUS.md` |
@@ -294,22 +294,187 @@ runs in a fresh process without them. So the read-only annotations come from a d
 
 ---
 
-## Next Precise Task (Session 3)
+## Session 3 Record: Bay Jimmy Adapter and Treatment-Data Readiness (complete, uncommitted)
 
-Implement **Session 3** from [CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](./CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md): the read-only
-Bay Jimmy plot-group observation adapter and treatment-data readiness / OR&R 42 contract.
+**Branch and starting point.**
+- Branch `model_v6` was created from `f4a65dc` with the owner's authorisation and has two local commits (not pushed):
+  - `f5d2a6a`: the V6 plan and documentation setup;
+  - `77641f5`: the Sessions 1 and 2 code.
+- `git status` was clean before Session 3 started. All Session 3 work is **uncommitted** for owner review.
+
+**Files.**
+- New:
+  - `src/shoreline_remediation/treatment_records.py`
+  - `validation/treatment_data_readiness.py`
+  - `tests/test_treatment_records.py`
+  - `results/ml_benchmarks/treatment_data_readiness.json` (sha256 `40d1f8f4d3709a96…`)
+  - `results/ml_benchmarks/treatment_data_readiness.csv` (sha256 `5f88a5822c4ec0e5…`)
+- Modified:
+  - `scenario_studio/evidence.py`: the Bay Jimmy adapter.
+  - `scenario_studio/editor.py`: `preview_value` and `adopt_value`; `adopt_coordinates` and `reverify` generalised to both adapters.
+  - `scenario_studio/workspace.py`: three new transfer codes.
+  - `ui_scenario_studio.py`: the Bay Jimmy panel.
+  - `ui_intl_cases.py`: the "Open in Scenario Studio" caption and docstrings now say that Bay Jimmy plot-group records can be adopted there, but never as the NAIP edge cell.
+  - `tests/test_scenario_evidence.py` and `tests/test_scenario_studio_ui.py`; both were also normalised to CRLF, as they had mixed line endings.
+  - `docs/SCENARIO_STUDIO_WORKSPACE.md`, `docs/F6_TREATMENT_RECORDS.md` and this ledger.
+- Not touched:
+  - `decision_pipeline.py`, `models/registry.json` and every frozen `results/` directory;
+  - the CWV protocol and qualification matrix;
+  - the EVTHD/Refugio records.
+- The only new results path is `results/ml_benchmarks/`.
+
+**Bay Jimmy adapter (`evidence.bay_jimmy()`, adapter `bay-jimmy-zengel/1`, location `LOCAL-BAYJIMMY`).** It is read-only. It reads three files, and their sha256 digests are recorded on every candidate:
+- the GRIIDC erosion workbook (`data/external/zengel2022/zengel2022_griidc_erosion.xlsx`, doi:10.7266/VF524143);
+- the GRIIDC vegetation workbook (`data/external/zengel2022_meta/dataset_compiled_for_GRIIDC.xlsx`, doi:10.7266/n7-cn03-z792);
+- the Zengel 2015 S1 group means (`data/external/zengel2015/zengel2015_group_means.csv`).
+
+What it provides:
+- **Records are plot-group means.**
+  - Groups: `untreated_heavy`, manual, mechanical and `unoiled_reference`.
+  - Endpoints:
+    - retreat rate (m/yr) at each survey cutoff, measured from the common origin `2010-12-04`;
+    - total vegetation cover (%) by year;
+    - 0–10 cm tPAH (43–45 compounds).
+  - Plot-transect anchors are available for adopting coordinates.
+- **Consistency check.** The untreated rate at the last cutoff (`2016-10-05`) is **2.193348 m/yr**. This equals GB-1.0 rule B, which the test checks against the independent loaders.
+- **Three modes.**
+  - Own group (untreated) adopts directly.
+  - Another plot group needs the `group_condition` transfer.
+  - The reference group fills only condition inputs: a decaying `background_rate`, a logistic `target_cover` or a concentration `background`. Its spatial check uses every anchor.
+- **The manual-group rate is context only**, never an adoptable fill.
+- **Hard blocks:** these cannot be overridden with a transfer.
+  - A point identified with the 100 m NAIP edge cell: `BJ_NAIP_CELL = 8018_32612`, or any `ix_iy` cell pattern in station_id, transect_id, name or note.
+  - A point identified with an observed station.
+  - tPAH whose analyte is not the 43–45 PAH sum or has no stated compound count.
+  - tPAH whose matrix is not soil or sediment.
+  - tPAH whose depth is not 0–10 cm (0–0.1 m is accepted).
+- **Transfers.** These are soft: the value can be adopted only after the transfer is explicitly accepted. The new codes in `workspace.TRANSFER_CODES` are:
+  - `group_condition`;
+  - `basis_unverified`, which is always set for tPAH because the dry or wet basis is not recorded;
+  - `observation_date_differs`, set when the scenario starts more than 31 days after the observation.
+
+  Location, date and habitat transfers reuse the existing codes.
+- **Provenance and checks.**
+  - Adoption sets origin `evidence_adopted`, so the Session 2 badges show "Adopted from cited evidence".
+  - Adoption records the source digest, and `reverify` reports changed or unavailable sources.
+  - Adoption loads no Assessment, screening or Streamlit module, and a test checks this.
+
+**UI.** The editor gains "Inspect and adopt Bay Jimmy records" for each point. It has three tabs:
+- plot-transect coordinates;
+- retreat rates;
+- cover and tPAH.
+
+Each value is previewed with its compatibility verdict, then adopted one input at a time. Transfer adoptions need the acceptance checkbox.
+
+**Treatment records (`treatment_records.py`, schema `treatment-records/1`).** It contains validators only; nothing is fitted or scored.
+- **Status values:**
+  - `untreated` needs a documented set-aside, control or no-treatment basis;
+  - `treated` needs a technique code plus dates, intensity, equipment, repeat visits and trampling mitigation. Each may be `not_recorded`, but none may be blank;
+  - `treatment_unknown` needs a reason.
+- **Labels.** `status_from_label` never maps a blank, NaN or "Unknown" label to `untreated`. It raises on a label it does not recognise, for example "Reference".
+- **OR&R 42 contract** (F6 §5):
+  - `validate_zone`:
+    - figures 35/36/39/40 on pages 58/62/68/70, with each class drawn from its own figure;
+    - the tool code fits the class;
+    - manual or mechanical removal is allowed only with the page whose text names the method, otherwise `treated_unspecified`;
+    - a potential zone is `treatment_unknown`.
+  - `validate_georef`: 8–12 control points, and an RMSE of at most 100 m unless a reason is given.
+  - `join_cells`:
+    - 50 m buffer around the 100 m `ix_iy` cells in EPSG:32615;
+    - majority by length, with a conflict flag;
+    - a tie is `treatment_unknown`;
+    - the planting overlay never outvotes the treatment shoreline;
+    - an unreached cell is `treatment_unknown`.
+  - `qa_sample` / `qa_result`: seed 42, 20 per group, pass at 18.
+  - `overlap_audit`: lists the SCAT segments, NAIP cells and DIVER stations within each class's buffer.
+
+**Readiness record (`python -W ignore validation/treatment_data_readiness.py`).** It has 16 rows. **0 of 16 are ready beyond description.**
+
+| Source / group | Rows | Readiness |
+| --- | --- | --- |
+| Bay Jimmy untreated (comparator: unoiled reference) | retreat (9 plots, 63 visits, 7 surveys, 2010-12-04 to 2016-10-05); cover (9 plots, 6 years 2011–2016); tPAH (n 9, 2011–2012) | `descriptive_only` |
+| Bay Jimmy manual removal (comparator: untreated) | retreat (5 plots, 35 visits, 7 surveys); cover (2 years); tPAH (2 years) | `descriptive_only` |
+| Bay Jimmy mechanical removal | retreat (6 plots, 24 visits, starting 2011-11-13, not from the common origin) | `not_observed_since_origin` |
+| Bay Jimmy mechanical removal | cover (9 plots, 6 years); tPAH (2012 only, n 5) | `descriptive_only` |
+| OR&R 42 (manual, mechanical, treated_unspecified, set-aside) | 4 | `not_ingested`: the PDF is absent locally, and the NOAA IR download returned HTTP 403 |
+| EVTHD; Refugio | 1 each | `closed` |
+| CWV-1.0 | 1 | `no_go` |
+
+- The JSON also records:
+  - the input digests (erosion `e1615f13…`, vegetation `bb2b4891…`, tPAH `335ba128…`, EVTHD record `ed4b73f9…`, Refugio record `1eee773c…`);
+  - the schema;
+  - the four Bay Jimmy `TreatmentRecord`s;
+  - the OR&R 42 contract constants;
+  - the gate states `{CWV-1.0: NO-GO, EVTHD: closed, Refugio: closed, OR&R 42: not_ingested}`.
+- Output is deterministic: two runs gave identical hashes, and a test regenerates both files byte for byte.
+
+**Tests (Python 3.11, Streamlit 1.67.0, Windows).**
+- `tests/test_treatment_records.py`: **22 passed**.
+- `tests/test_scenario_evidence.py`: **42 passed**. This includes 7 new Bay Jimmy test functions, one of them parametrised over 4 analyte/depth cases.
+- The new AppTest `test_bay_jimmy_records_are_adopted_one_input_at_a_time` in `tests/test_scenario_studio_ui.py` passed.
+- Targeted run across `test_scenario_evidence.py`, `test_scenario_studio_ui.py`, `test_treatment_records.py`, the V5.4 shell tests and `test_scenario_workspace.py`: **198 passed** (173 s).
+- Full suite, `python -m pytest -q -p no:cacheprovider --tb=short`: **1 failed, 1,713 passed, 5 skipped** (1,387.34 s).
+  - That is the 1,680 from Session 2 plus 33 new tests.
+  - The single failure is the same pre-existing, unrelated CRLF protocol-hash test, `tests/test_external_retreat.py::test_protocol_sections_1_to_8_are_unchanged_since_the_freeze`.
+
+**Decision-report parity.** `scripts/capture_projection_baseline.py --out <dir>` was run on the working tree and compared with a clean `git archive HEAD` (`77641f5`) extract.
+- All four cases (`bay_jimmy_mapped`, `typed_marsh`, `rocky_esi_1A`, `mangrove`) differ only in `version.source_tree`, `source_tree_changes` and `source_tree_note`.
+- `summary.json` differs only in the four `report_sha256_normalized` values.
+- Every number, class, outcome and option is identical.
+
+**Browser verification** (Playwright headless Chromium, same set-up as Session 2; server on port 8771, stopped afterwards). The journey ran at **1440×900** and **390×844**:
+1. Workspace editor, Bay Jimmy study location, add point "Edge A" (29.44, −89.89). The Bay Jimmy expander appears.
+2. The panel opens, showing "Read-only plot-group records" and "Plot transect coordinates".
+3. Coordinates tab, untreated group, anchor `3_L`: the preview says "study-context point linked to transect 3_L".
+4. Adopting it reports "Only its coordinates changed".
+5. Retreat tab, reference retreat, unoiled group, 2016-10-05: the "assumes the point is in that condition" transfer is shown. "Adopt as a transfer assumption" stays disabled until the transfer is accepted.
+6. Untreated group, 2016-10-05: the preview shows "Compatible: same endpoint and unit" and 2.19335.
+7. Adopting it reports "Adopted 2.19335 m/yr from bj-rate:untreated_heavy:2016-10-05".
+8. With an initial offset of 0, "Calculate all scenarios" gives no missing inputs and shows "Input provenance at this point".
+
+- **Result: 8/8 steps at both sizes.** At every step: 0 page errors, 0 console errors, 0 document horizontal overflow and 0 clipped buttons.
+- The harness (`v6s3_browser.py`) and screenshots stay in the session scratch folder.
+
+**Scientific and design limitations (kept as-is).**
+- **Records are plot-group means, not site-specific predictions.**
+  - Adopting one to a point is an explicit user assumption, recorded with its transfers.
+  - Plot transects are never equated with the 100 m NAIP edge cell.
+- **Mechanical-group retreat starts on 2011-11-13**, not the common origin. Its rates are therefore not comparable since oiling, and the readiness record marks it `not_observed_since_origin`.
+- **tPAH has no verified basis.** The dry or wet basis is not recorded in the Zengel 2015 group means, so `basis_unverified` is always required.
+- **No treatment contrast is estimated.** The groups are few and confounded with position, so the record is description only. No treatment effect, model or ranking follows from it.
+- **OR&R 42 is not ingested and no zone has been digitised.** The validators define the contract for when the PDF is obtained by hand (F6 §5).
+- CWV-1.0 remains NO-GO pending Q1–Q7. EVTHD and Refugio remain closed and were only referenced by record digest.
+
+---
+
+## Next Precise Task (Session 4)
+
+Implement **Session 4** from [CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](./CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md): process model v3,
+`adr_shoreline_transport_v1_2`, with a leak-free F5 retest.
 
 Starting state:
-- Sessions 1 and 2 are uncommitted on `model_v5_5`, still on top of `f4a65dc`. Commit them when the owner authorizes, or build on them in place.
-- Where each Session 3 item goes:
-  - **Bay Jimmy adapter:** `scenario_studio/evidence.py`. Zengel 2015/2022 retreat, cover and 0–10 cm tPAH, with support and depth compatibility checks.
-    - Adoption must set origin `evidence_adopted`, which the Session 2 badges already show as "Adopted from cited evidence".
-    - Block equating plot transects with the 100 m NAIP cell, and block incompatible analyte or depth metadata.
-    - The observed Zengel rates already sit in the `projections` catalogue. Scenario Studio may import `projections.catalogue` but none of the forbidden modules; see `tests/test_scenario_workspace.py`.
-  - **Treatment records:** a new `src/shoreline_remediation/treatment_records.py` with the `untreated` / `treated` / `treatment_unknown` schema and the OR&R 42 georeferenced crosswalk validator. Then `validation/treatment_data_readiness.py` writing `results/ml_benchmarks/treatment_data_readiness.{json,csv}` (a new versioned path only).
-  - Tests: `tests/test_scenario_evidence.py` and a new `tests/test_treatment_records.py`.
-- Keep CWV-1.0 (NO-GO), EVTHD/Refugio (closed), `run_decision()`, `models/registry.json` and the frozen `results/` checksums untouched.
-- Re-verify as in Sessions 1–2:
-  - targeted plus full pytest (expect only the pre-existing external_retreat protocol-hash failure);
-  - capture-baseline parity against a clean `HEAD` capture;
-  - headless Chromium at `1440×900` and `390×844` if the UI changes (adoption panels).
+- Branch `model_v6`, `HEAD` `77641f5`, preceded by `f5d2a6a` from `f4a65dc`; not pushed.
+- Session 3 is **uncommitted** in the working tree, awaiting owner review. Commit it (or have the owner commit it) before Session 4 starts, so that Session 4's parity and diff checks have a clean base.
+- Expected full-suite baseline: **1 failed, 1,713 passed, 5 skipped**. The only failure is the pre-existing external_retreat CRLF protocol-hash test.
+
+Scope:
+- **Model.** In `src/shoreline_remediation/shoreline_transport.py`, add opt-in, mass-conserving extensions:
+  - marsh-edge erosion export;
+  - burial/accretion dilution;
+  - seasonal temperature forcing;
+  - a depth-aware sampled-horizon observation operator.
+
+  With the switches unset, the default `v1_1` `simulate_transect()` output must stay byte-identical, so `tests/test_f5_process.py` passes unchanged.
+- **Validation.** Write `validation/f5_process_v3.py` with one-at-a-time ablations: `P_v2_repro`, `P_v3a_obs`, `P_v3b_erosion` and `P_v3c_burial`.
+  - Compare against `B_emp_fold`, with `k` refit inside each station training fold.
+  - Use the 61 heavy/moderate stations (130 cells), the 5-fold whole-station split with `seed=20261114`, and the extended oiled-station set.
+  - Also report the historical full-sample 0.7499.
+- **Outputs and tests.**
+  - Write to `results/f5_process_v3/` and `models/process_model_v3.json`, with status `experimental` and `decision_path: false`.
+  - Add the tests in `tests/test_f5_process_v3.py`.
+- **Exit gate.**
+  - Mass balance holds to `< 1e-6` in every v3 mode.
+  - `results/f5_process/` and `models/process_model_v2.json` have zero diff.
+  - `summary.txt` records honest MAE, bias, ESS and the gate verdict. The gate: beat both the v3 prior and `B_emp_fold` on station-mean MAE, with `|bias| <= |bias_emp| + 0.05`.
+- Keep `run_decision()`, `models/registry.json`, CWV-1.0 (NO-GO), EVTHD/Refugio (closed) and the frozen `results/` checksums untouched.
+- Re-verify with targeted and full pytest and capture-baseline parity. No browser check is needed unless the UI changes.

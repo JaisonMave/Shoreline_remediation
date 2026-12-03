@@ -323,6 +323,10 @@ TRANSFER_CODES = {
     "spatial_offsite": "the point is more than the site's spatial support away from the record's site",
     "habitat_mismatch": "the point's habitat differs from the record's feature (salt-marsh edge)",
     "different_location": "the workspace location is not the record's study location",
+    # V6 S3 (Bay Jimmy plot-group records)
+    "group_condition": "the record is from another plot group or treatment condition than the point's assumed condition",
+    "basis_unverified": "the record's dry or wet mass basis is not recorded, so it may differ from the scenario's basis",
+    "observation_date_differs": "the scenario starts more than a month after the observation used as its initial state",
 }
 _SHA = re.compile(r"^[0-9a-f]{64}$")
 

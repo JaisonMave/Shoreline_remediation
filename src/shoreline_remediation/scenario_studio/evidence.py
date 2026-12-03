@@ -38,6 +38,36 @@ Grand Bay (GB-1.0, adapter 'grand-bay-gb1/1'). Audit of the frozen outputs in re
 
 Guadalete (GV-1.0) and the international case catalogue: context only. GV-1.0 compares map editions of a mapped edge; its
 stability is not a physical retreat rate and is never offered as one.
+
+Bay Jimmy (V6 S3, adapter 'bay-jimmy-zengel/1', study location LOCAL-BAYJIMMY). Read-only plot-group records of the Zengel
+et al. field plots (heavily oiled Spartina/Juncus marsh, northern Barataria Bay), read directly from the committed files:
+- Positions and rates: data/external/zengel2022/zengel2022_griidc_erosion.xlsx (GRIIDC doi:10.7266/VF524143, CC0), sheets
+  'GIS field erosion points' (dated transect distances, two transects per plot) and 'GIS field erosion' (plot types). The
+  cumulative retreat of a plot is the mean of its two transects' landward movement since its first survey on or after
+  4 December 2010; only plots first surveyed on that origin enter a group (as in recovery_trajectories.field_positions).
+  Position records are group means at each later survey (m, positive = landward). Rate records are the constant-rate (M0)
+  least-squares slope through the origin of those positions on surveys dated on or before a cutoff (m/yr); one record per
+  group and cutoff, available from the cutoff. The untreated fit to the last survey equals GB-1.0 rule B.
+- Total vegetation cover: data/external/zengel2022_meta/dataset_compiled_for_GRIIDC.xlsx (GRIIDC doi:10.7266/n7-cn03-z792,
+  source 'Zengel (B)'), plot types from the erosion workbook sheet 'DSAS lumped'. Group mean of plot visual estimates (%),
+  2011 to 2016; the survey month after 2012 is not recorded (September assumed, as in projections.evidence).
+- Soil tPAH: data/external/zengel2015/zengel2015_group_means.csv (Zengel et al. 2015 S1 Table, transcribed): group mean,
+  SE and n, 0-10 cm cores, 43 to 45 compounds, dry or wet basis not recorded. It is not the DIVER 0-2 cm 58-PAH sum.
+- Plot transect anchors: the first dated edge position (LAT_DD, LON_DD) of each transect on or after the origin, a
+  study-context coordinate, never a sampling station.
+Mapping and gates. Each record lists the (equation, role, parameter) it can fill. The untreated, heavily oiled group fills
+directly; the manual, mechanical and reference groups fill initial states only as an explicit 'group_condition' transfer;
+the unoiled reference group also fills the reference-condition parameters (decaying-excess background rate, logistic target
+cover, chemistry background). Manual-removal rates are inspection only (a treated rate is not an untreated reference rate,
+and the manual-vs-untreated contrast is not an effect size); mechanical plots have no retreat record (no 2010 origin).
+Hard blocks: another endpoint, equation or parameter; a unit other than the record's (no conversion); a value outside the
+parameter's domain; a point identified with a 100 m NAIP edge cell (for example 8018_32612) or that is another observed
+station; and, for tPAH, a scenario whose analyte, matrix or depth is blank or differs (analyte must be a PAH total of 43 to
+45 compounds, matrix soil or sediment, depth 0 to 10 cm). Transfers: another location, before the record existed, more than
+SPATIAL_SUPPORT_M from the group's plot anchors, a habitat other than salt marsh, another plot group, an unrecorded mass
+basis (always, for tPAH) and a scenario start more than a month after an observed initial state. Plots are shared across
+the 2015 and 2022 sources and calibrate the scenario composer's treatment terms; they are not independent of each other.
+Digests: xlsx raw bytes; the CSV portable-text-v1 (docs/HASH_POLICY.md).
 """
 from __future__ import annotations
 
@@ -45,6 +75,7 @@ import csv
 import datetime as dt
 import io
 import math
+import re
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -77,6 +108,43 @@ RATE_LIMITATIONS = (
     "treated as available only from the target date.",
     "Survey uncertainty is comparable to many of the displacements; adjacent transects share information.",
     "Rates are kept as published: negative means the mapped edge moved seaward.",
+)
+
+BJ_ID = "LOCAL-BAYJIMMY"
+BJ_ADAPTER = "bay-jimmy-zengel/1"
+BJ_SITE = "bay_jimmy_zengel_plots"
+BJ_EROSION = "data/external/zengel2022/zengel2022_griidc_erosion.xlsx"
+BJ_VEG = "data/external/zengel2022_meta/dataset_compiled_for_GRIIDC.xlsx"
+BJ_TPAH = "data/external/zengel2015/zengel2015_group_means.csv"
+BJ_ORIGIN = "2010-12-04"
+BJ_NAIP_CELL = "8018_32612"
+NAIP_CELL_PATTERN = re.compile(r"(?<!\d)\d{3,5}_\d{4,6}(?!\d)")
+BJ_UNTREATED = "untreated_heavy"
+BJ_REFERENCE = "unoiled_reference"
+BJ_TPAH_DEPTH_CM = (0.0, 10.0)
+BJ_TPAH_ANALYTES = (43, 45)
+OBSERVATION_WINDOW_DAYS = 31
+# evidence_refs added on adoption: (ref_id, projection_evidence target, citation, locator)
+BJ_REFS = {
+    "positions": ("bj-zengel2022-field-positions", "zengel2022_griidc_field_positions",
+                  "Zengel et al. 2022, Sci. Rep. 12:13802: Bay Jimmy field shoreline positions (GRIIDC doi:10.7266/VF524143, CC0)",
+                  f"{BJ_EROSION}, sheets 'GIS field erosion points' and 'GIS field erosion'"),
+    "vegetation": ("bj-zengel2022-vegetation", "zengel2022_griidc_vegetation",
+                   "Zengel et al. 2022 compiled vegetation dataset, source 'Zengel (B)' (GRIIDC doi:10.7266/n7-cn03-z792)",
+                   f"{BJ_VEG}, sheet 'Dataset'; plot types from {BJ_EROSION}, sheet 'DSAS lumped'"),
+    "tpah": ("bj-zengel2015-group-means", "zengel2015_s1_group_means",
+             "Zengel et al. 2015, PLoS ONE 10(7): e0132324, S1 Table group means (transcribed)",
+             f"{BJ_TPAH}, metric 'tPAH (mg/kg)', study 'main'"),
+    "anchors": ("bj-plot-transect-anchors", "zengel2022_griidc_field_positions",
+                "Zengel et al. 2022 Bay Jimmy plot transects: first dated edge position on or after 4 Dec 2010 "
+                "(GRIIDC doi:10.7266/VF524143, CC0)", f"{BJ_EROSION}, sheet 'GIS field erosion points', LAT_DD and LON_DD"),
+}
+REUSE_BJ = ("GRIIDC data sets doi:10.7266/VF524143 (CC0) and doi:10.7266/n7-cn03-z792; Zengel et al. 2015 PLoS ONE (CC BY 4.0) "
+            "S1 Table. Cite the papers and data sets.")
+BJ_COMMON_LIMITS = (
+    "One site and a few plots: a description of these plots, not a validated forecast for another shoreline.",
+    "The same plots are reported by Zengel et al. 2015 and 2022 and calibrate the scenario composer's treatment terms; "
+    "they are not independent evidence for one another.",
 )
 
 
@@ -115,8 +183,19 @@ class Candidate:
     transect_id: str = ""
     adoptable: bool = True
     unavailable_reason: str = ""
+    # V6 S3 (Bay Jimmy): what the record can fill, and its plot-group support. Empty for Grand Bay records.
+    fills: tuple = ()                   # ((equation, role, parameter, mode), ...); mode own | group | condition
+    group_label: str = ""
+    plots: str = ""
+    se: float | None = None
+    survey_period: str = ""
+    analyte: str = ""
+    depth: str = ""
+    mass_basis: str = ""
 
     def support_text(self) -> str:
+        if self.adapter == BJ_ADAPTER:
+            return _bj_support(self)
         if self.kind == "rate":
             return (f"GB-1.0 site {self.site}, rule-C local rate fitted {self.history_start} to cutoff {self.cutoff} "
                     f"({self.surveys_used} surveys, {self.n_units} transects selected for target {self.target}); "
@@ -147,6 +226,9 @@ class EvidenceSet:
 
     def coordinates(self, site: str | None = None) -> list:
         return [c for c in self.candidates if c.kind == "coordinates" and (site is None or c.site == site)]
+
+    def records(self, kind: str, site: str | None = None) -> list:
+        return [c for c in self.candidates if c.kind == kind and (site is None or c.site == site)]
 
     def candidate(self, cid: str) -> Candidate | None:
         return next((c for c in self.candidates if c.candidate_id == cid), None)
@@ -347,11 +429,259 @@ def context_only(study_ref: str, root: Path | None = None) -> EvidenceSet:
                        "scenario can be calculated from your own assumptions.")
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# Bay Jimmy plot groups (V6 S3)
+
+def _bj_support(c: Candidate) -> str:
+    g = f"Bay Jimmy {c.group_label}" + (f" (plots {c.plots})" if c.plots else "")
+    if c.kind == "rate":
+        return (f"{g}: constant-rate fit to the group's positions from {c.history_start} to cutoff {c.cutoff} "
+                f"({c.surveys_used} surveys, {c.n_units} plots); available from {c.available_from}")
+    if c.kind == "coordinates":
+        return f"{g}: transect {c.transect_id}, first dated edge position on or after {BJ_ORIGIN}"
+    what = {"position": f"mean cumulative retreat since {BJ_ORIGIN}", "cover": "mean total vegetation cover",
+            "concentration": f"mean soil tPAH, {c.depth}"}.get(c.kind, c.kind)
+    return f"{g}: {what}, {c.survey_period}, n = {c.n_units} plots; available from {c.available_from}"
+
+
+def _plot_key(p: str) -> tuple:
+    return tuple(int(x) for x in re.findall(r"\d+", str(p)))
+
+
+def _plots(ids) -> str:
+    return ", ".join(sorted({str(i) for i in ids}, key=_plot_key))
+
+
+def _bytes(root: Path, rel: str) -> bytes:
+    try:
+        return (root / rel).read_bytes()
+    except FileNotFoundError:
+        raise EvidenceUnavailable(f"{rel} is missing") from None
+    except OSError as e:
+        raise EvidenceUnavailable(f"{rel} could not be read ({e.__class__.__name__})") from None
+
+
+def bay_jimmy(root: Path | None = None) -> EvidenceSet:
+    """The Bay Jimmy plot-group evidence set, or an 'unavailable' set with the reason. Never raises for a bad artifact."""
+    root = ROOT if root is None else Path(root)
+    try:
+        return _bay_jimmy_cached(str(root), *(_stamp(root / r) for r in (BJ_EROSION, BJ_VEG, BJ_TPAH, GB_RECORD)))
+    except EvidenceUnavailable as e:
+        return EvidenceSet(BJ_ID, "unavailable", f"Bay Jimmy evidence is unavailable: {e}. Calculations do not need it.")
+
+
+@lru_cache(maxsize=4)
+def _bay_jimmy_cached(root_s: str, *_stamps) -> EvidenceSet:
+    root = Path(root_s)
+    ero, veg, pah = (_bytes(root, r) for r in (BJ_EROSION, BJ_VEG, BJ_TPAH))
+    sha = {"ero": IG.sha256_bytes(ero, IG.RAW_BYTES), "veg": IG.sha256_bytes(veg, IG.RAW_BYTES),
+           "pah": IG.sha256_bytes(pah, IG.PORTABLE_TEXT_V1)}
+    try:
+        return _bay_jimmy_build(root, ero, veg, pah, sha)
+    except EvidenceUnavailable:
+        raise
+    except Exception as e:                                     # a malformed workbook must not break the page
+        raise EvidenceUnavailable(f"a Bay Jimmy source could not be read as expected ({e.__class__.__name__}: {e})") from None
+
+
+def _bay_jimmy_build(root: Path, ero: bytes, veg: bytes, pah: bytes, sha: dict) -> EvidenceSet:
+    import warnings
+
+    import numpy as np
+    import pandas as pd
+    from src.shoreline_remediation import recovery_trajectories as T
+    from src.shoreline_remediation.projections import catalogue as PC, evidence as PE
+    groups = PC.SITES[BJ_SITE].plot_groups
+    by_key = {g.loader_key: g for g in groups.values()}
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")                        # openpyxl header/footer notices
+        book = pd.read_excel(io.BytesIO(ero), sheet_name=["GIS field erosion points", "GIS field erosion", "DSAS lumped"])
+        vbook = pd.read_excel(io.BytesIO(veg), sheet_name="Dataset", na_values=["NA"])
+    tp = pd.read_csv(io.BytesIO(pah), encoding="utf-8-sig")
+    origin = pd.Timestamp(BJ_ORIGIN)
+
+    # Field positions (as recovery_trajectories.field_positions, read from these bytes)
+    pts, kinds = book["GIS field erosion points"], book["GIS field erosion"]
+    types = kinds.assign(pid=kinds.PLOT_ID.astype(str).str.replace(" ", ""))[["pid", "PLOT_TYPE"]].drop_duplicates()
+    d = pts.assign(pid=pts.PLOT_ID.astype(str).str.replace(" ", ""), tid=pts.GPS_POINT_ID.astype(str),
+                   side=pts.GPS_POINT_ID.astype(str).str.rsplit("_", n=1).str[-1],
+                   date=pd.to_datetime(pts.GPS_DATE)).merge(types, on="pid", how="left")
+    if d.PLOT_TYPE.isna().any():
+        raise EvidenceUnavailable(f"{BJ_EROSION}: field positions without a plot type ({sorted(d[d.PLOT_TYPE.isna()].pid.unique())})")
+    d["key"] = d.PLOT_TYPE.str.strip().map(T.FIELD_TYPES)
+    d = d[d.date >= origin]
+    g = d.groupby(["pid", "key", "side", "date"], as_index=False).DIST_TRANSECT.mean()
+    first = (g.sort_values("date").groupby(["pid", "side"]).first()[["DIST_TRANSECT", "date"]]
+             .rename(columns={"DIST_TRANSECT": "d0", "date": "date0"}))
+    g = g.join(first, on=["pid", "side"])
+    g["inc"] = g.d0 - g.DIST_TRANSECT
+    o = T.decimal_year(origin)
+    g["t"] = g.date.map(T.decimal_year) - o
+    g["t0"] = g.date0.map(T.decimal_year) - o
+    pos = g.groupby(["pid", "key", "date", "t", "t0"], as_index=False).inc.mean()
+
+    lim_pos = ("Mean of two staked transects per plot (tape and DGPS, about 10 cm); retreat before the 4 December 2010 "
+               "survey is not included.",) + BJ_COMMON_LIMITS
+    cands = []
+    for key in ("untreated", "manual", "reference_plots"):
+        grp = by_key[key]
+        own = grp.group_id == BJ_UNTREATED
+        q = pos[(pos.key == key) & np.isclose(pos.t0, 0.0)]
+        dates = sorted(q.date.unique())
+        for when in dates:
+            s = q[q.date == when]
+            t_c = float(s.t.iloc[0])
+            if t_c <= 0:
+                continue
+            day = pd.Timestamp(when).date().isoformat()
+            n = int(s.pid.nunique())
+            mode = "own" if own else "group"
+            cands.append(Candidate(
+                f"bj-position:{grp.group_id}:{day}", BJ_ADAPTER, "position", BJ_ID, grp.group_id, BJ_EROSION, sha["ero"],
+                IG.RAW_BYTES, f"Group mean of plot cumulative retreat since {BJ_ORIGIN} (mean of the plot's two transects) "
+                "at this survey; plots first surveyed on the origin only.", lim_pos, REUSE_BJ,
+                endpoint=EQ.RETREAT_ENDPOINT, parameter="initial_cumulative_retreat", value=float(s.inc.mean()), unit="m",
+                sign="positive = landward (marsh lost)", history_start=BJ_ORIGIN, n_units=n, available_from=day,
+                se=float(s.inc.std(ddof=1) / math.sqrt(n)) if n > 1 else None,
+                fills=((EQ.RETREAT_EQUATION, "initial", "initial_cumulative_retreat", mode),
+                       (EQ.RETREAT_DECAY_EQUATION, "initial", "initial_cumulative_retreat", mode)),
+                group_label=grp.label, plots=_plots(s.pid), survey_period=day))
+            u = q[q.t <= t_c + 1e-12]
+            rate = float((u.t * u.inc).sum() / (u.t ** 2).sum())
+            if key == "manual":
+                fills, ok, why = (), False, ("a treated group's rate is not an untreated reference rate, and the manual-"
+                                             "vs-untreated contrast is not an effect size; shown for inspection only")
+            elif own:
+                fills, ok, why = ((EQ.RETREAT_EQUATION, "reference", "retreat_rate", "own"),), True, ""
+            else:
+                fills, ok, why = ((EQ.RETREAT_EQUATION, "reference", "retreat_rate", "group"),
+                                  (EQ.RETREAT_DECAY_EQUATION, "reference", "background_rate", "condition")), True, ""
+            cands.append(Candidate(
+                f"bj-rate:{grp.group_id}:{day}", BJ_ADAPTER, "rate", BJ_ID, grp.group_id, BJ_EROSION, sha["ero"], IG.RAW_BYTES,
+                "Constant-rate (M0) least-squares slope through the origin of the group's plot cumulative retreat against "
+                f"elapsed time since {BJ_ORIGIN}, on surveys dated on or before the cutoff only.",
+                ("A historical description of these plots' edge retreat, not a validated forecast.",) + lim_pos, REUSE_BJ,
+                endpoint=EQ.RETREAT_ENDPOINT, parameter=fills[0][2] if fills else "retreat_rate", value=rate,
+                unit="m/yr", sign="positive = landward (marsh lost)", cutoff=day, history_start=BJ_ORIGIN,
+                history_years=round(t_c, 3), surveys_used=int(u.date.nunique()), n_units=int(u.pid.nunique()),
+                available_from=day, fills=fills, group_label=grp.label, plots=_plots(u.pid), adoptable=ok,
+                unavailable_reason=why))
+
+    # Total vegetation cover (as recovery_trajectories.vegetation_plots and projections.evidence.vegetation_observed)
+    v = vbook[vbook.Source == "Zengel (B)"].assign(pid=lambda x: x["Site ID"].astype(str).str.replace(" ", ""))
+    vt = book["DSAS lumped"][["PLOT_ID", "PLOT_TYPE"]].drop_duplicates()
+    vt = vt.assign(pid=vt.PLOT_ID.astype(str).str.replace(" ", ""), key=vt.PLOT_TYPE.str.strip().map(T.PLOT_TYPES))
+    v = v.merge(vt[["pid", "key"]], on="pid", how="left")
+    if v.key.isna().any():
+        raise EvidenceUnavailable(f"{BJ_VEG}: vegetation plots without a plot type ({sorted(v[v.key.isna()].pid.unique())})")
+    v = v.dropna(subset=["TotalCover"])
+    for grp in groups.values():
+        own, ref = grp.group_id == BJ_UNTREATED, grp.group_id == BJ_REFERENCE
+        mode = "own" if own else "group"
+        for year, s in v[v.key == grp.loader_key].groupby("Year"):
+            year = int(year)
+            period, basis = PE.VEG_PERIOD.get(year, (f"September {year}", "assumed (survey month not recorded)"))
+            n, vals = int(s.pid.nunique()), s.TotalCover.astype(float)
+            fills = ((EQ.COVER_EQUATION, "initial", "initial_cover", mode),
+                     (EQ.COVER_LOGISTIC_EQUATION, "initial", "initial_cover", mode))
+            if ref:
+                fills += ((EQ.COVER_LOGISTIC_EQUATION, "reference", "target_cover", "condition"),)
+            cands.append(Candidate(
+                f"bj-cover:{grp.group_id}:{year}", BJ_ADAPTER, "cover", BJ_ID, grp.group_id, BJ_VEG, sha["veg"], IG.RAW_BYTES,
+                "Group mean of plot visual estimates of total vegetation cover (all species) at this survey.",
+                (f"Survey period {period}: {basis}.", "Later surveys may follow fewer plots of the group.") + BJ_COMMON_LIMITS,
+                REUSE_BJ, endpoint=EQ.COVER_ENDPOINT, parameter="initial_cover", value=float(vals.mean()), unit="%",
+                n_units=n, available_from=PE.month_end(year, 9).isoformat(),
+                se=float(vals.std(ddof=1) / math.sqrt(n)) if n > 1 else None, fills=fills, group_label=grp.label,
+                plots=_plots(s.pid), survey_period=period))
+
+    # Soil tPAH (Zengel et al. 2015 S1 Table)
+    for grp in groups.values():
+        own, ref = grp.group_id == BJ_UNTREATED, grp.group_id == BJ_REFERENCE
+        r = tp[(tp.study == "main") & (tp.metric == "tPAH (mg/kg)") & (tp.treatment == grp.zengel2015_name)]
+        for _, q in r.dropna(subset=["mean"]).sort_values("year").iterrows():
+            year, n = int(q.year), int(q.n)
+            period, _m0, m1 = PE.PAH_PERIOD[year]
+            ids, membership = PE.plot_membership(grp, EQ.CONC_ENDPOINT, year, n)
+            fills = ((EQ.CONC_EQUATION, "initial", "initial_concentration", "own" if own else "group"),)
+            if ref:
+                fills += ((EQ.CONC_EQUATION, "reference", "background", "condition"),)
+            cands.append(Candidate(
+                f"bj-tpah:{grp.group_id}:{year}", BJ_ADAPTER, "concentration", BJ_ID, grp.group_id, BJ_TPAH, sha["pah"],
+                IG.PORTABLE_TEXT_V1, "Published group mean, standard error and n of soil tPAH (S1 Table), transcribed.",
+                (PE.TPAH_ANALYTE + ".", f"Plot membership: {membership}.",
+                 "Not comparable with the DIVER 0-2 cm 58-PAH sums used by pah_decline_v1 (different depth and analyte "
+                 "list).") + BJ_COMMON_LIMITS,
+                REUSE_BJ, endpoint=EQ.CONC_ENDPOINT, parameter="initial_concentration", value=float(q["mean"]),
+                unit="mg/kg", n_units=n, available_from=PE.month_end(year, m1).isoformat(), se=float(q.se), fills=fills,
+                group_label=grp.label, plots=ids or "", survey_period=period, analyte="tPAH (43 to 45 compounds)",
+                depth="0-10 cm cores", mass_basis="not recorded"))
+
+    # Plot transect anchors
+    anchors: dict = {}
+    firsts = d.sort_values("date", kind="stable").groupby("tid", sort=False).first().reset_index()
+    for r in sorted(firsts.itertuples(), key=lambda x: (_plot_key(x.pid), x.tid)):
+        grp = by_key.get(r.key)
+        lat, lon = _float(r.LAT_DD, f"{r.tid} LAT_DD"), _float(r.LON_DD, f"{r.tid} LON_DD")
+        if grp is None:
+            continue
+        anchors.setdefault(grp.group_id, []).append((lat, lon))
+        cands.append(Candidate(
+            f"bj-plot-edge:{r.tid}", BJ_ADAPTER, "coordinates", BJ_ID, grp.group_id, BJ_EROSION, sha["ero"], IG.RAW_BYTES,
+            f"First dated marsh-edge position of plot transect {r.tid} on or after {BJ_ORIGIN} "
+            f"({pd.Timestamp(r.date).date().isoformat()}), LAT_DD/LON_DD as published.",
+            ("A study-context coordinate on a plot transect's mapped edge, not a sampling station or today's shoreline.",
+             "Datum as published in the GRIIDC workbook (treated as WGS84)."),
+            REUSE_BJ, lat=round(lat, 7), lon=round(lon, 7), transect_id=r.tid, group_label=grp.label, plots=str(r.pid)))
+    if BJ_UNTREATED not in anchors:
+        raise EvidenceUnavailable(f"{BJ_EROSION} has no untreated plot transects")
+    mech = groups.get("mechanical_removal_heavy")
+    final = max((c for c in cands if c.kind == "rate" and c.site == BJ_UNTREATED), key=lambda c: c.cutoff)
+    try:
+        import json
+        frozen = json.loads((root / GB_RECORD).read_text(encoding="utf-8")).get("bay_jimmy_rate_m_per_yr")
+    except (OSError, ValueError):
+        frozen = None
+    rule_b = (f"The untreated fit to the last survey ({final.cutoff}) is {final.value:.6f} m/yr" +
+              (f", equal to the GB-1.0 frozen rule-B rate {frozen:.6f} m/yr." if isinstance(frozen, (int, float))
+               and abs(frozen - final.value) < 1e-6 else ". The GB-1.0 rule-B record could not be compared."))
+    naip = PC.KNOWN_NON_PROJECTION_SITES.get(f"bay_jimmy_cell_{BJ_NAIP_CELL}", ("", ""))[1]
+    man = max((c for c in cands if c.kind == "rate" and c.site == "manual_removal_heavy"), key=lambda c: c.cutoff,
+              default=None)
+    context = (
+        ContextItem("Manual removal vs untreated", f"To {final.cutoff}: untreated {final.value:.2f} m/yr ({final.n_units} "
+                    "plots)" + (f", manual removal {man.value:.2f} m/yr ({man.n_units} plots)" if man else "") + ". With "
+                    "a few plots at one site and no record of what the manual plots would have done untreated, the "
+                    "contrast is not an effect size; manual rates are listed for inspection only.", BJ_EROSION,
+                    reason="treated-group contrast, not an effect size"),
+        ContextItem(f"NAIP edge cell {BJ_NAIP_CELL}", naip or "A 100 m NAIP edge cell is a different spatial unit from the "
+                    "field plots.", "projections.catalogue.KNOWN_NON_PROJECTION_SITES",
+                    reason="different spatial support; adoption is blocked for a point identified with an edge cell"),
+        ContextItem("DIVER soil PAH", "The DIVER chemistry used by pah_decline_v1 is a 0-2 cm 58-PAH sum; these records are "
+                    "0-10 cm tPAH of 43 to 45 compounds with unrecorded dry/wet basis. They are not interchangeable.",
+                    BJ_TPAH, reason="different depth and analyte list"),
+        ContextItem("Mechanical removal plots: no retreat record",
+                    (mech.ineligible.get(EQ.RETREAT_ENDPOINT) if mech else "") or "No 4 December 2010 origin.",
+                    BJ_EROSION, reason="cumulative retreat since the common origin is not observed"),
+        ContextItem("Shared plots", PC.SHARED_PLOTS_NOTE, "projections.catalogue.SHARED_PLOTS_NOTE",
+                    reason="the sources are not independent"),
+        ContextItem("GB-1.0 rule B", rule_b + " That value is used there as an out-of-population transfer test; here it "
+                    "is a Bay Jimmy record.", GB_RECORD, reason="cross-check only"),
+    )
+    return EvidenceSet(BJ_ID, "available", "", tuple(cands), context, {k: tuple(v) for k, v in anchors.items()})
+
+
+def bj_all_anchors(evset: EvidenceSet) -> tuple:
+    return tuple(a for v in evset.site_anchors.values() for a in v)
+
+
 def for_location(location: dict, root: Path | None = None) -> EvidenceSet:
     """Dispatch by the workspace location (a draft dict). Custom locations have no adapter."""
     ref = (location.get("study_ref") or "") if location.get("origin") == "existing_study" else ""
     if ref == GB_ID:
         return grand_bay(root)
+    if ref == BJ_ID:
+        return bay_jimmy(root)
     if ref:
         return context_only(ref, root)
     return EvidenceSet("", "none", "This is a custom location: no evidence is linked, and none is needed for a "
@@ -420,6 +750,154 @@ def assess_coordinates(cand: Candidate, location: dict) -> Compatibility:
     if cand.kind != "coordinates" or cand.lat is None or cand.lon is None:
         return Compatibility("incompatible", (("not_coordinates", "this record carries no coordinates"),))
     if location.get("origin") != "existing_study" or location.get("study_ref") != cand.study_ref:
-        return Compatibility("incompatible", (("different_location", "a Grand Bay transect anchor can only place a point in "
-                                                                     "the Grand Bay workspace"),))
+        msg = ("a Grand Bay transect anchor can only place a point in the Grand Bay workspace" if cand.adapter == GB_ADAPTER
+               else "a Bay Jimmy plot transect anchor can only place a point in the Bay Jimmy workspace")
+        return Compatibility("incompatible", (("different_location", msg),))
     return Compatibility("direct")
+
+
+def reference(cand: Candidate) -> tuple:
+    """(ref_id, kind, target, citation, locator) of the evidence_ref that adopting `cand` adds to a workspace."""
+    if cand.adapter == GB_ADAPTER:
+        if cand.kind == "coordinates":
+            return (GB_REF_ANCHORS, "study_location", cand.study_ref,
+                    "GB-1.0 Grand Bay transect anchors (origin survey; USGS doi:10.5066/P9W8TNQM; GBNERR field data)",
+                    f"{cand.source_artifact}, status USED (frozen output)")
+        return (GB_REF_RATES, "study_location", cand.study_ref,
+                "GB-1.0 Grand Bay mapped-edge benchmark: rule-C local rates (USGS doi:10.5066/P9W8TNQM; GBNERR field data)",
+                f"{cand.source_artifact}, identical set, column C_rate_m_per_yr (frozen output)")
+    key = {"rate": "positions", "position": "positions", "cover": "vegetation", "concentration": "tpah",
+           "coordinates": "anchors"}[cand.kind]
+    rid, target, citation, locator = BJ_REFS[key]
+    return rid, "projection_evidence", target, citation, locator
+
+
+def fill_targets(cand: Candidate, scenario: dict) -> list:
+    """[(role, parameter, mode)] this record can fill in the scenario's current equation (Bay Jimmy records)."""
+    if scenario.get("endpoint") != cand.endpoint:
+        return []
+    return [(r, p, m) for e, r, p, m in cand.fills if e == scenario.get("equation")]
+
+
+def naip_cell_reference(point: dict) -> str:
+    """A 100 m NAIP edge-cell ID ('ix_iy', for example 8018_32612) named by the point, or ''."""
+    for k in ("station_id", "transect_id", "name", "note"):
+        m = NAIP_CELL_PATTERN.search(str(point.get(k) or ""))
+        if m:
+            return m.group(0)
+    return ""
+
+
+def _depth_cm(md: dict) -> tuple | None:
+    top, bottom, unit = md.get("depth_top"), md.get("depth_bottom"), md.get("depth_unit")
+    nums = [v for v in (top, bottom) if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)]
+    if len(nums) != 2 or unit not in ("cm", "m"):
+        return None
+    f = 100.0 if unit == "m" else 1.0
+    return top * f, bottom * f
+
+
+def chemistry_problems(md: dict) -> list:
+    """Hard analyte, matrix and depth mismatches between a scenario's metadata and a Bay Jimmy tPAH record."""
+    out = []
+    analyte, matrix = str(md.get("analyte") or "").strip(), str(md.get("matrix") or "").strip()
+    lo, hi = BJ_TPAH_ANALYTES
+    counts = [int(n) for n in re.findall(r"\d+", analyte)]
+    if not analyte:
+        out.append(("analyte", f"state the scenario's analyte first; the record is total PAH of {lo} to {hi} compounds"))
+    elif "pah" not in analyte.lower() or any(not lo <= n <= hi for n in counts):
+        out.append(("analyte", f"the scenario's analyte is '{analyte}'; the record is total PAH of {lo} to {hi} compounds "
+                               "(Zengel et al. 2015), not a 58-PAH (DIVER) or 16-PAH sum"))
+    elif not counts:
+        out.append(("analyte", f"the scenario's analyte '{analyte}' does not state how many compounds are summed; the "
+                               f"record is total PAH of {lo} to {hi} compounds (for example write 'tPAH (43-45)')"))
+    if not matrix:
+        out.append(("matrix", "state the scenario's matrix first; the record is marsh soil"))
+    elif not re.search(r"soil|sediment", matrix, re.IGNORECASE):
+        out.append(("matrix", f"the scenario's matrix is '{matrix}'; the record is marsh soil"))
+    depth = _depth_cm(md)
+    top, bottom = BJ_TPAH_DEPTH_CM
+    if depth is None:
+        out.append(("depth", f"state the scenario's sampling depth first; the record is {top:g} to {bottom:g} cm cores"))
+    elif abs(depth[0] - top) > 1e-9 or abs(depth[1] - bottom) > 1e-9:
+        out.append(("depth", f"the scenario's depth is {depth[0]:g} to {depth[1]:g} cm; the record is {top:g} to "
+                             f"{bottom:g} cm cores (DIVER 0-2 cm samples are a different depth)"))
+    return out
+
+
+def assess_value(cand: Candidate, evset: EvidenceSet, location: dict, scenario: dict, point: dict, role: str,
+                 param: str) -> Compatibility:
+    """Can the Bay Jimmy record `cand` fill this point's `role` `param` in this scenario? Hard incompatibilities block
+    adoption; location, time, spatial, habitat, plot-group and mass-basis differences need an explicit transfer."""
+    hard = []
+    if cand.adapter != BJ_ADAPTER or cand.kind == "coordinates" or not cand.adoptable:
+        hard.append(("not_adoptable", cand.unavailable_reason or "this record is context only"))
+    mode = next((m for e, r, p, m in cand.fills if (e, r, p) == (scenario.get("equation"), role, param)), None)
+    if scenario.get("endpoint") != cand.endpoint:
+        hard.append(("endpoint", f"the record is for {cand.endpoint or 'another quantity'}, the scenario is "
+                                  f"{scenario.get('endpoint')}"))
+    elif mode is None and cand.adoptable:
+        hard.append(("parameter", f"no contract maps this record onto the {role} {param.replace('_', ' ')} of equation "
+                                  f"{scenario.get('equation')}"))
+    md = scenario.get("endpoint_metadata") or {}
+    contract = EQ.CONTRACTS.get(scenario.get("equation"))
+    par = contract.params(role, md).get(param) if contract is not None else None
+    if par is not None and cand.unit != par.unit:
+        hard.append(("unit", f"the record is in {cand.unit or 'no unit'}; this input needs {par.unit} (no conversion)"))
+    if cand.value is None or not math.isfinite(cand.value):
+        hard.append(("value", "the record has no finite value"))
+    elif par is not None:
+        v = cand.value
+        if par.lo is not None and (v < par.lo or (par.lo_open and v == par.lo)):
+            hard.append(("value", f"{v:g} is outside this input's domain ({'>' if par.lo_open else '>='} {par.lo:g})"))
+        elif par.hi is not None and v > par.hi:
+            hard.append(("value", f"{v:g} is outside this input's domain (<= {par.hi:g})"))
+    cell = naip_cell_reference(point)
+    if cell:
+        hard.append(("spatial_support", f"the point is identified with NAIP edge cell {cell}; Bay Jimmy records are field "
+                                        "plot transects, a different spatial unit from a 100 m NAIP edge cell, and are never "
+                                        "equated with one"))
+    if point.get("designation") == "observed_station":
+        hard.append(("spatial_support", f"the point is observed station {point.get('station_id') or '(unnamed)'}; a plot-"
+                                        "group mean is not an observation of that station"))
+    if cand.kind == "concentration":
+        hard += chemistry_problems(md)
+    if hard:
+        return Compatibility("incompatible", tuple(hard))
+    soft = []
+    if location.get("study_ref") != cand.study_ref or location.get("origin") != "existing_study":
+        soft.append(("different_location", f"the record is from {cand.study_ref}; this workspace is "
+                                           f"'{location.get('name')}'"))
+    start = scenario.get("start_date") or ""
+    if start < cand.available_from:
+        soft.append(("temporal_before_availability", f"the scenario starts {start or '(no date)'}, before the record "
+                                                     f"existed ({cand.available_from})"))
+    elif role == "initial":
+        try:
+            gap = (dt.date.fromisoformat(start) - dt.date.fromisoformat(cand.available_from)).days
+        except ValueError:
+            gap = None
+        if gap is None or gap > OBSERVATION_WINDOW_DAYS:
+            soft.append(("observation_date_differs", f"the scenario starts {start}, "
+                         + (f"{gap} days after" if gap is not None else "not comparable with")
+                         + f" the observation ({cand.survey_period}, available {cand.available_from}); the observed state "
+                           "is used as the state at the start"))
+    anchors = bj_all_anchors(evset) if mode == "condition" else evset.site_anchors.get(cand.site, ())
+    where = "the nearest Bay Jimmy plot transect" if mode == "condition" else f"the nearest {cand.group_label} transect"
+    lat, lon = point.get("lat"), point.get("lon")
+    if isinstance(lat, (int, float)) and isinstance(lon, (int, float)) and anchors:
+        near = min(distance_m(lat, lon, a, b) for a, b in anchors)
+        if near > SPATIAL_SUPPORT_M:
+            soft.append(("spatial_offsite", f"the point is {near:,.0f} m from {where} (support {SPATIAL_SUPPORT_M:.0f} m)"))
+    else:
+        soft.append(("spatial_offsite", "the point's distance to the plots cannot be checked"))
+    from src.shoreline_remediation import habitat as H
+    if H.normalise(point.get("habitat") or "") != MARSH_ESI:
+        soft.append(("habitat_mismatch", f"the point is '{point.get('habitat')}'; the record is from salt-marsh plots"))
+    if mode == "group":
+        soft.append(("group_condition", f"the record is from the {cand.group_label}; using it here assumes the point is in "
+                                        "that condition, not the untreated, heavily oiled condition"))
+    if cand.kind == "concentration":
+        soft.append(("basis_unverified", f"the record's dry or wet basis is not recorded; the scenario states "
+                                         f"'{md.get('mass_basis') or 'no basis'}'"))
+    return Compatibility("transfer_required" if soft else "direct", tuple(soft))

@@ -538,10 +538,10 @@ def study_workspace(study_id: str, *, token: str | None = None, today: dt.date |
     return d
 
 
-def _ensure_ref(draft: dict, ref_id: str, target: str, citation: str, locator: str) -> None:
+def _ensure_ref(draft: dict, ref_id: str, target: str, citation: str, locator: str, kind: str = "study_location") -> None:
     refs = draft.setdefault("evidence_refs", [])
     if not any(r.get("ref_id") == ref_id for r in refs):
-        refs.append({"ref_id": ref_id, "kind": "study_location", "target": target, "citation": citation,
+        refs.append({"ref_id": ref_id, "kind": kind, "target": target, "citation": citation,
                      "locator": locator, "url": ""})
 
 
@@ -593,6 +593,55 @@ def adopt_rate(draft: dict, sid: str, pid: str, cand, comp, *, accept_transfer: 
     return note
 
 
+def _param_label(role: str, param: str) -> str:
+    return f"{role} {param.replace('_', ' ')}"
+
+
+def preview_value(draft: dict, sid: str, role: str, pid: str, param: str, cand, comp) -> dict:
+    """V6 S3: what adopting the Bay Jimmy record `cand` into this one input would change. Changes nothing."""
+    from src.shoreline_remediation.scenario_studio import workspace as W
+    cur = get_input(draft, sid, role, pid, param)
+    unit = (cur or {}).get("unit") or cand.unit
+    before = "not entered" if cur is None or cur.get("value") is None else f"{cur.get('value')} {unit}"
+    return {"target": f"scenario {sid}, point {pid}, {_param_label(role, param)}",
+            "current": None if cur is None else {"value": cur.get("value"), "origin": cur.get("origin"),
+                                                 "missing_reason": cur.get("missing_reason", "")},
+            "candidate": {"id": cand.candidate_id, "value": cand.value, "unit": cand.unit, "group": cand.group_label,
+                          "plots": cand.plots, "n": cand.n_units, "available_from": cand.available_from},
+            "compatibility": comp.status, "issues": [m for _c, m in comp.issues],
+            "transfer_text": [W.TRANSFER_CODES.get(c, c) for c in comp.transfer_codes],
+            "change": (None if cur is None else
+                       f"Set the {_param_label(role, param)} of point {pid} in scenario {sid} from {before} to "
+                       f"{cand.value:g} {cand.unit} with origin evidence_adopted (record {cand.candidate_id}). Nothing else "
+                       "changes.")}
+
+
+def adopt_value(draft: dict, sid: str, role: str, pid: str, param: str, cand, comp, *,
+                accept_transfer: bool = False) -> str:
+    """V6 S3: adopt one Bay Jimmy record into exactly one input (`role` `param` of `pid` in `sid`). Raises AdoptionError
+    (nothing changed) when the record is incompatible, or when it needs a transfer that was not accepted."""
+    from src.shoreline_remediation.scenario_studio import evidence as EV
+    if comp.status == "incompatible":
+        raise AdoptionError([m for _c, m in comp.issues])
+    if comp.status == "transfer_required" and not accept_transfer:
+        raise AdoptionError(["this record needs an explicit transfer assumption: " + "; ".join(m for _c, m in comp.issues)])
+    inp = get_input(draft, sid, role, pid, param)
+    if inp is None:
+        raise AdoptionError([f"point {pid} has no {_param_label(role, param)} in scenario {sid}"])
+    if inp.get("unit") != cand.unit:
+        raise AdoptionError([f"the input is in {inp.get('unit')}; the record is in {cand.unit} (no conversion)"])
+    transfer = comp.transfer_codes if comp.status == "transfer_required" else ()
+    ref_id, kind, target, citation, locator = EV.reference(cand)
+    _ensure_ref(draft, ref_id, target, citation, locator, kind)
+    note = f"Adopted from {cand.candidate_id}." + (
+        " Explicit transfer assumption: " + "; ".join(m for _c, m in comp.issues) + "." if transfer else "")
+    inp.clear()
+    inp.update({"value": cand.value, "unit": cand.unit, "origin": "evidence_adopted", "source_ref": ref_id,
+                "as_of": cand.cutoff or cand.available_from, "support": cand.support_text(), "note": note,
+                "adoption": _adoption_record(cand, {"value": cand.value, "unit": cand.unit}, transfer)})
+    return note
+
+
 def adopt_coordinates(draft: dict, pid: str, cand, comp) -> str:
     """Place one point at a transect anchor. It becomes a study-context point (never an observed station); no input value
     changes, and the initial offset is not inferred from the position."""
@@ -604,14 +653,15 @@ def adopt_coordinates(draft: dict, pid: str, cand, comp) -> str:
         raise AdoptionError([f"unknown point {pid}"])
     if p.get("designation") == "observed_station":
         raise AdoptionError(["an observed station keeps its own station-record coordinates"])
-    _ensure_ref(draft, EV.GB_REF_ANCHORS, cand.study_ref,
-                "GB-1.0 Grand Bay transect anchors (origin survey; USGS doi:10.5066/P9W8TNQM; GBNERR field data)",
-                f"{cand.source_artifact}, status USED (frozen output)")
+    ref_id, kind, target, citation, locator = EV.reference(cand)
+    _ensure_ref(draft, ref_id, target, citation, locator, kind)
     p.update(lat=cand.lat, lon=cand.lon, designation="study_context", transect_id=cand.transect_id, station_id="")
+    where = (f"GB-1.0 transect anchor {cand.transect_id} (site {cand.site})" if cand.adapter == EV.GB_ADAPTER else
+             f"Bay Jimmy plot transect {cand.transect_id} ({cand.group_label}, first edge position on or after "
+             f"{EV.BJ_ORIGIN})")
     p["coordinate_provenance"] = {
-        "method": "evidence_adopted", "source_ref": EV.GB_REF_ANCHORS,
-        "note": f"Placed at GB-1.0 transect anchor {cand.transect_id} (site {cand.site}); a study-context coordinate, "
-                "not a sampling station.",
+        "method": "evidence_adopted", "source_ref": ref_id,
+        "note": f"Placed at {where}; a study-context coordinate, not a sampling station.",
         "adoption": _adoption_record(cand, {"lat": cand.lat, "lon": cand.lon}, ())}
     return f"Point {pid} placed at transect anchor {cand.transect_id}."
 
@@ -639,14 +689,18 @@ def reverify(draft: dict, root: Path | None = None) -> list:
     items = adopted_items(draft)
     if not items:
         return []
-    evset = EV.grand_bay(root)
+    loaders = {EV.GB_ADAPTER: EV.grand_bay, EV.BJ_ADAPTER: EV.bay_jimmy}
+    sets: dict = {}
     out = []
     for where, a in items:
         cid = a.get("candidate_id")
-        if a.get("adapter") != EV.GB_ADAPTER:
+        if a.get("adapter") not in loaders:
             out.append({"where": where, "candidate_id": cid, "status": "unavailable",
                         "detail": f"no adapter {a.get('adapter')!r} in this version; the saved value is still used"})
             continue
+        if a["adapter"] not in sets:
+            sets[a["adapter"]] = loaders[a["adapter"]](root)
+        evset = sets[a["adapter"]]
         if evset.status != "available":
             out.append({"where": where, "candidate_id": cid, "status": "unavailable",
                         "detail": evset.reason + " The saved value is still used."})
@@ -655,7 +709,7 @@ def reverify(draft: dict, root: Path | None = None) -> list:
         if cand is None:
             status, detail = "record_missing", "the record is no longer in the source; the saved value is still used"
         elif cand.source_sha256 != a.get("source_sha256"):
-            same = (cand.value == a["adopted"].get("value")) if cand.kind == "rate" else \
+            same = (cand.value == a["adopted"].get("value")) if cand.kind != "coordinates" else \
                    ((cand.lat, cand.lon) == (a["adopted"].get("lat"), a["adopted"].get("lon")))
             status = "source_changed"
             detail = ("the source file changed since adoption; this record's value is " + ("unchanged" if same else

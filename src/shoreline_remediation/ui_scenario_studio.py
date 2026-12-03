@@ -491,8 +491,8 @@ def _start_panel(expanded: bool) -> None:
         st.button("Open at this study location", key="ss_open_study", on_click=_open_study, icon=":material/location_on:",
                   width="stretch")
         st.caption("Starts with no points or values. The location point is the catalogued study-area marker, not a "
-                   "station. Evidence for the location is shown for inspection; Grand Bay records can be adopted "
-                   "deliberately.")
+                   "station. Evidence for the location is shown for inspection; Grand Bay and Bay Jimmy records can be "
+                   "adopted deliberately.")
     with b.container(border=True):
         st.markdown("**New custom location**")
         with st.form("ss_new_form", border=False):
@@ -978,6 +978,9 @@ def _evidence_panel(d: dict) -> None:
         return
     pid, sid = st.session_state.get(POINT), st.session_state.get(SCEN)
     p, s = (ED.point(d, pid) if pid else None), (ED.scenario(d, sid) if sid else None)
+    if evset.study_ref == EV.BJ_ID:
+        _bay_jimmy_panel(d, evset, pid, sid, p, s)
+        return
     with st.expander("Inspect and adopt Grand Bay records", icon=":material/fact_check:", key=key("exp_evidence"),
                      on_change="rerun"):
         st.caption(f"Records come from the frozen GB-1.0 outputs. {EV.REUSE_GB} Choosing a record changes nothing until "
@@ -1080,6 +1083,128 @@ def _coordinate_records(d, evset, site, pid, p) -> None:
             return
         st.button("Adopt these coordinates", key=key("ev_adopt_xy", pid, cid), on_click=_adopt_coords, args=(pid, cid),
                   icon=":material/pin_drop:")
+
+
+# ---- Bay Jimmy evidence (V6 S3) -------------------------------------------------------------------------------------
+
+BJ_KIND_LABELS = {"position": "Cumulative retreat", "rate": "Retreat rates", "cover": "Vegetation cover",
+                  "concentration": "Soil tPAH", "coordinates": "Plot transect coordinates"}
+
+
+def _adopt_value(sid: str, role: str, pid: str, param: str, cid: str) -> None:
+    """Adopt exactly the Bay Jimmy record shown in the preview into exactly the input shown there."""
+    d = _draft()
+    evset = EV.for_location(d["location"])
+    cand = evset.candidate(cid)
+    if cand is None:
+        st.session_state[FLASH] = ("error", "That record is no longer available; nothing was changed.")
+        return
+    comp = EV.assess_value(cand, evset, d["location"], ED.scenario(d, sid), ED.point(d, pid), role, param)
+    accept = bool(st.session_state.get(key("bj_accept", sid, role, pid, param, cid)))
+    try:
+        ED.adopt_value(d, sid, role, pid, param, cand, comp, accept_transfer=accept)
+    except ED.AdoptionError as exc:
+        st.session_state[FLASH] = ("error", "Nothing was adopted: " + "; ".join(exc.reasons))
+        return
+    _refresh_input(sid, role, pid, param)
+    st.session_state[FLASH] = ("success", f"Adopted {cand.value:g} {cand.unit} from {cid} as the {role} "
+                                          f"{param.replace('_', ' ')} of point {pid} in scenario {sid}"
+                                          + (" as an explicit transfer assumption" if comp.issues else "")
+                                          + ". No other input changed. Recalculate to see its effect.")
+
+
+def _bay_jimmy_panel(d, evset, pid, sid, p, s) -> None:
+    with st.expander("Inspect and adopt Bay Jimmy records", icon=":material/fact_check:", key=key("exp_evidence_bj"),
+                     on_change="rerun"):
+        st.caption("Read-only plot-group records from the Bay Jimmy field plots (Zengel et al. 2015 and 2022). "
+                   f"{EV.REUSE_BJ} Choosing a record changes nothing until you press Adopt. No record is preferred, and "
+                   "none is ever equated with the 100 m NAIP edge cell or with DIVER 0-2 cm chemistry.")
+        if p is None or s is None:
+            st.info("Select a point and a scenario first; adoption targets exactly one input of each.")
+            return
+        st.markdown(f"Target: **{p.get('name')}** ({pid}) in scenario **{s.get('name')}** ({sid}).")
+        kinds = [k for k in ("position", "rate", "cover", "concentration")
+                 if any(c.endpoint == s.get("endpoint") for c in evset.records(k))] + ["coordinates"]
+        mode = st.segmented_control("Record type", kinds, default=kinds[0], required=True,
+                                    format_func=BJ_KIND_LABELS.get, key=key("bj_mode", s.get("endpoint")))
+        if mode == "coordinates":
+            groups = sorted(evset.site_anchors)
+            labels = {c.site: c.group_label for c in evset.records("coordinates")}
+            g = st.selectbox("Plot group", groups, index=None, placeholder="Choose a plot group",
+                             format_func=lambda x: labels.get(x, x), key=key("bj_xy_group"))
+            if g is not None:
+                _coordinate_records(d, evset, g, pid, p)
+            return
+        _bj_value_records(d, evset, mode, sid, pid, s, p)
+
+
+def _bj_value_records(d, evset, kind, sid, pid, s, p) -> None:
+    recs = evset.records(kind)
+    targets = list(dict.fromkeys((r, prm) for c in recs for r, prm, _m in EV.fill_targets(c, s)))
+    if not targets:
+        st.caption(f"No input of equation {s.get('equation')} takes {BJ_KIND_LABELS[kind].lower()} records.")
+        return
+    tkey = st.selectbox("Input to fill", [f"{r}|{prm}" for r, prm in targets], index=None, placeholder="Choose an input",
+                        format_func=lambda x: x.split("|")[0] + " " + x.split("|")[1].replace("_", " "),
+                        key=key("bj_target", sid, kind))
+    groups = list(dict.fromkeys(c.site for c in recs))
+    labels = {c.site: c.group_label for c in recs}
+    g = st.selectbox("Plot group", groups, index=None, placeholder="Choose a plot group",
+                     format_func=lambda x: labels.get(x, x), key=key("bj_group", kind))
+    if tkey is None or g is None:
+        st.caption(f"{len(recs)} {BJ_KIND_LABELS[kind].lower()} records across {len(groups)} plot groups.")
+        return
+    role, param = tkey.split("|")
+    rows = [c for c in recs if c.site == g]
+    comps = {c.candidate_id: EV.assess_value(c, evset, d["location"], s, p, role, param) for c in rows}
+    st.dataframe(pd.DataFrame([{"Record": c.candidate_id.split(":", 2)[-1], f"Value ({c.unit})": c.value,
+                                "SE": c.se, "Plots": c.n_units, "Survey": c.survey_period or c.cutoff,
+                                "Available from": c.available_from,
+                                "For this input": ("context only" if not c.adoptable else
+                                                   comps[c.candidate_id].status.replace("_", " "))} for c in rows]),
+                 hide_index=True, alt=f"{BJ_KIND_LABELS[kind]} records for the chosen plot group",
+                 column_config={"SE": st.column_config.NumberColumn(format="%.3g")})
+    cid = st.selectbox("Record to inspect", [c.candidate_id for c in rows], index=None, placeholder="Choose a record",
+                       format_func=lambda x: f"{x.split(':', 2)[-1]} · {evset.candidate(x).value:g} "
+                                             f"{evset.candidate(x).unit}", key=key("bj_rec", kind, g))
+    if cid is None:
+        return
+    cand, comp = evset.candidate(cid), comps[cid]
+    pv = ED.preview_value(d, sid, role, pid, param, cand, comp)
+    with st.container(border=True):
+        st.markdown(f"**{cid}**: {cand.value:g} {cand.unit}" + (f" (SE {cand.se:.3g})" if cand.se is not None else "") + ".")
+        st.caption(cand.support_text() + f". Source {cand.source_artifact} (SHA-256 {cand.source_sha256[:12]}…, "
+                   f"{cand.hash_policy}).")
+        with st.expander("Method and limitations"):
+            st.markdown(cand.method)
+            for lim in cand.limitations:
+                st.markdown(f"- {lim}")
+        if not cand.adoptable:
+            st.info("Context only: " + cand.unavailable_reason, icon=":material/menu_book:")
+            return
+        if pv["current"] is None:
+            st.warning("This point is not selected in this scenario, so there is nothing to adopt into.")
+            return
+        st.markdown(f"**Exact change:** {pv['change']}")
+        if comp.status == "incompatible":
+            st.error("Cannot be adopted: " + "; ".join(pv["issues"]), icon=":material/block:")
+            return
+        if comp.status == "transfer_required":
+            st.warning("Not directly supported for this input: " + "; ".join(pv["issues"])
+                       + ". You can still use it only as an explicit transfer assumption, which is recorded with the value.",
+                       icon=":material/swap_horiz:")
+            accepted = st.checkbox("I use this record as an explicit transfer assumption",
+                                   key=key("bj_accept", sid, role, pid, param, cid))
+            st.button("Adopt as a transfer assumption", key=key("bj_adopt", sid, role, pid, param, cid),
+                      on_click=_adopt_value, args=(sid, role, pid, param, cid), disabled=not accepted,
+                      icon=":material/input:")
+        else:
+            st.success("Compatible: same endpoint and unit, inside the input's domain, at the plots of this group and "
+                       "available before the scenario starts.", icon=":material/check:")
+            st.button("Adopt this value", key=key("bj_adopt", sid, role, pid, param, cid), on_click=_adopt_value,
+                      args=(sid, role, pid, param, cid), type="primary", icon=":material/input:")
+        st.caption("The adopted value stays an assumption (origin 'adopted from cited evidence'), never a local "
+                   "observation, and it is not a validated forecast.")
 
 
 # ---- results -----------------------------------------------------------------------------------------------------

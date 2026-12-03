@@ -21,8 +21,11 @@ Status (27 November 2026), all software, none of it scientific validation of any
 - **V6 Session 2:** input provenance badges, an identical-starter banner, a workspace curve-shape selector and read-only
   Evidence Assessment exclusion/harm annotations for an optional, explicitly chosen `technique_code` (outside every
   identity). See [Provenance badges and screening annotations](#provenance-badges-and-screening-annotations-v6-session-2).
-- **Not yet built:** a Bay Jimmy observation adapter, and site-specific (point-level or season-specific) Evidence
-  Assessment screening. See the [roadmap](./SCENARIO_STUDIO_ROADMAP.md).
+- **V6 Session 3:** a read-only Bay Jimmy (Zengel 2015/2022) plot-group adapter with spatial-support and
+  analyte/depth gates; records are adopted one input at a time. See
+  [Bay Jimmy plot-group records](#bay-jimmy-plot-group-records-v6-session-3).
+- **Not yet built:** site-specific (point-level or season-specific) Evidence Assessment screening. See the
+  [roadmap](./SCENARIO_STUDIO_ROADMAP.md).
 
 Code: `src/shoreline_remediation/scenario_studio/` (`workspace.py`, `equations.py`, `retreat.py`, `editor.py`,
 `evidence.py`, `cover.py`, `concentration.py`, for S6 `analysis.py`, `sensitivity.py`, `compare.py`, `report.py`, and for S7
@@ -889,13 +892,77 @@ endpoint's equation versions (for example `retreat_piecewise_rate/1` and `retrea
   annotation), and `versions.screening_record`. `replay.code_identity()` hashes only `*.py`, so the catalogue's own
   sha256 is what pins it. CLI `run` + `verify` pass on a bundle with a code.
 
+## Bay Jimmy plot-group records (V6 Session 3)
+
+A Bay Jimmy workspace (study location `LOCAL-BAYJIMMY`) gets read-only plot-group records from adapter
+`bay-jimmy-zengel/1` (`evidence.bay_jimmy()`). Nothing is preselected, and no value enters a scenario until the user
+adopts one record into one input.
+
+**Sources.** Each source is read independently of `recovery_trajectories` and `projections.evidence`; tests check the
+two agree.
+- `data/external/zengel2022/zengel2022_griidc_erosion.xlsx`: field positions and plot types.
+- `data/external/zengel2022_meta/dataset_compiled_for_GRIIDC.xlsx`, source "Zengel (B)": total cover.
+- `data/external/zengel2015/zengel2015_group_means.csv`: S1 Table tPAH group means.
+
+Digests are raw bytes for the workbooks and `portable-text-v1` for the CSV.
+
+**Plot groups:**
+- untreated, heavily oiled (9 plots);
+- manual removal (5 plots);
+- mechanical removal (6 plots with positions, never from the 4 Dec 2010 origin);
+- unoiled reference (5 plots).
+
+**Records:**
+
+| Kind | Record ID | Value | Fills |
+| --- | --- | --- | --- |
+| Cumulative retreat | `bj-position:<group>:<date>` | Group mean since 4 Dec 2010, m | Initial offset |
+| Retreat rate | `bj-rate:<group>:<cutoff>` | M0 slope through the origin on surveys up to the cutoff, m/yr | The untreated rate fills the reference `retreat_rate`. A reference-plot rate fills `retreat_rate` as a plot-group transfer, or the decaying `background_rate` as a condition transfer. A manual-group rate is context only. |
+| Vegetation cover | `bj-cover:<group>:<year>` | Total cover, % | Initial cover. Reference plots can also fill the logistic `target_cover` as a condition transfer. |
+| Soil tPAH | `bj-tpah:<group>:<year>` | Group mean of 43-45 compounds, mg/kg, 0-10 cm | Initial concentration. Reference plots can also fill `background` as a condition transfer. |
+| Coordinates | `bj-plot-edge:<transect>` | First dated edge position on or after the origin, as published | Moves a point; changes no input |
+
+The untreated reference rate at the last cutoff (5 Oct 2016) is 2.193348 m/yr, the same as the frozen rule-B rate.
+
+**Hard blocks** (`assess_value`; adoption is impossible):
+- wrong endpoint, parameter, unit or domain;
+- a point that names a 100 m NAIP edge cell (for example `8018_32612`, the cell holding the Bay Jimmy marker) or is
+  an observed station. A plot transect is never equated with a NAIP cell or a station.
+- for tPAH, an analyte that is not a PAH sum of 43-45 compounds, or that does not state a compound count. "58-PAH",
+  "16 PAH" and "PAH" are all blocked; write, for example, "tPAH (43-45)".
+- for tPAH, a matrix that is not soil or sediment, or a depth other than 0-10 cm. 0-0.1 m is accepted; DIVER 0-2 cm and
+  0-5 cm are blocked.
+
+**Transfers** (allowed only after an explicit tick; the codes are stored with the value):
+- `different_location`;
+- `temporal_before_availability`;
+- `observation_date_differs` (an initial state observed more than 31 days before the scenario start);
+- `spatial_offsite` (more than 100 m from the group's transects, or from any Bay Jimmy transect for a condition
+  transfer);
+- `habitat_mismatch`;
+- `group_condition` (a record from another plot group "assumes the point is in that condition");
+- `basis_unverified` (tPAH always, because the dry or wet basis is not recorded).
+
+**Adoption and re-verification.**
+- `editor.preview_value` and `editor.adopt_value` change exactly one input, with origin `evidence_adopted`, a
+  `projection_evidence` `source_ref`, `as_of` and an `adoption` record.
+- `editor.adopt_coordinates` and `editor.reverify` now handle both the Grand Bay and the Bay Jimmy adapters. Changing a
+  source file gives `source_changed`.
+- The page shows the records in an "Inspect and adopt Bay Jimmy records" expander in the Evidence section.
+
+**Limitations.** These are descriptions of one site's plots, not forecasts.
+- The 2015 and 2022 papers report the same plots, which also calibrate the composer's treatment terms.
+- The cover digest covers the vegetation workbook only, although plot types come from the erosion workbook.
+- Treatment-effect contrasts are never offered as effect sizes. Paired treatment readiness is in
+  `results/ml_benchmarks/treatment_data_readiness.*` (see [F6_TREATMENT_RECORDS.md](./F6_TREATMENT_RECORDS.md)).
+
 ## Not yet implemented
 
 - No sampling, corner combinations or joint sensitivity.
-- **Deferred from S4, still open:**
-  - a Bay Jimmy observation adapter (the observed Zengel rates in the `projections` catalogue).
+- **Deferred from S4, now built in V6 Session 3:** the Bay Jimmy observation adapter (see
+  [Bay Jimmy plot-group records](#bay-jimmy-plot-group-records-v6-session-3)).
 - **Screening:** annotations are habitat-level only (no point-level oil, oiling, exposure or season).
-- **Evidence:** no Guadalete or international value is adoptable.
+- **Evidence:** no Guadalete or international value is adoptable. Bay Jimmy values are plot-group means at one site.
 - **Equations:** vegetation growth or succession, persistent cover effects, chemistry processes other than first-order
   decline to background, and concentration increases.
 - **Version 1 limits:** piecewise reference rates, more than one intervention per scenario, antimeridian bounding boxes

@@ -169,6 +169,50 @@ Steps:
 10. Deliverables: GeoPackage of lines, cell join table, georeferencing report
     (RMSE, control points), QA sheet. No analysis in this step.
 
+### Validator and readiness record (V6 Session 3)
+
+`src/shoreline_remediation/treatment_records.py` makes steps 4 and 6-9 checkable
+before any figure is digitised. It contains validators only; nothing is fitted,
+scored or ranked.
+- **Treatment-record schema** `treatment-records/1`:
+  - `untreated` needs a documented set-aside, control or no-treatment basis.
+  - `treated` needs a technique code, dates, intensity, equipment, repeat visits
+    and trampling mitigation. Each may be `not_recorded`, but none may be blank.
+  - `treatment_unknown` needs a reason.
+  - `status_from_label` never maps a blank or unknown label to `untreated`, and
+    refuses labels it does not recognise.
+- **`validate_zone`** checks the attributes of step 6:
+  - figures 35/36/39/40 on pages 58/62/68/70;
+  - each class drawn from its own figure;
+  - the tool code fits the class;
+  - `manual_removal` or `mechanical_removal` needs the page whose text names the
+    method; otherwise use `treated_unspecified`.
+  - a potential zone is `treatment_unknown`, not untreated.
+- **`validate_georef`** checks step 4: 8-12 control points, and an RMSE of at most
+  100 m unless a reason is stated.
+- **`join_cells`** applies step 8:
+  - 50 m buffer around 100 m NAIP cells `ix_iy` in EPSG:32615, the edge-cell
+    grid (WGS84 / UTM 15N);
+  - majority by line length, with a conflict flag;
+  - a tie is `treatment_unknown`;
+  - a planting overlay never outvotes the treatment shoreline;
+  - a cell no zone reaches is `treatment_unknown`.
+- **`qa_sample` / `qa_result`** apply step 9: seed 42, 20 per group, pass at 18.
+- **`overlap_audit`** lists the SCAT segments, NAIP cells and DIVER stations
+  within the buffer of each class.
+
+`validation/treatment_data_readiness.py` writes
+`results/ml_benchmarks/treatment_data_readiness.{json,csv}`. It is
+deterministic and checked against a regeneration in
+`tests/test_treatment_records.py`. The record shows:
+- the Bay Jimmy plot groups are `descriptive_only`, and mechanical-removal
+  retreat is `not_observed_since_origin`;
+- OR&R 42 is `not_ingested` (only the existence of the expected files is
+  checked);
+- CWV-1.0 is `no_go`, and EVTHD and Refugio are `closed`.
+
+0 of 16 rows are ready beyond description.
+
 ## 6. Gate
 
 F6 feasibility **passes as (b)**: no machine-readable treatment-per-segment
