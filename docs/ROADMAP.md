@@ -1,6 +1,7 @@
 # Roadmap and milestones (status on 14 November 2026)
 
-**Next product roadmap:** [Scenario Studio](./SCENARIO_STUDIO_ROADMAP.md).
+**Next product roadmap:** [V6 Unified Map, Process Model v3 & Multi-Model ML Plan](./CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md)
+(active ledger: [V6_IMPLEMENTATION_HANDOFF.md](./V6_IMPLEMENTATION_HANDOFF.md); delivered S1–S8.2 Scenario Studio roadmap: [Scenario Studio](./SCENARIO_STUDIO_ROADMAP.md)).
 Its scenario-first direction supersedes historical product priorities, not recorded results.
 
 

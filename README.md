@@ -1,33 +1,45 @@
 # Shoreline Remediation Decision Support
 
-## Next product direction: Scenario Studio (planned)
+## Next product upgrade: V6 unified map, process model v3 & ML benchmarks (planned)
 
-The next upgrade makes hypothetical multi-point shoreline scenarios the primary workflow,
-with optional evidence and a separate retained Evidence Assessment mode. It will support
+Authorized V6 execution plan: [docs/CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](docs/CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md)
+(session tracker: [docs/V6_IMPLEMENTATION_HANDOFF.md](docs/V6_IMPLEMENTATION_HANDOFF.md)).
+It unifies `Map` and `Scenario Studio` with `?page=studio` compatibility and unmistakable provenance badges, adds the
+Bay Jimmy observation adapter and `OR&R 42` treatment-history crosswalk schema, tests `process_model_v3` physical
+loss/observation-operator ablations, and benchmarks loss-aligned ML and Gaussian-process hybrid residual models under
+strict spatial-basin and station hold-outs.
+
+## Delivered workflow: Scenario Studio (Stages S1–S8.2 on `model_v5_5`)
+
+Hypothetical multi-point and click-anywhere shoreline scenarios are delivered on `model_v5_5`,
+with optional evidence and a separate retained Evidence Assessment mode. They support
 custom points and detailed location views without requiring observational datasets.
-This is an authorized roadmap, not expanded model validation. Stages S1-S7 are implemented
+This is delivered software, not expanded model validation. Stages S1-S8.2 are implemented and committed
 ([docs/SCENARIO_STUDIO_WORKSPACE.md](docs/SCENARIO_STUDIO_WORKSPACE.md)): the **Scenario Studio** page (navigation
 "Scenario Studio", `?page=studio`) lets you open a labelled Grand Bay demonstration or a custom location, manage
 several points, enter assumptions, compare a user-defined no-intervention reference with one assumed intervention,
 and download, re-import and replay the workspace. Evidence is optional: Grand Bay GB-1.0 local rates and transect
 anchors can be inspected and deliberately adopted (adopted values stay labelled assumptions), and other study locations
 show context only. Besides retreat, scenarios can model total vegetation cover (a constant reference plus an assumed
-temporary change in percentage points, kept within 0-100 %) and a soil contaminant concentration (first-order decline to
+temporary change in percentage points, kept within 0-100 %, or logistic recovery towards a target) and a soil contaminant
+concentration (first-order decline to
 a stated background with an explicit analyte, matrix, depth and basis, plus an assumed instantaneous reduction of the
 excess). These are hypothetical arithmetic, not recovery forecasts or chemical fate models. Optional S6 tools add
 one-input-at-a-time sensitivity over user-chosen bounds (a span of evaluated perturbations, not an interval or a
 probability), compatibility-checked comparisons, opt-in weighted summaries with disclosed weights, and a downloadable
 HTML report with a replayable analysis export. A command line replays a downloaded analysis into a new run folder and
 verifies it against the browser downloads (`python -m src.shoreline_remediation.scenario_studio run --input <analysis
-export> --output <new folder> --reference <downloads>`). The upgrade is ready for owner review; it is not an operationally
-validated release, and assumed interventions are not screened in Scenario Studio.
-**S8 quick view** (the page's default view): click anywhere on the map (or type a coordinate), choose the shoreline type,
+export> --output <new folder> --reference <downloads>`). It is not an operationally
+validated release, and assumed interventions in the workspace editor are not yet screened (scheduled in V6 Session 2).
+**S8–S8.2 quick view** (the page's default view): click anywhere on the map (or type a coordinate), choose the shoreline type,
 and see the Evidence Assessment's habitat-level screening next to three hypothetical trajectories at that point (shoreline
-retreat, vegetation cover where the shore is vegetated, soil contaminant concentration). The trajectories start from a
-labelled set of illustrative starter assumptions (`quick-starter/1`, not measurements) that you can edit; the screening is
+retreat, vegetation cover where the shore is vegetated, soil contaminant concentration), with recovery-shaped curves by
+default, up to three named treatment comparisons with screening annotations, one-at-a-time assumption-range bands, a
+shareable point link and a one-page HTML summary. The trajectories start from a
+labelled set of illustrative starter assumptions (`quick-starter/2`, not measurements) that you can edit; the screening is
 not location-specific, and nothing in the trajectories feeds it.
-Start with the [roadmap](docs/SCENARIO_STUDIO_ROADMAP.md) and
-[current implementation handoff](docs/SCENARIO_STUDIO_HANDOFF.md).
+See the [Scenario Studio roadmap](docs/SCENARIO_STUDIO_ROADMAP.md) and
+[Scenario Studio handoff](docs/SCENARIO_STUDIO_HANDOFF.md).
 
 
 The implemented V5.5 baseline is an evidence-led prototype for screening oil-spill shoreline response options. It combines SCAT/shoreline inputs, feasibility rules, field and literature evidence, and scoped prediction components. It is a research prototype—not an operational response recommendation system.

@@ -4,27 +4,22 @@ Shoreline Remediation Decision Support Platform
 
 1. Project identity
 
-This repository is transitioning to a scenario-first shoreline exploration platform.
-The primary planned workflow is Scenario Studio: create hypothetical futures at multiple
-shoreline points in existing or custom locations. Evidence is optional context and a source
-of explicitly adopted inputs, not a prerequisite for creating a hypothetical scenario.
+This repository is a scenario-first shoreline remediation exploration and evidence-based decision-support platform.
+Platform V5.5 (`1a4c2a1`..`5dc500e`) and Scenario Studio Stages S1–S8.2 (`de44ea1`..`f4a65dc`) are delivered software on `model_v5_5`: users can create, compare, analyse, export and CLI-replay hypothetical multi-point or click-anywhere single-point scenarios for shoreline retreat, vegetation cover and soil contaminant concentration, optionally adopting cited Grand Bay evidence while keeping hypothetical arithmetic separate from Evidence Assessment.
 
-The existing Evidence Assessment workflow remains available for evidence-led screening
-and scoped recommendations. Its scientific validation limits remain unchanged.
+The existing Evidence Assessment workflow (`site_view.py` -> `ui_pipeline.py` -> `decision_pipeline.py`) remains available and authoritative for evidence-led screening and scoped recommendations. Its scientific validation limits remain unchanged: only `edge_loss_v1` and `pah_decline_v1` are validated, within Deepwater Horizon scope only.
 
-The platform must support:
+The active next upgrade is Platform V6 (authorized plan, implementation tracked in `docs/CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md` and `docs/V6_IMPLEMENTATION_HANDOFF.md`):
 
-- Detailed location and point views comparable in usability to the Louisiana workspace.
-- User-defined initial conditions, rates, interventions, dates and comparison scenarios.
-- Explicit observed, derived, evidence-adopted and user-assumed input origins.
-- Transparent equations, sensitivity ranges, reproducible replay and traceable exports.
-- Optional observations and literature where available, with visible gaps elsewhere.
-- Evidence-based assessment through the existing authoritative decision pathway.
+- Merge `Map` and `Scenario Studio` into one unified map-led workspace with backward-compatible `?page=studio` URL aliasing and unmistakable input/trajectory provenance badges.
+- Complete deferred safety and evidence capabilities: read-only Evidence Assessment exclusion/harm annotations in the multi-point workspace, workspace curve-shape selection, the Bay Jimmy (`Zengel 2015/2022`) observation adapter, and the paired treatment / `NOAA OR&R 42` crosswalk schema (`untreated` != `treatment_unknown`).
+- Develop and benchmark `process_model_v3` (`adr_shoreline_transport_v1_2` opt-in erosion export, burial dilution, depth-aligned PAH observation operator, and per-fold empirical `k` refits) without touching frozen `results/f5_process/` artifacts.
+- Benchmark multi-model machine learning (loss-aligned L1/quantile regression, spline GAMs, physics-constrained monotone L1/pinball `HistGradientBoosting` and `XGBoost`, regularized `RandomForest`/`ExtraTrees`) and Gaussian-process hybrid residual models (`baseline/process + GP_residual`) with group-aware conformal intervals under strict zero-leakage spatial-basin and whole-station hold-outs.
+- Present shoreline retreat, vegetation cover and soil contamination side by side under shared scenario controls while keeping per-endpoint models and status independent (Phase A/B), gating mechanistic cross-endpoint coupling behind held-out empirical/process validation (Phase C).
 
 A location can support hypothetical calculations without supporting a validated forecast.
-Geographic availability of Scenario Studio does not establish scientific generalisability.
-This direction is authorized; its implementation is planned, not already delivered.
-Start with docs/SCENARIO_STUDIO_ROADMAP.md and docs/SCENARIO_STUDIO_HANDOFF.md.
+Geographic availability of Scenario Studio or unified map tools does not establish scientific generalisability.
+Start V6 work from `docs/CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md` and `docs/V6_IMPLEMENTATION_HANDOFF.md` (consulting `docs/SCENARIO_STUDIO_HANDOFF.md` and `docs/V5_5_UPGRADE_HANDOFF.md` for delivered baselines).
 
 2. Your role
 
@@ -157,15 +152,27 @@ Do not describe heuristic confidence scores as calibrated probabilities.
 
 Every displayed prediction interval must identify its method, level, validation status and scope.
 
+V6 process-model, machine-learning and Gaussian-process rules
+
+- Zero data leakage: outer evaluation must hold out whole geographic basins (`ML-T1`), whole sampling stations (`ML-T2`), or whole states (`ML-T3`). Feature scalers, spline knots, feature selection, hyperparameter tuning, out-of-fold baseline/process residuals, ensemble shrinkage weights, and split/cross-conformal offsets must be fitted strictly inside training folds.
+- Never train a residual GP or ML learner on in-sample residuals, and never reutilise synthetic rule-generated suitability labels (`make_synthetic_dataset`) as field outcome evidence.
+- Respect Gaussian-process scaling and transfer physics: do not fit dense O(N^3) GP matrices directly on all 12,696 NAIP cells (use `cell_2km` block-aggregated out-of-fold residuals or inducing/Nystrom approximations for cell-scale tests, and exact station-level GP on DIVER PAH stations). Use standardized physical/environmental features for cross-basin transfer; quarantine any `(lat, lon)` spatial-kernel test as within-basin interpolation only.
+- Align training losses with evaluation metrics and physical monotonicity: include L1/median quantile and pinball losses and monotonic physical constraints alongside L2 baselines so heavy-tailed single-cell outliers do not degrade MAE or extrapolate non-physically across basins.
+- Protect frozen artifacts and qualification gates: never overwrite `results/projection_baseline/`, `results/f5_process/`, `results/p2_basin_holdout/`, `results/pah_decline/`, `results/v5_p0/`, `results/v5_beach/`, `results/intl_validation*/`, `results/grand_bay_gps/`, `results/guadalete_gv/`, `models/process_model_v2.json`, or frozen protocol files. Write V6 outputs to new versioned paths (`results/f5_process_v3/`, `results/ml_benchmarks/`, `models/process_model_v3.json`). Keep `CWV-1.0` at NO-GO before custodian metadata Q1–Q7 answers and keep `EVTHD`/`Refugio` PAH tracks closed.
+- Preserve `integrity.py` hashing policies (`raw-bytes` vs `portable-text-v1`) and avoid adding heavy mandatory runtime dependencies outside `requirements.txt` / `requirements-analysis.txt`.
+
 5. Scenario and assessment engine requirements
 
-Scenario Studio must:
+Scenario Studio and the unified map workspace must:
 
+- Support all three spatial workflows from one coherent map entry (mapped Louisiana NAIP marsh cells, global study and `GB-1.0`/`GV-1.0` benchmark locations, and click-anywhere single-point / multi-point Scenario Studio) while preserving `?page=studio` (including shareable `qlat`, `qlon`, `qshore` query links) and `ui_nav.go("studio")` as lossless aliases.
 - Model multiple named points with stable IDs and explicit coordinate provenance.
 - Distinguish hypothetical points from observed stations and study-area centroids.
-- Require initial conditions and equation parameters with units, dates and origins.
-- Compare a user-defined no-intervention reference with assumed interventions.
-- Label intervention effects as assumptions unless supported for the exact use.
+- Require initial conditions and equation parameters with units, dates and origins, and display unmistakable provenance badges (`Measured`, `Derived`, `Evidence adopted`, `Illustrative starter`, `User assumption`, `Unavailable`) next to inputs, trajectories and exports.
+- Warn explicitly whenever multiple selected techniques still share identical untouched starter assumptions so coinciding lines are never misread as equal measured efficacy.
+- Compare a user-defined no-intervention reference with assumed interventions, offering curve-shape selection in both quick view and the multi-point workspace editor.
+- Display read-only Evidence Assessment exclusion and harm warnings whenever a scenario intervention is explicitly mapped to a catalogued `technique_code` (never inferred from free text), recording annotations in reports/manifests outside canonical `input_sha256` and `calculation_id` digests.
+- Present shoreline retreat, vegetation cover and soil contamination side by side with independent per-endpoint status and provenance (Phase A/B); keep cross-endpoint mechanistic coupling gated behind held-out empirical/process validation (Phase C).
 - Present parameter sensitivity as scenario ranges, not prediction intervals.
 - Save equations, inputs, evidence references and runtime provenance for replay.
 - Preserve point-level outputs; aggregation requires an explicit weighting rule.
@@ -346,25 +353,25 @@ Do not claim browser verification unless the application was actually launched a
 Keep the following documentation accurate:
 
 - README.md
-- Project roadmap.
-- Changelog.
-- Architecture documentation.
-- Model and validation documentation.
-- Scenario Studio roadmap and current handoff.
-- V5.5 implementation record; retain V5.1 documents as historical records.
+- Project roadmap (`docs/ROADMAP_STATUS.md` and historical `docs/ROADMAP.md`).
+- Changelog (`CHANGELOG.md`).
+- Architecture documentation (`docs/ARCHITECTURE_FOUNDATION.md`).
+- Model and validation documentation (`docs/V5_1_VALIDATION.md`, `docs/V6_ML_AND_PROCESS_FINDINGS.md` when created).
+- V6 execution plan and current handoff (`docs/CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md`, `docs/V6_IMPLEMENTATION_HANDOFF.md`).
+- Delivered Scenario Studio (`docs/SCENARIO_STUDIO_WORKSPACE.md`, `docs/SCENARIO_STUDIO_HANDOFF.md`) and V5.5 records (`docs/V5_5_UPGRADE_HANDOFF.md`); retain V5.1 documents as historical records.
 
 Maintain a clear distinction between implemented, tested, validated, experimental and planned functionality.
 
 12. Working with limited Codex sessions
 
-Work in small, independently verifiable stages.
+Work in small, independently verifiable stages (Sessions 1–7 in `docs/CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md`).
 
 At the beginning of each session:
 
 1. Inspect Git status, branch and latest commit.
-2. Read docs/SCENARIO_STUDIO_HANDOFF.md and the roadmap; consult the V5.5 handoff for the implemented baseline.
+2. Read `docs/V6_IMPLEMENTATION_HANDOFF.md` and `docs/CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md`; consult `docs/SCENARIO_STUDIO_HANDOFF.md` and `docs/V5_5_UPGRADE_HANDOFF.md` only as needed for delivered baselines.
 3. Identify completed and incomplete work.
-4. Select the highest-priority unfinished task.
+4. Select the highest-priority unfinished session/task.
 5. Avoid repeating completed audits.
 
 During each session:

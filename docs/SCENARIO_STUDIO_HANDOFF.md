@@ -1,6 +1,12 @@
 # Scenario Studio implementation handoff
 
-## S8 quick view: click any point (28 Nov 2026, uncommitted)
+## Continuation after Scenario Studio S1–S8.2 delivery
+
+Stages S1–S8.2 are **committed and delivered** on `model_v5_5` (`aee7113` through `f4a65dc`).
+Session notes below that mention *"uncommitted"* working trees describe their historical pre-commit states at the time each stage was verified.
+Active next-generation work (unified map & Scenario Studio shell, provenance badges & workspace exclusion/harm annotations, Bay Jimmy/`OR&R 42` observation-and-treatment infrastructure, `process_model_v3`, and multi-model ML + Gaussian-process residual benchmarks) continues in [CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](./CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md) and [V6_IMPLEMENTATION_HANDOFF.md](./V6_IMPLEMENTATION_HANDOFF.md).
+
+## S8 quick view: click any point (28 Nov 2026, historical pre-commit record; committed through `f4a65dc`)
 
 The owner asked for this: select any map point and get a hypothetical scenario there in the simple format of the
 Louisiana map journey, with an overall recommendation and continuous trajectories of the three processes.

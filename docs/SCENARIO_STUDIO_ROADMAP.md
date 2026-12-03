@@ -1,8 +1,10 @@
 # Scenario Studio roadmap
 
-Direction authorized 27 November 2026. Status: **planned implementation**.
-This document defines the next product upgrade; it does not announce a new release or model promotion.
-The implemented baseline is [V5.5](./V5_5_UPGRADE_HANDOFF.md). Continue through the
+Direction authorized 27 November 2026. Status: **delivered software on `model_v5_5` (Stages S1–S8.2 committed through `f4a65dc`)**.
+Next planned upgrade: [V6 Unified Map, Process Model v3 & Multi-Model ML Plan](./CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md)
+(active ledger: [V6_IMPLEMENTATION_HANDOFF.md](./V6_IMPLEMENTATION_HANDOFF.md)).
+This document records the Scenario Studio architecture and acceptance gates; it does not announce an operationally validated forecast release or model promotion.
+The implemented V5.5 baseline is [V5.5](./V5_5_UPGRADE_HANDOFF.md), and the S1–S8.2 session history is in
 [Scenario Studio handoff](./SCENARIO_STUDIO_HANDOFF.md).
 
 ## 1. Product decision
