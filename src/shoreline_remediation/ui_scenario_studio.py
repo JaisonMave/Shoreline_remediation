@@ -27,10 +27,10 @@ import pandas as pd
 import pydeck as pdk
 import streamlit as st
 
-from src.shoreline_remediation import ui_components as C, ui_theme as T
-from src.shoreline_remediation.scenario_studio import (analysis as AN, compare as CP, editor as ED, equations as EQ,
-                                                       evidence as EV, replay as RY, report as RP, retreat as RT,
-                                                       sensitivity as SE, workspace as WS)
+from src.shoreline_remediation import ui_components as C, ui_nav, ui_theme as T
+from src.shoreline_remediation.scenario_studio import (analysis as AN, badges as BG, compare as CP, editor as ED,
+                                                       equations as EQ, evidence as EV, replay as RY, report as RP,
+                                                       retreat as RT, screening as SC, sensitivity as SE, workspace as WS)
 
 DRAFT, GEN, POINT, SCEN, RESULT, FLASH, MAP_LAST, REV = ("ss_draft", "ss_gen", "ss_point", "ss_scenario", "ss_result",
                                                          "ss_flash", "ss_map_last", "ss_rev")
@@ -186,13 +186,26 @@ def _open_study() -> None:
     if not sid:
         st.session_state[FLASH] = ("error", "Choose a study location first.")
         return
+    _open_study_draft(sid)
+
+
+def _open_study_draft(sid: str) -> bool:
     try:
         draft = ED.study_workspace(sid)
     except KeyError as exc:
         st.session_state[FLASH] = ("error", f"That study location is not in the catalogue ({exc}).")
-        return
+        return False
     _replace(draft, f"Opened a workspace at {draft['location']['name']}. It has no points or values yet; add points and "
                     "enter assumptions. Evidence for this location is optional.")
+    return True
+
+
+def open_study_location(study_id: str) -> None:
+    """Callback from the Study & benchmark locations mode (V6 Session 1): open a workspace at a catalogued study location and
+    switch the map page to Scenario Studio's workspace editor. The location point is the study-area marker, never a station."""
+    if _open_study_draft(study_id):
+        st.session_state[MODE] = "workspace"
+    ui_nav.go("studio")                                    # the page alias: Map & Studio page in Scenario Studio mode
 
 
 def _import_workspace() -> None:
@@ -325,6 +338,45 @@ def _change_endpoint(sid: str) -> None:
     _bump(f"sc|{sid}")
     st.session_state[FLASH] = ("success", f"Scenario {sid} now uses {EQ.ENDPOINT_LABELS[endpoint].lower()}. Its inputs start "
                                           "as not entered: no value was carried over from the previous endpoint.")
+
+
+def _change_shape(sid: str) -> None:
+    """V6 S2: switch the curve shape (equation version) of the same endpoint, keeping compatible inputs only if asked."""
+    equation = st.session_state.get(key("sc_eq_new", sid))
+    if not equation:
+        st.session_state[FLASH] = ("error", "Choose the curve shape to switch to.")
+        return
+    keep = bool(st.session_state.get(key("sc_eq_keep", sid)))
+    kept = ED.set_equation(_draft(), sid, equation, keep_compatible=keep)
+    _bump(f"sc|{sid}")
+    what = (f"kept {len(kept)} compatible input{'s' if len(kept) != 1 else ''} (same name and unit): "
+            + ", ".join(PARAM_TEXT.get(p, (p,))[0].split(" (")[0] for _, p in kept) if kept
+            else "no input was kept")
+    st.session_state[FLASH] = ("success", f"Scenario {sid} now uses the curve shape "
+                                          f"'{EQ.EQUATION_LABELS.get(equation, equation)}' ({equation}); {what}. "
+                                          "Every other input starts as not entered.")
+
+
+def _set_technique(sid: str) -> None:
+    ED.set_technique(_draft(), sid, st.session_state.get(skey(sid, "iv_tech")) or None)
+
+
+def _screening_notice(a: dict) -> None:
+    """Read-only Evidence Assessment annotation. Excluded is an error, harm or partial exclusion a warning: never permissive."""
+    head = f"**Evidence Assessment screening: {a['state_label']}.** "
+    if a["state"] in ("excluded", "excluded_some"):
+        st.error(head + a["message"], icon=":material/block:")
+    elif a["state"] == "harm_flagged":
+        st.warning(head + a["message"], icon=":material/warning:")
+    elif a["state"] in ("not_mapped", "not_screened"):
+        st.warning(head + a["message"], icon=":material/help:")
+    else:
+        st.info(head + a["message"], icon=":material/info:")
+    for h in a.get("habitats", []):
+        for r in h.get("reasons", [])[:4]:
+            st.caption(f"ESI {h['esi']} · {r['kind'].replace('_', ' ')} ({r['rule_id']}): {r['detail']} "
+                       f"[{r['combinations']} of {h['combinations']} combinations]")
+    st.caption(SC.CAVEAT)
 
 
 def _set_meta(sid: str, field: str) -> None:
@@ -645,6 +697,7 @@ def _input_editor(d: dict, sid: str, role: str, pid: str, param: str, unit: str 
     label = label.replace("{unit}", unit or "unit not chosen")
     refs = [r["ref_id"] for r in d.get("evidence_refs") or []]
     with st.container(border=True):
+        st.markdown(C.origin_badge_html(BG.badge_of(inp)), unsafe_allow_html=True)
         c1, c2 = st.columns([3, 2], vertical_alignment="bottom")
         c1.number_input(label, value=inp.get("value"), step=0.1, format="%.4f", placeholder="Not entered",
                         key=ikey(sid, role, pid, param, "value"), help=helptext,
@@ -740,15 +793,37 @@ def _scenario_panel(d: dict) -> None:
         if contract is not None:
             e1, e2 = st.columns([3, 2], vertical_alignment="bottom")
             e1.markdown(f"**Endpoint:** {EQ.ENDPOINT_LABELS[contract.endpoint]} "
-                        f"({contract.output_unit(s.get('endpoint_metadata')) or 'unit not chosen'}), equation "
-                        f"`{contract.equation_id}`")
-            with e2.popover("Change endpoint", icon=":material/swap_horiz:"):
-                st.caption("Switching replaces this scenario's inputs with empty ones for the new endpoint. Nothing is "
-                           "carried across: a retreat rate is not a cover or a concentration.")
-                st.selectbox("New endpoint", [e for e in NEW_ENDPOINTS if e != contract.endpoint], index=None,
-                             placeholder="Choose an endpoint", format_func=EQ.ENDPOINT_LABELS.get, key=key("sc_ep_new", sid))
-                st.button("Switch endpoint", key=key("sc_ep_go", sid), on_click=_change_endpoint, args=(sid,),
-                          type="primary")
+                        f"({contract.output_unit(s.get('endpoint_metadata')) or 'unit not chosen'}), curve shape "
+                        f"**{EQ.EQUATION_LABELS.get(contract.equation_id, contract.equation_id)}** "
+                        f"(equation `{contract.equation_id}`)")
+            with e2.container(horizontal=True):
+                shapes = [e for e in EQ.ENDPOINT_EQUATIONS.get(contract.endpoint, ()) if e != contract.equation_id]
+                with st.popover("Curve shape", icon=":material/show_chart:", disabled=not shapes,
+                                help="Switch to another equation version of the same endpoint" if shapes
+                                else "This endpoint has one curve shape"):
+                    st.caption("A different shape is a different equation: its inputs mean different things, so by default "
+                               "every input starts as not entered. Values are never converted.")
+                    st.selectbox("New curve shape", shapes, index=None, placeholder="Choose a curve shape",
+                                 format_func=lambda e: f"{EQ.EQUATION_LABELS.get(e, e)} ({e})", key=key("sc_eq_new", sid))
+                    new_eq = st.session_state.get(key("sc_eq_new", sid))
+                    compatible = ED.compatible_inputs(s, new_eq) if new_eq else []
+                    st.checkbox("Keep compatible inputs", key=key("sc_eq_keep", sid), disabled=not compatible,
+                                help="Keeps only inputs with the same name and unit in both shapes, plus the intervention's "
+                                     "name, dates, basis and technique. Anything else starts as not entered.")
+                    if new_eq:
+                        st.caption("Compatible: " + (", ".join(PARAM_TEXT.get(p, (p,))[0].replace("{unit}", "unit")
+                                                               for _, p in compatible)
+                                                     if compatible else "none, so every input starts as not entered") + ".")
+                    st.button("Switch curve shape", key=key("sc_eq_go", sid), on_click=_change_shape, args=(sid,),
+                              type="primary", disabled=not new_eq)
+                with st.popover("Change endpoint", icon=":material/swap_horiz:"):
+                    st.caption("Switching replaces this scenario's inputs with empty ones for the new endpoint. Nothing is "
+                               "carried across: a retreat rate is not a cover or a concentration.")
+                    st.selectbox("New endpoint", [e for e in NEW_ENDPOINTS if e != contract.endpoint], index=None,
+                                 placeholder="Choose an endpoint", format_func=EQ.ENDPOINT_LABELS.get,
+                                 key=key("sc_ep_new", sid))
+                    st.button("Switch endpoint", key=key("sc_ep_go", sid), on_click=_change_endpoint, args=(sid,),
+                              type="primary")
             st.caption(f"Formula: {contract.formula}. Optional sensitivity ranges for these inputs are under "
                        "'Sensitivity, comparisons and summaries'.")
             if contract.metadata:
@@ -777,9 +852,17 @@ def _scenario_panel(d: dict) -> None:
                          help="Why you assume this change. It is recorded with the workspace and every result.")
             st.caption("Enter each point's assumed change in Point details. The name is a label only: no effect is "
                        "inferred from it.")
-            st.caption(":material/warning: Not screened: this page does not show Evidence Assessment exclusions or harm "
-                       "warnings for this intervention, so an assumed intervention here has not passed operational "
-                       "screening and may be excluded there. Use Evidence Assessment for screening.")
+            codes = list(SC.technique_codes())
+            current = iv.get("technique_code") or ""
+            opts = [""] + codes + ([current] if current and current not in codes else [])
+            st.selectbox("Evidence Assessment technique (optional, for screening only)", opts, index=opts.index(current),
+                         format_func=lambda c: SC.technique_label(c) if c else "Not mapped (not screened)",
+                         key=skey(sid, "iv_tech"), on_change=_set_technique, args=(sid,),
+                         help="Choose the technique this intervention stands for to see the Evidence Assessment's "
+                              "habitat-level exclusions and harm warnings. It is never inferred from the name, never "
+                              "changes a value, an input ID or a calculation ID, and does not supply an effect.")
+            habitats = [p.get("habitat") for p in d.get("points", []) if p["point_id"] in set(s.get("point_ids") or [])]
+            _screening_notice(SC.annotate_intervention(current if current in codes else "", habitats))
         with st.popover("Delete this scenario", icon=":material/delete:", disabled=len(ED.scenario_ids(d)) <= 1,
                         help="A workspace keeps at least one scenario."):
             st.markdown(f"Delete **{s.get('name')}** ({sid}) and its assumptions?")
@@ -1038,6 +1121,11 @@ def _results_panel(d: dict) -> None:
         if not r.calculated:
             st.warning(f"{snames.get(r.scenario_id, r.scenario_id)} ({r.scenario_id}): "
                        f"{STATUS_LABELS.get(r.status, r.status)}. " + " ".join(r.reasons), icon=":material/error:")
+    groups = BG.coinciding_starter_groups(d)
+    if groups:                                             # V6 S2: named interventions that are still the same starter
+        st.warning(BG.IDENTICAL_STARTER + " Coinciding scenarios: "
+                   + "; ".join(", ".join(f"{snames.get(x, x)} ({x})" for x in g) for g in groups) + ".",
+                   icon=":material/content_copy:")
     _comparison(ws, run, names, snames)
     _trajectory(ws, run, names, snames)
     _downloads(res, stale=False)
@@ -1172,6 +1260,13 @@ def _trajectory(ws, run, names, snames) -> None:
                 + f" to {s.intervention.end_date}")
         lines.append(f"Assumed intervention {when}: {s.intervention.basis}")
     st.caption(" ".join(lines))
+    st.markdown("**Input provenance at this point:** "
+                + " ".join(C.origin_badge_html(k) + f" ×{n}" for k, n in BG.summary(BG.workspace_scenario_badges(s, pid))),
+                unsafe_allow_html=True)
+    if s.intervention is not None:
+        a = SC.annotate(ws, s)
+        st.caption(f"Evidence Assessment screening of the intervention: {a['state_label']}"
+                   + (f" ({a['technique_label']})" if a["technique_code"] else "") + ". See the scenario's settings above.")
     for n in r.notes:
         st.caption(f":material/info: {n}")
     with st.expander("Rows for this point", icon=":material/table:"):

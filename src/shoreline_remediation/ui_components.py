@@ -122,6 +122,14 @@ def status_label(category: str | None, label: str | None = None) -> str:
             f'<b aria-hidden="true">{style["symbol"]}</b><span>{escape(text)}</span></span>')
 
 
+def origin_badge_html(key: str) -> str:
+    """V6 S2: provenance pill for one input (scenario_studio.badges key), with its explanation as the tooltip."""
+    from .scenario_studio import badges as BG
+    k = key if key in BG.BADGES else "user_assumption"
+    return (f'<span class="sr-badge sr-badge-{k.replace("_", "-")}" title="{escape(BG.explanation(k), quote=True)}">'
+            f'{escape(BG.label(k))}</span>')
+
+
 @dataclass(frozen=True)
 class SiteFact:
     """One value on a site card. `kind` is a key of ui_theme.VALUE_KINDS and says how the value was obtained.

@@ -1,4 +1,5 @@
-"""Explore study locations: the world view of the Home map (docs/INTERNATIONAL_VALIDATION_PLAN.md, Stage 3). Presentation only.
+"""Study & benchmark locations: the world mode of the Map & Studio page (docs/INTERNATIONAL_VALIDATION_PLAN.md, Stage 3; V6
+Session 1 three-mode switch). Presentation only.
 
 The world view shows Bay Jimmy, the external spill cases and two research benchmark locations (GB-1.0 Grand Bay, GV-1.0
 Guadalete). A marker click and the named list beside the map select the same location and open its panel. Case data and
@@ -18,6 +19,8 @@ Rules carried into the UI:
   is drawn by render_benchmark_panel, never by the case panel or the decision pathway.
 - Selecting a case never changes the Louisiana cell selection. Returning to the Louisiana view restores the selected cell's
   site picker and drops a stored run that belongs to an external case.
+- V6 Session 1: every catalogued location (cases and benchmarks) offers "Open in Scenario Studio workspace" (studio_action),
+  a hypothetical workspace at the study-area marker with no points or values. Only Grand Bay records are adoptable there.
 """
 from __future__ import annotations
 
@@ -34,9 +37,14 @@ import streamlit as st
 from src.shoreline_remediation import benchmark_evidence as BE, intl_cases as I, map_sites as M, site_view as SV, ui_nav, \
     ui_site_panel, ui_theme as T
 
-VIEW = "home_view"
-LOUISIANA, WORLD = "louisiana", "world"
-VIEW_LABELS = {LOUISIANA: "Louisiana detail", WORLD: "Explore study locations"}
+VIEW = ui_nav.MAP_VIEW_KEY                   # "home_view": the spatial mode of the unified Map & Studio page (V6 Session 1)
+LOUISIANA, WORLD, STUDIO = "louisiana", "world", ui_nav.STUDIO_VIEW
+VIEW_LABELS = {LOUISIANA: "Mapped Louisiana marsh", WORLD: "Study & benchmark locations",
+               STUDIO: "Any shoreline point (Scenario Studio)"}
+VIEW_HELP = ("Mapped Louisiana marsh: the Deepwater Horizon 2010 salt-marsh cells, the Bay Jimmy worked example and the Evidence "
+             "Assessment. Study & benchmark locations: Bay Jimmy, the external spill cases and two research benchmark "
+             "locations (evidence only). Any shoreline point: Scenario Studio, hypothetical scenarios at any clicked point or "
+             "at several named points (multi-point workspace).")
 CASE = "intl_case"
 SEEN = "intl_map_seen"
 ZOOM = "intl_zoom"
@@ -60,7 +68,7 @@ NO_STATIONS = ("No accessible source gives station or stake coordinates for this
                "shaded circle is the approximate study area and its stated precision.")
 MAP_FAILED = "The map could not be drawn. Every location is still available from the list."
 OIL_FIXED = ("Historical oil type, fixed for this observed case. To explore a different oil, use the scenario panel in the "
-             "Louisiana detail view.")
+             "Mapped Louisiana marsh view.")
 NO_ELIGIBILITY = "A location on this map is not a forecast. Eligibility is set per outcome below."
 # Label placement for markers that nearly coincide at world zoom (Bay Jimmy and Grand Bay; Ram Island and Wild Harbor), so
 # neighbouring labels do not overprint. Found in the Stage 5 browser check. Others sit above their marker.
@@ -152,10 +160,8 @@ def handle_map_pick(picked: str | None) -> bool:
 
 def render_view_switch() -> str:
     st.session_state.setdefault(VIEW, LOUISIANA)
-    st.segmented_control("Map view", list(VIEW_LABELS), key=VIEW, format_func=VIEW_LABELS.get, required=True,
-                         label_visibility="collapsed",
-                         help="Louisiana detail: the mapped salt-marsh cells. Explore study locations: Bay Jimmy, the "
-                              "external spill cases and two research benchmark locations (evidence only).")
+    st.segmented_control("Map mode", list(VIEW_LABELS), key=VIEW, format_func=VIEW_LABELS.get, required=True,
+                         label_visibility="collapsed", help=VIEW_HELP)
     return st.session_state.get(VIEW) or LOUISIANA
 
 
@@ -262,7 +268,7 @@ def render_world_map(selected: str | None) -> str | None:
                        "benchmark's transect anchors), not a sampling station; no accuracy is claimed for it.")
         else:
             st.caption(NO_STATIONS if selected != I.LOCAL_CASE else
-                       "Bay Jimmy's measured cell and field plots are shown in the Louisiana detail view.")
+                       "Bay Jimmy's measured cell and field plots are shown in the Mapped Louisiana marsh view.")
     return _picked_case(event)
 
 
@@ -289,7 +295,7 @@ def render_list() -> str | None:
     st.session_state.setdefault(ZOOM, "world")      # default through state only: keep_alive re-assigns this key
     st.segmented_control("Map zoom", list(ZOOM_LABELS), key=ZOOM, format_func=ZOOM_LABELS.get, required=True,
                          help="Region centres the map on the selected location.")
-    st.button("Back to the Louisiana detail view", key="intl_back", icon=":material/arrow_back:", on_click=return_to_louisiana,
+    st.button("Back to the Mapped Louisiana marsh view", key="intl_back", icon=":material/arrow_back:", on_click=return_to_louisiana,
               type="tertiary")
     return st.session_state.get(CASE)
 
@@ -333,6 +339,7 @@ def _actions(case_id: str, c: dict) -> None:
     if case_id == I.LOCAL_CASE:
         st.button("Open the Bay Jimmy detail view", key="intl_open_bj", icon=":material/map:", type="primary",
                   on_click=return_to_louisiana, kwargs={"select_bay_jimmy": True}, width="stretch")
+        studio_action(case_id)
         return
     if screening_request(case_id) is not None:
         st.button("Run habitat screening (no site record)", key=f"intl_screen_{case_id}", icon=":material/play_arrow:",
@@ -342,6 +349,24 @@ def _actions(case_id: str, c: dict) -> None:
         st.caption(c["screening_note"])
     else:
         st.caption(c["screening_note"])
+    studio_action(case_id)
+
+
+def studio_action(study_id: str) -> None:
+    """One-click hand-off to a Scenario Studio workspace at this study location (V6 Session 1). Only Grand Bay records can be
+    adopted there; every other location's evidence is context only. Nothing is calculated or adopted by the click."""
+    from src.shoreline_remediation import ui_scenario_studio as SS
+    from src.shoreline_remediation.scenario_studio import editor as ED, evidence as EV
+    if study_id not in ED.study_locations():
+        return
+    st.button("Open in Scenario Studio workspace", key=f"intl_studio_{study_id}", icon=":material/science:",
+              on_click=SS.open_study_location, args=(study_id,), width="stretch",
+              help="Opens a hypothetical multi-point workspace at this study-area marker, with no points or values.")
+    adopt = ("Grand Bay records can be inspected there and adopted deliberately." if study_id == EV.GB_ID else
+             "Evidence for this location is context only there; no value can be adopted from it.")
+    replace = " It replaces the open workspace, so save that first." if st.session_state.get(SS.DRAFT) else ""
+    st.caption(f"Scenario Studio: the workspace starts at the study-area marker, which is not a sampling station. {adopt}"
+               f"{replace}")
 
 
 def render_endpoint(e: pd.Series, evaluation: dict | None) -> None:
@@ -560,7 +585,7 @@ def _view_iv2_retreat(e, scored) -> None:
 
 
 def _view_bay_jimmy(e, scored) -> None:
-    st.caption("Bay Jimmy results are shown in the Louisiana detail view and in docs/REMEDIATION_MODEL_VALIDATION.md and "
+    st.caption("Bay Jimmy results are shown in the Mapped Louisiana marsh view and in docs/REMEDIATION_MODEL_VALIDATION.md and "
                "docs/PROJECTION_RETREAT_PROTOCOL.md. They are within-site, not external validation.")
 
 
@@ -716,6 +741,7 @@ def render_benchmark_panel(bench_id: str) -> None:
                                key=f"bench_dl_csv_{key}", icon=":material/download:", width="stretch")
             st.caption("Exports hold derived summaries only (scores, counts, provenance), never source lines, polygons or "
                        "transect positions.")
+        studio_action(bench_id)
 
 
 # ------------------------------------------------------------------ page section

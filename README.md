@@ -15,8 +15,9 @@ Hypothetical multi-point and click-anywhere shoreline scenarios are delivered on
 with optional evidence and a separate retained Evidence Assessment mode. They support
 custom points and detailed location views without requiring observational datasets.
 This is delivered software, not expanded model validation. Stages S1-S8.2 are implemented and committed
-([docs/SCENARIO_STUDIO_WORKSPACE.md](docs/SCENARIO_STUDIO_WORKSPACE.md)): the **Scenario Studio** page (navigation
-"Scenario Studio", `?page=studio`) lets you open a labelled Grand Bay demonstration or a custom location, manage
+([docs/SCENARIO_STUDIO_WORKSPACE.md](docs/SCENARIO_STUDIO_WORKSPACE.md)): Scenario Studio is the **Any shoreline point
+(Scenario Studio)** mode of the **Map & Studio** page since V6 Session 1 (`?page=studio` and its shareable
+`qlat`/`qlon`/`qshore` links still open it directly). It lets you open a labelled Grand Bay demonstration or a custom location, manage
 several points, enter assumptions, compare a user-defined no-intervention reference with one assumed intervention,
 and download, re-import and replay the workspace. Evidence is optional: Grand Bay GB-1.0 local rates and transect
 anchors can be inspected and deliberately adopted (adopted values stay labelled assumptions), and other study locations

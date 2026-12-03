@@ -73,3 +73,22 @@ def test_benchmark_round_trip_keeps_the_bay_jimmy_assessment_unchanged():
     after = at.session_state[SV.BOARD_RUN_KEY]
     assert (repr(after.get("spec")) if isinstance(after, dict) else repr(after)) == before_spec   # not replaced or dropped
     assert not (after.get("crumb") or {}).get("intl_case")                                        # no benchmark leaked in
+
+
+def test_studio_mode_round_trip_keeps_the_bay_jimmy_assessment_unchanged():
+    """V6 Session 1: Scenario Studio is now a mode of the same page; visiting it must not touch the stored assessment run."""
+    at = _app()
+    at.button(key="home_use_bay_jimmy").click().run()
+    at.button(key="home_run").click().run()
+    assert not at.exception, at.exception
+    assert at.session_state["page"] == "site"
+    before = repr(at.session_state[SV.BOARD_RUN_KEY])
+    at.segmented_control(key="page").set_value("landing").run()
+    at.segmented_control(key=U.VIEW).set_value(U.STUDIO).run()
+    assert not at.exception, at.exception
+    at.segmented_control(key=U.VIEW).set_value(U.LOUISIANA).run()
+    assert not at.exception, at.exception
+    assert repr(at.session_state[SV.BOARD_RUN_KEY]) == before
+    at.button(key="home_run").click().run()                         # the cell selection survived: Run lands on site again
+    assert not at.exception, at.exception
+    assert at.session_state["page"] == "site" and repr(at.session_state[SV.BOARD_RUN_KEY]) == before

@@ -15,9 +15,10 @@ APP = str(ROOT / "src" / "shoreline_remediation" / "dashboard.py")
 
 from src.shoreline_remediation import map_sites as M, site_view as SV, ui_nav, ui_site_panel  # noqa: E402
 
-# Scenario Studio S3 (27 Nov 2026) added the "studio" page; every earlier page id and label is unchanged.
-PAGE_IDS = ["landing", "studio", "site", "evidence", "models", "legacy"]
-SHORT_LABELS = ["Map", "Scenario Studio", "Assessment", "Evidence", "Models", "Research"]
+# V6 Session 1 merged the Map and Scenario Studio pages into "landing" (short label "Map & Studio"); "studio" is now an alias
+# for its Scenario Studio mode (tested below), not a navigation option. Every other page id and label is unchanged.
+PAGE_IDS = ["landing", "site", "evidence", "models", "legacy"]
+SHORT_LABELS = ["Map & Studio", "Assessment", "Evidence", "Models", "Research"]
 FORBIDDEN_INPUTS = re.compile(r"volume|spill age|age of|weather|barrels|gallons|tonnes", re.I)
 
 
@@ -56,6 +57,68 @@ def test_legacy_page_keeps_its_illustrative_warning():
     at = new_app()
     at.segmented_control(key="page").set_value("legacy").run()
     assert any("illustrative process model" in w.value for w in at.warning)
+
+
+# ---- V6 Session 1: one Map & Studio page with three spatial modes; "studio" is a lossless alias -----------------------
+
+def _url_page(at: AppTest):
+    return at.query_params.get("page")
+
+
+def test_map_page_offers_three_spatial_modes_and_each_renders():
+    from src.shoreline_remediation import ui_intl_cases as U, ui_landing, ui_scenario_studio as S
+    at = new_app()
+    seg = at.segmented_control(key=U.VIEW)
+    assert seg.value == U.LOUISIANA and seg.options == ["Mapped Louisiana marsh", "Study & benchmark locations",
+                                                         "Any shoreline point (Scenario Studio)"]
+    md = lambda: " ".join(m.value for m in at.markdown)           # noqa: E731
+    assert ui_landing.COVERAGE_LINE in md() and at.button(key="home_run")
+    seg.set_value(U.WORLD).run()
+    assert not at.exception and ui_landing.WORLD_LINE in md() and at.selectbox(key=U.CASE)
+    at.segmented_control(key=U.VIEW).set_value(U.STUDIO).run()
+    assert not at.exception, at.exception
+    assert ui_landing.STUDIO_LINE in md() and at.segmented_control(key=S.MODE).value == "quick"
+    assert at.session_state["page"] == "landing" and _url_page(at) == "studio"    # address bar keeps the S8.1 link form
+    at.segmented_control(key=U.VIEW).set_value(U.LOUISIANA).run()
+    assert not at.exception and _url_page(at) == "landing" and at.button(key="home_run")
+
+
+def test_page_studio_url_opens_the_map_page_in_studio_mode_with_its_shared_point():
+    from src.shoreline_remediation import ui_intl_cases as U, ui_scenario_quick as QV, ui_scenario_studio as S
+    at = AppTest.from_file(APP, default_timeout=300)
+    at.query_params.update({"page": "studio", "qlat": "29.4", "qlon": "-89.9", "qshore": "marsh"})
+    at.run()
+    assert not at.exception, at.exception
+    assert at.session_state["page"] == "landing" and at.segmented_control(key="page").value == "landing"
+    assert at.session_state[U.VIEW] == U.STUDIO and at.session_state[S.MODE] == "quick"
+    assert at.session_state[QV.POINT] == (29.4, -89.9) and at.session_state[QV.HABITAT] == "marsh"
+    assert {k: at.query_params.get(k) for k in ("page", "qlat", "qlon", "qshore")} == \
+        {"page": "studio", "qlat": "29.400000", "qlon": "-89.900000", "qshore": "marsh"}
+
+
+def test_stale_studio_page_value_resolves_to_the_studio_mode():
+    from src.shoreline_remediation import ui_intl_cases as U
+    at = AppTest.from_file(APP, default_timeout=300)
+    at.session_state["page"] = "studio"                           # e.g. a callback written before V6 Session 1
+    at.run()
+    assert not at.exception, at.exception
+    assert at.session_state["page"] == "landing" and at.session_state[U.VIEW] == U.STUDIO
+
+
+def test_study_location_opens_a_scenario_studio_workspace_at_its_marker():
+    from src.shoreline_remediation import ui_intl_cases as U, ui_scenario_studio as S
+    from src.shoreline_remediation.scenario_studio import evidence as EV
+    at = new_app()
+    at.segmented_control(key=U.VIEW).set_value(U.WORLD).run()
+    at.selectbox(key=U.CASE).set_value(EV.GB_ID).run()
+    assert "Grand Bay records can be inspected there" in " ".join(c.value for c in at.caption)
+    at.button(key=f"intl_studio_{EV.GB_ID}").click().run()
+    assert not at.exception, at.exception
+    assert at.session_state[U.VIEW] == U.STUDIO and at.segmented_control(key=S.MODE).value == "workspace"
+    loc = at.session_state[S.DRAFT]["location"]
+    assert loc["origin"] == "existing_study" and loc["study_ref"] == EV.GB_ID
+    assert loc["context"]["kind"] == "study_area_centroid" and at.session_state[S.DRAFT]["points"] == []
+    assert SV.BOARD_RUN_KEY not in at.session_state                 # nothing was screened or calculated
 
 
 def test_home_renders_map_and_scenario_panel():

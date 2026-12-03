@@ -20,10 +20,17 @@ CUSTOM = ROOT / "examples" / "scenario_studio" / "custom_location_no_evidence.js
 GB = "gb-retreat-temporary-change"
 
 
+def to_studio(at: AppTest) -> AppTest:
+    """Open Scenario Studio: since V6 Session 1 it is the "Any shoreline point" mode of the Map & Studio page."""
+    from src.shoreline_remediation import ui_intl_cases as U
+    at.segmented_control(key="page").set_value("landing").run()
+    at.segmented_control(key=U.VIEW).set_value(U.STUDIO).run()
+    return at
+
+
 def studio() -> AppTest:
     """Scenario Studio in its workspace-editor mode (S3-S7). S8 made the quick view the default; its tests are at the end."""
-    at = AppTest.from_file(APP, default_timeout=300).run()
-    at.segmented_control(key="page").set_value("studio").run()
+    at = to_studio(AppTest.from_file(APP, default_timeout=300).run())
     at.segmented_control(key=UI.MODE).set_value("workspace").run()
     assert not at.exception, at.exception
     return at
@@ -103,7 +110,7 @@ def no_assessment(monkeypatch):
 
 # ---- navigation --------------------------------------------------------------------------------------------------
 
-def test_studio_is_a_separate_page_and_evidence_assessment_stays_reachable():
+def test_studio_is_a_map_mode_and_evidence_assessment_stays_reachable():
     at = studio()
     assert "Scenario Studio" in text(at) and "Hypothetical scenario workspace" in [i.proto.title for i in at.info if i.proto.title]
     assert at.button(key="ss_open_demo") and at.button(key="ss_import_btn")
@@ -111,8 +118,9 @@ def test_studio_is_a_separate_page_and_evidence_assessment_stays_reachable():
     at.button(key="ss_nav_assessment").click().run()
     ok(at)
     assert at.session_state["page"] == "site"
-    at.segmented_control(key="page").set_value("studio").run()                  # the workspace survives the round trip
+    at.segmented_control(key="page").set_value("landing").run()                 # back to Map & Studio: still in studio mode
     assert ok(at).session_state[UI.DRAFT]["workspace_id"] == "demo-grand-bay-three-points"
+    assert at.segmented_control(key=UI.MODE).value == "workspace" and at.button(key="ss_calculate")
 
 
 # ---- Grand Bay demonstration ------------------------------------------------------------------------------------
@@ -716,8 +724,7 @@ def _ws_and_analysis(at):
 
 def quick(point=(36.53, -6.29), habitat="beach_fine") -> AppTest:
     from src.shoreline_remediation import ui_scenario_quick as QV
-    at = AppTest.from_file(APP, default_timeout=600).run()
-    at.segmented_control(key="page").set_value("studio").run()
+    at = to_studio(AppTest.from_file(APP, default_timeout=600).run())
     assert at.segmented_control(key=UI.MODE).value == "quick"           # the default view
     at.session_state[QV.POINT] = point                                 # what a map click stores (ui_click_map callback)
     at.run()
@@ -726,8 +733,7 @@ def quick(point=(36.53, -6.29), habitat="beach_fine") -> AppTest:
 
 
 def test_quick_view_is_default_and_asks_for_a_point():
-    at = AppTest.from_file(APP, default_timeout=300).run()
-    at.segmented_control(key="page").set_value("studio").run()
+    at = to_studio(AppTest.from_file(APP, default_timeout=300).run())
     ok(at)
     assert at.segmented_control(key=UI.MODE).value == "quick"
     assert any("Click a shoreline on the map" in i.value for i in at.info)
@@ -810,6 +816,7 @@ def test_quick_view_shared_link_places_the_point():
     at.query_params["qshore"] = "esi_1A"
     at.run()
     ok(at)
+    assert at.session_state["page"] == "landing" and at.query_params["page"] == "studio"   # V6 Session 1 alias
     assert at.session_state[QV.POINT] == (43.37, -8.4)
     assert at.session_state[QV.HABITAT] == "esi_1A"
 
@@ -823,3 +830,57 @@ def test_quick_view_curve_shape_switch():
     ok(at)
     assert [m.value for m in at.metric if m.label == "Reference at end"][0].startswith("10.00")   # 1.0 m/yr x 10 yr
     assert at.selectbox(key="qs_shape|total_vegetation_cover").value == "cover_logistic_recovery/1"
+
+# ---- V6 Session 2: provenance badges, identical-starter banner, curve shape, technique screening ---------------------
+
+def test_quick_view_identical_starter_banner_and_provenance_badges():
+    from src.shoreline_remediation import ui_scenario_quick as QV
+    from src.shoreline_remediation.scenario_studio import badges as BG
+    at = quick(habitat="marsh")
+    assert not any(BG.IDENTICAL_STARTER in w.value for w in at.warning)          # one generic line: nothing coincides
+    assert any('class="sr-badge sr-badge-starter"' in m.value for m in at.markdown)
+    assert any(c.value.startswith("Input provenance") and "illustrative starter" in c.value for c in at.caption)
+    at.multiselect(key=QV.TECHS).set_value(["manual_removal", "mechanical_removal"]).run()
+    ok(at)
+    assert sum(BG.IDENTICAL_STARTER in w.value for w in at.warning) == 1        # one banner above the tabs, not per tab
+    at.button(key="qs_open_editor").click().run()                              # the arms' techniques travel explicitly
+    d = draft(ok(at))
+    assert {s["intervention"].get("technique_code") for s in d["scenarios"]} == {"manual_removal", "mechanical_removal"}
+    assert BG.IDENTICAL_STARTER in text(calc(at))                                # and the editor's results say so too
+
+
+def test_workspace_technique_mapping_shows_exclusion_and_keeps_results_current(no_assessment):
+    from src.shoreline_remediation.scenario_studio import screening as SC
+    at = calc(demo())
+    sha = at.session_state[UI.RESULT]["input_sha256"]
+    sel = at.selectbox(key=sk(at, GB, "iv_tech"))
+    assert sel.value == "" and any("Evidence Assessment screening: Not screened." in w.value for w in at.warning)
+    assert any('sr-badge-demonstration' in m.value for m in at.markdown)          # synthetic demo inputs are labelled
+    sel.set_value("mechanical_removal").run()
+    ok(at)
+    assert ED.scenario(draft(at), GB)["intervention"]["technique_code"] == "mechanical_removal"
+    errors = [e.value for e in at.error]
+    assert any("Evidence Assessment screening: Excluded." in e and "does not make this technique admissible" in e
+               for e in errors), errors
+    assert at.metric and "Results are out of date" not in [w.proto.title for w in at.warning]   # no identity changed
+    assert WS.input_identity(ED.check(draft(at))[0])["input_sha256"] == sha
+    assert "Evidence Assessment screening of the intervention: Excluded (Mechanical removal)" in text(at)
+    at.selectbox(key=sk(at, GB, "iv_tech")).set_value("manual_removal").run()
+    ok(at)
+    assert any("Not excluded (not a recommendation)" in i.value for i in at.info)
+    assert SC.CAVEAT in text(at)
+    assert no_assessment == []                                                   # read from the catalogue, never re-run
+
+
+def test_workspace_curve_shape_switch_keeps_compatible_inputs_only_when_asked(no_assessment):
+    at = demo()
+    at.selectbox(key=k(at, "sc_eq_new", GB)).set_value("retreat_decaying_excess/1").run()
+    at.checkbox(key=k(at, "sc_eq_keep", GB)).check().run()
+    at.button(key=k(at, "sc_eq_go", GB)).click().run()
+    ok(at)
+    s = ED.scenario(draft(at), GB)
+    assert s["equation"] == "retreat_decaying_excess/1"
+    assert ED.get_input(draft(at), GB, "intervention", "gb-pt-north", "rate_change")["value"] == -0.5
+    assert ED.get_input(draft(at), GB, "reference", "gb-pt-north", "background_rate")["value"] is None
+    assert any("curve shape 'Fast at first" in s_.value and "kept" in s_.value for s_ in at.success)
+    assert no_assessment == []

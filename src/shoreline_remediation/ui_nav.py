@@ -1,19 +1,30 @@
-"""Page navigation and brand header for the dashboard (V5.1 Session 2 Stage 3; V5.4 shell). No page config here, so tests can import it.
+"""Page navigation and brand header for the dashboard (V5.1 Session 2 Stage 3; V5.4 shell; V6 Session 1). No page config
+here, so tests can import it.
 
 One source of truth: st.session_state["page"] is the key of the navigation widget. The page is mirrored into the URL query
 string (?page=...) so a browser reload stays on the same page.
+
+V6 Session 1 merged the Map and Scenario Studio pages into one map-led workspace ("landing") with a spatial-mode switch
+(st.session_state[MAP_VIEW_KEY]). The former "studio" page id is a lossless alias: ?page=studio (with any qlat/qlon/qshore
+share parameters) and go("studio") open "landing" in Scenario Studio mode, and the address bar keeps ?page=studio while that
+mode is shown, so S8.1 share links are unchanged.
 """
 from __future__ import annotations
 
 import streamlit as st
 
 # Visible labels are short so the navigation fits beside the brand; the page ids (and ?page= routing) are unchanged.
-# "studio" (Scenario Studio, S3, 27 Nov 2026) is the hypothetical-scenario workflow; "site" stays the Evidence Assessment.
-PAGES = {"landing": "Map", "studio": "Scenario Studio", "site": "Assessment", "evidence": "Evidence", "models": "Models",
-         "legacy": "Research"}
+# "site" stays the Evidence Assessment; Scenario Studio is a mode of "landing" (V6 Session 1).
+PAGES = {"landing": "Map & Studio", "site": "Assessment", "evidence": "Evidence", "models": "Models", "legacy": "Research"}
 # Full page names, shown in the navigation tooltip (the page headers use them too).
-PAGE_TITLES = {"landing": "Home", "studio": "Scenario Studio (hypothetical scenarios)", "site": "Site assessment", "evidence": "Evidence explorer", "models": "Model validation",
+PAGE_TITLES = {"landing": "Map and Scenario Studio (mapped Louisiana marsh, study and benchmark locations, any shoreline point)",
+               "site": "Site assessment", "evidence": "Evidence explorer", "models": "Model validation",
                "legacy": "Legacy and research"}
+# Spatial mode of the unified map page (the widget lives in ui_intl_cases.render_view_switch, which uses this key).
+MAP_VIEW_KEY = "home_view"
+STUDIO_VIEW = "studio"
+# Former page ids kept as aliases: id -> (page, map view).
+PAGE_ALIASES = {"studio": ("landing", STUDIO_VIEW)}
 BRAND_NAME = "Shoreline Remediation"
 BRAND_TAGLINE = "Scientific decision support for oil spill response"
 BRAND_HTML = ('<div class="sr-brand"><svg class="sr-brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">'
@@ -26,17 +37,32 @@ PAGE_KEY = "page"
 
 
 def go(page: str) -> None:
-    """Button callback: switch page. Unknown ids are ignored."""
-    if page in PAGES:
+    """Button callback: switch page. An alias ("studio") opens its target page in its map view. Unknown ids are ignored."""
+    if page in PAGE_ALIASES:
+        target, view = PAGE_ALIASES[page]
+        st.session_state[PAGE_KEY] = target
+        st.session_state[MAP_VIEW_KEY] = view
+    elif page in PAGES:
         st.session_state[PAGE_KEY] = page
 
 
 def current_page() -> str:
-    """The current page id; an invalid or missing value is replaced by the default."""
+    """The current page id; an alias is resolved and an invalid or missing value is replaced by the default."""
     page = st.session_state.get(PAGE_KEY)
+    if isinstance(page, str) and page in PAGE_ALIASES:
+        go(page)
+        page = st.session_state[PAGE_KEY]
     if page not in PAGES:
         page = DEFAULT_PAGE
         st.session_state[PAGE_KEY] = page
+    return page
+
+
+def url_page(page: str) -> str:
+    """The ?page= value for `page`: "studio" while the map page shows Scenario Studio, so share links keep their S8.1 form."""
+    for alias, (target, view) in PAGE_ALIASES.items():
+        if page == target and st.session_state.get(MAP_VIEW_KEY) == view:
+            return alias
     return page
 
 
@@ -54,7 +80,10 @@ def render_nav() -> str:
             wanted = st.query_params.get(PAGE_KEY)
         except Exception:
             wanted = None
-        st.session_state[PAGE_KEY] = wanted if wanted in PAGES else DEFAULT_PAGE
+        if wanted in PAGE_ALIASES:
+            go(wanted)
+        else:
+            st.session_state[PAGE_KEY] = wanted if wanted in PAGES else DEFAULT_PAGE
     current_page()
     with st.container(key="sr_shell"):
         brand, nav = st.columns([5, 6], vertical_alignment="center", gap="small")
@@ -64,8 +93,9 @@ def render_nav() -> str:
                               help="; ".join(f"{PAGES[k]}: {PAGE_TITLES[k]}" for k in PAGES))
     page = current_page()
     try:
-        if st.query_params.get(PAGE_KEY) != page:
-            st.query_params[PAGE_KEY] = page
+        want = url_page(page)
+        if st.query_params.get(PAGE_KEY) != want:
+            st.query_params[PAGE_KEY] = want
     except Exception:
         pass
     return page

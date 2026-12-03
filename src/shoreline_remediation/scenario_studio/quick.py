@@ -26,7 +26,8 @@ import hashlib
 import math
 from dataclasses import dataclass, replace
 
-from src.shoreline_remediation.scenario_studio import editor as ED, equations as EQ, retreat as RT, workspace as WS
+from src.shoreline_remediation.scenario_studio import (badges as BG, editor as ED, equations as EQ, retreat as RT,
+                                                       screening as SC, workspace as WS)
 
 STARTER_SET_ID = "quick-starter/2"          # /2 (S8.2): adds the recovery-shape starters
 STARTER_NOTE = (f"Starter assumption ({STARTER_SET_ID}): a round illustrative value, not measured and not derived from any "
@@ -316,6 +317,8 @@ def build(req: QuickRequest, *, today: dt.date | None = None) -> dict:
                 basis += (f" Technique chosen explicitly by the user: {technique}. Its effect here is still an assumption; "
                           "its screening status is shown on the page and is not changed by this scenario.")
             ED.set_intervention_field(draft, sid, "basis", basis)
+            if technique in SC.technique_codes():          # V6 S2: the arm's explicit technique, for screening only
+                ED.set_technique(draft, sid, technique)
             for field, years in timing[endpoint].items():
                 ED.set_intervention_field(draft, sid, field, _years_after(start, years).isoformat())
             s = ED.scenario(draft, sid)
@@ -506,7 +509,7 @@ def summary_html(req: QuickRequest, draft: dict, wrun, *, screening: str = "", r
     css = ("body{font-family:sans-serif;background:#080D17;color:#F4F7FA;max-width:960px;margin:24px auto;padding:0 16px}"
            "h1,h2{color:#B6D9CF}table{border-collapse:collapse;width:100%;margin:8px 0 16px}td,th{border:1px solid #2a3a55;"
            "padding:4px 6px;text-align:left;font-size:13px}th{background:#182438}.note{color:#A6B2C2;font-size:13px}"
-           ".wrap{overflow-x:auto}")
+           ".wrap{overflow-x:auto}.flag{border:1px solid #E0A63A;border-radius:6px;padding:8px 10px;color:#F5D08A}")
     out = ["<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width'>"
            f"<title>Quick scenario {req.lat:.4f}, {req.lon:.4f}</title><style>{css}</style></head><body>",
            f"<h1>Hypothetical scenario at {req.lat:.4f}, {req.lon:.4f}</h1>",
@@ -516,7 +519,10 @@ def summary_html(req: QuickRequest, draft: dict, wrun, *, screening: str = "", r
     if screening:
         out.append(f"<h2>Overall recommendation (Evidence Assessment, habitat-level)</h2><p>{e(screening)}</p>"
                    "<p class='note'>Not location-specific. The trajectories below are not used by it.</p>")
-    out.append("<h2>End-of-horizon values</h2><div class='wrap'><table><tr><th>Process</th><th>Line</th><th>Screening "
+    out.append("<h2>End-of-horizon values</h2>")
+    if BG.coinciding_starter_groups(draft):
+        out.append(f"<p class='flag'><strong>{e(BG.IDENTICAL_STARTER)}</strong></p>")
+    out.append("<div class='wrap'><table><tr><th>Process</th><th>Line</th><th>Screening "
                "status</th><th>Value at end</th><th>Difference from reference</th><th>Status</th></tr>")
     for (arm, endpoint), sid in scenario_map(req).items():
         r = wrun.result(sid)
@@ -535,12 +541,16 @@ def summary_html(req: QuickRequest, draft: dict, wrun, *, screening: str = "", r
         itv = last[RT.INTERVENTION_ARM]
         out.append(f"<tr><td>{e(SCENARIO_NAMES[endpoint])}</td><td>{e(name)}</td><td>{e(status)}</td><td>{itv['value']:.3f} "
                    f"{e(r.unit)}</td><td>{itv['difference_from_reference']:+.3f}</td><td>calculated</td></tr>")
-    out.append("</table></div><h2>Assumptions</h2><div class='wrap'><table><tr><th>Scenario</th><th>Role</th><th>Input</th>"
-               "<th>Value</th><th>Unit</th><th>Origin</th><th>Note</th></tr>")
-    for x in assumption_rows(draft):
+    rows = assumption_rows(draft)
+    keys = [BG.badge(x["value"], x["origin"], x["note"]) for x in rows]
+    out.append(f"</table></div><p class='note'>Input provenance: {e(BG.summary_text(keys))}.</p><h2>Assumptions</h2>"
+               "<div class='wrap'><table><tr><th>Scenario</th><th>Role</th><th>Input</th><th>Value</th><th>Unit</th>"
+               "<th>Provenance</th><th>Origin</th><th>Note</th></tr>")
+    for x, key in zip(rows, keys):
         v = "missing" if x["value"] is None else f"{x['value']:g}"
         out.append(f"<tr><td>{e(x['scenario_id'])}</td><td>{e(x['role'])}</td><td>{e(x['param'])}</td><td>{v}</td>"
-                   f"<td>{e(x['unit'])}</td><td>{e(x['origin'])}</td><td>{e(x['note'] or x['missing_reason'])}</td></tr>")
+                   f"<td>{e(x['unit'])}</td><td>{e(BG.label(key))}</td><td>{e(x['origin'])}</td>"
+                   f"<td>{e(x['note'] or x['missing_reason'])}</td></tr>")
     out.append("</table></div>")
     if ranges_result is not None:
         out.append(f"<h2>What drives the results</h2><p class='note'>"

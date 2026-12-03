@@ -28,11 +28,13 @@ from src.shoreline_remediation.site_evidence import load_sites  # noqa: E402
 
 APP = str(ROOT / "src" / "shoreline_remediation" / "dashboard.py")
 DRAWS = 400
-# Scenario Studio S3 (27 Nov 2026) added the "studio" page; every earlier page id, label and title is unchanged.
-PAGE_IDS = ["landing", "studio", "site", "evidence", "models", "legacy"]
-PAGE_LABELS = {"landing": "Map", "studio": "Scenario Studio", "site": "Assessment", "evidence": "Evidence", "models": "Models",
+# V6 Session 1 merged Map and Scenario Studio into "landing"; "studio" is an alias (ui_nav.PAGE_ALIASES), not a page. Every
+# other page id, label and title is unchanged.
+PAGE_IDS = ["landing", "site", "evidence", "models", "legacy"]
+PAGE_LABELS = {"landing": "Map & Studio", "site": "Assessment", "evidence": "Evidence", "models": "Models",
                "legacy": "Research"}   # V5.4 short labels
-PAGE_TITLES = {"landing": "Home", "studio": "Scenario Studio (hypothetical scenarios)", "site": "Site assessment", "evidence": "Evidence explorer", "models": "Model validation",
+PAGE_TITLES = {"landing": "Map and Scenario Studio (mapped Louisiana marsh, study and benchmark locations, any shoreline point)",
+               "site": "Site assessment", "evidence": "Evidence explorer", "models": "Model validation",
                "legacy": "Legacy and research"}
 OPENABLE_HABITATS = ["marsh", "mangrove", "beach_fine", "beach_coarse", "beach_mixed", "beach_gravel",
                     "esi_1A", "esi_8A"]
@@ -375,6 +377,15 @@ def test_go_sets_each_known_page(page):
                  f"ui_nav.go({page!r})\n"
                  "st.write('page=' + str(st.session_state.get('page')))\n")
     assert any(f"page={page}" in m.value for m in at.markdown)
+
+
+def test_go_studio_is_an_alias_for_the_map_page_in_studio_mode():
+    at = snippet("from src.shoreline_remediation import ui_nav\n"
+                 "st.session_state['page'] = 'site'\n"
+                 "ui_nav.go('studio')\n"
+                 "st.write('page=' + str(st.session_state.get('page')) + ' view=' + str(st.session_state.get('home_view'))"
+                 " + ' url=' + ui_nav.url_page(ui_nav.current_page()))\n")
+    assert any("page=landing view=studio url=studio" in m.value for m in at.markdown)
 
 
 @pytest.mark.parametrize("bad", ["bogus", "", 42])

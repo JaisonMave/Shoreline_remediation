@@ -18,15 +18,19 @@ Status (27 November 2026), all software, none of it scientific validation of any
   verification against browser downloads are implemented and tested. The consolidated S3-S6 journey was browser-checked
   at both widths, and the actual browser downloads were replayed and verified. See
   [Command line, run folder and verification](#command-line-run-folder-and-verification-stage-s7).
-- **Not yet built:** a Bay Jimmy observation adapter, and Evidence Assessment exclusion and harm annotations (the page and
-  report state that assumed interventions are not screened). See the [roadmap](./SCENARIO_STUDIO_ROADMAP.md).
+- **V6 Session 2:** input provenance badges, an identical-starter banner, a workspace curve-shape selector and read-only
+  Evidence Assessment exclusion/harm annotations for an optional, explicitly chosen `technique_code` (outside every
+  identity). See [Provenance badges and screening annotations](#provenance-badges-and-screening-annotations-v6-session-2).
+- **Not yet built:** a Bay Jimmy observation adapter, and site-specific (point-level or season-specific) Evidence
+  Assessment screening. See the [roadmap](./SCENARIO_STUDIO_ROADMAP.md).
 
 Code: `src/shoreline_remediation/scenario_studio/` (`workspace.py`, `equations.py`, `retreat.py`, `editor.py`,
 `evidence.py`, `cover.py`, `concentration.py`, for S6 `analysis.py`, `sensitivity.py`, `compare.py`, `report.py`, and for S7
 `replay.py` and `__main__.py`) and `src/shoreline_remediation/ui_scenario_studio.py`.
 Tests: `tests/test_scenario_workspace.py` (S1), `tests/test_scenario_retreat.py` (S2), `tests/test_scenario_editor.py`
 and `tests/test_scenario_studio_ui.py` (S3-S5 page), `tests/test_scenario_evidence.py` (S4) and
-`tests/test_scenario_endpoints.py` (S5), `tests/test_scenario_sensitivity.py` (S6) and `tests/test_scenario_cli.py` (S7).
+`tests/test_scenario_endpoints.py` (S5), `tests/test_scenario_sensitivity.py` (S6), `tests/test_scenario_cli.py` (S7) and
+`tests/test_scenario_screening.py` (V6 Session 2).
 Fixtures: `examples/scenario_studio/` (labelled demonstrations).
 
 ## Why a separate package and schema
@@ -47,7 +51,7 @@ Fixtures: `examples/scenario_studio/` (labelled demonstrations).
 | Location | `location_id`, `name`, `origin` (`existing_study` or `custom`), `study_ref` (existing study only), `crs` (`EPSG:4326`), `context` {`lat`, `lon`, `kind`}, optional `bbox` [west, south, east, north], `description` |
 | Point | `point_id`, `name`, `lat`, `lon`, `habitat`, `designation`, `coordinate_provenance` {`method`, `source_ref`, `note`}, `station_id`, `transect_id`, `note` |
 | Scenario | `scenario_id`, `name`, `point_ids`, `endpoint`, `equation`, `start_date`, `end_date`, `cadence`, `initial_conditions`, `reference` {`parameters`}, optional `intervention`, `evidence_refs`, `description` |
-| Intervention | `intervention_id`, `name`, `start_date`, `end_date`, `basis` (required text), `parameters` |
+| Intervention | `intervention_id`, `name`, `start_date`, `end_date`, `basis` (required text), `parameters`, optional `technique_code` (V6 Session 2; annotation only, outside every identity) |
 | Input | `value` (number or null), `unit`, `origin`, `source_ref`, `as_of`, `support`, `missing_reason`, `note` |
 | Evidence reference | `ref_id`, `kind` (`projection_evidence`, `study_location`, `citation`), `target`, `citation`, `locator`, `url` |
 
@@ -229,9 +233,14 @@ arithmetic on illustrative assumptions, not Grand Bay measurements.
 
 ## Scenario Studio page (Stage S3)
 
-The page is the `studio` entry in the navigation, labelled "Scenario Studio" (`?page=studio`). The id `studio` was chosen
+Until V6 Session 1 the page was the `studio` entry in the navigation, labelled "Scenario Studio" (`?page=studio`). It is
+now the **Any shoreline point (Scenario Studio)** mode of the **Map & Studio** page (`landing`, mode key `home_view`).
+`studio` remains a lossless alias: `?page=studio` (with or without `qlat`/`qlon`/`qshore`) and `ui_nav.go("studio")` open
+the map page in this mode, and the address bar keeps `?page=studio` while the mode is shown. The id `studio` was chosen
 because "scenario" already names the legacy research screening (`ui_scenario.py`) and the Bay Jimmy future-scenarios
 panel. Evidence Assessment (`site`) and every other page are unchanged; a button on the page opens Evidence Assessment.
+Each study or benchmark location panel in the *Study & benchmark locations* mode has an **Open in Scenario Studio
+workspace** button that starts an empty workspace at that study-area marker.
 
 **Layers.**
 - `scenario_studio/editor.py` holds every edit as a pure function on a draft workspace dict, with no Streamlit. It covers
@@ -707,7 +716,8 @@ sensitivity workload limits (30 ranges, 40 runs, 1,000,000 rows) are checked bef
   table.
 - **Report layout:** wide tables scroll inside the page at 390 px.
 - **Wording:** the intervention settings and the report state that assumed interventions are not screened here (no
-  Evidence Assessment exclusion or harm annotations yet).
+  Evidence Assessment exclusion or harm annotations yet). V6 Session 2 keeps that wording for unmapped interventions and
+  adds annotations for an explicit `technique_code`.
 
 ## Quick view: click any point (Stage S8)
 
@@ -753,8 +763,9 @@ same rows (tested).
 - The breadcrumb names the hypothetical point "(no site record)", and the page labels the screening habitat-level and not
   location-specific. Mangrove shows the Panama evidence basis and its abstention.
 - No quick-view value reaches the run request. Tests check that the quick calculation never imports the assessment
-  modules and that editing assumptions stores no run record. The assumed intervention is free text, is not mapped to a
-  technique, and is labelled not screened.
+  modules and that editing assumptions stores no run record. The generic assumed intervention is free text, is not mapped
+  to a technique, and is labelled not screened. Since V6 Session 2, each explicitly chosen treatment arm carries its
+  technique code as `technique_code` (see below).
 
 **S8.1 additions (28 Nov 2026):**
 - **Assumption ranges.** `quick.ranges(req, spread)` moves every non-zero input one at a time to ±spread
@@ -812,12 +823,78 @@ are assumed shapes, not fitted to the point and not validated recovery models.
 **Not in S8 or S8.1:**
 - One point per quick scenario. More points go through the workspace editor.
 
+## Provenance badges and screening annotations (V6 Session 2)
+
+**Provenance badges (`scenario_studio/badges.py`).** Every input gets one badge, derived from its existing `origin`,
+`note` and value. Nothing new is stored:
+
+| Badge | Rule |
+| --- | --- |
+| Observed / Derived / Adopted from cited evidence | origin `observed`, `derived`, `evidence_adopted` |
+| Illustrative starter | origin `user_assumption` and a note starting "Starter assumption" (the quick-view starters) |
+| User assumption | any other `user_assumption` |
+| Demonstration value | origin `demonstration_fixture` |
+| Unavailable | value null (never treated as zero) |
+
+They are shown as pills on each workspace input, in the quick view's assumption list, as an input-provenance line under
+each quick trajectory and each workspace trajectory, and as a "Provenance" column in the report's and the quick summary's
+(`quick.summary_html`) input tables.
+
+**Identical-starter banner.** `badges.coinciding_starter_groups(draft)` finds two or more scenarios whose intervention
+effects are all untouched illustrative starters and whose calculation inputs are otherwise identical, so their
+intervention curves coincide. The quick view (one banner above the tabs) and the workspace results then say: "Selected
+techniques currently share the same illustrative starter assumption; curves coincide until you enter technique-specific
+assumed effects. The platform does not infer numerical efficacy from a technique name." The report and the quick summary
+flag the same groups.
+
+**Curve-shape selector.** The workspace editor has a **Curve shape** popover next to **Change endpoint**. It lists the
+endpoint's equation versions (for example `retreat_piecewise_rate/1` and `retreat_decaying_excess/1`).
+`editor.set_equation(draft, sid, equation, keep_compatible=False)`:
+- by default clears every input, as before, because a different shape gives its inputs different meanings;
+- with **Keep compatible inputs** it keeps only inputs with the same role, name and unit in both shapes
+  (`editor.compatible_inputs`) and the intervention's name, dates, basis and technique code. Values are never converted,
+  and new inputs start as not entered.
+
+**Technique code and screening annotation (`scenario_studio/screening.py`).**
+- `Intervention.technique_code` is optional, empty by default, and must be one of the Evidence Assessment option codes
+  except natural recovery (`screening.technique_codes()`, 15 codes). It is set explicitly by the user
+  (`editor.set_technique`, the workspace selector "Evidence Assessment technique (optional, for screening only)") or by
+  a quick-view treatment arm. It is never inferred from the intervention name or basis.
+- It is in no identity: `input_sha256`, `scenario_input_sha256`, `point_input_sha256` and `calculation_id` are unchanged
+  when a code is set (tested). Only the document hash changes. A workspace without a code serialises byte-identically to
+  before.
+- Scenario Studio still does not import the Evidence Assessment. The annotation is read from
+  `scenario_studio/technique_screening.json` (`shoreline-technique-screening/1`), a deterministic catalogue written by
+  `python -W ignore scripts/build_technique_screening.py` (about 6.5 minutes; `--check` compares without writing). The
+  script runs `decision_pipeline.run_decision()` read-only over every habitat-level input combination the Assessment pages
+  offer: oil category × oiling class, plus wave exposure for beaches and rocky shores, at the site-default season,
+  `n_draws` 3000 and the default seed. It records the pipeline version and the knowledge-table checksums.
+  **Regenerate it whenever the knowledge tables or the screening rules change.** A drift test re-runs 8 samples live.
+- Per habitat (ESI class of each point's habitat), a technique is:
+  - **Excluded:** excluded in every combination (`st.error`);
+  - **Excluded under some conditions:** with the conditions when one input explains them, for example "when oil
+    category is light or medium" (`st.error`);
+  - **Harm warning:** do-no-harm flags without exclusion (`st.warning`);
+  - **Not screened:** no technique mapped, or a habitat with no Assessment entry (tidal flat 9A, 8E, 10E): unknown, not
+    absent (`st.warning`);
+  - **Not excluded (not a recommendation)** (`st.info`).
+
+  With several habitats the most severe state is shown. Reasons cite the Assessment's rule IDs and combination counts.
+  Every annotation carries the caveat that it is read-only and habitat-level, never changes a value, identity or
+  recommendation, and that an assumed effect does not make an excluded technique admissible.
+- **Report and run folder:** the report adds a per-scenario screening block, a trajectory-provenance line, and a
+  section "Evidence Assessment screening and provenance" (caveat, catalogue version, sha256 and pipeline version,
+  identical-starter flag and badge legend). `manifest.json` gains `"screening"` (`shoreline-scenario-screening/1`:
+  catalogue name, version, `sha256` under `portable-text-v1`, pipeline version, knowledge checksums, caveat and every
+  annotation), and `versions.screening_record`. `replay.code_identity()` hashes only `*.py`, so the catalogue's own
+  sha256 is what pins it. CLI `run` + `verify` pass on a bundle with a code.
+
 ## Not yet implemented
 
 - No sampling, corner combinations or joint sensitivity.
 - **Deferred from S4, still open:**
-  - a Bay Jimmy observation adapter (the observed Zengel rates in the `projections` catalogue);
-  - Evidence Assessment exclusion and harm annotations next to assumed interventions.
+  - a Bay Jimmy observation adapter (the observed Zengel rates in the `projections` catalogue).
+- **Screening:** annotations are habitat-level only (no point-level oil, oiling, exposure or season).
 - **Evidence:** no Guadalete or international value is adoptable.
 - **Equations:** vegetation growth or succession, persistent cover effects, chemistry processes other than first-order
   decline to background, and concentration increases.

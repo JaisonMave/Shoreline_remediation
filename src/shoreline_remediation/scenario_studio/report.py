@@ -14,8 +14,8 @@ from __future__ import annotations
 from html import escape
 
 from src.shoreline_remediation import provenance as PV
-from src.shoreline_remediation.scenario_studio import (analysis as AN, compare as CP, equations as EQ, retreat as RT,
-                                                       sensitivity as SE, workspace as WS)
+from src.shoreline_remediation.scenario_studio import (analysis as AN, badges as BG, compare as CP, equations as EQ,
+                                                       retreat as RT, screening as SC, sensitivity as SE, workspace as WS)
 
 REPORT_VERSION = "shoreline-scenario-report/1"
 # Delimiters of the only report blocks that may legitimately differ between two renderings of the same snapshot (S7
@@ -28,13 +28,15 @@ PURPOSE = ("This report records hypothetical scenario calculations. Every number
            "recommendation, and no option is ranked by an assumed benefit.")
 LIMITATIONS = (
     "Hypothetical arithmetic at a location or habitat does not extend any model's validated scope. Evidence Assessment "
-    "screening, exclusions and recommendations are separate and were not consulted.",
+    "screening, exclusions and recommendations are separate: they never change a value here, and their habitat-level "
+    "exclusions and harm warnings appear only as read-only annotations of interventions mapped to a technique.",
     "The reference is a user-defined no-intervention reference, not measured natural recovery.",
     "Intervention effects are user assumptions (or values adopted from evidence elsewhere); they are not measured treatment "
     "effects at these points.",
-    "Assumed interventions are not screened here: Evidence Assessment exclusions and harm warnings are not shown in Scenario "
-    "Studio (a planned annotation), so an intervention in this report has not passed operational screening and may be "
-    "excluded there.",
+    "Assumed interventions are screened only when the user mapped an explicit technique, and then only at habitat level (oil "
+    "category, oiling class and wave exposure as offered by the Evidence Assessment, site-default season), not for these "
+    "points' actual conditions. An intervention without a mapped technique is not screened, has not passed operational "
+    "screening and may be excluded there. Not excluded is not a recommendation or an efficacy claim.",
     "Points are independent: no spatial coupling, transport, hydrodynamics or ecological interaction is modelled.",
     "Sensitivity is one input at a time over user-chosen bounds. It is not a confidence or prediction interval, has no "
     "probability distribution, is not a guaranteed bound and is not the joint range from varying inputs together.",
@@ -45,7 +47,7 @@ LIMITATIONS = (
 )
 UNAVAILABLE = ("Probabilistic or joint (all-inputs-together) sensitivity", "Calibrated uncertainty or prediction intervals",
                "Treatment ranking or recommendation", "Replay from a command line or a saved run directory",
-               "Bay Jimmy observation adapter; Evidence Assessment exclusion and harm annotations")
+               "Bay Jimmy observation adapter; site-specific (point-level or season-specific) Evidence Assessment screening")
 _CSS = ("body{font-family:system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#1B2A30;line-height:1.45}"
         "table{border-collapse:collapse;margin:.5rem 0 1rem;font-size:.85rem;display:block;max-width:100%;overflow-x:auto}th,td{border:1px solid #c8d3d8;padding:.25rem .5rem;"
         "text-align:left;vertical-align:top}th{background:#eef3f5}.muted{color:#56666e;font-size:.9rem}"
@@ -81,14 +83,46 @@ def _inputs(ws: WS.Workspace, s: WS.Scenario) -> str:
         for role, b in blocks:
             for k, i in sorted(b.get(pid, {}).items()):
                 ad = i.adoption
-                rows.append({"point": pid, "role": role, "parameter": k, "value": i.value, "unit": i.unit, "origin": i.origin,
+                rows.append({"point": pid, "role": role, "parameter": k, "value": i.value, "unit": i.unit,
+                             "badge": BG.label(BG.badge_of(i)), "origin": i.origin,
                              "source": i.source_ref, "as_of": i.as_of, "support": i.support,
                              "missing": i.missing_reason,
                              "adoption": f"{ad.candidate_id} ({ad.status}; {ad.source_artifact}; sha256 {ad.source_sha256[:12]})"
                              if ad else ""})
     return _table(rows, [("Point", "point"), ("Role", "role"), ("Parameter", "parameter"), ("Value", "value"),
-                         ("Unit", "unit"), ("Origin", "origin"), ("Source ref", "source"), ("As of", "as_of"),
-                         ("Support", "support"), ("Missing reason", "missing"), ("Adoption record", "adoption")])
+                         ("Unit", "unit"), ("Provenance", "badge"), ("Origin", "origin"), ("Source ref", "source"),
+                         ("As of", "as_of"), ("Support", "support"), ("Missing reason", "missing"),
+                         ("Adoption record", "adoption")])
+
+
+def _screening_block(ws: WS.Workspace, s: WS.Scenario) -> str:
+    """V6 S2: read-only Evidence Assessment annotation of the intervention (never a value or an identity)."""
+    a = SC.annotate(ws, s)
+    if a is None:
+        return ""
+    css = "note" if a["state"] == "not_excluded" else "flag"
+    out = [f"<div class=\"{css}\"><b>Evidence Assessment screening: {escape(a['state_label'])}.</b> "
+           + (f"Mapped technique <code>{escape(a['technique_code'])}</code> ({escape(a['technique_label'])}). "
+              if a["technique_code"] else "") + f"{escape(a['message'])}</div>"]
+    reasons = [{"esi": h["esi"], "kind": r["kind"].replace("_", " "), "rule": r["rule_id"], "detail": r["detail"],
+                "n": f"{r['combinations']} of {h['combinations']}"} for h in a["habitats"] for r in h["reasons"]]
+    if reasons:
+        out.append(_table(reasons, [("ESI", "esi"), ("Kind", "kind"), ("Rule", "rule"), ("Detail", "detail"),
+                                    ("Combinations", "n")],
+                          "Exclusion and harm reasons from the Evidence Assessment (habitat-level input combinations)"))
+    return "".join(out)
+
+
+def _screening_section(ws: WS.Workspace) -> str:
+    cat = SC.catalogue()
+    groups = BG.coinciding_starter_groups(WS.to_dict(ws))
+    starter = ("<div class=\"flag\"><b>Identical starter assumptions.</b> " + escape(BG.IDENTICAL_STARTER) + " Scenarios: "
+               + escape("; ".join(", ".join(g) for g in groups)) + ".</div>") if groups else ""
+    return (f"<p class=\"muted\">{escape(SC.CAVEAT)} Catalogue {escape(cat['catalogue_version'])} "
+            f"(sha256 <code>{escape(SC.catalogue_sha256())}</code>, {escape(SC.HASH_POLICY)}), built from Evidence "
+            f"Assessment pipeline {escape(cat['pipeline_version'])}. {escape(cat['season_note'])}</p>{starter}"
+            "<p class=\"muted\">Provenance labels: " + escape("; ".join(f"{v[0]}: {v[1]}" for v in BG.BADGES.values()))
+            + "</p>")
 
 
 def _scenario_block(ws: WS.Workspace, s: WS.Scenario, r) -> str:
@@ -109,9 +143,12 @@ def _scenario_block(ws: WS.Workspace, s: WS.Scenario, r) -> str:
         when = ", ".join(f"{k} {v}" for k, v in (("start", iv.start_date), ("peak", iv.peak_date), ("end", iv.end_date)) if v)
         parts.append(f"<p>Assumed intervention <b>{escape(iv.name)}</b> <code>{escape(iv.intervention_id)}</code> ({escape(when)})."
                      f" Basis: {escape(iv.basis)}</p>")
+        parts.append(_screening_block(ws, s))
     else:
         parts.append("<p>No intervention.</p>")
     parts.append(_inputs(ws, s))
+    keys = BG.workspace_scenario_badges(s)
+    parts.append(f"<p class=\"muted\">Trajectory provenance: {escape(BG.summary_text(keys))}.</p>")
     if r is not None:
         parts.append(f"<p>Status: <b>{escape(r.status)}</b> ({escape(RT.STATUSES.get(r.status, ''))}). Calculation ID "
                      f"<code>{escape(r.calculation_id or '-')}</code>.</p>")
@@ -242,6 +279,7 @@ reference point {_e(loc.context_lat)}, {_e(loc.context_lon)} ({escape(loc.contex
               ("Station", "station")])}
 <h2>Scenarios, assumptions and central results</h2>
 <p class="muted">Reference: {escape(WS.REFERENCE_LABEL)}. {escape(WS.HYPOTHETICAL_LABEL)}</p>
+<h3>Evidence Assessment screening and provenance</h3>{_screening_section(ws)}
 {scen}
 <h2>Sensitivity</h2>{_sensitivity(ws, sres)}
 <h2>Comparisons</h2>{_comparisons(list(comparisons))}

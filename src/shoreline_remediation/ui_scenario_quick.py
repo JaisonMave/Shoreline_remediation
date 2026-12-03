@@ -17,7 +17,8 @@ S8.1 additions:
   explicit counterfactual, with its exclusion shown; that never overrides the screening.
 - Assumption ranges: one-at-a-time bands (scenario_studio.quick.ranges) and a "what drives this" table. Labelled as
   assumption ranges, never prediction intervals.
-- Editable intervention timing, a one-page HTML summary and a shareable link (?page=studio&qlat=&qlon=&qshore=).
+- Editable intervention timing, a one-page HTML summary and a shareable link (?page=studio&qlat=&qlon=&qshore=). Since V6
+  Session 1, "studio" is a ui_nav alias for the Map & Studio page in its "Any shoreline point" mode; the link form is unchanged.
 
 State: the placed point, the user's overrides, effects, timing and the map view live in session keys prefixed "qs_". The
 quick workspace is rebuilt from them on every run (deterministic), so there is no stale copy. "Open in the workspace
@@ -25,12 +26,15 @@ editor" copies it into the full Scenario Studio workspace.
 """
 from __future__ import annotations
 
+from html import escape
+
 import altair as alt
 import pandas as pd
 import streamlit as st
 
-from src.shoreline_remediation import site_view as SV, ui_click_map as CM, ui_results, ui_site_panel
-from src.shoreline_remediation.scenario_studio import editor as ED, equations as EQ, quick as Q, retreat as RT, workspace as WS
+from src.shoreline_remediation import site_view as SV, ui_click_map as CM, ui_components as UC, ui_results, ui_site_panel
+from src.shoreline_remediation.scenario_studio import (badges as BG, editor as ED, equations as EQ, quick as Q, retreat as RT,
+                                                       workspace as WS)
 
 POINT, OVER, VIEW_REV, MAP = "qs_point", "qs_overrides", "qs_view_rev", "qs_map"
 HABITAT, HORIZON, IV_NAME, REGION, LAT, LON, OVER_REV = ("qs_habitat", "qs_horizon", "qs_iv_name", "qs_region", "qs_lat",
@@ -233,6 +237,8 @@ def render_quick(on_mode, on_navigate) -> None:
                   on_click=_reset_overrides)
         return
     rr = _range_controls(req)
+    if BG.coinciding_starter_groups(draft):              # V6 S2: named lines that are still the same starter arithmetic
+        st.warning(BG.IDENTICAL_STARTER, icon=":material/content_copy:")
     _trajectories(req, draft, run, rr, rows_by_option)
     _assumptions(req, draft)
     _actions(req, draft, run, rr, report, rows_by_option, on_mode)
@@ -549,6 +555,21 @@ def _trajectory_tab(S, req, ws, ok, arms, endpoint, rr) -> None:
                                     f"Difference from reference ({diff_unit})": st.column_config.NumberColumn(format="%+.3f")})
     if rr is not None:
         _drivers(rr, endpoint, arms, unit)
+    _provenance_caption(ws, ok, arms, req)
+
+
+def _provenance_caption(ws, ok, arms, req) -> None:
+    """V6 S2: where the inputs behind each line came from (badge counts), so a starter-only line is never mistaken for data."""
+    s0 = ws.scenario(ok[0][1].scenario_id)
+    shared = [BG.badge_of(i) for b in (s0.initial_conditions, s0.reference) for p in b.values() for i in p.values()]
+    parts = [f"reference and starting state: {BG.summary_text(shared)[len('Inputs: '):]}"]
+    for i, r in ok:
+        iv = ws.scenario(r.scenario_id).intervention
+        if iv is not None:
+            keys = [BG.badge_of(x) for p in iv.parameters.values() for x in p.values()]
+            who = arms[i][0] if req.arms else "assumed intervention"
+            parts.append(f"{who}: {BG.summary_text(keys)[len('Inputs: '):]}")
+    st.caption("Input provenance · " + "; ".join(parts) + ".")
 
 
 def _drivers(rr, endpoint: str, arms: list, unit: str) -> None:
@@ -601,8 +622,9 @@ def _assumptions(req: Q.QuickRequest, draft: dict) -> None:
                 cols[i % 2].number_input(label, value=x["value"], key=wkey, format="%.4g", step=None,
                                          help=S.PARAM_TEXT.get(x["param"], ("", ""))[1] + " " + (x["note"] or ""),
                                          on_change=_set_override, args=(endpoint, x["role"], x["param"], wkey))
-                cols[i % 2].caption(("Starter value (illustrative)" if x["starter"] else
-                                     "Your value" if x["value"] is not None else f"Missing: {x['missing_reason']}"))
+                note = "" if x["value"] is not None else f" Missing: {escape(x['missing_reason'] or 'not entered')}"
+                cols[i % 2].markdown(UC.origin_badge_html(BG.badge_of(x)) + (f" <small>{note}</small>" if note else ""),
+                                     unsafe_allow_html=True)
             tcols = st.columns(len(timing[endpoint]))
             for c, (field, years) in zip(tcols, timing[endpoint].items()):
                 tkey = f"qs_t|{rev}|{endpoint}|{field}"

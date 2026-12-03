@@ -266,18 +266,75 @@ def set_endpoint(draft: dict, sid: str, endpoint: str) -> None:
     s.update(new)
 
 
-def set_equation(draft: dict, sid: str, equation: str) -> None:
+def compatible_inputs(s: dict, equation: str) -> list:
+    """V6 S2: [(role, parameter)] that mean the same in the scenario's current equation and `equation`: same role, same
+    parameter name and same unit. Only these can be kept on a curve-shape switch; nothing else is ever carried or coerced."""
+    old, new = contract_of(s), EQ.CONTRACTS.get(equation)
+    if old is None or new is None or new.endpoint != s.get("endpoint"):
+        return []
+    md = s.get("endpoint_metadata") or {}
+    out = []
+    for role in EQ.ROLES:
+        a, b = old.params(role, md), new.params(role, md)
+        out += [(role, k) for k in a if k in b and a[k].unit == b[k].unit]
+    return out
+
+
+def set_equation(draft: dict, sid: str, equation: str, *, keep_compatible: bool = False) -> list:
     """S8.2: switch a scenario to another equation version of the same endpoint. Inputs and the intervention are replaced
     by empty ones for the new contract (a constant rate is not a background rate); name, dates, cadence and points are
-    kept."""
+    kept. V6 S2: with keep_compatible=True the user has explicitly asked to keep the inputs of compatible_inputs() and the
+    intervention's name, dates, basis and technique; every other input starts as not entered. Returns the kept
+    (role, parameter) pairs."""
     s = scenario(draft, sid)
     if s.get("equation") == equation:
-        return
+        return []
+    keep = compatible_inputs(s, equation) if keep_compatible else []
+    old = copy.deepcopy(s)
     start, end = dt.date.fromisoformat(s["start_date"]), dt.date.fromisoformat(s["end_date"])
     new = _new_scenario(sid, s.get("name", sid), s.get("point_ids", []), start, end, s["endpoint"], equation)
     new.update(cadence=s.get("cadence", "annual"), description=s.get("description", ""))
     s.clear()
     s.update(new)
+    if not keep_compatible:
+        return []
+    old_iv = old.get("intervention")
+    if old_iv:
+        set_intervention(draft, sid, True)
+        iv = s["intervention"]
+        dates = EQ.CONTRACTS[equation].intervention_dates
+        for f in ("intervention_id", "name", "basis", "technique_code", "start_date"):
+            if old_iv.get(f):
+                iv[f] = old_iv[f]
+        iv["end_date"] = (old_iv.get("end_date") or "") if "end_date" in dates else ""
+        if "peak_date" in dates:
+            iv["peak_date"] = old_iv.get("peak_date") or ""        # left empty when the old shape had none: required
+        else:
+            iv.pop("peak_date", None)
+    old_blocks, new_blocks = dict(_blocks(old)), dict(_blocks(s))
+    for role, param in keep:
+        if role not in old_blocks or role not in new_blocks:
+            continue
+        for pid, params in new_blocks[role].items():
+            if param in old_blocks[role].get(pid, {}):
+                params[param] = copy.deepcopy(old_blocks[role][pid][param])
+    return [k for k in keep if k[0] in new_blocks]
+
+
+def set_technique(draft: dict, sid: str, code: str | None) -> None:
+    """V6 S2: map the scenario's intervention to an explicit Evidence Assessment technique code, or remove the mapping
+    (None or ""). Only catalogued codes are accepted; nothing is inferred from the intervention's name. The code selects
+    read-only screening annotations and is not part of any input identity."""
+    iv = scenario(draft, sid).get("intervention")
+    if not iv:
+        raise KeyError(f"scenario {sid} has no intervention")
+    if not code:
+        iv.pop("technique_code", None)
+        return
+    from src.shoreline_remediation.scenario_studio import screening as SC
+    if code not in SC.technique_codes():
+        raise KeyError(code)
+    iv["technique_code"] = code
 
 
 def set_metadata(draft: dict, sid: str, field: str, value) -> None:

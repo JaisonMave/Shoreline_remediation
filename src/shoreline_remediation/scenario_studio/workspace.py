@@ -178,6 +178,10 @@ class Intervention:
     basis: str
     parameters: dict                    # point_id -> {parameter: Input}
     peak_date: str = ""                 # S5: cover_temporary_change/1 only; omitted from documents when empty
+    # V6 S2: optional explicit technique (an Evidence Assessment option code), chosen by the user and never inferred from the
+    # name. It only selects read-only screening annotations (scenario_studio.screening); it is not a calculation input and is
+    # excluded from input_sha256, scenario_input_sha256, point_input_sha256 and calculation_id. Omitted when empty.
+    technique_code: str = ""
 
 
 @dataclass(frozen=True)
@@ -504,6 +508,20 @@ def _habitat_problem(name: str) -> str:
     return ""
 
 
+def _technique_code(p: "_P", path: str, v) -> str:
+    """V6 S2: an optional explicit technique, which must be a code of the screening catalogue. Never inferred from a name."""
+    code = p.text(path, v)
+    if not code:
+        return ""
+    from src.shoreline_remediation.scenario_studio import screening as SC
+    known = SC.technique_codes()
+    if code not in known:
+        p.add(path, f"'{code}' is not a technique code of the screening catalogue; use one of: {', '.join(known)}, or omit "
+                    "it (the intervention is then shown as not screened)")
+        return ""
+    return code
+
+
 def _point(p: _P, i: int, raw, refs: set) -> Point | None:
     path = f"points[{i}]"
     r = p.obj(path, raw, ("point_id", "name", "lat", "lon", "habitat", "designation", "coordinate_provenance"),
@@ -733,7 +751,7 @@ def _scenario(p: _P, i: int, raw, points: dict, refs: set, demo: bool) -> Scenar
     if r.get("intervention") is not None:
         ip = f"{path}.intervention"
         iv = p.obj(ip, r["intervention"], ("intervention_id", "name", "start_date", "basis", "parameters"),
-                   ("end_date", "peak_date"))
+                   ("end_date", "peak_date", "technique_code"))
         if iv is not None:
             iid = p.ident(f"{ip}.intervention_id", iv.get("intervention_id"))
             dates = contract.intervention_dates if contract else ("start_date", "end_date")
@@ -765,11 +783,12 @@ def _scenario(p: _P, i: int, raw, points: dict, refs: set, demo: bool) -> Scenar
                 p.add(f"{ip}.start_date", f"{s} is on or after the scenario end_date {end}; move it earlier or extend the "
                                           "scenario")
             basis = p.text(f"{ip}.basis", iv.get("basis"), required=True, limit=MAX_LONG_TEXT)
+            technique = _technique_code(p, f"{ip}.technique_code", iv.get("technique_code"))
             params = (_point_inputs(p, f"{ip}.parameters", iv.get("parameters"), pids, expect("intervention"), refs, demo,
                                     points, "intervention") if known_contract and "parameters" in iv else {})
             intervention = Intervention(iid, p.text(f"{ip}.name", iv.get("name"), required=True),
                                         iv.get("start_date", ""), iv.get("end_date") or "", basis, params,
-                                        iv.get("peak_date") or "")
+                                        iv.get("peak_date") or "", technique)
     sev = p.lst(f"{path}.evidence_refs", r.get("evidence_refs"), MAX_EVIDENCE_REFS, "references")
     for x in sev:
         if x not in refs:
@@ -914,6 +933,8 @@ def _intervention_dict(iv: Intervention) -> dict:
          "basis": iv.basis, "parameters": _inputs_dict(iv.parameters)}
     if iv.peak_date:                            # S5; absent otherwise
         d["peak_date"] = iv.peak_date
+    if iv.technique_code:                       # V6 S2; absent otherwise, so documents without one are byte-identical
+        d["technique_code"] = iv.technique_code
     return d
 
 

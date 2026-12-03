@@ -359,6 +359,13 @@ _APP = _ROOT_VARS + """
   line-height:1.4;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--sr-text);
   vertical-align:middle;max-width:100%;}
 .sr-status-unknown{border-style:dotted;background:transparent;font-style:italic;}
+/* Provenance badge (V6 S2): where an input value came from; words carry the meaning, the border style only repeats it */
+.sr-badge{display:inline-block;padding:0 .45rem;border-radius:999px;font-size:.72rem;font-weight:600;line-height:1.5;
+  border:1px solid var(--sr-border,#9aa5b1);color:var(--sr-text);white-space:normal;overflow-wrap:anywhere;max-width:100%;
+  vertical-align:middle;}
+.sr-badge-starter,.sr-badge-demonstration{border-style:dashed;}
+.sr-badge-unavailable{border-style:dotted;font-style:italic;}
+.sr-badge-observed,.sr-badge-derived{border-width:1.5px;}
 /* Card row: card_row() renders a wrapping Streamlit flex container keyed sr_row_*, so cards keep working buttons */
 [class*="st-key-sr_row_"]{align-items:stretch;}
 [class*="st-key-sr_row_"]>*{flex:1 1 280px;min-width:min(280px,100%);max-width:440px;}
@@ -439,6 +446,7 @@ _APP = _ROOT_VARS + """
 .st-key-page{margin-left:auto;width:fit-content;max-width:100%;}
 .stApp button:disabled{opacity:.45;}
 .st-key-page [role="radiogroup"],.st-key-page [data-testid="stButtonGroup"]{flex-wrap:wrap;}
+.st-key-home_view [role="radiogroup"]{flex-wrap:wrap;}
 .st-key-page button[aria-checked="true"],.st-key-page button[aria-pressed="true"]{background:color-mix(in srgb,var(--sr-teal) 22%,transparent);
   border-color:var(--sr-teal);color:var(--sr-highlight);font-weight:700;}
 .sr-intro{margin:0;color:var(--sr-text-secondary);font-size:.95rem;line-height:1.45;max-width:90ch;}

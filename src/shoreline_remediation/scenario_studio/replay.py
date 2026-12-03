@@ -46,7 +46,8 @@ from pathlib import Path
 
 from src.shoreline_remediation import integrity as IG
 from src.shoreline_remediation.scenario_studio import (analysis as AN, compare as CP, editor as ED, equations as EQ,
-                                                       report as RP, retreat as RT, sensitivity as SE, workspace as WS)
+                                                       report as RP, retreat as RT, screening as SC, sensitivity as SE,
+                                                       workspace as WS)
 
 RUN_FORMAT = "shoreline-scenario-run/1"
 ANALYSIS_RESULTS_VERSION = "shoreline-scenario-analysis-results/1"
@@ -261,7 +262,8 @@ def write_run(data: bytes, output, *, input_name: str = "", references: tuple = 
                      "analysis_method": AN.METHOD, "calculation_policy": RT.CALCULATION_POLICY,
                      "equations": {k: c.runner_version for k, c in sorted(EQ.CONTRACTS.items())},
                      "result_record": RT.RECORD_VERSION, "sensitivity_record": SE.RECORD_VERSION,
-                     "analysis_results": ANALYSIS_RESULTS_VERSION, "report": RP.REPORT_VERSION},
+                     "analysis_results": ANALYSIS_RESULTS_VERSION, "report": RP.REPORT_VERSION,
+                     "screening_record": SC.RECORD_VERSION},
         "code": {**prov, **code_identity()}, "dependencies": _versions(),
         "limits": {"max_ranges": AN.MAX_RANGES, "max_runs": AN.MAX_RUNS, "max_rows": AN.MAX_ROWS,
                    "max_import_bytes": AN.MAX_IMPORT_BYTES},
@@ -283,6 +285,8 @@ def write_run(data: bytes, output, *, input_name: str = "", references: tuple = 
             manifest["identities"]["sensitivity_sha256"] = ev.sensitivity.sensitivity_sha256
         manifest["sources"] = {"recheck": checks, "note": "Source revalidation is reported separately from calculation "
                                "reproducibility; adopted values are replayed from the saved input whatever this says."}
+        # V6 S2: read-only Evidence Assessment annotations; outside "identities" and never an input.
+        manifest["screening"] = SC.record(ws)
         manifest["work"], manifest["outcome"] = res["work"], {"status": res["status"], "complete": res["complete"],
                                                               "failures": res["failures"]}
         manifest["artifacts"] = [{"path": "input.json", "sha256": IG.sha256_bytes(data), "bytes": len(data),
