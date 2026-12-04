@@ -1,0 +1,166 @@
+{
+  "engine": "adr_shoreline_transport_v1_2",
+  "tolerance_relative": 1e-06,
+  "identity": "surface + subsurface + evaporated + biodegraded + exported + treatment_removed + eroded + buried = initial",
+  "calibration_runs": [
+    {
+      "mode": "P_v3a_obs",
+      "oil_class": "light",
+      "n_runs": 1500,
+      "max_relative_error": 4.406070483279715e-08
+    },
+    {
+      "mode": "P_v3a_obs",
+      "oil_class": "moderate",
+      "n_runs": 1500,
+      "max_relative_error": 3.896835241650681e-08
+    },
+    {
+      "mode": "P_v3a_obs",
+      "oil_class": "heavy",
+      "n_runs": 1500,
+      "max_relative_error": 1.3029774012637094e-08
+    },
+    {
+      "mode": "P_v3b_erosion",
+      "oil_class": "light",
+      "n_runs": 1500,
+      "max_relative_error": 3.252742888864506e-08
+    },
+    {
+      "mode": "P_v3b_erosion",
+      "oil_class": "moderate",
+      "n_runs": 1500,
+      "max_relative_error": 2.9828016560410715e-08
+    },
+    {
+      "mode": "P_v3b_erosion",
+      "oil_class": "heavy",
+      "n_runs": 1500,
+      "max_relative_error": 1.1542038903740816e-08
+    },
+    {
+      "mode": "P_v3c_burial",
+      "oil_class": "light",
+      "n_runs": 1500,
+      "max_relative_error": 2.689908424397597e-08
+    },
+    {
+      "mode": "P_v3c_burial",
+      "oil_class": "moderate",
+      "n_runs": 1500,
+      "max_relative_error": 2.129210151401316e-08
+    },
+    {
+      "mode": "P_v3c_burial",
+      "oil_class": "heavy",
+      "n_runs": 1500,
+      "max_relative_error": 1.2200392579210079e-08
+    }
+  ],
+  "stress_cases": [
+    {
+      "case": "marsh heavy, prior upper bounds, all mechanisms",
+      "treatment": "no_cleanup",
+      "process_options": {
+        "retreat_rate_m_per_yr": 6.0,
+        "burial_rate_cm_per_yr": 4.0,
+        "seasonal_start_date": "2010-04-20",
+        "seasonal_amplitude_c": 8.0,
+        "seasonal_peak_day_of_year": 201
+      },
+      "initial_oil_kg": 23400.0,
+      "max_relative_error": 3.910584685703119e-10,
+      "final": {
+        "surface_oil_mass_kg": 1.038,
+        "subsurface_oil_mass_kg": 0.02,
+        "evaporated_oil_kg": 12916.841964774834,
+        "biodegraded_oil_kg": 551.7118718394465,
+        "exported_oil_kg": 6762.599727415209,
+        "treatment_removed_oil_kg": 0.0,
+        "eroded_oil_kg": 3143.2150560822483,
+        "buried_oil_kg": 24.573848825821003
+      }
+    },
+    {
+      "case": "marsh heavy, prior lower bounds, all mechanisms",
+      "treatment": "no_cleanup",
+      "process_options": {
+        "retreat_rate_m_per_yr": 0.1,
+        "burial_rate_cm_per_yr": 0.1,
+        "seasonal_start_date": "2010-04-20",
+        "seasonal_amplitude_c": 8.0,
+        "seasonal_peak_day_of_year": 201
+      },
+      "initial_oil_kg": 23400.0,
+      "max_relative_error": 9.38304229072319e-09,
+      "final": {
+        "surface_oil_mass_kg": 8542.554,
+        "subsurface_oil_mass_kg": 6423.308,
+        "evaporated_oil_kg": 149.98302351007408,
+        "biodegraded_oil_kg": 3231.047604251972,
+        "exported_oil_kg": 3378.4625001517384,
+        "treatment_removed_oil_kg": 0.0,
+        "eroded_oil_kg": 569.2741063666651,
+        "buried_oil_kg": 1105.3710308553843
+      }
+    },
+    {
+      "case": "marsh heavy, manual_removal, all mechanisms",
+      "treatment": "manual_removal",
+      "process_options": {
+        "retreat_rate_m_per_yr": 1.657,
+        "burial_rate_cm_per_yr": 0.95,
+        "seasonal_start_date": "2010-04-20",
+        "seasonal_amplitude_c": 8.0,
+        "seasonal_peak_day_of_year": 201
+      },
+      "initial_oil_kg": 23400.0,
+      "max_relative_error": 1.93702160484261e-10,
+      "final": {
+        "surface_oil_mass_kg": 103.179,
+        "subsurface_oil_mass_kg": 26.365,
+        "evaporated_oil_kg": 552.414315336358,
+        "biodegraded_oil_kg": 313.86132181333767,
+        "exported_oil_kg": 1391.8194139869995,
+        "treatment_removed_oil_kg": 20235.239068547737,
+        "eroded_oil_kg": 446.8867859946787,
+        "buried_oil_kg": 330.2355740724846
+      }
+    },
+    {
+      "case": "sand beach medium, low_pressure_flushing, burial + seasonal",
+      "treatment": "low_pressure_flushing",
+      "process_options": {
+        "burial_rate_cm_per_yr": 2.0,
+        "seasonal_start_date": "2010-04-20",
+        "seasonal_amplitude_c": 12.0,
+        "seasonal_peak_day_of_year": 201
+      },
+      "initial_oil_kg": 2025.0,
+      "max_relative_error": 2.4841287377955865e-08,
+      "final": {
+        "surface_oil_mass_kg": 4.135,
+        "subsurface_oil_mass_kg": 41.712,
+        "evaporated_oil_kg": 325.0144842648336,
+        "biodegraded_oil_kg": 92.0508760655777,
+        "exported_oil_kg": 138.11520532883134,
+        "treatment_removed_oil_kg": 1390.5820094884944,
+        "eroded_oil_kg": 0.0,
+        "buried_oil_kg": 33.39087978914818
+      }
+    }
+  ],
+  "v1_2_all_off_vs_v1_1": {
+    "heavy": {
+      "max_abs_residual_diff_kg": 0.0010000000002037268,
+      "max_rel_residual_diff": 4.273504274374901e-08
+    },
+    "moderate": {
+      "max_abs_residual_diff_kg": 0.0009999999999763531,
+      "max_rel_residual_diff": 3.472222222140115e-07
+    }
+  },
+  "max_relative_error": 4.406070483279715e-08,
+  "pass": true
+}

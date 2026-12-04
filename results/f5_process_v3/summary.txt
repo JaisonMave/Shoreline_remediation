@@ -1,0 +1,36 @@
+F5 process model v3 (engine adr_shoreline_transport_v1_2), run once. Pre-specification: module docstring of
+validation/f5_process_v3.py. Status experimental; decision_path false whatever the gate says.
+
+Held-out station MAE of ln(PAH / first PAH), core (gated): 61 stations, 130 cells.
+  model                      MAE     bias    MAE-B_emp_fold [90% CI]        ESS full / fold min
+  B_emp_full               0.7499 +0.0374  -0.0137 [-0.0235, -0.0033]  
+  B_emp_fold               0.7635 +0.0260  +0.0000 [+0.0000, +0.0000]  
+  P_v2_repro_prior         0.7946 +0.2269  +0.0311 [-0.0113, +0.0727]  
+  P_v2_repro_calibrated    0.7748 +0.0849  +0.0113 [-0.0094, +0.0340]    361.8 /  276.2
+  P_v3a_obs_prior          0.7981 +0.0297  +0.0346 [-0.0040, +0.0729]  
+  P_v3a_obs_calibrated     0.7995 +0.0328  +0.0360 [-0.0014, +0.0730]   1372.8 /  936.7
+  P_v3b_erosion_prior      0.8728 -0.2651  +0.1093 [+0.0346, +0.1879]  
+  P_v3b_erosion_calibrated 0.8039 +0.0011  +0.0403 [+0.0028, +0.0781]    267.3 /  155.0
+  P_v3c_burial_prior       0.9644 -0.5362  +0.2008 [+0.0894, +0.3146]  
+  P_v3c_burial_calibrated  0.7925 -0.0342  +0.0290 [-0.0036, +0.0624]     71.8 /   43.4
+
+Held-out station MAE of ln(PAH / first PAH), extended (light + moderate + heavy; not gated): 85 stations, 188 cells.
+  model                      MAE     bias    MAE-B_emp_fold [90% CI]        ESS full / fold min
+  B_emp_full               0.7158 +0.0604  -0.0063 [-0.0126, +0.0003]  
+  B_emp_fold               0.7220 +0.0704  +0.0000 [+0.0000, +0.0000]  
+  P_v2_repro_prior         0.7567 +0.1628  +0.0347 [+0.0045, +0.0648]  
+  P_v2_repro_calibrated    0.7430 +0.0666  +0.0210 [+0.0011, +0.0411]    354.0 /  302.6
+  P_v3a_obs_prior          0.8391 -0.1576  +0.1171 [+0.0491, +0.1817]  
+  P_v3a_obs_calibrated     0.7744 +0.0500  +0.0524 [+0.0140, +0.0908]    161.3 /  158.7
+  P_v3b_erosion_prior      0.9783 -0.4836  +0.2563 [+0.1604, +0.3516]  
+  P_v3b_erosion_calibrated 0.7749 +0.0304  +0.0529 [+0.0132, +0.0930]     42.7 /   40.5
+  P_v3c_burial_prior       1.0949 -0.7400  +0.3728 [+0.2521, +0.4922]  
+  P_v3c_burial_calibrated  0.7746 -0.0321  +0.0526 [+0.0122, +0.0934]     11.2 /   10.7
+
+F5 v2 reproduction: prior 0.7945791912 (frozen 0.7945791912), calibrated 0.7747745241 (frozen 0.7747745241), ESS 361.75 (frozen 361.75); historical full-sample empirical 0.7499 (frozen 0.7499).
+  reproduced exactly: True
+fit_m1 full-sample k (published): light 0.242231 (0.242231), moderate 0.377980 (0.377980), heavy 0.430162 (0.430162)
+Mass balance: max relative error 4.406e-08 over every v1_2 run and stress case (tolerance 1e-06); pass True.
+
+Gate (P_v3c_burial calibrated, core): beats_own_prior True; beats_B_emp_fold False; bias_within_margin True; mass_balance True
+GATE: FAIL. Process model v3 stays experimental and must not enter the decision path.

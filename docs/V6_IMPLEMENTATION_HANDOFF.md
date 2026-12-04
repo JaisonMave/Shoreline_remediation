@@ -42,9 +42,9 @@ Prior delivered baselines: [SCENARIO_STUDIO_HANDOFF.md](./SCENARIO_STUDIO_HANDOF
 | --- | --- | --- | --- |
 | **Session 1** | Unified Map & Scenario Studio shell + `?page=studio` URL/nav aliasing | **Complete; committed on `model_v6` (`f5d2a6a` docs, `77641f5` code; not pushed)** | `ui_nav.py`, `ui_landing.py`, `ui_intl_cases.py`, `ui_scenario_studio.py`, `ui_theme.py`; record below |
 | **Session 2** | Visible provenance badges, identical-starter banner, workspace curve-shape selector & screening exclusion/harm annotations | **Complete; committed on `model_v6` (`77641f5`; not pushed)** | `scenario_studio/{badges,screening,workspace,editor,quick,report,replay}.py`, `technique_screening.json`, `scripts/build_technique_screening.py`, `ui_scenario_*.py`; record below |
-| **Session 3** | Bay Jimmy observation adapter (`Zengel 2015/2022`) + paired treatment schema / `OR&R 42` crosswalk validator & readiness matrix | **Complete (uncommitted on `model_v6` atop `77641f5`, awaiting owner review)** | `scenario_studio/evidence.py`, `treatment_records.py`, `validation/treatment_data_readiness.py`, `results/ml_benchmarks/treatment_data_readiness.*`; record below |
-| **Session 4** | Process model v3 (`adr_shoreline_transport_v1_2` erosion/burial/depth-operator ablations + per-fold empirical `k` refit) | Not started (next) | `shoreline_transport.py`, `validation/f5_process_v3.py`, `results/f5_process_v3/`, `models/process_model_v3.json` |
-| **Session 5** | Multi-model ML & GP residual benchmark Part A: Marsh-edge loss (`ML-T1` LOBO + block GP + monotone L1/quantile boosting/GAM) & sand-beach diagnostic (`ML-T3`) | Not started | `ml_benchmark.py`, `validation/ml_edge_loss_benchmark.py`, `results/ml_benchmarks/edge_loss_*` |
+| **Session 3** | Bay Jimmy observation adapter (`Zengel 2015/2022`) + paired treatment schema / `OR&R 42` crosswalk validator & readiness matrix | **Complete; committed on `model_v6` (`7353a5d`; not pushed)** | `scenario_studio/evidence.py`, `treatment_records.py`, `validation/treatment_data_readiness.py`, `results/ml_benchmarks/treatment_data_readiness.*`; record below |
+| **Session 4** | Process model v3 (`adr_shoreline_transport_v1_2` erosion/burial/depth-operator ablations + per-fold empirical `k` refit) | **Complete (uncommitted on `model_v6` atop `7353a5d`, awaiting owner review). Gate FAIL: v3 stays experimental** | `shoreline_transport.py`, `validation/f5_process_v3.py`, `results/f5_process_v3/`, `models/process_model_v3.json`, `tests/test_f5_process_v3.py`; record below |
+| **Session 5** | Multi-model ML & GP residual benchmark Part A: Marsh-edge loss (`ML-T1` LOBO + block GP + monotone L1/quantile boosting/GAM) & sand-beach diagnostic (`ML-T3`) | Not started (next) | `ml_benchmark.py`, `validation/ml_edge_loss_benchmark.py`, `results/ml_benchmarks/edge_loss_*` |
 | **Session 6** | Multi-model ML & Hybrid Process+GP benchmark Part B: Soil PAH (`ML-T2` exact station GP on process/empirical OOF residuals) + `Models` page readout & synthesis report | Not started | `validation/ml_pah_hybrid_benchmark.py`, `ui_models.py`, `docs/V6_ML_AND_PROCESS_FINDINGS.md`, `results/ml_benchmarks/pah_*` |
 | **Session 7** | Unified three-outcome scenario card/report (Phase A/B), gated coupling check (Phase C), full regression + Chromium journeys at `1440×900` & `390×844` | Not started | `scenario_studio/`, `README.md`, `CHANGELOG.md`, `docs/ROADMAP_STATUS.md` |
 
@@ -447,34 +447,201 @@ Each value is previewed with its compatibility verdict, then adopted one input a
 
 ---
 
-## Next Precise Task (Session 4)
+## Session 4 Record: Process Model v3 and Leak-Free F5 Retest (complete, uncommitted)
 
-Implement **Session 4** from [CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](./CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md): process model v3,
-`adr_shoreline_transport_v1_2`, with a leak-free F5 retest.
+**Starting state.**
+- Branch `model_v6`, `HEAD` `7353a5d` (Session 3), then `77641f5`, `f5d2a6a`, `f4a65dc`; not pushed.
+- `git status` was clean before Session 4 started.
+- All Session 4 work is **uncommitted** for owner review.
+
+**Gate verdict: FAIL.**
+- `process_model_v3` (`P_v3c_burial`, calibrated) beats its own prior but **not** the leak-free empirical baseline `B_emp_fold` on the core set:
+  - station MAE **0.7925** vs **0.7635** (difference +0.0290, 90% CI −0.0036 to +0.0624).
+- The card stays `status: "experimental"`, `label: "illustrative"`, `decision_path: false`.
+- Nothing was wired into `decision_pipeline`, the registry or the UI.
+
+**Files.**
+
+| File | Change |
+| --- | --- |
+| `src/shoreline_remediation/shoreline_transport.py` | Modified. Adds `process_options=None` to `simulate_transect()`. `None` runs the unchanged `adr_shoreline_transport_v1_1` path; any dict (even `{}`) runs the new opt-in `simulate_transect_v1_2()` (`adr_shoreline_transport_v1_2`). The shared set-up is factored into `_coefficients()`, `_dispersion_operator()` and `_summary_row()` with the v1_1 arithmetic verbatim. Adds `validate_process_options()`, `band_average()`, `sampled_band_m()`. `PARAMETER_TABLE` is unchanged (19 names). |
+| `validation/f5_process_v3.py` | New. Pre-specified ablation and gate (module docstring, fixed before the gated run); parallel engine runs; run-once guard; `--out/--n` smoke mode that cannot write the gated files or card. |
+| `tests/test_f5_process_v3.py` | New: 20 tests. |
+| `results/f5_process_v3/` | New: `ablation_cv.csv`, `station_predictions.csv`, `posterior_v3.csv`, `mass_balance_check.json`, `summary.txt`. |
+| `models/process_model_v3.json` | New card: experimental, `decision_path: false`, engine `adr_shoreline_transport_v1_2`. |
+
+**Engine v1_2 (opt-in; `process_options` keys).**
+- **State.** Five per-cell pools (surface labile/recalcitrant, subsurface labile/recalcitrant, **buried**) plus five integrated cumulative sinks (evaporated, biodegraded, exported, treatment-removed, **eroded**). Mass balance is exact by construction and is reported per row as `mass_balance_error_kg`.
+- **`retreat_rate_m_per_yr`** (marsh types only; rejected elsewhere).
+  - The grid is in the frame of the moving marsh edge.
+  - Every pool is advected toward cell 0 at u = r/365.25 m/day (first-order upwind; clean marsh enters at the landward boundary).
+  - The flux through cell 0 is `eroded_oil_kg`. Zone properties stay attached to the edge.
+- **`burial_rate_cm_per_yr`.** Moves surface oil out of the 0–5 cm surface horizon at k_b = (a/365.25)/5 per day into the buried pool.
+  - ASSUMED: buried oil is anoxic and isolated (no degradation or upwelling) but is lost if the edge erodes it.
+  - `residual_oil_kg` stays surface + subsurface; `buried_oil_kg` is reported separately.
+- **`seasonal_start_date`** (+ optional `seasonal_amplitude_c` 8, `seasonal_peak_day_of_year` 201, `seasonal_mean_c` = run temperature; all ASSUMED).
+  - T(t) = mean + A·cos(2π(doy − peak)/365.25) scales both biodegradation rates by Q10^((T − T_run)/10). Evaporation is not forced.
+  - `survey_date` becomes the calendar date (start + day).
+- **Sampled-horizon observation operator.**
+  - `sampled_pah_0_2cm_kg_m2` is the mean surface-recalcitrant density over the original oiled band, in the edge frame, with fractional cell overlap. A fully eroded band is read at the current edge (next 0.5 m).
+  - `sampled_pah_deeper_kg_m2` adds the subsurface recalcitrant pool.
+  - Rationale: the recalcitrant pool carries the PAH, because DIVER PAH/hopane in heavy marsh shows no decline (k = +0.018/yr, 90% CI −0.047 to +0.077). PAH loss is therefore physical.
+- **Extra unrounded v1_2 columns:** `initial_oil_kg`, the six sink/burial columns, `mass_balance_error_kg`, `edge_retreat_m`, `temperature_c`, the two `sampled_pah_*` columns.
+- Validation of options: unknown keys, negative or non-finite rates, seasonal keys without a start date, and a peak day outside [1, 366] all raise `ValueError`.
+
+**Default path: byte-identical.**
+- 792 comparisons against the `HEAD` (`7353a5d`) module. Full frames (CSV bytes, excluding `survey_date`, which uses `date.today()`) and profiles matched exactly. The grid covered:
+  - 7 shoreline types × 4 oil categories × 3 treatments × 9 argument variants (thickness, penetration, season, every `parameter_overrides` key, `return_profiles`, multi-year survey days);
+  - every treatment × 3 wave exposures with profiles.
+- `tests/test_f5_process.py`, `tests/test_impact_models.py` and `tests/test_v5_1_governance.py` pass unchanged (59 passed, 1 skipped).
+
+**Mass balance** (`mass_balance_check.json`). Identity: surface + subsurface + evaporated + biodegraded + exported + treatment-removed + eroded + buried = initial.
+- All 13,500 v1_2 calibration runs (3 modes × 3 classes × 1,500 draws): max relative error **4.41 × 10⁻⁸**.
+- Four stress cases, max relative error by case:
+  - prior upper bounds, retreat 6 m/yr, burial 4 cm/yr: 3.9 × 10⁻¹⁰;
+  - prior lower bounds: 9.4 × 10⁻⁹;
+  - `manual_removal` with all mechanisms: 1.9 × 10⁻¹⁰;
+  - sand beach `low_pressure_flushing` with burial and 12 °C seasonal amplitude: 2.5 × 10⁻⁸.
+- Overall max **4.41 × 10⁻⁸** < 10⁻⁶: **pass**.
+- v1_2 with no mechanism vs v1_1 (median draw): residual differs by at most 0.001 kg (one output rounding unit; relative 4.3 × 10⁻⁸ heavy, 3.5 × 10⁻⁷ moderate). The difference comes from the solver tracking the extra sink states.
+
+**Design (pre-specified in the `validation/f5_process_v3.py` docstring).**
+- **Targets.**
+  - Core (gated): `process_uncertainty.load_targets()`, i.e. **130 cells / 61 heavy + moderate stations**, all 0–2 cm. The core set is asserted identical to F5 v2.
+  - Extended (not gated): light + moderate + heavy, **188 cells / 85 stations**. Of the 88 oiled stations, 3 have no later campaign.
+  - Folds: whole stations, 5-fold, `station_folds(seed=20261114)` over each set's own stations.
+- **Modes**, all sharing the frozen v2 base draws (`default_rng(20261114).random((1500, 4))`: `labile_fraction`, `k_up`, `v_out_scale`, `evap`):
+  - `P_v2_repro`: v1_1 bulk operator (F5 v2 verbatim).
+  - `P_v3a_obs`: v1_2, no mechanism, sampled operator.
+  - `P_v3b_erosion`: + retreat.
+  - `P_v3c_burial`: + burial + seasonal forcing (gated).
+- **New priors** (independent unit streams `SEED+101`, `SEED+102`):
+  - `retreat_rate_m_per_yr`: lognormal, median 1.657 m/yr (geometric mean of Bay Jimmy unoiled 1.2513 and untreated heavy 2.1933 m/yr to 2016-10-05; Zengel et al. 2022, GRIIDC doi:10.7266/VF524143), σ_ln 0.75, bounds [0.1, 6].
+  - `burial_rate_cm_per_yr`: lognormal, median 0.95 cm/yr (coastal Louisiana vertical accretion median 9.5 mm/yr, n = 274; Jankowski et al. 2017, Nat Commun 8:14792, doi:10.1038/ncomms14792), σ_ln 0.75, bounds [0.1, 4].
+- **Light scenario** (extended only, ASSUMED): coverage 20%, thickness 2 mm, otherwise `marsh_case`.
+- **Calibration** as F5 v2: Gaussian σ 0.75; station-mean log-likelihood on training stations only; held-out weighted median.
+- **Baselines.**
+  - `B_emp_full`: published full-sample k (leaks; historical).
+  - `B_emp_fold`: `validation.pah_decline.fit_m1` refit inside each fold on every DIVER PAH cell except that fold's test stations.
+  - `fit_m1` on all cells reproduces the published k exactly: light 0.242231, moderate 0.377980, heavy 0.430162.
+- **Gate** (`P_v3c_burial` calibrated, core): all four must hold.
+  1. MAE < own prior.
+  2. MAE < `B_emp_fold`.
+  3. |bias| ≤ |bias(`B_emp_fold`)| + 0.05.
+  4. Max mass-balance relative error < 10⁻⁶.
+
+**Core results** (61 stations, 130 cells; held-out station MAE of ln(PAH/first PAH); bias = mean station mean(pred − obs), positive means too little decline).
+
+| Model | MAE | Bias | MAE − `B_emp_fold` [90% CI] | MAE heavy | MAE moderate | ESS full / fold min |
+| --- | --- | --- | --- | --- | --- | --- |
+| `B_emp_full` (historical, leaks) | 0.7499 | +0.0374 | −0.0137 [−0.0235, −0.0033] | 0.7123 | 0.8040 | – |
+| **`B_emp_fold`** | **0.7635** | +0.0260 | 0 | 0.7215 | 0.8240 | – |
+| `P_v2_repro` prior | 0.7946 | +0.2269 | +0.0311 [−0.0113, +0.0727] | 0.7852 | 0.8081 | – |
+| `P_v2_repro` calibrated | 0.7748 | +0.0849 | +0.0113 [−0.0094, +0.0340] | 0.7429 | 0.8207 | 361.8 / 276.2 |
+| `P_v3a_obs` prior | 0.7981 | +0.0297 | +0.0346 [−0.0040, +0.0729] | 0.7497 | 0.8678 | – |
+| `P_v3a_obs` calibrated | 0.7995 | +0.0328 | +0.0360 [−0.0014, +0.0730] | 0.7487 | 0.8727 | 1372.8 / 936.7 |
+| `P_v3b_erosion` prior | 0.8728 | −0.2651 | +0.1093 [+0.0346, +0.1879] | 0.7079 | 1.1102 | – |
+| `P_v3b_erosion` calibrated | 0.8039 | +0.0011 | +0.0403 [+0.0028, +0.0781] | 0.7330 | 0.9059 | 267.3 / 155.0 |
+| `P_v3c_burial` prior | 0.9644 | −0.5362 | +0.2008 [+0.0894, +0.3146] | 0.7433 | 1.2827 | – |
+| **`P_v3c_burial` calibrated (gated)** | **0.7925** | −0.0342 | +0.0290 [−0.0036, +0.0624] | **0.7188** | 0.8986 | 71.8 / 43.4 |
+
+- Per-fold ESS for `P_v3c_burial`: 43.4, 177.8, 81.5, 85.3, 112.3.
+- **Gate checks:** beats own prior **True** (0.7925 < 0.9644); beats `B_emp_fold` **False**; bias within margin **True** (|−0.0342| ≤ 0.0260 + 0.05); mass balance **True**. **GATE: FAIL.**
+- **F5 v2 reproduced exactly:**
+  - prior 0.7945791912, calibrated 0.7747745241, ESS 361.75 (all equal to the frozen v2 card);
+  - historical full-sample empirical **0.7499** (0.7498628337).
+- **Extended set** (85 stations, 188 cells; not gated):
+  - `B_emp_fold` 0.7220, `B_emp_full` 0.7158;
+  - `P_v2_repro` calibrated 0.7430; `P_v3a_obs` 0.7744; `P_v3b_erosion` 0.7749; `P_v3c_burial` 0.7746 (+0.0526, 90% CI +0.0122 to +0.0934; ESS 11.2).
+  - Every process mode is significantly worse than `B_emp_fold` on the extended set.
+
+**Findings.**
+1. **The leak-free empirical baseline is the bar.** Refitting k inside each fold raises the empirical MAE from the historical 0.7499 to **0.7635**. The frozen F5 v2 comparison against 0.7499 was therefore slightly unfair to the process model. Even so, the v2 process model (0.7748) and v3 (0.7925) still lose to it.
+2. **The sampled-horizon operator alone does not help** (`P_v3a_obs` 0.7995 vs `P_v2_repro` 0.7748). It splits the two classes in opposite directions:
+   - too little decline for heavy (station bias +0.149);
+   - too much for moderate (−0.134).
+
+   Observed moderate stations decline *less* than heavy (median ln ratio −0.34 vs −0.57). The model's narrower, thinner moderate band (8 m, 10 mm vs 13 m, 25 mm) loses its recalcitrant oil faster to edge export and dispersion.
+3. **Erosion and burial over-remove at their literature priors** (prior bias −0.27 and −0.54). The data pull both down:
+   - retreat posterior median **0.77 m/yr** (90% 0.27–1.97) vs prior 1.62;
+   - burial **0.46 cm/yr** (90% 0.23–1.31) vs prior 0.95;
+   - `v_out_scale` shrinks to 0.17 (90% 0.10–0.50; shrink 0.92).
+4. **Heavy and moderate want different physics.**
+   - `P_v3c_burial` beats `B_emp_fold` on **heavy** stations (0.7188 vs 0.7215; bias +0.053 vs −0.016).
+   - It loses badly on **moderate** stations (0.8986 vs 0.8240; bias −0.160, too much decline). One parameter set is shared across classes, and the moderate band is depleted faster by edge processes.
+   - A class-specific band/thickness or retreat term is the obvious next hypothesis. It was **not** tested here, to avoid post-hoc tuning.
+5. **Unidentifiable parameters.** Under the recalcitrant operator, `labile_fraction` and `evap` do not affect the prediction. `posterior_v3.csv` flags them `affects_prediction = False`, and their "posteriors" are prior noise.
+6. **ESS falls as mechanisms are added** (1373 → 267 → 72 full-data; fold minimum 43). The importance sampler is still adequate but near its limit for v3c.
+
+**Out-of-fold predictions for Session 6** (`station_predictions.csv`).
+- One row per target cell for `set` ∈ {core, extended}, with columns:
+  - `station`, `oil_class`, `state`, `fold`, `depth_class`, `t0`, `t`, `obs`;
+  - `B_emp_full`, `B_emp_fold`;
+  - `<mode>_prior` and `<mode>_calibrated` for all four modes;
+  - `P_v3c_burial_calibrated_p05/_p95`.
+- Calibrated predictions are strictly out-of-fold; the folds are the same as F5 v2.
+- A test recomputes the gated MAE from this file to 1e-12.
+
+**Tests** (`tests/test_f5_process_v3.py`, 20):
+- default path is v1_1 with no v1_2 columns;
+- mass closure in 5 option sets plus a treated beach;
+- all-off ≈ v1_1;
+- erosion and burial each lower the sampled index;
+- calendar seasonal forcing;
+- 6 option-validation cases;
+- band operator;
+- **leakage test**: corrupting fold-0 test stations' own PAH data leaves their `B_emp_fold` predictions unchanged to 1e-12, and changes other folds;
+- output consistency (exact v2 reproduction, OOF MAE recomputation, mass pass, card experimental/`decision_path: false`, summary ↔ card gate);
+- the v3 card is absent from `registry.json` and `decision_pipeline.py`.
+
+**Verification.**
+- Targeted: `tests/test_f5_process.py` + `tests/test_f5_process_v3.py` + `tests/test_current_status_docs.py`: **50 passed**.
+- Full suite: **1 failed, 1733 passed, 5 skipped in 1272.77s** (the Session 3 baseline was 1 failed, 1713 passed, 5 skipped; +20 = the new `tests/test_f5_process_v3.py`). The single failure is the pre-existing `tests/test_external_retreat.py::test_protocol_sections_1_to_8_are_unchanged_since_the_freeze` (CRLF checkout changes the frozen protocol hash; unrelated to V6).
+- **Decision-report parity** vs a clean `git archive HEAD` (`7353a5d`) extract with `scripts/capture_projection_baseline.py`:
+  - all four cases (`bay_jimmy_mapped`, `typed_marsh`, `rocky_esi_1A`, `mangrove`) differ only in `version.source_tree`, `source_tree_changes`, `source_tree_note`;
+  - `summary.json` differs only in the four `report_sha256_normalized` values.
+- `git diff` is empty for `results/f5_process/`, `models/process_model_v2.json`, `models/registry.json`, `decision_pipeline.py`, `process_uncertainty.py`, `process_model.py` and every tracked `results/` file.
+- No UI file changed, so no browser check was needed.
+- CWV-1.0 remains NO-GO; EVTHD and Refugio remain closed and untouched.
+
+**Limitations (kept as-is).**
+- Seasonal forcing parameters, the light-class scenario and buried-oil isolation are ASSUMED.
+- One parameter set is shared across oiling classes.
+- Cleanup is unrecorded at DIVER stations.
+- The Jankowski accretion median was read from the published Table 1 summary (via a search snippet), not re-derived from the station data.
+- The retreat prior transfers Bay Jimmy plot-group means to all Barataria stations.
+
+---
+
+## Next Precise Task (Session 5)
+
+Implement **Session 5** from [CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](./CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md): multi-model ML and GP benchmark Part A, covering marsh-edge loss (`ML-T1`) and the sand-beach diagnostic (`ML-T3`).
 
 Starting state:
-- Branch `model_v6`, `HEAD` `77641f5`, preceded by `f5d2a6a` from `f4a65dc`; not pushed.
-- Session 3 is **uncommitted** in the working tree, awaiting owner review. Commit it (or have the owner commit it) before Session 4 starts, so that Session 4's parity and diff checks have a clean base.
-- Expected full-suite baseline: **1 failed, 1,713 passed, 5 skipped**. The only failure is the pre-existing external_retreat CRLF protocol-hash test.
+- Branch `model_v6`, `HEAD` `7353a5d` (Session 3), preceded by `77641f5`, `f5d2a6a` from `f4a65dc`; not pushed.
+- Session 4 is **uncommitted** in the working tree, awaiting owner review:
+  - modified: `src/shoreline_remediation/shoreline_transport.py`;
+  - new: `validation/f5_process_v3.py`, `tests/test_f5_process_v3.py`, `results/f5_process_v3/`, `models/process_model_v3.json`.
 
-Scope:
-- **Model.** In `src/shoreline_remediation/shoreline_transport.py`, add opt-in, mass-conserving extensions:
-  - marsh-edge erosion export;
-  - burial/accretion dilution;
-  - seasonal temperature forcing;
-  - a depth-aware sampled-horizon observation operator.
+  Commit it (or have the owner commit it) before Session 5 starts, so that Session 5's parity and diff checks have a clean base.
+- Expected full-suite baseline after Session 4: **1 failed, 1733 passed, 5 skipped**. The only failure is the pre-existing external_retreat CRLF protocol-hash test.
+- `process_model_v3` is **experimental, gate FAIL**. Do not use it in any decision path.
+- Session 6 can train exact station GP residual hybrids directly from `results/f5_process_v3/station_predictions.csv`. Use `B_emp_fold` and `P_v3c_burial_calibrated` out-of-fold columns with the same `fold` column; do not recompute folds.
 
-  With the switches unset, the default `v1_1` `simulate_transect()` output must stay byte-identical, so `tests/test_f5_process.py` passes unchanged.
-- **Validation.** Write `validation/f5_process_v3.py` with one-at-a-time ablations: `P_v2_repro`, `P_v3a_obs`, `P_v3b_erosion` and `P_v3c_burial`.
-  - Compare against `B_emp_fold`, with `k` refit inside each station training fold.
-  - Use the 61 heavy/moderate stations (130 cells), the 5-fold whole-station split with `seed=20261114`, and the extended oiled-station set.
-  - Also report the historical full-sample 0.7499.
-- **Outputs and tests.**
-  - Write to `results/f5_process_v3/` and `models/process_model_v3.json`, with status `experimental` and `decision_path: false`.
-  - Add the tests in `tests/test_f5_process_v3.py`.
+Scope (plan, Session 5):
+- **Utilities.** Write `src/shoreline_remediation/ml_benchmark.py` with zero-leakage nested grouped-CV and split/cross-conformal utilities. Inner scalers, kernels, quantiles and conformal offsets must see zero test-group rows.
+- **`ML-T1`.** 12,696 NAIP cells: LOBO across all 3 basins, a gated 2-basin subset, and a quarantined within-basin `cell_2km` block-CV diagnostic.
+- **`ML-T3`.** LOSO sand-beach diagnostic.
+- **Models to compare:**
+  - `M0`, `OLS_M1`, `Quantile_L1`, `Huber`/`Ridge`, `Spline_GAM`;
+  - monotone L1/quantile `HistGradientBoosting` and `XGBoost`;
+  - regularized `RandomForest`/`ExtraTrees`;
+  - environmental-space block-level exact GP and Nyström GP;
+  - `OLS + GP_residual`, `OLS + HGBR_Mono_residual`, inner-CV `Convex_Stack`.
+- **Files.** `src/shoreline_remediation/ml_benchmark.py`, `validation/ml_edge_loss_benchmark.py`, `tests/test_ml_benchmark.py`, `results/ml_benchmarks/edge_loss_*`.
 - **Exit gate.**
-  - Mass balance holds to `< 1e-6` in every v3 mode.
-  - `results/f5_process/` and `models/process_model_v2.json` have zero diff.
-  - `summary.txt` records honest MAE, bias, ESS and the gate verdict. The gate: beat both the v3 prior and `B_emp_fold` on station-mean MAE, with `|bias| <= |bias_emp| + 0.05`.
-- Keep `run_decision()`, `models/registry.json`, CWV-1.0 (NO-GO), EVTHD/Refugio (closed) and the frozen `results/` checksums untouched.
-- Re-verify with targeted and full pytest and capture-baseline parity. No browser check is needed unless the UI changes.
+  - Leakage tests pass.
+  - No dense 12,696 × 12,696 kernel.
+  - Leaderboard with MAE, RMSE, heavy-cell bias, per-group 90% coverage and Winkler score.
+- Keep `run_decision()`, `models/registry.json`, CWV-1.0 (NO-GO), EVTHD/Refugio (closed), `results/f5_process*/`, `models/process_model_v*.json` and the frozen `results/` checksums untouched.
+- Re-verify with targeted and full pytest and capture-baseline parity.

@@ -1,0 +1,103 @@
+{
+  "name": "process-model-v3",
+  "model_id": "process_model_v3",
+  "status": "experimental",
+  "label": "illustrative",
+  "decision_path": false,
+  "built": "2026-12-04",
+  "plan": "docs/CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md (section 2.3, Session 4)",
+  "validation_script": "validation/f5_process_v3.py",
+  "engine": "adr_shoreline_transport_v1_2",
+  "gated_mode": "P_v3c_burial",
+  "process_options": {
+    "retreat_rate_m_per_yr": "calibrated",
+    "burial_rate_cm_per_yr": "calibrated",
+    "seasonal_start_date": "2010-04-20",
+    "seasonal_amplitude_c": 8.0,
+    "seasonal_peak_day_of_year": 201
+  },
+  "new_priors": [
+    {
+      "parameter_id": "marsh_edge_retreat_m_per_yr",
+      "override_key": "retreat_rate_m_per_yr",
+      "distribution": "lognormal",
+      "median": 1.657,
+      "sigma_ln": 0.75,
+      "low": 0.1,
+      "high": 6.0,
+      "source": "Zengel et al. 2022 Bay Jimmy retreat to 2016-10-05, GRIIDC doi:10.7266/VF524143 (geometric mean of unoiled 1.2513 and untreated heavy 2.1933 m/yr)"
+    },
+    {
+      "parameter_id": "vertical_accretion_cm_per_yr",
+      "override_key": "burial_rate_cm_per_yr",
+      "distribution": "lognormal",
+      "median": 0.95,
+      "sigma_ln": 0.75,
+      "low": 0.1,
+      "high": 4.0,
+      "source": "Jankowski et al. 2017 Nat Commun 8:14792 doi:10.1038/ncomms14792, coastal Louisiana vertical accretion median 9.5 mm/yr (n = 274)"
+    }
+  ],
+  "observation_operator": "mean surface-recalcitrant density over the original oiled band in the moving-edge frame (0-2 cm)",
+  "core_metrics": {
+    "B_emp_full": {
+      "MAE": 0.7498628336504957,
+      "bias": 0.03739878175030444
+    },
+    "B_emp_fold": {
+      "MAE": 0.7635194261294612,
+      "bias": 0.02597112663130818
+    },
+    "P_v2_repro_prior": {
+      "MAE": 0.794579191199463,
+      "bias": 0.2269059665270783
+    },
+    "P_v2_repro_calibrated": {
+      "MAE": 0.7747745240635959,
+      "bias": 0.08485088507089777
+    },
+    "P_v3a_obs_prior": {
+      "MAE": 0.7980745122281274,
+      "bias": 0.02972745734633447
+    },
+    "P_v3a_obs_calibrated": {
+      "MAE": 0.7995427836106191,
+      "bias": 0.0328197688827849
+    },
+    "P_v3b_erosion_prior": {
+      "MAE": 0.872782759667072,
+      "bias": -0.2651336791386008
+    },
+    "P_v3b_erosion_calibrated": {
+      "MAE": 0.8038511010743898,
+      "bias": 0.0010931853388724026
+    },
+    "P_v3c_burial_prior": {
+      "MAE": 0.9643641128537102,
+      "bias": -0.5361587221365244
+    },
+    "P_v3c_burial_calibrated": {
+      "MAE": 0.7924702780479705,
+      "bias": -0.03418054515452356
+    }
+  },
+  "gate": {
+    "beats_own_prior": true,
+    "beats_B_emp_fold": false,
+    "bias_within_margin": true,
+    "mass_balance": true,
+    "gate_pass": false
+  },
+  "v2_reproduction": {
+    "mae_prior": 0.794579191199463,
+    "frozen_mae_prior": 0.794579191199463,
+    "mae_calibrated": 0.7747745240635959,
+    "frozen_mae_calibrated": 0.7747745240635959,
+    "ess_full": 361.7521575218301,
+    "frozen_ess_full": 361.7521575218301,
+    "mae_B_emp_full": 0.7498628336504957,
+    "frozen_mae_empirical": 0.7498628336504957
+  },
+  "decision_path_statement": "Experimental. Not wired into decision_pipeline or the registry. A gate pass makes the model eligible for owner review only.",
+  "limits": "Seasonal forcing, light-class scenario and the buried-oil isolation are ASSUMED. Cleanup is unrecorded at the DIVER stations. Under the recalcitrant operator labile_fraction and evap do not affect the prediction."
+}
