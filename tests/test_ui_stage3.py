@@ -170,15 +170,15 @@ def test_site_selection_survives_a_round_trip_through_home():
     assert at.segmented_control(key="site_habitat").value == "mangrove"
 
 
-@pytest.mark.parametrize("page", ["evidence", "models"])
-def test_evidence_and_models_pages_are_real_pages_since_v52(page):
+@pytest.mark.parametrize("page, n_tabs", [("evidence", 3), ("models", 4)])  # V6 Session 6 added the Models benchmark tab
+def test_evidence_and_models_pages_are_real_pages_since_v52(page, n_tabs):
     """V5.2 replaced the Session 3 placeholders for these two pages (tests/test_v52_pages.py covers their content). The placeholder
     function itself still refuses to show numbers; this checks that the two pages no longer route to it."""
     at = new_app()
     go(at, page)
     assert not at.exception, at.exception
     assert "not yet available" not in all_md(at).lower()
-    assert len(at.tabs) == 3
+    assert len(at.tabs) == n_tabs
 
 
 def test_legacy_page_warns_that_it_does_not_drive_production():

@@ -44,8 +44,8 @@ Prior delivered baselines: [SCENARIO_STUDIO_HANDOFF.md](./SCENARIO_STUDIO_HANDOF
 | **Session 2** | Visible provenance badges, identical-starter banner, workspace curve-shape selector & screening exclusion/harm annotations | **Complete; committed on `model_v6` (`77641f5`; not pushed)** | `scenario_studio/{badges,screening,workspace,editor,quick,report,replay}.py`, `technique_screening.json`, `scripts/build_technique_screening.py`, `ui_scenario_*.py`; record below |
 | **Session 3** | Bay Jimmy observation adapter (`Zengel 2015/2022`) + paired treatment schema / `OR&R 42` crosswalk validator & readiness matrix | **Complete; committed on `model_v6` (`7353a5d`; not pushed)** | `scenario_studio/evidence.py`, `treatment_records.py`, `validation/treatment_data_readiness.py`, `results/ml_benchmarks/treatment_data_readiness.*`; record below |
 | **Session 4** | Process model v3 (`adr_shoreline_transport_v1_2` erosion/burial/depth-operator ablations + per-fold empirical `k` refit) | **Complete; committed on `model_v6` (`3ff8f41`; not pushed). Gate FAIL: v3 stays experimental** | `shoreline_transport.py`, `validation/f5_process_v3.py`, `results/f5_process_v3/`, `models/process_model_v3.json`, `tests/test_f5_process_v3.py`; record below |
-| **Session 5** | Multi-model ML & GP residual benchmark Part A: Marsh-edge loss (`ML-T1` LOBO + block GP + monotone L1/quantile boosting/GAM) & sand-beach diagnostic (`ML-T3`) | **Complete (uncommitted on `model_v6` atop `3ff8f41`, awaiting owner review). No candidate for promotion; registry unchanged** | `ml_benchmark.py`, `validation/ml_edge_loss_benchmark.py`, `tests/test_ml_benchmark.py`, `results/ml_benchmarks/{edge_loss_*,beach_loso_diagnostic.csv}`; record below |
-| **Session 6** | Multi-model ML & Hybrid Process+GP benchmark Part B: Soil PAH (`ML-T2` exact station GP on process/empirical OOF residuals) + `Models` page readout & synthesis report | Not started (next) | `validation/ml_pah_hybrid_benchmark.py`, `ui_models.py`, `docs/V6_ML_AND_PROCESS_FINDINGS.md`, `results/ml_benchmarks/pah_*` |
+| **Session 5** | Multi-model ML & GP residual benchmark Part A: Marsh-edge loss (`ML-T1` LOBO + block GP + monotone L1/quantile boosting/GAM) & sand-beach diagnostic (`ML-T3`) | **Complete; committed on `model_v6` (`bdfefcf`; not pushed). No candidate for promotion; registry unchanged** | `ml_benchmark.py`, `validation/ml_edge_loss_benchmark.py`, `tests/test_ml_benchmark.py`, `results/ml_benchmarks/{edge_loss_*,beach_loso_diagnostic.csv}`; record below |
+| **Session 6** | Multi-model ML & Hybrid Process+GP benchmark Part B: Soil PAH (`ML-T2` exact station GP on process/empirical OOF residuals) + `Models` page readout & synthesis report | **Complete (uncommitted on `model_v6` atop `bdfefcf`, awaiting owner review). No candidate for promotion; registry unchanged** | `validation/ml_pah_hybrid_benchmark.py`, `ml_benchmark.py` (`ExactGP`), `model_validation_data.py`, `ui_models.py`, `tests/test_ml_pah_hybrid.py`, `docs/V6_ML_AND_PROCESS_FINDINGS.md`, `results/ml_benchmarks/pah_*`; record below |
 | **Session 7** | Unified three-outcome scenario card/report (Phase A/B), gated coupling check (Phase C), full regression + Chromium journeys at `1440×900` & `390×844` | Not started | `scenario_studio/`, `README.md`, `CHANGELOG.md`, `docs/ROADMAP_STATUS.md` |
 
 ---
@@ -613,7 +613,7 @@ Each value is previewed with its compatibility verdict, then adopted one input a
 
 ---
 
-## Session 5 Record: Multi-Model ML and GP Benchmark, Part A (complete, uncommitted)
+## Session 5 Record: Multi-Model ML and GP Benchmark, Part A (complete, committed `bdfefcf`)
 
 **Starting state.**
 - Branch `model_v6`. Step 1 committed Session 4 as `3ff8f41`, local and not pushed; log `3ff8f41`, `7353a5d`, `77641f5`, `f5d2a6a`, `f4a65dc`.
@@ -824,41 +824,225 @@ Each value is previewed with its compatibility verdict, then adopted one input a
 
 ---
 
-## Next Precise Task (Session 6)
+## Session 6 Record: ML-T2 Soil PAH Multi-Model, Exact GP and Process Hybrids, Synthesis and Models Page (complete, uncommitted)
 
-Implement **Session 6** from [CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](./CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md): multi-model ML and hybrid process + GP benchmark Part B, covering soil PAH (`ML-T2`), the `Models` page readout and the synthesis report.
+Started from `model_v6` at `bdfefcf` (Session 5 commit, preceded by `3ff8f41`, `7353a5d`, `77641f5`, `f5d2a6a`; not pushed).
+
+**Step 1 (before Session 6).**
+- In the Session 5 record of this ledger, 150 literal `?` placeholders were replaced with their UTF-8 symbols (`Nyström`, `−`, `–`, `×`, `α`, `λ`, `ν`, `σ`, `≤`, `≥`, `Δ`, `…`); LF preserved.
+- The Session 5 files were committed as `bdfefcf` (not pushed), and `git status` was clean before Session 6 began.
+
+**Files.**
+
+| Path | Change |
+| --- | --- |
+| `validation/ml_pah_hybrid_benchmark.py` | New ML-T2 runner. Its docstring pre-specifies the design, models and gates before the first full run. It writes only to `results/ml_benchmarks/pah_*`. A partial run (`--models`, `--skip-loso`) is refused unless `--out` points elsewhere. |
+| `src/shoreline_remediation/ml_benchmark.py` | Additive library changes: `ExactGP` (ARD `ConstantKernel × Matern(ν=1.5) + WhiteKernel`, cell level, refuses more than `MAX_EXACT_GP_ROWS`, native mean ± 1.645·sd interval); `_Basis(linear_idx=)`, which keeps chosen columns linear and standardised next to the spline basis; `ResidualHybrid(native_from_residual=)`, which places a GP residual's posterior interval on top of the base prediction. The Session 5 behaviour is unchanged, and `tests/test_ml_benchmark.py` passes unchanged. |
+| `src/shoreline_remediation/model_validation_data.py` | Read-only V6 loaders: `process_v3_gate`, `ml_edge_loss`, `ml_pah`, `ml_beach`, plus `V6_FINDINGS_DOC` and `V6_NOTE`. A missing file gives a `missing` entry, never an exception. `import json` moved to module top. |
+| `src/shoreline_remediation/ui_models.py` | Fourth tab on the `Models` page, **"V6 process & ML benchmark"**. It holds process v3 (Experimental + Gate failed badges, gate table), ML-T1 (leaderboard, "no candidates"), ML-T2 (core leaderboard; extended and leave-one-state-out in expanders, both marked diagnostic) and ML-T3 (diagnostic badge), each with an `_unavailable` fallback. |
+| `tests/test_ml_pah_hybrid.py` | New: 33 tests (below). |
+| `tests/test_ui_stage3.py` | The tab-count assertion is now per page (evidence 3, models 4), because of the new V6 tab. |
+| `docs/V6_ML_AND_PROCESS_FINDINGS.md` | New synthesis of Sessions 4–6, with every number read from committed or deterministic artifacts. |
+| `results/ml_benchmarks/` | New: `pah_hybrid_leaderboard.csv`, `pah_intervals.csv`, `pah_loso_state_diagnostic.csv`, `pah_summary.txt`. The Session 3 and Session 5 files are untouched. |
+
+`decision_pipeline.py`, `models/registry.json`, `models/process_model_v*.json`, `results/f5_process*/`, `results/p2_basin_holdout/`, `results/pah_decline/`, `results/v5_p0/`, `results/v5_beach/`, CWV-1.0 and EVTHD/Refugio are untouched.
+
+**Design (pre-specified).**
+- **Target and score.** The target is ln(PAH_sum(t)/PAH_sum(t0)) at 0–2 cm. MAE and bias are station-weighted (the F5 convention), with a paired 90% station bootstrap of the difference against `B_emp_fold` (2,000 resamples).
+- **Sets.**
+  - **Core (gated):** heavy + moderate, 61 stations / 130 cells.
+  - **Extended (diagnostic):** adds light, 85 stations / 188 cells.
+  - Both use the precomputed whole-station `fold` column of `results/f5_process_v3/station_predictions.csv`. It is asserted, never recomputed.
+  - **Leave-one-state-out (diagnostic):** 196 stations / 482 cells, outer folds LA / MS / AL / FL, with an `oil_unknown` indicator. `P_v3c` is not applicable outside LA.
+- **Features.** `elapsed, t0, ln_pah0, est_share0, d_scat_m, oil_ord, lat, lon`, plus `elapsed × oil_ord` for linear models only. Monotone trees use −1 on `elapsed`.
+- **Inner CV.** Whole-station `GroupKFold(4)` on outer-training stations only, for:
+  - tuning;
+  - inner out-of-fold base residuals;
+  - convex stack weights `w ∈ [0, 1]`;
+  - whole-station cross-conformal offsets (90%, pooled over oiling classes, finite-sample rank correction).
+- **How the inner base residuals are formed.**
+  - **`B_emp_fold`.** `BempModel` refits `pah_decline.fit_m1` on the DIVER station × campaign cells, excluding every evaluation station that is not in the current training frame.
+    - At the outer level this equals F5 exactly (max |diff| 2.2 × 10⁻¹⁶).
+    - Inside an inner fold it also excludes the inner-validation stations, so inner OOF residuals never see the inner-validation or outer-test stations.
+  - **`P_v3c_burial_calibrated`.** `ProcessModel` holds the 1,500 gated-mode engine draws per class. They are the prior and use no targets (cached at `%TEMP%\ml_pah_hybrid_cache`). The draws are re-weighted by the station log-likelihood of the current training rows only.
+    - This equals `f5_process_v3.calibrate` fold by fold (tested).
+    - Inner OOF residuals use weights computed from inner-training rows only.
+- **Models (19).**
+  - References: `M0_zero`, `B_emp_fold`, `P_v3c_burial_calibrated`.
+  - Linear and spline: `Quantile_L1` (q 0.5, plus q 0.05 / 0.95), `Huber`, `Ridge`, `Spline_GAM_L1`, `Spline_GAM_Ridge`.
+  - Trees: `HGBR_L1_Mono`, `HGBR_Quantile_Mono`, `XGB_L1_Mono`, `XGB_Quantile_Mono` (depth 2, min leaf / min child weight 10, L2 1, 200 iterations), `RandomForest`, `ExtraTrees` (depth 4, min leaf 10).
+  - GP: `GP_Exact` (2 optimizer restarts, `normalize_y`).
+  - Hybrids and stack: `Hybrid_Pv3_Plus_ExactGP`, `Hybrid_Pv3_Plus_HGBR_Mono`, `Hybrid_Bemp_Plus_ExactGP`, and `Convex_Stack` (base `B_emp_fold`; candidates `P_v3c`, `GP_Exact`, `Quantile_L1`, `HGBR_L1_Mono`, `Hybrid_Pv3_Plus_ExactGP`; inner-CV choice of candidate and w on a 0.05 grid).
+- **Core gates.**
+  - (a) MAE < `B_emp_fold`, 90% upper bound < 0, and better in ≥ 3/5 folds.
+  - (b) |bias| overall, heavy and moderate each ≤ the `B_emp_fold` value + 0.05.
+  - (c) Cross-conformal Winkler ≤ that of `B_emp_fold`.
+  - (d) Heavy and moderate cross-conformal coverage in [0.80, 0.97] (each class n ≥ 50 cells).
+  - Passing all four makes a model only a *candidate for owner review*; nothing is promoted automatically.
+
+**Reproduction.**
+- `B_emp_fold` 0.7635 core / 0.7220 extended and `P_v3c_burial_calibrated` 0.7925 / 0.7746 are reproduced inside `run_outer_cv`, including the native p05/p95.
+- Max |diff| to the F5 v3 columns is 2.2 × 10⁻¹⁶.
+
+**ML-T2 core leaderboard (gated; station-weighted ln MAE).**
+
+| Model | MAE | Bias | Δ vs B_emp [90%] | Folds better | MAE heavy / moderate | Bias heavy / moderate | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `HGBR_L1_Mono` (= `HGBR_Quantile_Mono`) | 0.6759 | −0.014 | −0.088 [−0.152, −0.021] | 5 | 0.698 / 0.644 | −0.100 / +0.109 | point gain, fails (b) |
+| `XGB_L1_Mono` | 0.6802 | −0.026 | −0.083 [−0.159, −0.007] | 4 | 0.706 / 0.643 | −0.087 / +0.063 | point gain, fails (b) |
+| `XGB_Quantile_Mono` | 0.6920 | −0.008 | −0.072 [−0.147, +0.006] | 4 | 0.723 / 0.648 | −0.082 / +0.100 | not better |
+| `ExtraTrees` | 0.7004 | −0.025 | −0.063 [−0.122, −0.004] | 4 | 0.682 / 0.727 | −0.073 / +0.043 | point gain, fails (b) |
+| `Quantile_L1` | 0.7039 | −0.068 | −0.060 [−0.141, +0.022] | 4 | 0.762 / 0.621 | −0.122 / +0.010 | not better |
+| `Ridge` | 0.7130 | −0.027 | −0.051 [−0.123, +0.024] | 4 | 0.751 / 0.659 | −0.078 / +0.047 | not better |
+| `RandomForest` | 0.7138 | −0.005 | −0.050 [−0.123, +0.025] | 3 | 0.707 / 0.723 | −0.100 / +0.133 | not better |
+| `Hybrid_Pv3_Plus_HGBR_Mono` | 0.7279 | +0.054 | −0.036 [−0.103, +0.032] | 4 | 0.723 / 0.736 | +0.020 / +0.103 | not better |
+| `Spline_GAM_Ridge` | 0.7355 | −0.003 | −0.028 [−0.104, +0.051] | 3 | 0.763 / 0.696 | +0.019 / −0.035 | not better |
+| `Huber` | 0.7409 | −0.011 | −0.023 [−0.110, +0.066] | 3 | 0.801 / 0.655 | −0.053 / +0.050 | not better |
+| `Convex_Stack` | 0.7457 | −0.031 | −0.018 [−0.089, +0.055] | 3 | 0.776 / 0.702 | −0.121 / +0.100 | not better |
+| `Spline_GAM_L1` | 0.7510 | −0.036 | −0.013 [−0.075, +0.053] | 3 | 0.770 / 0.724 | −0.102 / +0.059 | not better |
+| **`B_emp_fold`** | **0.7635** | +0.026 | reference | – | 0.722 / 0.824 | −0.016 / +0.087 | reference |
+| `GP_Exact` | 0.7776 | +0.116 | +0.014 [−0.067, +0.089] | 1 | 0.797 / 0.750 | +0.083 / +0.164 | not better |
+| **`P_v3c_burial_calibrated`** | **0.7925** | −0.034 | +0.029 [−0.004, +0.062] | 1 | 0.719 / 0.899 | +0.053 / −0.160 | reference |
+| `Hybrid_Pv3_Plus_ExactGP` | 0.8210 | +0.087 | +0.057 [−0.018, +0.138] | 2 | 0.818 / 0.825 | +0.106 / +0.061 | not better |
+| `Hybrid_Bemp_Plus_ExactGP` | 0.8487 | +0.081 | +0.085 [+0.011, +0.165] | 1 | 0.852 / 0.843 | +0.005 / +0.189 | not better; fails (d), heavy coverage 0.973 |
+| `M0_zero` | 0.8809 | +0.499 | +0.117 [+0.036, +0.195] | 0 | 0.876 / 0.888 | +0.473 / +0.537 | reference |
+
+**Candidates for owner promotion review: none.**
+- Gate (a) is passed by `HGBR_L1_Mono` / `HGBR_Quantile_Mono`, `XGB_L1_Mono` and `ExtraTrees`. All four fail gate (b) because their heavy-class bias (−0.073 to −0.100) exceeds |−0.016| + 0.05.
+- `HGBR_Quantile_Mono` (q 0.5) gives the same point prediction as `HGBR_L1_Mono` (absolute loss), by construction.
+
+**Inner-CV selections (core, per outer fold).**
+- `Quantile_L1` α: 0.01 / 0.03 / 0.03 / 0.03 / 0.03.
+- `Ridge` penalty: 10 / 10 / 100 / 10 / 100.
+- `Convex_Stack`: w = 1 / 1 / 0.55 / 0.75 / 0.9, with candidates `HGBR_L1_Mono` / `Quantile_L1` / `GP_Exact` / `GP_Exact` / `HGBR_L1_Mono`.
+- `P_v3c` effective sample size: 43–178.
+
+**Intervals (core, cell level, nominal 90%).**
+
+| Model | Native coverage / width / Winkler | Cross-conformal coverage / width / Winkler | Cross heavy / moderate coverage |
+| --- | --- | --- | --- |
+| `GP_Exact` (mean ± 1.645 sd) | 0.762 / 2.44 / 5.01 | 0.877 / 3.04 / 4.58 | 0.890 / 0.860 |
+| `Hybrid_Pv3_Plus_ExactGP` | 0.800 / 2.74 / 4.86 | 0.931 / 3.47 / 4.82 | 0.945 / 0.912 |
+| `Hybrid_Bemp_Plus_ExactGP` | 0.746 / 2.79 / 5.41 | 0.931 / 3.64 / 4.93 | 0.973 / 0.877 |
+| `Quantile_L1` (q05 / q95) | 0.862 / 2.81 / 4.30 | 0.908 / 3.26 / **4.17** | 0.890 / 0.930 |
+| `HGBR_Quantile_Mono` | 0.715 / 1.88 / 5.38 | 0.931 / 3.28 / 4.55 | 0.945 / 0.912 |
+| `XGB_Quantile_Mono` | 0.746 / 2.04 / 5.28 | 0.931 / 3.26 / 4.53 | 0.932 / 0.930 |
+| `P_v3c_burial_calibrated` (draw 5–95%) | 0.139 / 0.31 / 13.47 | 0.900 / 3.46 / 4.63 | 0.918 / 0.877 |
+| `B_emp_fold` | – | 0.908 / 3.53 / 5.03 | 0.932 / 0.877 |
+
+- Extended native: `GP_Exact` 0.840 / 2.29 / **3.89**, which is the best native Winkler and slightly better than its own cross-conformal 3.99. `Quantile_L1` 0.894 / 2.97 / 4.13. `P_v3c` 0.101 / 0.21 / 13.88.
+- Native GP and quantile-boosting intervals under-cover with about 100 training cells. The `P_v3c` draw spread is parameter uncertainty only. Whole-station cross-conformal intervals hold 0.88–0.95 for every model.
+
+**Does an exact GP correct `P_v3c`'s moderate over-depletion?** Partly.
+- `Hybrid_Pv3_Plus_ExactGP` moves the moderate bias from −0.160 to +0.061 and the moderate MAE from 0.899 to 0.825, with no post-hoc physics edit.
+- But it degrades heavy stations, with MAE 0.719 → 0.818 and bias +0.053 → +0.106. Overall it is worse (0.8210).
+- The monotone-boosting residual hybrid is the better physics + ML combination (0.7279, passes bias gate (b)). It still does not beat `B_emp_fold`.
+
+**Extended set (diagnostic).**
+- Point gains with upper bound < 0 and 5/5 folds better:
+  - `XGB_L1_Mono` 0.6223 and `HGBR_L1_Mono` 0.6264;
+  - `XGB_Quantile_Mono` 0.6358 (4/5 folds);
+  - `Quantile_L1` 0.6420, `ExtraTrees` 0.6438, `Hybrid_Pv3_Plus_HGBR_Mono` 0.6512 and `Convex_Stack` 0.6527.
+- All of these are `diagnostic:point_gain_fails_gates`: heavy bias −0.06 to −0.15 and light bias +0.07 to +0.26.
+- `GP_Exact` 0.6746 (upper bound +0.028); `B_emp_fold` 0.7220; `Hybrid_Pv3_Plus_ExactGP` 0.7317; `P_v3c` 0.7746 (light bias −0.318).
+
+**Leave-one-state-out (diagnostic; pooled station-weighted MAE).**
+- `Convex_Stack` 0.6017, `ExtraTrees` 0.6227, `B_emp_fold` 0.6229.
+- `XGB_Quantile_Mono` 0.6270, `RandomForest` 0.6272, `HGBR_L1_Mono` 0.6277, `XGB_L1_Mono` 0.6283, `M0_zero` 0.6306.
+- `Hybrid_Bemp_Plus_ExactGP` 0.6813, `GP_Exact` 0.6828.
+- Linear and spline models break down when LA is held out (LA MAE 1.75–2.58, pooled 1.52–2.19, cross-conformal coverage 0.39–0.50).
+- No CI was computed; diagnostic only.
+
+**Scientific takeaways.** Full discussion in [V6_ML_AND_PROCESS_FINDINGS.md](./V6_ML_AND_PROCESS_FINDINGS.md).
+1. Shallow monotone L1 boosting beats the empirical curve on point error in every core fold. It does so by biasing heavy stations low, and heavy stations are the decision-relevant class, so the pre-specified bias gate blocks it.
+2. A station-level exact GP behaves differently from Session 5's cross-basin GP:
+   - It is close to the baseline within LA and has the best native calibration on the extended set.
+   - It does not beat `B_emp_fold`, and it degrades across states.
+   - As a `P_v3c` residual learner it fixes the moderate class at the expense of heavy stations.
+3. Physics + monotone-boosting residuals is the most promising hybrid direction (0.7925 → 0.7279), but it is still not better than `B_emp_fold`.
+4. Only group-aware cross-conformal intervals are reliable. Native process, GP and quantile intervals under-cover.
+5. Linear extrapolation across states is unsafe; trees and the stack saturate gracefully.
+
+**Tests** (`tests/test_ml_pah_hybrid.py`, 33, about 165 s).
+- **Target corruption** of the outer-test stations covers both their evaluation rows and every DIVER station × campaign cell that `B_emp_fold` reads. It runs for 8 models: `B_emp_fold`, `P_v3c`, `GP_Exact`, the three hybrids, `Quantile_L1` and `Convex_Stack`. Every artifact, prediction, native bound, OOF residual, cross-conformal offset and residual, and inner-CV info (w, candidate, penalties, ESS) stays bit-identical.
+- **Non-vacuity:** corrupting training stations changes the fit (×8).
+- Named inner artifacts exist.
+- Inner OOF base residuals never use the inner-validation station.
+- `BempModel` excludes every universe station outside training and equals `fit_m1`.
+- `ProcessModel` equals `f5_process_v3.calibrate` fold by fold.
+- The `ExactGP` native interval is mean ± 1.645 sd, and the model refuses more than the row limit.
+- The `_Basis` linear columns stay standardised and unsplined.
+- Committed artifacts:
+  - the leaderboard reproduces F5 and is complete;
+  - verdicts follow the gates and nothing is a candidate;
+  - a cheap rerun (`M0_zero`, `B_emp_fold`, `Quantile_L1`, `Huber`, no engine) reproduces the committed core rows exactly;
+  - partial runs cannot overwrite `results/ml_benchmarks/`;
+  - nothing is wired into `decision_pipeline.py` or `registry.json`;
+  - registry counts are unchanged ({validated 2, experimental 7}).
+- Loaders read the committed results and report missing files, and the PAH loader survives a missing leave-one-state-out file.
+- Two `Models`-page AppTests: the V6 tab shows Experimental and Gate failed badges plus the leaderboards, and it falls back cleanly when the results are missing.
+
+**Verification.**
+- **Benchmark run:** `python -W ignore validation/ml_pah_hybrid_benchmark.py`, exit 0.
+  - Core 95 fold fits in 31 s, extended 35 s, leave-one-state-out 148 s, with the engine-draw cache; 16 CPUs.
+  - A second run into a temporary `--out` was **byte-identical** for all four `pah_*` files (SHA-256 equal).
+- **Targeted:** `tests/test_ml_pah_hybrid.py`, `test_ml_benchmark.py`, `test_current_status_docs.py`, `test_v52_pages.py` and `test_v52_model_validation.py`: **135 passed** (275 s).
+- **Full suite:** first run **2 failed, 1813 passed, 5 skipped** (2062 s). One failure was caused by Session 6: `tests/test_ui_stage3.py::test_evidence_and_models_pages_are_real_pages_since_v52[models]` asserted that the `Models` page had 3 tabs. The test now uses a per-page count (evidence 3, models 4). After that change, `tests/test_ui_stage3.py` passed in full (65 passed). The other failure is the pre-existing `tests/test_external_retreat.py::test_protocol_sections_1_to_8_are_unchanged_since_the_freeze` (CRLF working-copy hash). The expected baseline is therefore **1 failed (pre-existing), 1814 passed, 5 skipped**. The full suite was not re-run after the one-line test change.
+- **Decision-report parity** vs a clean `git archive HEAD` (`bdfefcf`) extract with `scripts/capture_projection_baseline.py`:
+  - all four case reports differ only in `version.source_tree`, `source_tree_changes` and `source_tree_note`;
+  - `summary.json` differs only in the four `report_sha256_normalized` values;
+  - SHA-256 of each report with those provenance keys removed is identical in both trees.
+- **Browser:** Playwright 1.65 headless Chromium (`chromium-headless-shell` 1255, from Session 1); server `streamlit run src/shoreline_remediation/dashboard.py --server.port 8771 --server.headless true`, stopped afterwards.
+  - Journey: `?page=models`, then the **V6 process & ML benchmark** tab (aria-selected), then both V6 expanders opened.
+  - At **1440×900** and **390×844**:
+    - 0 console or page errors and 0 `stException`;
+    - document `scrollWidth == clientWidth` (1440 / 390) and main `scrollWidth == clientWidth`, so 0 horizontal overflow;
+    - all four section headings, the Experimental and Gate failed badges, and 9 dataframes are present;
+    - 0 "unavailable" fallbacks.
+  - Wide tables scroll inside their dataframe frames.
+- **Promotion:** no tracked protected file modified, and `models/registry.json` is unchanged. CWV-1.0 remains NO-GO; EVTHD and Refugio remain closed and untouched.
+
+**Limitations.**
+- Tree depth and leaf size, GP kernel bounds, the stack candidate list and the +0.05 bias tolerance are ASSUMED. The small-n tree settings (min leaf 10) differ from the plan's ≥ 50, because 50 would be half the roughly 100 training cells per core fold.
+- `P_v3c` is not applicable outside LA, so the leave-one-state-out comparison of physics is limited to LA.
+- Leave-one-state-out results have no bootstrap CI.
+- With 61 core stations, fold-level verdicts are noisy, and every ML-T2 CI is wide (about ±0.07).
+- Engine draws are cached in `%TEMP%`. A cold run rebuilds 4,500 engine runs, which is slower but gives identical results.
+
+---
+
+## Next Precise Task (Session 7)
+
+Implement **Session 7** from [CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](./CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md): the three-outcome unified experience, the gated coupling check and full V6 acceptance.
 
 Starting state:
-- Branch `model_v6`, `HEAD` `3ff8f41` (Session 4), preceded by `7353a5d`, `77641f5`, `f5d2a6a` from `f4a65dc`; not pushed.
-- Session 5 is **uncommitted**, awaiting owner review:
-  - new: `src/shoreline_remediation/ml_benchmark.py`, `validation/ml_edge_loss_benchmark.py`, `tests/test_ml_benchmark.py`;
-  - new: the six `results/ml_benchmarks/` files listed above;
-  - modified: this ledger.
+- Branch `model_v6`, `HEAD` `bdfefcf` (Session 5), preceded by `3ff8f41`, `7353a5d`, `77641f5`, `f5d2a6a` from `f4a65dc`; not pushed.
+- Session 6 is **uncommitted**, awaiting owner review:
+  - new: `validation/ml_pah_hybrid_benchmark.py`, `tests/test_ml_pah_hybrid.py`, `docs/V6_ML_AND_PROCESS_FINDINGS.md`;
+  - new: `results/ml_benchmarks/pah_hybrid_leaderboard.csv`, `pah_intervals.csv`, `pah_loso_state_diagnostic.csv`, `pah_summary.txt`;
+  - modified: `src/shoreline_remediation/ml_benchmark.py`, `model_validation_data.py`, `ui_models.py`, `tests/test_ui_stage3.py`, this ledger.
 
-  Commit it (or have the owner commit it) before Session 6, so that parity and diff checks have a clean base.
-- Expected full-suite baseline after Session 5: 1 failed, 1781 passed, 5 skipped (about 33 min). The only failure is the pre-existing external_retreat CRLF protocol-hash test.
-- **Reuse `ml_benchmark.py`.** Express ML-T2 as a `TaskSpec` with `block_col` set to station, so inner folds are whole stations. Then use:
-  - `run_outer_cv` with a precomputed `fold` column;
-  - `ResidualHybrid` and `ConvexStack`;
-  - `nested_residuals` / `class_offsets` for conformal intervals.
+  Commit it (or have the owner commit it) before Session 7, so that parity and diff checks have a clean base.
+- Expected full-suite baseline after Session 6: 1 failed, 1814 passed, 5 skipped (see the Session 6 verification above). The only failure is the pre-existing `tests/test_external_retreat.py::test_protocol_sections_1_to_8_are_unchanged_since_the_freeze` (CRLF working-copy hash of `docs/EXTERNAL_RETREAT_PROTOCOL.md`). The plan's Session 7 exit gate requires 0 failures, so the owner must decide whether to fix that test's line-ending handling or record it as a known environmental exception.
+- **Model status entering Session 7:**
+  - Validated endpoints: `edge_loss_v1` (retreat) and `pah_decline_v1` (soil PAH), DWH scope only.
+  - Vegetation cover remains illustrative or experimental.
+  - No V6 learner, GP, hybrid or `process_model_v3` is a candidate. Session 7 must not wire any V6 benchmark model into Scenario Studio or `run_decision()`.
 
-  Station-level exact GPs fit within `MAX_EXACT_GP_ROWS` directly; use `BlockGP(min_cells=1)` with the station as block, or a plain cell-level exact GP.
-- **Base predictions** come from `results/f5_process_v3/station_predictions.csv`: `B_emp_fold` and `P_v3c_burial_calibrated`, with its `fold` column. Do not recompute folds.
-  - Those base columns are already out-of-fold for the outer folds.
-  - A residual learner for outer fold k must still be trained only on inner-OOF base residuals of fold-k training stations. Where the process base cannot be refitted cheaply inside inner folds, document the approximation and test it.
-- **Lessons from Session 5:**
-  - match the inner grouping to the outer transfer question;
-  - report the median vs mean trade-off (MAE vs RMSE and bias);
-  - prefer cross-conformal over within-training split-conformal;
-  - expect GP residual hybrids to fail when the residual structure is group-specific.
+Scope (plan, Session 7):
+- **Phase A/B.** Build a `MultiEndpointScenarioBundle` view or helper on top of `shoreline-scenario-workspace/1`, with additive and backward-compatible fields only. Shared location, habitat, horizon and intervention schedule drive three side-by-side panels:
+  - shoreline retreat (m);
+  - total vegetation cover (%);
+  - soil contaminant concentration, with analyte, matrix, depth, basis and unit stated.
 
-Scope (plan, Session 6):
-- **`ML-T2`.** 5-fold whole-station CV plus a leave-one-state-out diagnostic. Compare:
-  - `B_emp_fold`, `process_model_v3`;
-  - `Quantile_L1`, `Ridge`, monotone `HGBR`/`XGB` (−`elapsed_years`), `RF`, exact station-level GP;
-  - `P_v3 + GP_residual`, `P_v3 + HGBR_Mono_residual`, `B_emp_fold + GP_residual`, inner-CV `Convex_Stack`.
-- **Intervals.** Compare exact GP posterior intervals and conformal intervals on coverage and Winkler score.
-- **Synthesis and UI.** Write `docs/V6_ML_AND_PROCESS_FINDINGS.md` covering ML-T1, ML-T2 and ML-T3. Add a read-only V6 benchmark panel with honest `experimental` / gate badges to the `Models` page (`ui_models.py` or `model_validation_data.py`).
-- **Files.** `validation/ml_pah_hybrid_benchmark.py`, `tests/test_ml_pah_hybrid.py`, `results/ml_benchmarks/pah_*`, plus the UI and doc files above.
-- Keep `run_decision()`, `models/registry.json` (validated set), CWV-1.0 (NO-GO), EVTHD/Refugio (closed), `results/f5_process*/`, `models/process_model_v*.json`, the Session 5 `results/ml_benchmarks/edge_loss_*` and `beach_loso_diagnostic.csv`, and the frozen `results/` checksums untouched.
-- Re-verify with targeted and full pytest, capture-baseline parity, and a browser check of the `Models` page because the UI changes.
+  Add one consolidated assumption and screening-annotation ledger, and one HTML/CSV/JSON export plus CLI replay check (`python -m src.shoreline_remediation.scenario_studio`). **Strict independence:** a missing or out-of-domain input on one endpoint never blocks or fabricates another. Each panel keeps its own equation version, input origins and badge.
+- **Phase C (gated, off by default).** `validation/coupling_check.py`, only if the data support it:
+  - **Retreat → soil PAH.** Already tested by Session 4's `P_v3b_erosion` ablation: calibrated core MAE 0.8039 against `B_emp_fold` 0.7635 (Δ +0.0403 [+0.0028, +0.0781]), so held-out data did **not** support the coupling.
+  - **Vegetation cover → edge-retreat damping.** An exploratory check on paired CRMS / Zengel marsh records with no post-outcome leakage.
+  - A coupled equation may appear only as an explicitly labelled optional research equation with units, domain checks and held-out support disclosed, never behind the existing `/1` identifiers.
+- **Acceptance.**
+  - Full pytest.
+  - `python -W ignore scripts/capture_projection_baseline.py --out <temp_dir>` compared with `results/projection_baseline/` and with `HEAD`.
+  - Headless Chromium journeys at `1440×900` and `390×844`: unified map modes, `?page=studio` links, provenance badges, exclusion warnings, the three-outcome comparison, CLI replay verification, and the `Models` V6 benchmark tab, with 0 exceptions and 0 horizontal overflow. Reuse the Playwright venv and `chromium-headless-shell` 1255 from Session 1.
+- **Docs.** Update `README.md`, `CHANGELOG.md`, `docs/ROADMAP_STATUS.md` and this ledger for owner release review.
+- Keep `run_decision()`, `models/registry.json` (validated set), CWV-1.0 (NO-GO), EVTHD/Refugio (closed), `results/f5_process*/`, `models/process_model_v*.json`, all `results/ml_benchmarks/` files and the frozen `results/` checksums untouched.

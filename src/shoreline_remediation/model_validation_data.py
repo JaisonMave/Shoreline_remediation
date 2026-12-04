@@ -7,6 +7,7 @@ inventing a value. Nothing here promotes, demotes or recomputes a model state or
 """
 from __future__ import annotations
 
+import json
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -197,3 +198,120 @@ def edge_loss_scatter(path: str = "data/demo/p5_sites.csv") -> dict:
             "n_nonzero_observed": int(len(nz)), "MAPE_pct": None if pct is None else float(pct.mean()),
             "per_basin": per, "points": pts[["basin", "observed_rate", "lobo_pred"]].reset_index(drop=True),
             "n_plotted": int(len(pts)), "axis_min": lo, "axis_max": hi, "caption": SCATTER_CAPTION}
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# V6 process v3 and ML / GP benchmarks (Sessions 4 to 6). Read-only: these readers never change a registry state.
+
+V6_FINDINGS_DOC = "docs/V6_ML_AND_PROCESS_FINDINGS.md"
+V6_NOTE = ("Experimental benchmarks run on branch model_v6. They are diagnostics: none of these models is in the model registry or the "
+           "decision path, and none has been promoted. A gate shown as failed blocks owner review; 'candidate' would only mean "
+           "eligible for owner review, never validated.")
+CANDIDATE = "candidate_for_owner_promotion_review"
+
+
+def _verdict_counts(verdicts) -> dict:
+    out: dict = {}
+    for v in verdicts:
+        v = str(v).replace("diagnostic:", "")
+        out[v] = out.get(v, 0) + 1
+    return out
+
+
+def process_v3_gate() -> dict:
+    """process_model_v3 (P_v3c_burial calibrated) against the fold-refitted empirical curve, F5 v3 ablation (Session 4)."""
+    src = "results/f5_process_v3/ablation_cv.csv and models/process_model_v3.json"
+    df, why = _read_csv("results/f5_process_v3/ablation_cv.csv")
+    if df is None:
+        return _missing(why, src)
+    need = {"set", "model", "n_stations", "n_cells", "MAE", "bias", "diff_vs_B_emp_fold", "diff_lo90", "diff_hi90",
+            "MAE_moderate", "MAE_heavy"}
+    if not need <= set(df.columns):
+        return _missing("expected columns are missing", src)
+    try:
+        card = json.loads((ROOT / "models/process_model_v3.json").read_text(encoding="utf-8"))
+        gate_pass = bool(card["gate"]["gate_pass"])
+        card_status = str(card.get("status", UNAVAILABLE))
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return _missing(f"models/process_model_v3.json could not be read ({type(exc).__name__})", src)
+    rows = []
+    for s in ("core", "extended"):
+        for m in ("B_emp_fold", "P_v3c_burial_calibrated"):
+            hit = df[(df["set"] == s) & (df["model"] == m)]
+            if hit.empty:
+                return _missing(f"no {s} {m} row", src)
+            r = hit.iloc[0]
+            rows.append({"set": s, "model": m, "stations": int(r["n_stations"]), "cells": int(r["n_cells"]),
+                         "MAE": float(r["MAE"]), "bias": float(r["bias"]), "diff": float(r["diff_vs_B_emp_fold"]),
+                         "diff_lo90": float(r["diff_lo90"]), "diff_hi90": float(r["diff_hi90"]),
+                         "MAE_moderate": float(r["MAE_moderate"]), "MAE_heavy": float(r["MAE_heavy"])})
+    return {"available": True, "source": src, "rows": rows, "gate_pass": gate_pass, "card_status": card_status,
+            "unit": "ln relative PAH sum (station-weighted mean absolute error), whole stations held out"}
+
+
+def _ml_table(rel: str, need: set, keep: list) -> tuple:
+    df, why = _read_csv(rel)
+    if df is None:
+        return None, why
+    if not need <= set(df.columns):
+        return None, "expected columns are missing"
+    return df[[c for c in keep if c in df.columns]].copy(), ""
+
+
+def ml_edge_loss() -> dict:
+    """ML-T1 marsh-edge loss, leave-one-basin-out leaderboard (Session 5)."""
+    rel = "results/ml_benchmarks/edge_loss_leaderboard.csv"
+    keep = ["rank_pooled_mae", "model", "family", "mae_pooled_3basin", "mae_gated_pooled", "heavy_bias", "pooled_diff_hi90",
+            "cross_conformal_coverage", "cross_conformal_winkler", "verdict"]
+    df, why = _ml_table(rel, {"model", "mae_pooled_3basin", "mae_gated_pooled", "heavy_bias", "cross_conformal_coverage",
+                              "cross_conformal_winkler", "verdict"}, keep)
+    if df is None:
+        return _missing(why, rel)
+    df = df.sort_values("mae_pooled_3basin", kind="stable").reset_index(drop=True)
+    ref = df[df["model"] == "OLS_M1"]
+    return {"available": True, "source": rel, "table": df, "unit": "m per year (mean absolute error)",
+            "reference": "OLS_M1 (edge_loss_v1 refitted per held-out basin)",
+            "reference_mae": float(ref["mae_pooled_3basin"].iloc[0]) if len(ref) else None,
+            "verdicts": _verdict_counts(df["verdict"]), "candidates": df.loc[df["verdict"] == CANDIDATE, "model"].tolist()}
+
+
+def ml_pah() -> dict:
+    """ML-T2 soil PAH leaderboard on the F5 v3 core (gated) and extended (diagnostic) sets, plus the per-state diagnostic (Session 6)."""
+    rel = "results/ml_benchmarks/pah_hybrid_leaderboard.csv"
+    keep = ["set", "rank_MAE", "model", "family", "MAE", "bias", "MAE_heavy", "bias_heavy", "MAE_moderate", "bias_moderate",
+            "diff_vs_B_emp_fold", "diff_lo90", "diff_hi90", "folds_better", "cross_conformal_coverage", "cross_conformal_winkler",
+            "native_coverage", "native_winkler", "verdict"]
+    df, why = _ml_table(rel, {"set", "model", "MAE", "bias", "MAE_heavy", "MAE_moderate", "bias_moderate", "diff_hi90",
+                              "cross_conformal_coverage", "cross_conformal_winkler", "verdict"}, keep)
+    if df is None:
+        return _missing(why, rel)
+    core = df[df["set"] == "core"].sort_values("MAE", kind="stable").reset_index(drop=True)
+    ext = df[df["set"] == "extended"].sort_values("MAE", kind="stable").reset_index(drop=True)
+    if core.empty:
+        return _missing("no core-set rows", rel)
+    loso_rel = "results/ml_benchmarks/pah_loso_state_diagnostic.csv"
+    loso, loso_why = _ml_table(loso_rel, {"model", "holdout", "MAE", "label"}, ["model", "holdout", "n_stations", "MAE", "bias", "label"])
+    if loso is not None:
+        loso = loso[loso["label"] == "diagnostic_only"].pivot_table(index="model", columns="holdout", values="MAE").reset_index()
+        loso = loso.sort_values("pooled", kind="stable").reset_index(drop=True) if "pooled" in loso.columns else loso
+    ref = core[core["model"] == "B_emp_fold"]
+    return {"available": True, "source": rel, "core": core, "extended": ext, "unit": "ln relative PAH sum (station-weighted MAE)",
+            "reference_mae": float(ref["MAE"].iloc[0]) if len(ref) else None, "verdicts": _verdict_counts(core["verdict"]),
+            "candidates": core.loc[core["verdict"] == CANDIDATE, "model"].tolist(),
+            "loso": loso, "loso_source": loso_rel, "loso_reason": loso_why}
+
+
+def ml_beach() -> dict:
+    """ML-T3 sand-beach persistence, leave-one-state-out pooled Integrated Brier Score (Session 5)."""
+    rel = "results/ml_benchmarks/beach_loso_diagnostic.csv"
+    df, why = _ml_table(rel, {"model", "holdout", "ibs", "diagnostic_verdict"},
+                        ["model", "holdout", "ibs", "abs_diff_365_pp", "diagnostic_verdict"])
+    if df is None:
+        return _missing(why, rel)
+    pooled = df[df["holdout"] == "pooled"].drop(columns=["holdout"]).sort_values("ibs", kind="stable").reset_index(drop=True)
+    if pooled.empty:
+        return _missing("no pooled rows", rel)
+    base = pooled[pooled["model"] == "Baseline_Turnbull_4cat"]
+    return {"available": True, "source": rel, "table": pooled, "unit": "Integrated Brier Score (lower is better)",
+            "baseline_ibs": float(base["ibs"].iloc[0]) if len(base) else None,
+            "baseline_best": bool(len(base)) and pooled["model"].iloc[0] == "Baseline_Turnbull_4cat"}

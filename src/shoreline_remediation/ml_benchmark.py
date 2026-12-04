@@ -185,21 +185,38 @@ def _spline(spline: Mapping):
 
 
 class _Basis:
-    """Standardised features, or a B-spline basis (quantile knots, constant extrapolation) fitted on training rows."""
+    """Standardised features, or a B-spline basis (quantile knots, constant extrapolation) fitted on training rows.
+    `spline["linear_idx"]` (optional) lists feature positions that enter standardised and linear instead of as splines
+    (binary or few-valued columns)."""
 
     def __init__(self, spline: Mapping | None):
         self.spline = spline
 
     def fit(self, X):
-        self.tf_ = _spline(self.spline).fit(X) if self.spline else Standardizer().fit(X)
+        X = np.asarray(X, float)
+        self.lin_ = tuple(self.spline.get("linear_idx", ())) if self.spline else ()
+        self.spl_ = [i for i in range(X.shape[1]) if i not in self.lin_]
+        if not self.spline:
+            self.tf_ = Standardizer().fit(X)
+        elif not self.lin_:
+            self.tf_ = _spline(self.spline).fit(X)
+        else:
+            self.tf_ = _spline(self.spline).fit(X[:, self.spl_])
+            self.lin_sc_ = Standardizer().fit(X[:, list(self.lin_)])
         return self
 
     def transform(self, X):
+        if self.spline and self.lin_:
+            X = np.asarray(X, float)
+            return np.hstack([self.tf_.transform(X[:, self.spl_]), self.lin_sc_.transform(X[:, list(self.lin_)])])
         return self.tf_.transform(X)
 
     def artifacts(self) -> dict:
         if self.spline:
-            return {f"knots_{i}": b.t for i, b in enumerate(self.tf_.bsplines_)}
+            out = {f"knots_{i}": b.t for i, b in enumerate(self.tf_.bsplines_)}
+            if self.lin_:
+                out.update(lin_scaler_mean=self.lin_sc_.mean_, lin_scaler_sd=self.lin_sc_.sd_)
+            return out
         return {"scaler_mean": self.tf_.mean_, "scaler_sd": self.tf_.sd_}
 
 
@@ -471,6 +488,44 @@ class BlockGP(Model):
         return {"n_blocks": int(len(self.yb_)), "kernel": str(self.gp_.kernel_)}
 
 
+class ExactGP(Model):
+    """Exact GP on standardised row-level features (C * Matern(nu, ARD) + White, normalize_y). For small tasks only:
+    refuses more than MAX_EXACT_GP_ROWS training rows. The native interval is mean +/- z * predictive sd, which
+    includes the fitted white-noise level, so it is an interval for an observation."""
+    native_interval = True
+
+    def __init__(self, nu: float = 1.5, restarts: int = 2, features=None):
+        super().__init__(features)
+        self.nu, self.restarts = nu, restarts
+
+    def fit(self, train, spec):
+        from sklearn.gaussian_process import GaussianProcessRegressor
+        X, y = self._setup(train, spec)
+        if len(X) > MAX_EXACT_GP_ROWS:
+            raise ValueError(f"exact GP refused: {len(X)} rows > {MAX_EXACT_GP_ROWS}")
+        self.scaler_ = Standardizer().fit(X)
+        self.X_, self.y_ = self.scaler_.transform(X), y
+        self.gp_ = GaussianProcessRegressor(_gp_kernel(X.shape[1], self.nu), normalize_y=True,
+                                            n_restarts_optimizer=self.restarts, random_state=spec.seed).fit(self.X_, y)
+        return self
+
+    def predict(self, X):
+        return self.gp_.predict(self.scaler_.transform(self._X(X)))
+
+    def predict_interval(self, X, alpha=0.10):
+        from scipy.stats import norm
+        m, s = self.gp_.predict(self.scaler_.transform(self._X(X)), return_std=True)
+        half = norm.ppf(1 - alpha / 2) * s
+        return m - half, m + half
+
+    def artifacts(self):
+        return {"scaler_mean": self.scaler_.mean_, "scaler_sd": self.scaler_.sd_, "gp_X": self.X_, "gp_y": self.y_,
+                "kernel_theta": self.gp_.kernel_.theta}
+
+    def describe(self):
+        return {"n_rows": int(len(self.y_)), "kernel": str(self.gp_.kernel_)}
+
+
 class NystroemGP(Model):
     """Sparse GP-mean approximation: RBF Nystroem features (landmarks from training rows, median-heuristic length
     scale) + ridge, i.e. approximate kernel ridge / GP posterior mean. Ridge penalty tuned by inner grouped CV."""
@@ -516,11 +571,20 @@ class NystroemGP(Model):
 
 
 class ResidualHybrid(Model):
-    """base + residual learner, the residual learner trained only on inner out-of-fold base residuals."""
+    """base + residual learner, the residual learner trained only on inner out-of-fold base residuals.
+    With `native_from_residual=True` the native interval is base + the residual learner's native interval."""
 
-    def __init__(self, base: ModelFactory, residual: ModelFactory):
+    def __init__(self, base: ModelFactory, residual: ModelFactory, native_from_residual: bool = False):
         super().__init__(None)
         self.base, self.residual = base, residual
+        self.native_interval = bool(native_from_residual)
+
+    def predict_interval(self, X, alpha=0.10):
+        if not self.native_interval:
+            raise NotImplementedError("ResidualHybrid native interval not enabled")
+        b = self.base_.predict(X)
+        lo, hi = self.resid_.predict_interval(X, alpha)
+        return b + lo, b + hi
 
     def fit(self, train, spec):
         self.spec_ = spec

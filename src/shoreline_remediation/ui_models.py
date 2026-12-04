@@ -285,6 +285,144 @@ def _uncertainty_tab() -> None:
                 "model for another habitat, coast or spill, and no expert review has been carried out.")
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# V6 process v3 and ML / GP benchmark (Sessions 4 to 6). Read-only; nothing here changes a registry state.
+
+V6_TAB = "V6 process & ML benchmark"
+_VERDICT_TEXT = {"reference": "reference", "candidate_for_owner_promotion_review": "candidate for owner review",
+                 "point_gain_fails_gates": "point gain, gates failed", "not_better_than_B_emp_fold": "not better than baseline",
+                 "not_better_than_OLS_M1": "not better than baseline"}
+_FAILED_BADGE = ":red-badge[:material/block: Gate failed]"
+_DIAG_BADGE = ":gray-badge[:material/science: Diagnostic only]"
+
+
+def _verdict_text(v) -> str:
+    v = str(v)
+    diag = v.startswith("diagnostic")
+    core = v.replace("diagnostic:", "").replace("diagnostic_", "")
+    text = _VERDICT_TEXT.get(core, core.replace("_", " "))
+    return f"{text} (diagnostic)" if diag else text
+
+
+def _ml_frame(df: pd.DataFrame, cols: dict) -> pd.DataFrame:
+    out = df[[c for c in cols if c in df.columns]].rename(columns=cols)
+    for c in out.columns:
+        if c == "Verdict":
+            out[c] = out[c].map(_verdict_text)
+        elif pd.api.types.is_float_dtype(out[c]):
+            out[c] = out[c].round(3)
+    return out
+
+
+def _gate_summary(res: dict) -> str:
+    parts = [f"{n} {_verdict_text(v)}" for v, n in sorted(res["verdicts"].items())]
+    cands = res["candidates"]
+    return (f"Candidates for owner review: {', '.join(cands) if cands else 'none'}. Verdicts: " + "; ".join(parts) + ".")
+
+
+def _v6_process_block() -> None:
+    res = MV.process_v3_gate()
+    st.markdown("#### Process model v3 (burial and edge erosion): soil PAH decline")
+    if _unavailable(res, "Process model v3 results"):
+        return
+    st.markdown(T.grade_md("experimental", "Experimental") + " " + (_FAILED_BADGE if not res["gate_pass"] else
+                                                                     ":green-badge[Gate passed: eligible for owner review only]"))
+    df = pd.DataFrame([{"Set": r["set"], "Model": "Empirical decline curve (B_emp_fold)" if r["model"] == "B_emp_fold" else
+                        "Process v3, calibrated (P_v3c)", "Stations": r["stations"], "Cells": r["cells"], "MAE": round(r["MAE"], 4),
+                        "Bias": round(r["bias"], 4), "MAE moderate": round(r["MAE_moderate"], 4), "MAE heavy": round(r["MAE_heavy"], 4),
+                        "Difference vs empirical [90% interval]": "reference" if r["model"] == "B_emp_fold" else
+                        f"{r['diff']:+.4f} [{r['diff_lo90']:+.4f}, {r['diff_hi90']:+.4f}]"} for r in res["rows"]])
+    st.dataframe(df, hide_index=True, width="stretch")
+    core = {r["model"]: r for r in res["rows"] if r["set"] == "core"}
+    p, b = core["P_v3c_burial_calibrated"], core["B_emp_fold"]
+    st.caption(f"Core set ({p['stations']} stations, {p['cells']} cells, heavy and moderate oiling, Louisiana): the calibrated process model "
+               f"has error {p['MAE']:.4f} against {b['MAE']:.4f} for the empirical curve, and over-depletes moderately oiled stations "
+               f"(moderate MAE {p['MAE_moderate']:.4f} against {b['MAE_moderate']:.4f}). Card status: {res['card_status']}; not in the "
+               f"registry or the decision path. Unit: {res['unit']}. Source: {res['source']}.")
+
+
+def _v6_edge_block() -> None:
+    res = MV.ml_edge_loss()
+    st.markdown("#### ML-T1 marsh-edge loss: leave-one-basin-out (Session 5)")
+    if _unavailable(res, "ML-T1 edge-loss leaderboard"):
+        return
+    st.markdown(T.grade_md("experimental", "Experimental") + " " + (_FAILED_BADGE if not res["candidates"] else
+                                                                     ":orange-badge[Candidate: owner review pending]"))
+    st.dataframe(_ml_frame(res["table"], {"model": "Model", "family": "Family", "mae_pooled_3basin": "MAE, 3 basins",
+                                          "mae_gated_pooled": "MAE, gated basins", "heavy_bias": "Heavy-cell bias",
+                                          "cross_conformal_coverage": "90% coverage", "cross_conformal_winkler": "Winkler",
+                                          "verdict": "Verdict"}), hide_index=True, width="stretch")
+    ref = f"{res['reference_mae']:.3f}" if res["reference_mae"] is not None else MV.UNAVAILABLE
+    gates = ("No model passes every gate: point gains come with heavy-cell bias or interval-gate failures. " if not res["candidates"]
+             else "")
+    st.caption(f"Lower is better; {res['unit']}. Baseline: {res['reference']}, MAE {ref}. {gates}{_gate_summary(res)} "
+               f"Source: {res['source']}.")
+
+
+def _v6_pah_block() -> None:
+    res = MV.ml_pah()
+    st.markdown("#### ML-T2 soil PAH decline: ML, exact GP and process hybrids (Session 6)")
+    if _unavailable(res, "ML-T2 soil PAH leaderboard"):
+        return
+    st.markdown(T.grade_md("experimental", "Experimental") + " " + (_FAILED_BADGE if not res["candidates"] else
+                                                                     ":orange-badge[Candidate: owner review pending]"))
+    cols = {"model": "Model", "family": "Family", "MAE": "MAE", "bias": "Bias", "MAE_heavy": "MAE heavy",
+            "MAE_moderate": "MAE moderate", "bias_moderate": "Bias moderate", "diff_hi90": "Upper 90% of difference",
+            "folds_better": "Folds better", "cross_conformal_coverage": "90% coverage", "cross_conformal_winkler": "Winkler",
+            "verdict": "Verdict"}
+    st.markdown("**Core set (gated): heavy and moderate oiling, F5 v3 whole-station folds**")
+    st.dataframe(_ml_frame(res["core"], cols), hide_index=True, width="stretch")
+    ref = f"{res['reference_mae']:.4f}" if res["reference_mae"] is not None else MV.UNAVAILABLE
+    core = res["core"].set_index("model")
+    gp_note = ""
+    if {"P_v3c_burial_calibrated", "Hybrid_Pv3_Plus_ExactGP"} <= set(core.index):
+        p, h = core.loc["P_v3c_burial_calibrated"], core.loc["Hybrid_Pv3_Plus_ExactGP"]
+        verb = "reduces" if h["MAE_moderate"] < p["MAE_moderate"] else "does not reduce"
+        gp_note = (f" Adding an exact GP to the process model {verb} the moderate-class error ({p['MAE_moderate']:.3f} to "
+                   f"{h['MAE_moderate']:.3f}).")
+    st.caption(f"Lower is better; {res['unit']}. Baseline: the fold-refitted empirical decline curve (B_emp_fold), MAE {ref}. "
+               f"A model passes only if it beats the baseline with a 90% station-bootstrap upper bound below zero in at least 3 of 5 "
+               f"folds and also passes the bias, Winkler and per-class coverage gates.{gp_note} {_gate_summary(res)} Source: {res['source']}.")
+    if not res["extended"].empty:
+        with st.expander("Extended set (adds light oiling): diagnostic only"):
+            st.dataframe(_ml_frame(res["extended"], cols), hide_index=True, width="stretch")
+    with st.expander("Leave-one-state-out (LA, MS, AL, FL): diagnostic only"):
+        if res["loso"] is None:
+            st.warning(f"Leave-one-state-out diagnostic: unavailable. {res['loso_reason']} (expected in {res['loso_source']}).")
+        else:
+            st.markdown(_DIAG_BADGE)
+            st.dataframe(_ml_frame(res["loso"], {"model": "Model", "LA": "LA", "MS": "MS", "AL": "AL", "FL": "FL",
+                                                 "pooled": "Pooled"}), hide_index=True, width="stretch")
+            st.caption("Station-weighted MAE by held-out state. The process model is not applicable outside Louisiana (no scenario for "
+                       f"unknown or unoiled stations). Source: {res['loso_source']}.")
+
+
+def _v6_beach_block() -> None:
+    res = MV.ml_beach()
+    st.markdown("#### ML-T3 sand-beach persistence: leave-one-state-out (Session 5)")
+    if _unavailable(res, "ML-T3 sand-beach diagnostic"):
+        return
+    st.markdown(T.grade_md("experimental", "Experimental") + " " + _DIAG_BADGE)
+    st.dataframe(_ml_frame(res["table"], {"model": "Model", "ibs": "Integrated Brier Score", "abs_diff_365_pp": "365-day error, points",
+                                          "diagnostic_verdict": "Verdict"}), hide_index=True, width="stretch")
+    base = f"{res['baseline_ibs']:.4f}" if res["baseline_ibs"] is not None else MV.UNAVAILABLE
+    st.caption(f"{res['unit']}. The four-category baseline ({base}) "
+               f"{'remains the best' if res['baseline_best'] else 'is not the best'} pooled model. Source: {res['source']}.")
+
+
+def _v6_tab() -> None:
+    st.info(MV.V6_NOTE)
+    _v6_process_block()
+    st.divider()
+    _v6_edge_block()
+    st.divider()
+    _v6_pah_block()
+    st.divider()
+    _v6_beach_block()
+    st.caption(f"Synthesis and methods: {MV.V6_FINDINGS_DOC}. Promotion status is set only in models/registry.json, which these "
+               "benchmarks did not change.")
+
+
 def render_models() -> None:
     C.section_header("Model validation", kicker="What has been demonstrated", anchor="models", description=INTRO,
                      meta="Sources: model registry, results files")
@@ -293,10 +431,12 @@ def render_models() -> None:
     except Exception as exc:   # noqa: BLE001 - report an unreadable registry instead of an empty page
         st.error(f"The model registry could not be read ({type(exc).__name__}: {exc}). No validation information is shown.")
         return
-    t1, t2, t3 = st.tabs(["Model inventory", "Held-out results", "Uncertainty and appropriate use"])
+    t1, t2, t3, t4 = st.tabs(["Model inventory", "Held-out results", "Uncertainty and appropriate use", V6_TAB])
     with t1:
         _inventory_tab()
     with t2:
         _results_tab()
     with t3:
         _uncertainty_tab()
+    with t4:
+        _v6_tab()
