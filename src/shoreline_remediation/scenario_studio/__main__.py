@@ -4,6 +4,7 @@
     python -m src.shoreline_remediation.scenario_studio run --input examples/scenario_studio/grand_bay_three_hypothetical_points.json --output runs/gb_demo
     python -m src.shoreline_remediation.scenario_studio run --input my__analysis.json --output runs/replay1 --reference my__report.html my__sensitivity.csv
     python -m src.shoreline_remediation.scenario_studio verify --run runs/replay1 --reference my__results.csv my__sensitivity.json
+    python -m src.shoreline_remediation.scenario_studio run --input quick_scenario_workspace.json --output runs/q1 --reference quick_scenario__outcomes.csv quick_scenario__outcomes.html
 
 --input accepts a workspace file, a workspace export or an analysis export downloaded from the Scenario Studio page (a file
 without an analysis replays with an empty one). Everything is recalculated from the validated saved inputs with the same

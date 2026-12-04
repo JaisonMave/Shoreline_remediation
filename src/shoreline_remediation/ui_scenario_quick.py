@@ -241,7 +241,18 @@ def render_quick(on_mode, on_navigate) -> None:
         st.warning(BG.IDENTICAL_STARTER, icon=":material/content_copy:")
     _trajectories(req, draft, run, rr, rows_by_option)
     _assumptions(req, draft)
+    _outcomes(draft, run)
     _actions(req, draft, run, rr, report, rows_by_option, on_mode)
+
+
+def _outcomes(draft: dict, run) -> None:
+    """V6 S7: the same scenarios as the tabs above, the three outcomes side by side, with the ledger and the outcomes files
+    (identical to the command-line replay of the downloaded workspace)."""
+    from src.shoreline_remediation import ui_scenario_bundle as UB
+    from src.shoreline_remediation.scenario_studio import bundle as BD
+    ws = WS.from_dict(ED.clean(draft))
+    UB.render(BD.bundle_of(ws, run), prefix="qs_bundle", files=BD.artifacts(ws, run, WS.runtime_provenance()),
+              stem="quick_scenario")
 
 
 def _map_block() -> None:

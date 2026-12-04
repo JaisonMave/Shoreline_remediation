@@ -1,0 +1,297 @@
+{
+  "a_cover_to_retreat": {
+    "cover_by_group_year": {
+      "Manual Treatment|2011": 22.0,
+      "Manual Treatment|2012": 52.0,
+      "Mechanical Treatment|2011": 1.1,
+      "Mechanical Treatment|2012": 23.0,
+      "No Treatment|2011": 7.0,
+      "No Treatment|2012": 18.0,
+      "Reference|2011": 96.0,
+      "Reference|2012": 95.0
+    },
+    "crms": {
+      "eligible_pairs": 0,
+      "reason": "no marsh-edge retreat or shoreline-position variable in the CRMS vegetation panel",
+      "retreat_columns": [],
+      "site_years": 6439,
+      "site_years_with_cover": 6401,
+      "sites": 341
+    },
+    "gate": {
+      "checks": {
+        "beats_M0": false,
+        "bias_within_margin": true,
+        "enough_data": true
+      },
+      "verdict": "fail"
+    },
+    "ineligible_cells": {
+      "any_lag": {
+        "no earlier cover survey": 56,
+        "no total-vegetation-cover group (planting study reports Spartina cover only)": 25
+      },
+      "primary": {
+        "cover lag 3 > 1 years": 28,
+        "no earlier cover survey": 56,
+        "no total-vegetation-cover group (planting study reports Spartina cover only)": 25
+      },
+      "same_season": {
+        "cover lag 3 > 1 years": 28,
+        "no earlier cover survey": 28,
+        "no total-vegetation-cover group (planting study reports Spartina cover only)": 25
+      }
+    },
+    "sets": {
+      "any_lag": {
+        "M0_vs_M_mean": {
+          "diff": 0.015217685910876277,
+          "hi90": 0.03713595629135397,
+          "lo90": -0.008260959718090394,
+          "plots_better": 8,
+          "plots_worse": 20
+        },
+        "M1_vs_M0": {
+          "diff": 0.007759307776954105,
+          "hi90": 0.027563539656913005,
+          "lo90": -0.009727102725697384,
+          "plots_better": 14,
+          "plots_worse": 14
+        },
+        "M1g_vs_M0g": {
+          "diff": 0.00674114893552627,
+          "hi90": 0.01865573990463607,
+          "lo90": -0.005793031125081704,
+          "plots_better": 14,
+          "plots_worse": 14
+        },
+        "cover_groups": [
+          "Manual Treatment",
+          "Mechanical Treatment",
+          "No Treatment",
+          "Reference"
+        ],
+        "models": {
+          "M0": {
+            "MAE": 0.8302106312371549,
+            "bias": -0.04283050464030669
+          },
+          "M0g": {
+            "MAE": 0.8459710157598102,
+            "bias": -0.039777933571012995
+          },
+          "M1": {
+            "MAE": 0.8379699390141091,
+            "bias": -0.035812908867171686
+          },
+          "M1g": {
+            "MAE": 0.8527121646953366,
+            "bias": -0.03977793357100969
+          },
+          "M_mean": {
+            "MAE": 0.8149929453262788,
+            "bias": -4.163336342344337e-17
+          }
+        },
+        "n_cells": 84,
+        "n_cover_values": 8,
+        "n_plots": 28,
+        "periods": [
+          "2012-2013",
+          "2013-2015",
+          "2015-2016"
+        ]
+      },
+      "primary": {
+        "M0_vs_M_mean": {
+          "diff": 0.02578087902082643,
+          "hi90": 0.04993252994327884,
+          "lo90": 0.004059045185121153,
+          "plots_better": 13,
+          "plots_worse": 15
+        },
+        "M1_vs_M0": {
+          "diff": 0.011340177978482417,
+          "hi90": 0.06164700619394909,
+          "lo90": -0.038328263969614224,
+          "plots_better": 13,
+          "plots_worse": 15
+        },
+        "M1g_vs_M0g": {
+          "diff": 0.012643625455365261,
+          "hi90": 0.08000586882130328,
+          "lo90": -0.05420516201344604,
+          "plots_better": 13,
+          "plots_worse": 15
+        },
+        "cover_groups": [
+          "Manual Treatment",
+          "Mechanical Treatment",
+          "No Treatment",
+          "Reference"
+        ],
+        "models": {
+          "M0": {
+            "MAE": 0.8161300853700328,
+            "bias": -0.03984621697847
+          },
+          "M0g": {
+            "MAE": 0.8500660881171566,
+            "bias": -0.0386188879332205
+          },
+          "M1": {
+            "MAE": 0.8274702633485153,
+            "bias": -0.022279004300350774
+          },
+          "M1g": {
+            "MAE": 0.8627097135725217,
+            "bias": -0.03861888793321929
+          },
+          "M_mean": {
+            "MAE": 0.7903492063492062,
+            "bias": -3.3703198961835107e-17
+          }
+        },
+        "n_cells": 56,
+        "n_cover_values": 8,
+        "n_plots": 28,
+        "periods": [
+          "2012-2013",
+          "2013-2015"
+        ]
+      },
+      "same_season": {
+        "M0_vs_M_mean": {
+          "diff": -0.003833369680844268,
+          "hi90": 0.03257161705105862,
+          "lo90": -0.03876151254321996,
+          "plots_better": 16,
+          "plots_worse": 12
+        },
+        "M1_vs_M0": {
+          "diff": 0.0038936077379153494,
+          "hi90": 0.05637369509170899,
+          "lo90": -0.04510092232370341,
+          "plots_better": 17,
+          "plots_worse": 11
+        },
+        "M1g_vs_M0g": {
+          "diff": 0.03348522949585358,
+          "hi90": 0.07772342161793573,
+          "lo90": -0.008710088961696488,
+          "plots_better": 13,
+          "plots_worse": 15
+        },
+        "cover_groups": [
+          "Manual Treatment",
+          "Mechanical Treatment",
+          "No Treatment",
+          "Reference"
+        ],
+        "models": {
+          "M0": {
+            "MAE": 0.9994823269681856,
+            "bias": 0.02254608014978874
+          },
+          "M0g": {
+            "MAE": 1.010007266386295,
+            "bias": 0.0134306803176827
+          },
+          "M1": {
+            "MAE": 1.0033759347061013,
+            "bias": 0.004576031907790585
+          },
+          "M1g": {
+            "MAE": 1.0434924958821485,
+            "bias": 0.015457757533512393
+          },
+          "M_mean": {
+            "MAE": 1.00331569664903,
+            "bias": -3.96508223080413e-18
+          }
+        },
+        "n_cells": 84,
+        "n_cover_values": 8,
+        "n_plots": 28,
+        "periods": [
+          "2011-2012",
+          "2012-2013",
+          "2013-2015"
+        ]
+      }
+    },
+    "source_cells": 165,
+    "source_plots": 33
+  },
+  "b_retreat_to_pah": {
+    "bootstrap": {
+      "n_boot": 2000,
+      "seed": 20261114
+    },
+    "core": {
+      "models": {
+        "B_emp_fold": {
+          "MAE": 0.7635194261294612,
+          "bias": 0.025971126631308208
+        },
+        "P_v3a_obs_calibrated": {
+          "MAE": 0.7995427836106193,
+          "bias": 0.03281976888278494
+        },
+        "P_v3b_erosion_calibrated": {
+          "MAE": 0.8038511010743898,
+          "bias": 0.0010931853388724349
+        }
+      },
+      "n_cells": 130,
+      "n_stations": 61,
+      "v3b_vs_B_emp_fold": {
+        "diff": 0.040331674944928626,
+        "hi90": 0.07808659954416333,
+        "lo90": 0.002804242677596276
+      },
+      "v3b_vs_P_v3a_obs_calibrated": {
+        "diff": 0.004308317463770616,
+        "hi90": 0.01711201710053711,
+        "lo90": -0.007657791667460629
+      }
+    },
+    "extended": {
+      "models": {
+        "B_emp_fold": {
+          "MAE": 0.7220186122875428,
+          "bias": 0.07043432691886943
+        },
+        "P_v3a_obs_calibrated": {
+          "MAE": 0.774391655970434,
+          "bias": 0.05003887525698519
+        },
+        "P_v3b_erosion_calibrated": {
+          "MAE": 0.7748930328804878,
+          "bias": 0.030402662020932586
+        }
+      },
+      "n_cells": 188,
+      "n_stations": 85,
+      "v3b_vs_B_emp_fold": {
+        "diff": 0.05287442059294504,
+        "hi90": 0.09304560134163294,
+        "lo90": 0.013192195368364917
+      },
+      "v3b_vs_P_v3a_obs_calibrated": {
+        "diff": 0.0005013769100540045,
+        "hi90": 0.004875063086726567,
+        "lo90": -0.003908796437910186
+      }
+    },
+    "source": "results/f5_process_v3/station_predictions.csv (read only)",
+    "verdict": "not_supported"
+  },
+  "check": "v6_phase_c_coupling",
+  "coupling_gate": "fail",
+  "decision": "Neither coupling passed its gate. Scenario Studio keeps the three endpoints uncoupled; no coupled research equation is offered.",
+  "decision_path": false,
+  "scenario_studio_default": "uncoupled",
+  "script": "validation/coupling_check.py",
+  "status": "diagnostic"
+}

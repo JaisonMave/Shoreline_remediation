@@ -18,6 +18,9 @@ Run folder (format RUN_FORMAT), written into a new directory that must not exist
     analysis_results.json   comparisons and weighted summaries (ANALYSIS_RESULTS_VERSION)              deterministic
     analysis_export.json    analysis.export_record(..): the replayable configuration      runtime_provenance block
     report.html             report.build_html(..)                          runtime and source-recheck blocks
+    outcomes.json           bundle.json_text(..)  (V6 S7; only with >= 2 of the 3 endpoints)  runtime_provenance block
+    outcomes.csv            bundle.csv_text(..)   (V6 S7; only with >= 2 of the 3 endpoints)            deterministic
+    outcomes.html           bundle.html_text(..)  (V6 S7; only with >= 2 of the 3 endpoints)  runtime and source blocks
     verification.json       only when reference files are given
 
 Serialisation (data files):
@@ -25,7 +28,8 @@ Serialisation (data files):
   value. results.csv columns are retreat.COLUMNS, rows ordered by scenario_id, point_id, date and arm; on an instantaneous
   chemistry event date the intervention rows are 'intervention_pre' then 'intervention_post'. sensitivity.csv columns are
   sensitivity.CSV_COLUMNS, ordered by scenario_id, point_id, then the central run, then each evaluated run in range_id order
-  (low before high), each in the central row order.
+  (low before high), each in the central row order. outcomes.csv columns are bundle.CSV_COLUMNS, one row per point, arm and
+  synchronized checkpoint date, the three endpoints side by side (empty cells where an endpoint has no value).
 - JSON: UTF-8, two-space indent, LF, trailing newline, no NaN or Infinity; floats are Python's shortest round-trip repr.
   analysis_results.json sorts keys. Records produced by earlier stages keep their key order.
 
@@ -45,9 +49,9 @@ from importlib import metadata
 from pathlib import Path
 
 from src.shoreline_remediation import integrity as IG
-from src.shoreline_remediation.scenario_studio import (analysis as AN, compare as CP, editor as ED, equations as EQ,
-                                                       report as RP, retreat as RT, screening as SC, sensitivity as SE,
-                                                       workspace as WS)
+from src.shoreline_remediation.scenario_studio import (analysis as AN, bundle as BD, compare as CP, editor as ED,
+                                                       equations as EQ, report as RP, retreat as RT, screening as SC,
+                                                       sensitivity as SE, workspace as WS)
 
 RUN_FORMAT = "shoreline-scenario-run/1"
 ANALYSIS_RESULTS_VERSION = "shoreline-scenario-analysis-results/1"
@@ -74,6 +78,9 @@ ARTIFACT_ROLES = {
     "analysis_results.json": "comparisons and weighted summaries",
     "analysis_export.json": "replayable workspace and analysis export",
     "report.html": "standalone report of the snapshot",
+    "outcomes.json": "three-outcome bundle: per-endpoint statuses, checkpoints and provenance ledger",
+    "outcomes.csv": "three-outcome bundle: synchronized checkpoint rows, endpoints side by side",
+    "outcomes.html": "three-outcome bundle: standalone side-by-side page",
 }
 
 
@@ -155,6 +162,7 @@ def artifacts(ws: WS.Workspace, a: AN.Analysis, ev: Evaluation, runtime: dict, s
     out["analysis_results.json"] = analysis_results_text(ws, a, ev)
     out["analysis_export.json"] = AN.export_text(ws, a, runtime)
     out["report.html"] = RP.build_html(ws, a, ev.run, ev.sensitivity, ev.comparisons, ev.summaries, source_checks, runtime)
+    out.update(BD.artifacts(ws, ev.run, runtime))          # V6 S7: only when the workspace has >= 2 of the 3 endpoints
     return out
 
 
@@ -287,6 +295,11 @@ def write_run(data: bytes, output, *, input_name: str = "", references: tuple = 
                                "reproducibility; adopted values are replayed from the saved input whatever this says."}
         # V6 S2: read-only Evidence Assessment annotations; outside "identities" and never an input.
         manifest["screening"] = SC.record(ws)
+        if "outcomes.json" in files:                      # V6 S7: derived view; outside "identities" and "versions"
+            counts = json.loads(files["outcomes.json"])["status_counts"]
+            manifest["bundle"] = {"bundle_version": BD.BUNDLE_VERSION, "record_version": BD.RECORD_VERSION,
+                                  "files": ["outcomes.json", "outcomes.csv", "outcomes.html"], "cell_status_counts": counts,
+                                  "coupling": BD.COUPLING_NOTE}
         manifest["work"], manifest["outcome"] = res["work"], {"status": res["status"], "complete": res["complete"],
                                                               "failures": res["failures"]}
         manifest["artifacts"] = [{"path": "input.json", "sha256": IG.sha256_bytes(data), "bytes": len(data),
@@ -343,6 +356,10 @@ def reference_kind(name: str, data: bytes) -> str:
         return "results.csv"
     if head == ",".join(SE.CSV_COLUMNS):
         return "sensitivity.csv"
+    if head == ",".join(BD.CSV_COLUMNS):
+        return "outcomes.csv"
+    if text.startswith("<!DOCTYPE html>") and BD.BUNDLE_VERSION in text:
+        return "outcomes.html"
     if text.startswith("<!DOCTYPE html>") and RP.REPORT_VERSION in text:
         return "report.html"
     try:
@@ -360,7 +377,8 @@ def reference_kind(name: str, data: bytes) -> str:
     if raw.get("schema_version") == AN.SCHEMA_VERSION:
         return "analysis.json"
     return {RT.RECORD_VERSION: "results_manifest.json", SE.RECORD_VERSION: "sensitivity.json",
-            ANALYSIS_RESULTS_VERSION: "analysis_results.json"}.get(raw.get("record_version"), "unrecognised")
+            ANALYSIS_RESULTS_VERSION: "analysis_results.json",
+            BD.RECORD_VERSION: "outcomes.json"}.get(raw.get("record_version"), "unrecognised")
 
 
 def _paths(a, b, path="", out=None, limit=20) -> list:
@@ -424,11 +442,12 @@ def verify_file(kind: str, ref: str, gen: str | None) -> dict:
     if gen is None:
         r.update(status="differs", calculation="missing", details=[f"the replay produced no {kind}"])
         return r
-    if kind in ("results.csv", "sensitivity.csv", "workspace.json", "analysis.json", "analysis_results.json"):
+    if kind in ("results.csv", "sensitivity.csv", "workspace.json", "analysis.json", "analysis_results.json",
+                "outcomes.csv"):
         if ref != gen:
             r.update(status="differs", calculation="differs", details=_lines_diff(ref, gen))
         return r
-    if kind == "report.html":
+    if kind in ("report.html", "outcomes.html"):
         ma, ta, sa, pa = _html_blocks(ref)
         mb, tb, sb, pb = _html_blocks(gen)
         r["display"] = "matches"

@@ -1,0 +1,22 @@
+V6 Phase C coupling check (diagnostic; validation/coupling_check.py). Pre-specification: module docstring.
+Nothing here enters Scenario Studio, run_decision() or models/registry.json. Endpoints stay uncoupled by default.
+
+(a) Observed marsh vegetation cover -> held-out marsh-edge retreat (Zengel 2022 DSAS annual plots, Bay Jimmy;
+    cover = Zengel 2015 treatment-group means of total vegetation cover; leave-one-plot-out OLS; m/yr)
+  source: 33 plots, 165 plot-period cells. CRMS: 6439 site-years with cover, 0 eligible pairs (no marsh-edge retreat or shoreline-position variable in the CRMS vegetation panel).
+  set          plots cells  periods                          M_mean MAE   M0 MAE/bias      M1 MAE/bias      M1-M0 [90% CI]              M1g-M0g [90% CI]
+  primary         28    56  2012-2013, 2013-2015              0.790   0.816/-0.040   0.827/-0.022   +0.011 [-0.038, +0.062]   +0.013 [-0.054, +0.080]
+  same_season     28    84  2011-2012, 2012-2013, 2013-2015   1.003   0.999/+0.023   1.003/+0.005   +0.004 [-0.045, +0.056]   +0.033 [-0.009, +0.078]
+  any_lag         28    84  2012-2013, 2013-2015, 2015-2016   0.815   0.830/-0.043   0.838/-0.036   +0.008 [-0.010, +0.028]   +0.007 [-0.006, +0.019]
+  excluded cells (primary): cover lag 3 > 1 years: 28; no earlier cover survey: 56; no total-vegetation-cover group (planting study reports Spartina cover only): 25
+  excluded cells (same_season): cover lag 3 > 1 years: 28; no earlier cover survey: 28; no total-vegetation-cover group (planting study reports Spartina cover only): 25
+  excluded cells (any_lag): no earlier cover survey: 56; no total-vegetation-cover group (planting study reports Spartina cover only): 25
+  gate (primary): enough_data True, beats_M0 False, bias_within_margin True -> FAIL
+
+(b) Shoreline retreat -> soil PAH export (V6 Session 4 F5 process v3 ablation, cross-referenced, not re-fitted;
+    held-out station-weighted MAE of ln(PAH / first PAH); MAE reproduced from station_predictions.csv to 1e-9)
+  core      61 stations, 130 cells: B_emp_fold 0.7635, P_v3a_obs 0.7995, P_v3b_erosion 0.8039 (bias +0.0011); v3b-v3a +0.0043 [-0.0077, +0.0171]; v3b-B_emp_fold +0.0403 [+0.0028, +0.0781]
+  extended  85 stations, 188 cells: B_emp_fold 0.7220, P_v3a_obs 0.7744, P_v3b_erosion 0.7749 (bias +0.0304); v3b-v3a +0.0005 [-0.0039, +0.0049]; v3b-B_emp_fold +0.0529 [+0.0132, +0.0930]
+  verdict: NOT SUPPORTED
+
+COUPLING GATE: FAIL. Neither coupling passed its gate. Scenario Studio keeps the three endpoints uncoupled; no coupled research equation is offered.

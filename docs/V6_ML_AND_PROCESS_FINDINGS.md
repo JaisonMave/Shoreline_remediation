@@ -1,4 +1,4 @@
-# V6 Process v3 and ML / GP Benchmark Findings (Sessions 4–6)
+# V6 Process v3 and ML / GP Benchmark Findings (Sessions 4–7)
 
 Status: **research synthesis, branch `model_v6`**. Nothing described here is promoted. `models/registry.json`, `decision_pipeline.py`, the CWV-1.0 NO-GO and the closed EVTHD / Refugio items are unchanged. Every number below is read from a committed or deterministic artifact. The session-by-session ledger is [V6_IMPLEMENTATION_HANDOFF.md](./V6_IMPLEMENTATION_HANDOFF.md) and the plan is [CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](./CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md).
 
@@ -8,8 +8,9 @@ Status: **research synthesis, branch `model_v6`**. Nothing described here is pro
 | ML-T1 (Session 5) | Can ML / GP beat `edge_loss_v1` OLS for marsh-edge loss in an unseen basin? | Leave-one-basin-out, 12,696 cells | `OLS_M1` 1.2956 m/yr | Best `Spline_GAM_L1` 1.2420; every model fails the interval gates | No candidate |
 | ML-T2 (Session 6) | Can ML, an exact station GP or a process + GP hybrid beat `B_emp_fold` for soil PAH decline? | F5 v3 whole-station folds (core gated) + leave-one-state-out diagnostic | `B_emp_fold` 0.7635 | Best `HGBR_L1_Mono` 0.6759, CI below 0, but fails the heavy-bias gate | No candidate |
 | ML-T3 (Session 5) | Can a learner beat the 4-category beach persistence baseline in an unseen state? | Leave-one-state-out, 1,007 SCAT series | Turnbull 4-category IBS 0.2156 | Baseline stays best | Diagnostic only |
+| Phase C coupling (Session 7) | Does pre-period vegetation cover improve held-out marsh-edge retreat prediction, and does retreat export improve soil PAH prediction? | Leave-one-plot-out, 28 Bay Jimmy plots / 56 cells; F5 v3 core 61 stations | Exposure/baseline OLS `M0` 0.816 m/yr; `P_v3a_obs` 0.7995 | `M1` (+cover) 0.827 m/yr; `P_v3b_erosion` 0.8039; gate **FAIL** | Endpoints stay uncoupled |
 
-Sources: [ablation_cv.csv](../results/f5_process_v3/ablation_cv.csv), [process_model_v3.json](../models/process_model_v3.json), [edge_loss_summary.txt](../results/ml_benchmarks/edge_loss_summary.txt), [pah_summary.txt](../results/ml_benchmarks/pah_summary.txt).
+Sources: [ablation_cv.csv](../results/f5_process_v3/ablation_cv.csv), [process_model_v3.json](../models/process_model_v3.json), [edge_loss_summary.txt](../results/ml_benchmarks/edge_loss_summary.txt), [pah_summary.txt](../results/ml_benchmarks/pah_summary.txt), [coupling_summary.txt](../results/ml_benchmarks/coupling_summary.txt).
 
 ---
 
@@ -208,6 +209,7 @@ The 4-category baseline has the best pooled IBS and is best in MS and FL. `HGBC_
 | ML-T3 learners (6 + baseline) | Diagnostic only | Baseline best pooled (beaten only in AL by `HGBC_Mono_Horizon`) |
 | `models/registry.json` | Unchanged: 2 validated, 7 experimental | – |
 | `decision_pipeline.py` | Unchanged; decision-report parity with `HEAD` verified each session | – |
+| Cross-endpoint coupling (Phase C) | Not offered; Scenario Studio endpoints stay uncoupled | Gate **FAIL** for cover → retreat and retreat → PAH (section 7) |
 
 Possible next steps (owner decisions, not done here):
 - Leave-one-training-basin-out inner CV for ML-T1.
@@ -215,13 +217,52 @@ Possible next steps (owner decisions, not done here):
 - More moderate-class process scenarios instead of a single shared scenario.
 - Collecting the paired treatment records that Session 3's readiness matrix shows are missing.
 
+## 7. Phase C cross-endpoint coupling check (Session 7)
+
+`validation/coupling_check.py`, pre-specified in its docstring, writes [coupling_summary.txt](../results/ml_benchmarks/coupling_summary.txt)
+and [coupling_check.json](../results/ml_benchmarks/coupling_check.json). Diagnostic only; endpoints stay uncoupled by default
+whatever the verdict, and a passing coupling could only ever be offered as a separate, versioned research equation chosen by
+the owner.
+
+**(a) Vegetation cover → marsh-edge retreat.** The only paired data in the repository are the Bay Jimmy plots: Zengel 2022
+DSAS annual retreat (33 plots × 5 periods, m/yr), with pre-spill DSAS rates (1956–2004, 2005–2010), wave power and oiling as
+exposure/baseline, and Zengel 2015 total vegetation cover, available only as **treatment-group means** (autumn 2011 and 2012).
+CRMS has 6,439 site-years of cover but no retreat variable (0 eligible pairs). Leak-free rule: a period starting in year S uses
+cover surveyed in a year Y < S with S − Y ≤ 1, so the primary set is 2012–2013 and 2013–2015; planted plots (Spartina cover
+only) are excluded. Leave-one-plot-out OLS, plot-weighted MAE, paired 90% plot bootstrap.
+
+| Set | Plots / cells | `M_mean` MAE | `M0` exposure/baseline MAE (bias) | `M1` + cover MAE (bias) | `M1` − `M0` [90% CI] | + group indicators: `M1g` − `M0g` |
+| --- | --- | --- | --- | --- | --- | --- |
+| Primary (gated) | 28 / 56 | 0.790 | 0.816 (−0.040) | 0.827 (−0.022) | +0.011 [−0.038, +0.062] | +0.013 [−0.054, +0.080] |
+| Same-season cover (diagnostic) | 28 / 84 | 1.003 | 0.999 (+0.023) | 1.003 (+0.005) | +0.004 [−0.045, +0.056] | +0.033 [−0.009, +0.078] |
+| Any lag (diagnostic) | 28 / 84 | 0.815 | 0.830 (−0.043) | 0.838 (−0.036) | +0.008 [−0.010, +0.028] | +0.007 [−0.006, +0.019] |
+
+Cover does not improve held-out retreat prediction in any set (gate: data sufficient, `M1` not better than `M0`, bias within
+margin → **FAIL**). Neither linear model beats the per-period mean on the primary set: year-to-year storm variation dominates
+these plots.
+
+**(b) Shoreline retreat → soil PAH export.** Cross-reference of Session 4 (not re-fitted; MAE reproduced from
+`station_predictions.csv` to 1e-9 and the `B_emp_fold` interval reproduced exactly).
+
+| Set | `B_emp_fold` | `P_v3a_obs` | `P_v3b_erosion` | `P_v3b` − `P_v3a` [90% CI] | `P_v3b` − `B_emp_fold` [90% CI] |
+| --- | --- | --- | --- | --- | --- |
+| Core (61 st. / 130 cells) | 0.7635 | 0.7995 | 0.8039 | +0.0043 [−0.0077, +0.0171] | +0.0403 [+0.0028, +0.0781] |
+| Extended (85 st. / 188 cells) | 0.7220 | 0.7744 | 0.7749 | +0.0005 [−0.0039, +0.0049] | +0.0529 [+0.0132, +0.0930] |
+
+Adding retreat export does not improve the observation-operator model and is worse than the empirical curve: **not supported**.
+
+**Verdict: coupling gate FAIL.** Scenario Studio's three-outcome bundle states "Uncoupled" and derives no endpoint from another.
+Limitations: cover is a group-level proxy (4 groups × 2 years) at one site, so (a) has little power to detect a plot-level
+effect; a fair test needs plot-level cover paired with retreat at more sites.
+
 ## Reproduce
 
 ```text
 python validation/f5_process_v3.py                 # Session 4 (run-once guarded; gated files already committed)
 python validation/ml_edge_loss_benchmark.py        # Session 5, writes results/ml_benchmarks/edge_loss_* and beach_loso_diagnostic.csv
 python validation/ml_pah_hybrid_benchmark.py       # Session 6, writes results/ml_benchmarks/pah_* (about 4 min with the engine-draw cache)
-python -m pytest tests/test_f5_process_v3.py tests/test_ml_benchmark.py tests/test_ml_pah_hybrid.py
+python validation/coupling_check.py                # Session 7 Phase C, writes results/ml_benchmarks/coupling_* (seconds)
+python -m pytest tests/test_f5_process_v3.py tests/test_ml_benchmark.py tests/test_ml_pah_hybrid.py tests/test_coupling_check.py
 ```
 
 The Models page ("V6 process & ML benchmark" tab) reads these files read-only through `model_validation_data.process_v3_gate`, `ml_edge_loss`, `ml_pah` and `ml_beach`. If a file is missing, the page shows an "unavailable" notice instead of numbers.

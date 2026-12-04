@@ -1,5 +1,47 @@
 # Changelog
 
+## 2026-12-04: Platform V6 Session 7 three-outcome view and coupling check (branch `model_v6`)
+
+- **Three outcomes side by side** (`scenario_studio/bundle.py`, `shoreline-scenario-bundle/1`; export record
+  `shoreline-scenario-outcomes/1`). This is a derived view of an ordinary `shoreline-scenario-workspace/1` workspace, with
+  no schema, input or identity change.
+  - Shoreline retreat (m), total vegetation cover (%) and soil contaminant concentration (stated analyte, matrix, depth,
+    basis and unit) are shown for each point and intervention arm in a status table, three panels on one time axis and a
+    checkpoint table.
+  - A consolidated ledger lists every input's provenance and each arm's screening annotation.
+  - The quick view and the workspace editor both show it. The editor adds an "Add one schedule for all three outcomes"
+    builder that writes ordinary, editable scenarios.
+- **Strict independence.** Each (point, arm, outcome) cell has its own status. A missing, non-applicable (for example,
+  cover on a sand beach), out-of-domain or invalid outcome never blocks or fills in another, and nothing is interpolated or
+  extrapolated.
+- **Exports and replay.** The view exports `outcomes.json`, `outcomes.csv` and `outcomes.html`.
+  - `python -m src.shoreline_remediation.scenario_studio run` writes them, and `verify` checks them, only for workspaces
+    with at least two of the three outcomes.
+  - Single-outcome run folders and every existing workspace and calculation hash are unchanged.
+- **Phase C coupling check** (`validation/coupling_check.py`, `results/ml_benchmarks/coupling_*`).
+  - Pre-period vegetation cover did not improve held-out Bay Jimmy marsh-edge retreat prediction: leave-one-plot-out MAE
+    0.827 vs 0.816 m/yr for exposure and baseline only, on 28 plots.
+  - Retreat export did not improve soil PAH prediction: `P_v3b_erosion` 0.8039 vs `P_v3a_obs` 0.7995.
+  - Gate **FAIL**, so the outcomes stay uncoupled.
+- **Unchanged.** `run_decision()` and `models/registry.json` are unchanged, and no V6 ML/GP or `process_model_v3` model is
+  wired into Scenario Studio.
+- **Tests:** `tests/test_scenario_bundle.py` (21) and `tests/test_coupling_check.py` (6).
+
+## 2026-12-03 to 2026-12-04: Platform V6 Sessions 1–6 (branch `model_v6`)
+
+- **Sessions 1–2** (`f5d2a6a`, `77641f5`): one **Map & Studio** page with `?page=studio` compatibility, provenance badges,
+  an identical-starter banner, a workspace curve-shape selector and Evidence Assessment screening (exclusion/harm)
+  annotations.
+- **Session 3** (`7353a5d`): Bay Jimmy (Zengel 2015/2022) plot-group observation adapter, `OR&R 42` paired
+  treatment-record schema and data-readiness matrix.
+- **Session 4** (`3ff8f41`): `process_model_v3` erosion, burial and depth-operator ablations with a leak-free F5 retest.
+  Gate **FAIL**; the model stays experimental.
+- **Session 5** (`bdfefcf`): marsh-edge loss ML/GP benchmark (`ML-T1`) and sand-beach diagnostic (`ML-T3`). No promotion.
+- **Session 6** (`a4614d0`): soil-PAH exact-GP and process-hybrid benchmark (`ML-T2`) and the `Models` page V6 tab. No
+  promotion.
+- **Fix** (`32f0bb8`): the frozen IV-2.0 protocol keeps its LF bytes on Windows checkouts (`.gitattributes` `-text`).
+- See [docs/V6_ML_AND_PROCESS_FINDINGS.md](docs/V6_ML_AND_PROCESS_FINDINGS.md).
+
 ## 2026-11-28: Scenario Studio S8.2 recovery-shaped curves
 
 - New equation versions:

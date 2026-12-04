@@ -468,6 +468,8 @@ def render_studio(on_navigate) -> None:
     _scenario_panel(d)
     _evidence_panel(d)
     _results_panel(d)
+    from src.shoreline_remediation import ui_scenario_bundle
+    ui_scenario_bundle.editor_panel(d)                     # V6 S7: three outcomes side by side
     _analysis_panel(d)
     _save_panel(d)
 
@@ -1522,6 +1524,9 @@ REPORT_DOWNLOADS = {  # replay.artifacts file name -> (button label, icon, MIME 
     "analysis_results.json": ("Comparisons and summaries (JSON)", ":material/compare_arrows:", "application/json"),
     "workspace.json": ("Workspace snapshot (JSON)", ":material/data_object:", "application/json"),
     "analysis.json": ("Analysis settings (JSON)", ":material/tune:", "application/json"),
+    "outcomes.html": ("Three outcomes (HTML)", ":material/view_column:", "text/html"),
+    "outcomes.csv": ("Three outcomes (CSV)", ":material/table_view:", "text/csv"),
+    "outcomes.json": ("Three outcomes and ledger (JSON)", ":material/receipt_long:", "application/json"),
 }
 
 

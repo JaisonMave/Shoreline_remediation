@@ -956,6 +956,65 @@ The untreated reference rate at the last cutoff (5 Oct 2016) is 2.193348 m/yr, t
 - Treatment-effect contrasts are never offered as effect sizes. Paired treatment readiness is in
   `results/ml_benchmarks/treatment_data_readiness.*` (see [F6_TREATMENT_RECORDS.md](./F6_TREATMENT_RECORDS.md)).
 
+## Three outcomes side by side (V6 Session 7)
+
+`scenario_studio/bundle.py` (`shoreline-scenario-bundle/1`; export record `shoreline-scenario-outcomes/1`) is a derived,
+read-only view of an ordinary `shoreline-scenario-workspace/1` workspace. It adds **no schema field, input or identity**:
+workspace input identities, scenario input digests and calculation IDs are unchanged, and the bundle is not part of
+`identities` or `versions` in a run manifest.
+
+**Outcomes.** The existing, independent endpoints, each with its own equation version, inputs, origins and badges:
+
+| Panel | Endpoint | Unit |
+| --- | --- | --- |
+| Shoreline retreat (m) | `cumulative_shoreline_retreat` | m |
+| Total vegetation cover (%) | `total_vegetation_cover` | % (differences in percentage points) |
+| Soil contaminant concentration | `soil_contaminant_concentration` | the scenario's stated unit, with analyte, matrix, depth and mass basis |
+
+**Builder** (`BundleSpec`, `add_to_draft`; page: the "Add one schedule for all three outcomes" expander in the workspace
+editor). Shared point(s), start date, horizon, cadence and one named intervention schedule (effect start and end, optional
+cover peak) with an optional Evidence Assessment `technique_code` are entered once. One ordinary `/1` scenario is written per
+applicable endpoint through the editor API and stays editable. Cover is written only for vegetated points (salt marsh,
+mangrove), as in the quick view. Inputs are left not entered (never zero) unless the labelled illustrative starters are
+requested; an invalid request raises `BundleError` and changes nothing.
+
+**View** (`bundle_of(ws)`, `from_draft(draft)`). Scenarios are grouped into arms by (intervention name, technique code), plus
+a reference-only arm. Every (point, arm, endpoint) cell has exactly one status: `calculated`, `missing_inputs`, `domain_error`,
+`calculation_error`, `endpoint_not_implemented`, `not_applicable` (cover on a non-vegetated point, even if a scenario
+calculates it), `not_configured`, `invalid_input` (this endpoint's scenario fails validation; `from_draft` still calculates
+the valid ones) or `ambiguous` (two scenarios give the same cell; neither is shown). **Strict independence:** a missing,
+non-applicable, out-of-domain or invalid endpoint never blocks, changes or fills in another; only a shared-part problem (an
+invalid point, for example) blocks every cell, and then nothing is fabricated.
+
+**Checkpoints.** Each scenario's start date, every 1 January strictly inside its horizon and its end date. A checkpoint
+outside an endpoint's horizon is left empty: nothing is interpolated or extrapolated. On a concentration event date the
+intervention value is the post-event value.
+
+**Ledger.** One row per input of every scenario in the bundle (endpoint, role, point, parameter, value, unit, origin, badge,
+source reference or missing reason), the concentration metadata, and each arm's screening annotation (state, message) from
+`screening.py`. A screening annotation never changes a value.
+
+**Coupling.** None. The Phase C coupling check (`validation/coupling_check.py`, [results](../results/ml_benchmarks/coupling_summary.txt))
+did not pass its gate, so the endpoints stay uncoupled; no coupled equation exists behind any `/1` identifier.
+
+**Exports and replay.** `outcomes.json` (statuses, checkpoints, ledger; runtime block), `outcomes.csv` (`bundle.CSV_COLUMNS`,
+one row per point, arm and checkpoint, the three endpoints side by side) and `outcomes.html` (standalone page, no script).
+`replay.artifacts` adds them to the run folder only when a workspace has scenarios of at least two of the three endpoints, so
+every single-endpoint run folder keeps its exact file set. The manifest then records a `bundle` block (versions, files, cell
+status counts). `verify` compares `outcomes.csv` exactly and `outcomes.json` / `outcomes.html` without their runtime blocks:
+
+```text
+python -m src.shoreline_remediation.scenario_studio run --input quick_scenario_workspace.json --output runs/q1 --reference quick_scenario__outcomes.json quick_scenario__outcomes.csv quick_scenario__outcomes.html
+python -m src.shoreline_remediation.scenario_studio verify --run runs/q1 --reference quick_scenario__outcomes.csv
+```
+
+**Page.** The quick view and the workspace editor show a "Three outcomes side by side" section: a status table (point, arm,
+three outcomes), three bordered panels on one shared time axis, a checkpoint table, the ledger expander and the three
+downloads. In the editor the view is live for any draft with at least two endpoints (downloads appear once every scenario is
+valid). No V6 ML/GP model, no `process_model_v3` and no `run_decision()` call is involved.
+
+**Tests.** `tests/test_scenario_bundle.py` (unit, identity, CLI replay and AppTests) and `tests/test_coupling_check.py`.
+
 ## Not yet implemented
 
 - No sampling, corner combinations or joint sensitivity.

@@ -1,13 +1,25 @@
 # Shoreline Remediation Decision Support
 
-## Next product upgrade: V6 unified map, process model v3 & ML benchmarks (planned)
+## Platform V6: unified map, three outcomes, process model v3 & ML benchmarks (delivered on branch `model_v6`)
 
-Authorized V6 execution plan: [docs/CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](docs/CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md)
-(session tracker: [docs/V6_IMPLEMENTATION_HANDOFF.md](docs/V6_IMPLEMENTATION_HANDOFF.md)).
-It unifies `Map` and `Scenario Studio` with `?page=studio` compatibility and unmistakable provenance badges, adds the
-Bay Jimmy observation adapter and `OR&R 42` treatment-history crosswalk schema, tests `process_model_v3` physical
-loss/observation-operator ablations, and benchmarks loss-aligned ML and Gaussian-process hybrid residual models under
-strict spatial-basin and station hold-outs.
+Plan: [docs/CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](docs/CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md); session ledger:
+[docs/V6_IMPLEMENTATION_HANDOFF.md](docs/V6_IMPLEMENTATION_HANDOFF.md); findings:
+[docs/V6_ML_AND_PROCESS_FINDINGS.md](docs/V6_ML_AND_PROCESS_FINDINGS.md). Sessions 1–7 are delivered and committed on
+`model_v6` (software delivery, not an operationally validated forecast release).
+
+- **Software (Sessions 1–3, 7):** `Map` and `Scenario Studio` are one **Map & Studio** page (`?page=studio` links still
+  work) with provenance badges, an identical-starter banner and Evidence Assessment screening annotations (exclusions and
+  harm) on workspace interventions; a Bay Jimmy (Zengel 2015/2022) observation adapter and an `OR&R 42` paired
+  treatment-record schema with a data-readiness matrix; and, in Session 7, a **three-outcome view**: configure points,
+  habitat, horizon and one named intervention (optional technique code) once and see shoreline retreat (m), total
+  vegetation cover (%) and soil contaminant concentration (stated analyte, matrix, depth, basis and unit) side by side, with
+  an assumption-provenance and screening ledger and HTML/CSV/JSON exports that the command line replays and verifies.
+  Each outcome is calculated independently: a missing, non-applicable or out-of-domain outcome never blocks or fills in
+  another ([three outcomes](docs/SCENARIO_STUDIO_WORKSPACE.md#three-outcomes-side-by-side-v6-session-7)).
+- **Science (Sessions 4–7), all diagnostic:** `process_model_v3` physical-loss ablations, the marsh-edge and soil-PAH
+  ML/Gaussian-process benchmarks and the Phase C cross-endpoint coupling check **all failed their pre-specified gates**.
+  No model was promoted, `models/registry.json` and `run_decision()` are unchanged, and no V6 ML/GP or `process_model_v3`
+  model feeds Scenario Studio or the decision report. The three outcomes therefore stay **uncoupled**.
 
 ## Delivered workflow: Scenario Studio (Stages S1–S8.2 on `model_v5_5`)
 
@@ -31,7 +43,7 @@ probability), compatibility-checked comparisons, opt-in weighted summaries with 
 HTML report with a replayable analysis export. A command line replays a downloaded analysis into a new run folder and
 verifies it against the browser downloads (`python -m src.shoreline_remediation.scenario_studio run --input <analysis
 export> --output <new folder> --reference <downloads>`). It is not an operationally
-validated release, and assumed interventions in the workspace editor are not yet screened (scheduled in V6 Session 2).
+validated release; assumed interventions in the workspace editor carry Evidence Assessment screening annotations since V6 Session 2.
 **S8–S8.2 quick view** (the page's default view): click anywhere on the map (or type a coordinate), choose the shoreline type,
 and see the Evidence Assessment's habitat-level screening next to three hypothetical trajectories at that point (shoreline
 retreat, vegetation cover where the shore is vegetated, soil contaminant concentration), with recovery-shaped curves by

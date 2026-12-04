@@ -42,11 +42,11 @@ Prior delivered baselines: [SCENARIO_STUDIO_HANDOFF.md](./SCENARIO_STUDIO_HANDOF
 | --- | --- | --- | --- |
 | **Session 1** | Unified Map & Scenario Studio shell + `?page=studio` URL/nav aliasing | **Complete; committed on `model_v6` (`f5d2a6a` docs, `77641f5` code; not pushed)** | `ui_nav.py`, `ui_landing.py`, `ui_intl_cases.py`, `ui_scenario_studio.py`, `ui_theme.py`; record below |
 | **Session 2** | Visible provenance badges, identical-starter banner, workspace curve-shape selector & screening exclusion/harm annotations | **Complete; committed on `model_v6` (`77641f5`; not pushed)** | `scenario_studio/{badges,screening,workspace,editor,quick,report,replay}.py`, `technique_screening.json`, `scripts/build_technique_screening.py`, `ui_scenario_*.py`; record below |
-| **Session 3** | Bay Jimmy observation adapter (`Zengel 2015/2022`) + paired treatment schema / `OR&R 42` crosswalk validator & readiness matrix | **Complete; committed on `model_v6` (`7353a5d`; not pushed)** | `scenario_studio/evidence.py`, `treatment_records.py`, `validation/treatment_data_readiness.py`, `results/ml_benchmarks/treatment_data_readiness.*`; record below |
-| **Session 4** | Process model v3 (`adr_shoreline_transport_v1_2` erosion/burial/depth-operator ablations + per-fold empirical `k` refit) | **Complete; committed on `model_v6` (`3ff8f41`; not pushed). Gate FAIL: v3 stays experimental** | `shoreline_transport.py`, `validation/f5_process_v3.py`, `results/f5_process_v3/`, `models/process_model_v3.json`, `tests/test_f5_process_v3.py`; record below |
-| **Session 5** | Multi-model ML & GP residual benchmark Part A: Marsh-edge loss (`ML-T1` LOBO + block GP + monotone L1/quantile boosting/GAM) & sand-beach diagnostic (`ML-T3`) | **Complete; committed on `model_v6` (`bdfefcf`; not pushed). No candidate for promotion; registry unchanged** | `ml_benchmark.py`, `validation/ml_edge_loss_benchmark.py`, `tests/test_ml_benchmark.py`, `results/ml_benchmarks/{edge_loss_*,beach_loso_diagnostic.csv}`; record below |
-| **Session 6** | Multi-model ML & Hybrid Process+GP benchmark Part B: Soil PAH (`ML-T2` exact station GP on process/empirical OOF residuals) + `Models` page readout & synthesis report | **Complete (uncommitted on `model_v6` atop `bdfefcf`, awaiting owner review). No candidate for promotion; registry unchanged** | `validation/ml_pah_hybrid_benchmark.py`, `ml_benchmark.py` (`ExactGP`), `model_validation_data.py`, `ui_models.py`, `tests/test_ml_pah_hybrid.py`, `docs/V6_ML_AND_PROCESS_FINDINGS.md`, `results/ml_benchmarks/pah_*`; record below |
-| **Session 7** | Unified three-outcome scenario card/report (Phase A/B), gated coupling check (Phase C), full regression + Chromium journeys at `1440×900` & `390×844` | Not started | `scenario_studio/`, `README.md`, `CHANGELOG.md`, `docs/ROADMAP_STATUS.md` |
+| **Session 3** | Bay Jimmy observation adapter (`Zengel 2015/2022`) + paired treatment schema / `OR&R 42` crosswalk validator & readiness matrix | **Complete; committed on `model_v6` (`7353a5d`)** | `scenario_studio/evidence.py`, `treatment_records.py`, `validation/treatment_data_readiness.py`, `results/ml_benchmarks/treatment_data_readiness.*`; record below |
+| **Session 4** | Process model v3 (`adr_shoreline_transport_v1_2` erosion/burial/depth-operator ablations + per-fold empirical `k` refit) | **Complete; committed on `model_v6` (`3ff8f41`). Gate FAIL: v3 stays experimental** | `shoreline_transport.py`, `validation/f5_process_v3.py`, `results/f5_process_v3/`, `models/process_model_v3.json`, `tests/test_f5_process_v3.py`; record below |
+| **Session 5** | Multi-model ML & GP residual benchmark Part A: Marsh-edge loss (`ML-T1` LOBO + block GP + monotone L1/quantile boosting/GAM) & sand-beach diagnostic (`ML-T3`) | **Complete; committed on `model_v6` (`bdfefcf`). No candidate for promotion; registry unchanged** | `ml_benchmark.py`, `validation/ml_edge_loss_benchmark.py`, `tests/test_ml_benchmark.py`, `results/ml_benchmarks/{edge_loss_*,beach_loso_diagnostic.csv}`; record below |
+| **Session 6** | Multi-model ML & Hybrid Process+GP benchmark Part B: Soil PAH (`ML-T2` exact station GP on process/empirical OOF residuals) + `Models` page readout & synthesis report | **Complete; committed on `model_v6` (`a4614d0`). No candidate for promotion; registry unchanged. IV-2.0 CRLF fix committed as `32f0bb8`** | `validation/ml_pah_hybrid_benchmark.py`, `ml_benchmark.py` (`ExactGP`), `model_validation_data.py`, `ui_models.py`, `tests/test_ml_pah_hybrid.py`, `docs/V6_ML_AND_PROCESS_FINDINGS.md`, `results/ml_benchmarks/pah_*`; record below |
+| **Session 7** | Unified three-outcome scenario card/report (Phase A/B), gated coupling check (Phase C), full regression + Chromium journeys at `1440×900` & `390×844` | **Complete; committed on `model_v6`. Coupling gate FAIL: outcomes stay uncoupled; registry unchanged** | `scenario_studio/bundle.py`, `replay.py`, `ui_scenario_bundle.py`, `validation/coupling_check.py`, `results/ml_benchmarks/coupling_*`, `tests/test_scenario_bundle.py`, `tests/test_coupling_check.py`; record below |
 
 ---
 
@@ -824,7 +824,7 @@ Each value is previewed with its compatibility verdict, then adopted one input a
 
 ---
 
-## Session 6 Record: ML-T2 Soil PAH Multi-Model, Exact GP and Process Hybrids, Synthesis and Models Page (complete, uncommitted)
+## Session 6 Record: ML-T2 Soil PAH Multi-Model, Exact GP and Process Hybrids, Synthesis and Models Page (complete, committed `a4614d0`)
 
 Started from `model_v6` at `bdfefcf` (Session 5 commit, preceded by `3ff8f41`, `7353a5d`, `77641f5`, `f5d2a6a`; not pushed).
 
@@ -1011,38 +1011,166 @@ Started from `model_v6` at `bdfefcf` (Session 5 commit, preceded by `3ff8f41`, `
 
 ---
 
-## Next Precise Task (Session 7)
+## Session 7 Record: Three Outcomes Side by Side, Phase C Coupling Check and Full V6 Acceptance (complete, uncommitted)
 
-Implement **Session 7** from [CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](./CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md): the three-outcome unified experience, the gated coupling check and full V6 acceptance.
+Started from `model_v6` at `a4614d0`. The owner authorized one local commit for Session 6 (`a4614d0`) and one for the
+IV-2.0 line-ending fix (`32f0bb8`). That fix adds `results/intl_validation_iv2/protocol_IV-2.0_frozen.md -text` to
+`.gitattributes` and restores the exact `HEAD` LF blob. No frozen blob, freeze record or test changed:
+`tests/test_external_retreat.py` and `tests/test_hash_policy.py` pass, and `git diff -- results/intl_validation_iv2/` is
+empty. The tree was clean before Session 7. Session 7 itself is **uncommitted** for owner release review. Nothing was
+pushed.
 
-Starting state:
-- Branch `model_v6`, `HEAD` `bdfefcf` (Session 5), preceded by `3ff8f41`, `7353a5d`, `77641f5`, `f5d2a6a` from `f4a65dc`; not pushed.
-- Session 6 is **uncommitted**, awaiting owner review:
-  - new: `validation/ml_pah_hybrid_benchmark.py`, `tests/test_ml_pah_hybrid.py`, `docs/V6_ML_AND_PROCESS_FINDINGS.md`;
-  - new: `results/ml_benchmarks/pah_hybrid_leaderboard.csv`, `pah_intervals.csv`, `pah_loso_state_diagnostic.csv`, `pah_summary.txt`;
-  - modified: `src/shoreline_remediation/ml_benchmark.py`, `model_validation_data.py`, `ui_models.py`, `tests/test_ui_stage3.py`, this ledger.
+**Phase A/B: three outcomes side by side** (`scenario_studio/bundle.py`, `shoreline-scenario-bundle/1`; export record
+`shoreline-scenario-outcomes/1`; contract in [SCENARIO_STUDIO_WORKSPACE.md](./SCENARIO_STUDIO_WORKSPACE.md#three-outcomes-side-by-side-v6-session-7)).
+- **A derived, read-only view.** It is built on an ordinary `shoreline-scenario-workspace/1` workspace, with no schema field,
+  input or identity change. Workspace input identities, scenario digests and calculation IDs are unchanged, and the module is
+  pure: no Streamlit, dashboard or `ui_` import.
+- **Builder.** `BundleSpec` and `add_to_draft` take the shared points, start date, horizon and one named intervention
+  schedule (with an optional `technique_code`) once, and write one ordinary, editable `/1` scenario per applicable outcome
+  through the editor API.
+  - Cover is written only for salt-marsh and mangrove points.
+  - Inputs stay not entered (never zero) unless the labelled `quick-starter` values are requested.
+  - An invalid request raises `BundleError` and changes nothing.
+- **View.** `bundle_of(ws)` and `from_draft(draft)` group scenarios into arms by (intervention name, technique code) plus a
+  reference-only arm. Each (point, arm, outcome) cell has exactly one status: `calculated`, `missing_inputs`,
+  `domain_error`, `calculation_error`, `endpoint_not_implemented`, `not_applicable`, `not_configured`, `invalid_input` or
+  `ambiguous`.
+  - **Strict per-outcome independence:** one outcome's problem never blocks, changes or fills in another.
+  - **Checkpoints:** the start date, each 1 January inside the horizon and the end date, with no interpolation or
+    extrapolation.
+  - **Ledger:** one row per input with its provenance badge, origin, source and missing reason, the concentration metadata,
+    and each arm's screening annotation.
+  - **Coupling:** none ("Uncoupled", Phase C gate FAIL).
+- **Exports.** `outcomes.json`, `outcomes.csv` (`CSV_COLUMNS`, one wide row per point, arm and checkpoint) and
+  `outcomes.html` (standalone, no script).
+  - `replay.artifacts` writes them only when a workspace has scenarios of at least two outcomes, so single-outcome run
+    folders keep their exact file set.
+  - The manifest gains a `bundle` block outside `identities` and `versions`.
+  - `verify` compares the CSV exactly and the JSON/HTML without their runtime blocks.
+- **Page.**
+  - The quick view and the workspace editor show a "Three outcomes side by side" section: a status table, three bordered
+    panels on one time axis, a checkpoint table, the ledger expander and three downloads ("Three outcomes (HTML)",
+    "Three outcomes (CSV)", "Three outcomes and ledger (JSON)").
+  - The editor adds the "Add one schedule for all three outcomes" expander (`ui_scenario_bundle.py`).
+  - Quick-view downloads use the stem `quick_scenario`, matching `quick_scenario_workspace.json`.
+  - No `st.metric`, V6 ML/GP model, `process_model_v3` or `run_decision()` call was added.
 
-  Commit it (or have the owner commit it) before Session 7, so that parity and diff checks have a clean base.
-- Expected full-suite baseline after Session 6: 1 failed, 1814 passed, 5 skipped (see the Session 6 verification above). The only failure is the pre-existing `tests/test_external_retreat.py::test_protocol_sections_1_to_8_are_unchanged_since_the_freeze` (CRLF working-copy hash of `docs/EXTERNAL_RETREAT_PROTOCOL.md`). The plan's Session 7 exit gate requires 0 failures, so the owner must decide whether to fix that test's line-ending handling or record it as a known environmental exception.
-- **Model status entering Session 7:**
-  - Validated endpoints: `edge_loss_v1` (retreat) and `pah_decline_v1` (soil PAH), DWH scope only.
-  - Vegetation cover remains illustrative or experimental.
-  - No V6 learner, GP, hybrid or `process_model_v3` is a candidate. Session 7 must not wire any V6 benchmark model into Scenario Studio or `run_decision()`.
+**Phase C: gated coupling check** (`validation/coupling_check.py`, SEED 20260807, 2,000 paired bootstraps, writes
+`results/ml_benchmarks/coupling_summary.txt` and `coupling_check.json`; details in
+[V6_ML_AND_PROCESS_FINDINGS.md §7](./V6_ML_AND_PROCESS_FINDINGS.md#7-phase-c-cross-endpoint-coupling-check-session-7)).
 
-Scope (plan, Session 7):
-- **Phase A/B.** Build a `MultiEndpointScenarioBundle` view or helper on top of `shoreline-scenario-workspace/1`, with additive and backward-compatible fields only. Shared location, habitat, horizon and intervention schedule drive three side-by-side panels:
-  - shoreline retreat (m);
-  - total vegetation cover (%);
-  - soil contaminant concentration, with analyte, matrix, depth, basis and unit stated.
+(a) **Cover → marsh-edge retreat.**
+- **Data.** Zengel 2022 DSAS annual retreat at Bay Jimmy (33 plots), paired with Zengel 2015 total vegetation cover, which
+  exists only as treatment-group means (2011, 2012). Planted plots are excluded. CRMS has 6,439 site-years of cover but no
+  retreat variable, so it gives 0 eligible pairs.
+- **Leak-free rule.** Cover year < period start, with a lag of at most 1 year. This gives 28 plots and 56 cells.
+- **Primary result** (leave-one-plot-out OLS):
 
-  Add one consolidated assumption and screening-annotation ledger, and one HTML/CSV/JSON export plus CLI replay check (`python -m src.shoreline_remediation.scenario_studio`). **Strict independence:** a missing or out-of-domain input on one endpoint never blocks or fabricates another. Each panel keeps its own equation version, input origins and badge.
-- **Phase C (gated, off by default).** `validation/coupling_check.py`, only if the data support it:
-  - **Retreat → soil PAH.** Already tested by Session 4's `P_v3b_erosion` ablation: calibrated core MAE 0.8039 against `B_emp_fold` 0.7635 (Δ +0.0403 [+0.0028, +0.0781]), so held-out data did **not** support the coupling.
-  - **Vegetation cover → edge-retreat damping.** An exploratory check on paired CRMS / Zengel marsh records with no post-outcome leakage.
-  - A coupled equation may appear only as an explicitly labelled optional research equation with units, domain checks and held-out support disclosed, never behind the existing `/1` identifiers.
-- **Acceptance.**
-  - Full pytest.
-  - `python -W ignore scripts/capture_projection_baseline.py --out <temp_dir>` compared with `results/projection_baseline/` and with `HEAD`.
-  - Headless Chromium journeys at `1440×900` and `390×844`: unified map modes, `?page=studio` links, provenance badges, exclusion warnings, the three-outcome comparison, CLI replay verification, and the `Models` V6 benchmark tab, with 0 exceptions and 0 horizontal overflow. Reuse the Playwright venv and `chromium-headless-shell` 1255 from Session 1.
-- **Docs.** Update `README.md`, `CHANGELOG.md`, `docs/ROADMAP_STATUS.md` and this ledger for owner release review.
-- Keep `run_decision()`, `models/registry.json` (validated set), CWV-1.0 (NO-GO), EVTHD/Refugio (closed), `results/f5_process*/`, `models/process_model_v*.json`, all `results/ml_benchmarks/` files and the frozen `results/` checksums untouched.
+  | Model | MAE (m/yr) | Bias |
+  | --- | --- | --- |
+  | `M0` exposure/baseline | 0.816 | −0.040 |
+  | `M1` = `M0` + cover | 0.827 | −0.022 |
+
+  Δ = +0.011 [−0.038, +0.062]. The per-period mean scores 0.790.
+- **Sensitivities.** Same-season cover: Δ +0.004. Any lag: Δ +0.008.
+- **Verdict:** FAIL.
+
+(b) **Retreat → soil PAH.** Session 4's ablation was reproduced to 1e-9.
+
+| Set | `P_v3b_erosion` | `P_v3a_obs` | v3b − v3a | v3b − `B_emp_fold` |
+| --- | --- | --- | --- | --- |
+| Core | 0.8039 | 0.7995 | +0.0043 [−0.0077, +0.0171] | +0.0403 [+0.0028, +0.0781] |
+| Extended | 0.7749 | 0.7744 | +0.0005 [−0.0039, +0.0049] | +0.0529 [+0.0132, +0.0930] |
+
+Verdict: NOT SUPPORTED.
+
+**Overall:** `coupling_gate` = `fail`, so the Scenario Studio default stays `uncoupled`. No coupled research equation was
+added.
+
+**Files (all uncommitted).**
+- New:
+  - `src/shoreline_remediation/scenario_studio/bundle.py`
+  - `src/shoreline_remediation/ui_scenario_bundle.py`
+  - `validation/coupling_check.py`
+  - `results/ml_benchmarks/coupling_summary.txt` and `coupling_check.json`
+  - `tests/test_scenario_bundle.py` (21 tests: builder, statuses, independence, identity preservation, CLI run/verify,
+    single-endpoint run folders unchanged, AppTests for quick view and editor)
+  - `tests/test_coupling_check.py` (6 tests: fresh run equals committed results, leak-free cover rule, held-out plots never
+    seen in training, gate logic, verdicts and the Session 4 cross-reference, Scenario Studio stays uncoupled)
+- Modified:
+  - `scenario_studio/replay.py` (outcomes artifacts, manifest `bundle` block, verification)
+  - `scenario_studio/__init__.py` and `__main__.py` (docstrings)
+  - `ui_scenario_quick.py` (three-outcome section)
+  - `ui_scenario_studio.py` (editor panel, report downloads)
+  - `README.md`, `CHANGELOG.md`, `docs/ROADMAP_STATUS.md`, `docs/SCENARIO_STUDIO_WORKSPACE.md`,
+    `docs/V6_ML_AND_PROCESS_FINDINGS.md` and this ledger
+- Unchanged: `decision_pipeline.py`, `models/registry.json`, every frozen `results/` directory and every pre-existing
+  `results/ml_benchmarks/` file.
+
+**Verification.**
+- **Full suite** (`python -m pytest -q -p no:cacheprovider --tb=short`): **1842 passed, 5 skipped, 0 failed** (1,602 s). This equals the Session 6 baseline of 1814 passed, plus the IV-2.0 test now passing, plus the 27 new tests.
+- **Decision-report parity** against a clean `git archive HEAD` (`32f0bb8`) extract, using
+  `python -W ignore scripts/capture_projection_baseline.py --out <temp>`:
+  - the same 5 files are produced;
+  - with `version.source_tree*` and `report_sha256_normalized` removed, all 5 files are byte-identical by SHA-256, so
+    decision and evidence payload parity is 100 %.
+  - Against the committed V5 `results/projection_baseline/`, the differences are pre-existing and the same for clean
+    `HEAD`: last-digit floats and library versions (numpy 2.4.2 vs 2.4.6), and a decision-page expander count of 27 vs 26.
+    The case outcomes and classes are identical.
+- **Browser.**
+  - Set-up: Playwright 1.65 headless Chromium (`chromium-headless-shell` 1255), with the server at
+    `python -m streamlit run src/shoreline_remediation/dashboard.py --server.port 8771 --server.headless true`, stopped
+    afterwards.
+  - The harness (`v6s7_browser.py`) stays in the session scratch folder.
+  - **17 steps at 1440×900 and at 390×844, 17/17 passed at both sizes:**
+    1. Landing nav and the three Map & Studio modes.
+    2. Grand Bay study-location panel.
+    3. "Open in Scenario Studio workspace" (`?page=studio`, editor mode).
+    4. Bay Jimmy "Run assessment" handoff (`?page=site`).
+    5. `?page=studio&qlat=29.4&qlon=-89.9&qshore=marsh` share link.
+    6. Provenance pills (13 "Illustrative starter").
+    7. Identical-starter banner.
+    8. Quick-view three outcomes (status table, three panels, "Uncoupled").
+    9. Ledger with screening annotations.
+    10. The four quick-view downloads (`quick_scenario__outcomes.{html,csv,json}` and `quick_scenario_workspace.json`)
+        replayed with `python -m src.shoreline_remediation.scenario_studio run` (all three "matches") and `verify`
+        (`"status": "matches"`), both exit 0.
+    11. Excluded-technique warning ("Evidence Assessment screening: Excluded.").
+    12. Three outcomes in the editor.
+    13. Grand Bay adoption: an off-site BHM record, disabled until the transfer is accepted, then "Adopted 1.31976 m/yr …
+        as an explicit transfer assumption".
+    14. Builder adds 3 scenarios, one per outcome, with downloads.
+    15. Builder ledger shows the Excluded annotation.
+    16. Bay Jimmy anchor `3_L` and untreated-rate adoption (2.19335 m/yr).
+    17. `Models` V6 benchmark tab (aria-selected, "Gate failed").
+  - **Every step at both sizes:** 0 page errors, 0 console errors, 0 `stException`, 0 document or main horizontal
+    overflow, and 0 badge overflow.
+  - **Native controls not counted as clipped.** These sit inside their own scroll containers:
+    - the remove (×) icons of point tags in the demo scenario's existing points multiselect;
+    - a dataframe's hover toolbar on the 390 px `Models` page.
+- **Promotion:** none. `models/registry.json` and `run_decision()` are unchanged. CWV-1.0 remains NO-GO; EVTHD and Refugio
+  remain closed and untouched.
+
+**Limitations.**
+- Phase C (a) uses group-level cover at one site (4 groups × 2 years). It has little power to detect a plot-level damping
+  effect, and a fair test needs plot-level cover paired with retreat at more sites.
+- The bundle shows one point and arm at a time in the panels. The status table and the CSV cover every point and arm.
+- Arms are matched by intervention name and technique code. Two scenarios of the same outcome in one arm are shown as
+  `ambiguous`, never merged.
+
+---
+
+## Next Precise Task (post-V6 owner review and optional follow-ups)
+
+V6 Sessions 1–7 are complete, committed and published on `origin/model_v6`. Recommended next steps:
+1. **Interactive review & PR against `model_v5_5` / release branch:** exercise the live dashboard on `model_v6` and open a pull request when ready to merge.
+2. **Confirm the scientific status in any stakeholder communication:**
+   - `process_model_v3` and every V6 ML/GP learner or hybrid stay experimental and diagnostic-only;
+   - the cross-endpoint coupling gate failed, so the three outcomes stay uncoupled;
+   - the validated set is still `edge_loss_v1` and `pah_decline_v1` (DWH scope).
+3. **Optional scientific & data follow-ups** (not started):
+   - collect plot-level vegetation cover paired with marsh-edge retreat at more sites, then re-run
+     `validation/coupling_check.py` under a new pre-specified protocol;
+   - obtain the `NOAA OR&R 42` PDF / send custodian metadata requests (`CWV-1.0` Q1–Q7, Massachusetts marshes) to advance `results/ml_benchmarks/treatment_data_readiness.*`;
+   - refresh `results/projection_baseline/` only through the documented owner-approved procedure, if the V5 snapshot
+     should track the current environment.

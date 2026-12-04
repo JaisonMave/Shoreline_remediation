@@ -1,13 +1,22 @@
 # Roadmap status (current V5.5 summary; historical V5 snapshot of 14 November 2026 below)
 
-## Next upgrade: Platform V6 (planned)
+## Platform V6 (delivered on branch `model_v6`, Sessions 1–7 complete)
 
-Authorized execution plan: [CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](./CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md); active session
-ledger: [V6_IMPLEMENTATION_HANDOFF.md](./V6_IMPLEMENTATION_HANDOFF.md). V6 unifies `Map` and `Scenario Studio` with
-`?page=studio` compatibility and unmistakable provenance badges, completes workspace exclusion/harm annotations and the
-Bay Jimmy/`OR&R 42` observation-and-treatment infrastructure, tests `process_model_v3` physical-loss/depth-operator
-ablations, and benchmarks multi-model ML and Gaussian-process hybrid residual models under strict spatial-basin and
-station hold-outs.
+Plan: [CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](./CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md); session ledger:
+[V6_IMPLEMENTATION_HANDOFF.md](./V6_IMPLEMENTATION_HANDOFF.md); findings: [V6_ML_AND_PROCESS_FINDINGS.md](./V6_ML_AND_PROCESS_FINDINGS.md).
+
+| Session | Deliverable | Result |
+| --- | --- | --- |
+| 1 | Unified **Map & Studio** page, `?page=studio` compatibility | Delivered (`77641f5`) |
+| 2 | Provenance badges, identical-starter banner, curve-shape selector, workspace screening (exclusion/harm) annotations | Delivered (`77641f5`) |
+| 3 | Bay Jimmy observation adapter, `OR&R 42` treatment-record schema and readiness matrix | Delivered (`7353a5d`) |
+| 4 | `process_model_v3` erosion/burial/depth-operator ablations | Gate **FAIL**; experimental (`3ff8f41`) |
+| 5 | Marsh-edge ML/GP benchmark (`ML-T1`) and beach diagnostic (`ML-T3`) | No promotion (`bdfefcf`) |
+| 6 | Soil-PAH process + GP hybrid benchmark (`ML-T2`), `Models` page V6 tab | No promotion (`a4614d0`) |
+| 7 | Three-outcome view (retreat, cover, concentration side by side, ledger, replayable exports); Phase C coupling check | Delivered; coupling gate **FAIL**, outcomes stay uncoupled |
+
+`models/registry.json` and `run_decision()` are unchanged; no V6 ML/GP or `process_model_v3` model feeds Scenario Studio
+or the decision report.
 
 ## Delivered upgrade: Scenario Studio (Stages S1–S8.2 on `model_v5_5`, through `f4a65dc`)
 
