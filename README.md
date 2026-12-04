@@ -20,6 +20,15 @@ Plan: [docs/CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](docs/CLAUDE_V6_UNIFIED_MAP_AND
   ML/Gaussian-process benchmarks and the Phase C cross-endpoint coupling check **all failed their pre-specified gates**.
   No model was promoted, `models/registry.json` and `run_decision()` are unchanged, and no V6 ML/GP or `process_model_v3`
   model feeds Scenario Studio or the decision report. The three outcomes therefore stay **uncoupled**.
+- **V6.1 refinements (pre-specified, diagnostic):**
+  - **A**, class-specific process geometry: reduces the moderate-class bottleneck but fails gate (a).
+  - **B**, leave-one-training-basin-out stack: supports its hypothesis but fails the interval gates.
+  - **C**, class-bias-centred monotone boosting `HGBR_L1_Mono_ClassMean`: passes gates (a)–(d). Soil PAH MAE is 0.6834 against 0.7635, better in 5/5 folds, with heavy bias +0.0251 and moderate bias −0.0004.
+  - By owner decision C is registered only as the **experimental** card `pah_hgbr_l1_mono_v1`.
+    - It has an unpassed independent-spill gate that blocks promotion, and the validated count stays at 2.
+    - It is not wired into `run_decision()` or Scenario Studio.
+  - The shared wider-band process follow-up is deferred to the backlog.
+  - Details: [docs/V6_1_REFINEMENT_RESULTS.md](docs/V6_1_REFINEMENT_RESULTS.md).
 
 ## Delivered workflow: Scenario Studio (Stages S1–S8.2 on `model_v5_5`)
 

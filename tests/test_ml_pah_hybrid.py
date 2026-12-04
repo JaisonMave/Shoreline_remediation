@@ -280,9 +280,24 @@ def test_v6_loaders_read_the_committed_results():
 
 def test_v6_loaders_report_missing_files(monkeypatch, tmp_path):
     monkeypatch.setattr(MV, "ROOT", tmp_path)
-    for f in (MV.process_v3_gate, MV.ml_edge_loss, MV.ml_pah, MV.ml_beach):
+    for f in (MV.process_v3_gate, MV.ml_edge_loss, MV.ml_pah, MV.ml_beach, MV.v6_1_refinements):
         r = f()
         assert r["available"] is False and r["reason"] and r["source"]
+
+
+def test_v6_1_loader_reads_the_committed_results_and_the_registered_card():
+    r = MV.v6_1_refinements()
+    assert r["available"] and r["status"] == "diagnostic; nothing promoted"
+    c = {x["model"]: x for x in r["C"]["rows"]}
+    p = c[r["C"]["primary"]]
+    assert r["C"]["primary"] == "HGBR_L1_Mono_ClassMean" and p["folds_better"] == 5
+    assert (round(p["MAE"], 4), round(c["B_emp_fold"]["MAE"], 4)) == (0.6834, 0.7635)
+    assert (round(p["bias_heavy"], 4), round(p["bias_moderate"], 4)) == (0.0251, -0.0004)
+    assert r["C"]["hypotheses"]["HGBR_L1_Mono_ClassMean"]["verdict"] == MV.CANDIDATE
+    assert r["A"]["verdict"] == "bottleneck_reduced_fails_gates" and r["A"]["gates"]["a_point"] is False
+    assert r["B"]["primary"] == "Stack_LOTBO_9" and r["B"]["verdict"] == "point_gain_fails_gates"
+    assert r["card"] == {"model_id": "pah_hgbr_l1_mono_v1", "state": "experimental", "card": "models/pah_hgbr_l1_mono_v1.json",
+                         "failed_gates": ["independent-spill-or-prospective-holdout"]}
 
 
 def test_v6_pah_loader_survives_a_missing_loso_file(monkeypatch, tmp_path):
@@ -295,7 +310,8 @@ def test_v6_pah_loader_survives_a_missing_loso_file(monkeypatch, tmp_path):
 
 
 def test_registry_states_are_unchanged():
-    assert MV.state_counts() == {"validated": 2, "experimental": 7}
+    # V6.1: the owner-approved pah_hgbr_l1_mono_v1 card adds one experimental entry; validated stays at 2
+    assert MV.state_counts() == {"validated": 2, "experimental": 8}
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -325,18 +341,20 @@ def test_models_page_v6_tab_shows_experimental_failed_gates_and_leaderboards():
     txt = _text(at)
     for s in ("Process model v3", "ML-T1 marsh-edge loss", "ML-T2 soil PAH decline", "ML-T3 sand-beach persistence",
               "Gate failed", "Experimental", "Candidates for owner review: none", MV.V6_FINDINGS_DOC, "0.7635", "0.7925",
-              "HGBR_L1_Mono", "Hybrid_Pv3_Plus_ExactGP", "Baseline_Turnbull_4cat", "not in the registry"):
+              "HGBR_L1_Mono", "Hybrid_Pv3_Plus_ExactGP", "Baseline_Turnbull_4cat", "not in the registry",
+              "V6.1 Refinements", "HGBR_L1_Mono_ClassMean", "0.6834", "5/5 folds", "pah_hgbr_l1_mono_v1",
+              "independent-spill-or-prospective-holdout", "P_v4_class_geometry", "Stack_LOTBO_9", "bottleneck reduced, gates failed"):
         assert s in txt, s
     assert "validated" not in " ".join(m.value for m in at.markdown if "ML-T" in m.value).lower()
 
 
 def test_models_page_v6_tab_falls_back_when_results_are_missing(monkeypatch):
     miss = lambda: MV._missing("file not found", "results/ml_benchmarks/x.csv")  # noqa: E731
-    for name in ("process_v3_gate", "ml_edge_loss", "ml_pah", "ml_beach"):
+    for name in ("process_v3_gate", "ml_edge_loss", "ml_pah", "ml_beach", "v6_1_refinements"):
         monkeypatch.setattr(MV, name, miss)
     at = _models_page()
     txt = _text(at)
     for s in ("Process model v3 results", "ML-T1 edge-loss leaderboard", "ML-T2 soil PAH leaderboard",
-              "ML-T3 sand-beach diagnostic"):
+              "ML-T3 sand-beach diagnostic", "V6.1 refinement results"):
         assert s in txt, s
     assert "HGBR_L1_Mono" not in txt and "Model inventory" in [t.label for t in at.tabs]

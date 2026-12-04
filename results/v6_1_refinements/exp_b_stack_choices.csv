@@ -1,0 +1,10 @@
+model,outer_fold,w,candidate,inner_mae,inner,n_inner_folds,best_w.HGBR_L1_Mono,best_w.XGB_L1_Mono,best_w.Spline_GAM_Huber,best_w.Spline_GAM_L1,best_w.Huber,best_w.Quantile_L1,best_w.Hybrid_OLS_Plus_HGBR_Mono,best_w.GP_Block_Exact,best_w.Hybrid_OLS_Plus_BlockGP,best_mae.HGBR_L1_Mono,best_mae.XGB_L1_Mono,best_mae.Spline_GAM_Huber,best_mae.Spline_GAM_L1,best_mae.Huber,best_mae.Quantile_L1,best_mae.Hybrid_OLS_Plus_HGBR_Mono,best_mae.GP_Block_Exact,best_mae.Hybrid_OLS_Plus_BlockGP
+Convex_Stack,terrebonne,0.95,HGBR_L1_Mono,1.281386,,,,,,,,,,,,,,,,,,,,
+Stack_BlockCV_9,terrebonne,0.95,HGBR_L1_Mono,1.281386,block-groupkfold5,5.0,0.95,0.9,1.0,0.95,1.0,1.0,0.75,0.3,0.0,1.281386,1.284276,1.291526,1.292835,1.302715,1.302722,1.313575,1.32417,1.335178
+Stack_LOTBO_9,terrebonne,1.0,Quantile_L1,1.322306,leave-one-basin-out,2.0,0.8,0.85,0.9,1.0,1.0,1.0,0.3,0.25,0.05,1.355469,1.361272,1.360763,1.322494,1.327354,1.322306,1.423606,1.404493,1.429827
+Convex_Stack,barataria,0.8,XGB_L1_Mono,1.185393,,,,,,,,,,,,,,,,,,,,
+Stack_BlockCV_9,barataria,1.0,Spline_GAM_L1,1.179483,block-groupkfold5,5.0,0.75,0.8,0.85,1.0,1.0,1.0,0.65,0.1,0.05,1.187084,1.185393,1.18919,1.179483,1.200053,1.200807,1.206484,1.215797,1.217733
+Stack_LOTBO_9,barataria,1.0,Spline_GAM_L1,1.245954,leave-one-basin-out,2.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.3,0.0,1.288072,1.295504,1.278586,1.245954,1.276369,1.267039,1.367672,1.398441,1.41922
+Convex_Stack,breton,0.9,HGBR_L1_Mono,1.18949,,,,,,,,,,,,,,,,,,,,
+Stack_BlockCV_9,breton,0.9,HGBR_L1_Mono,1.18949,block-groupkfold5,5.0,0.9,0.85,1.0,0.9,1.0,1.0,0.75,0.15,0.15,1.18949,1.192021,1.193656,1.195151,1.207271,1.206182,1.214564,1.224654,1.226446
+Stack_LOTBO_9,breton,1.0,Spline_GAM_L1,1.201147,leave-one-basin-out,2.0,0.5,0.5,0.8,1.0,1.0,1.0,0.3,0.1,0.0,1.228407,1.229412,1.215597,1.201147,1.208413,1.207131,1.240287,1.241533,1.244325

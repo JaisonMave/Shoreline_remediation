@@ -47,6 +47,7 @@ Prior delivered baselines: [SCENARIO_STUDIO_HANDOFF.md](./SCENARIO_STUDIO_HANDOF
 | **Session 5** | Multi-model ML & GP residual benchmark Part A: Marsh-edge loss (`ML-T1` LOBO + block GP + monotone L1/quantile boosting/GAM) & sand-beach diagnostic (`ML-T3`) | **Complete; committed on `model_v6` (`bdfefcf`). No candidate for promotion; registry unchanged** | `ml_benchmark.py`, `validation/ml_edge_loss_benchmark.py`, `tests/test_ml_benchmark.py`, `results/ml_benchmarks/{edge_loss_*,beach_loso_diagnostic.csv}`; record below |
 | **Session 6** | Multi-model ML & Hybrid Process+GP benchmark Part B: Soil PAH (`ML-T2` exact station GP on process/empirical OOF residuals) + `Models` page readout & synthesis report | **Complete; committed on `model_v6` (`a4614d0`). No candidate for promotion; registry unchanged. IV-2.0 CRLF fix committed as `32f0bb8`** | `validation/ml_pah_hybrid_benchmark.py`, `ml_benchmark.py` (`ExactGP`), `model_validation_data.py`, `ui_models.py`, `tests/test_ml_pah_hybrid.py`, `docs/V6_ML_AND_PROCESS_FINDINGS.md`, `results/ml_benchmarks/pah_*`; record below |
 | **Session 7** | Unified three-outcome scenario card/report (Phase A/B), gated coupling check (Phase C), full regression + Chromium journeys at `1440×900` & `390×844` | **Complete; committed on `model_v6`. Coupling gate FAIL: outcomes stay uncoupled; registry unchanged** | `scenario_studio/bundle.py`, `replay.py`, `ui_scenario_bundle.py`, `validation/coupling_check.py`, `results/ml_benchmarks/coupling_*`, `tests/test_scenario_bundle.py`, `tests/test_coupling_check.py`; record below |
+| **V6.1** | Pre-specified refinement study: A class geometry (process), B leave-one-training-basin-out stack (ML-T1), C class-bias-centred monotone boosting (ML-T2) | **Complete; committed on `model_v6`. C registered by owner decision as experimental card `pah_hgbr_l1_mono_v1` (not validated, no adapter, outside `run_decision()` and Scenario Studio); A and B fail gates; shared wider-band follow-up deferred to backlog** | `docs/V6_1_REFINEMENT_PROTOCOL.md`, `docs/V6_1_REFINEMENT_RESULTS.md`, `validation/v6_1_refinement_experiments.py`, `results/v6_1_refinements/`, `models/pah_hgbr_l1_mono_v1.json`, `tests/test_v6_1_refinements.py`; record below |
 
 ---
 
@@ -1174,3 +1175,30 @@ V6 Sessions 1–7 are complete, committed and published on `origin/model_v6`. Re
    - obtain the `NOAA OR&R 42` PDF / send custodian metadata requests (`CWV-1.0` Q1–Q7, Massachusetts marshes) to advance `results/ml_benchmarks/treatment_data_readiness.*`;
    - refresh `results/projection_baseline/` only through the documented owner-approved procedure, if the V5 snapshot
      should track the current environment.
+
+## V6.1 Refinement Study (complete; diagnostic; C registered as an experimental card by owner decision)
+
+- Protocol: `docs/V6_1_REFINEMENT_PROTOCOL.md`. Runner: `validation/v6_1_refinement_experiments.py`. Outputs:
+  `results/v6_1_refinements/`. Results: `docs/V6_1_REFINEMENT_RESULTS.md`. Tests: `tests/test_v6_1_refinements.py`.
+- Verdicts:
+  - A `P_v4_class_geometry`: `bottleneck_reduced_fails_gates`.
+  - B `Stack_LOTBO_9`: H_B supported, but `point_gain_fails_gates`.
+  - C `HGBR_L1_Mono_ClassMean`: `candidate_for_owner_promotion_review`.
+    - Core MAE 0.6834 against 0.7635 for `B_emp_fold`, better in 5/5 folds.
+    - Heavy bias +0.0251, moderate bias −0.0004.
+    - Winkler 4.4536 against 5.0285.
+- The study run did not modify `results/f5_process_v3/`, `results/ml_benchmarks/`, `models/registry.json` or `decision_pipeline.py`.
+- Owner decisions after review:
+  1. **C registered as experimental, not validated.**
+     - Card: `models/pah_hgbr_l1_mono_v1.json`.
+     - Registry: `pah_hgbr_l1_mono_v1` under `cards_without_adapter`, with `declared_state: "experimental"` and complete governance.
+     - Gates: `V6.1-C-a` to `V6.1-C-d` passed. `independent-spill-or-prospective-holdout` is not passed and blocks promotion.
+     - Registry counts: validated 2 (`edge_loss_v1`, `pah_decline_v1`), experimental 8.
+     - It has no adapter and is not wired into `run_decision()` or Scenario Studio.
+     - The count tests (`test_ml_pah_hybrid.py`, `test_v52_model_validation.py`, `test_f9_pipeline.py`) and the V6.1 registry guard were updated intentionally.
+     - The Models page "V6 process & ML benchmark" tab now has a "V6.1 Refinements" section showing A, B and C.
+  2. **Shared wider `coverage -> band` `P_v4` follow-up deferred.** It is recorded in the backlog of
+     `docs/V6_1_REFINEMENT_RESULTS.md`. Running it would need a new pre-specified protocol with a band grid beyond 15 cells, and either a correction for re-testing on the same 61 stations or an independent hold-out.
+- Backlog:
+  - the shared wider-band process test (above);
+  - an independent-spill or prospective DWH hold-out for `pah_hgbr_l1_mono_v1`, which is the only route past its blocking gate.

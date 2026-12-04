@@ -291,7 +291,8 @@ def _uncertainty_tab() -> None:
 V6_TAB = "V6 process & ML benchmark"
 _VERDICT_TEXT = {"reference": "reference", "candidate_for_owner_promotion_review": "candidate for owner review",
                  "point_gain_fails_gates": "point gain, gates failed", "not_better_than_B_emp_fold": "not better than baseline",
-                 "not_better_than_OLS_M1": "not better than baseline"}
+                 "not_better_than_OLS_M1": "not better than baseline",
+                 "bottleneck_reduced_fails_gates": "bottleneck reduced, gates failed"}
 _FAILED_BADGE = ":red-badge[:material/block: Gate failed]"
 _DIAG_BADGE = ":gray-badge[:material/science: Diagnostic only]"
 
@@ -410,6 +411,61 @@ def _v6_beach_block() -> None:
                f"{'remains the best' if res['baseline_best'] else 'is not the best'} pooled model. Source: {res['source']}.")
 
 
+def _v61_frame(rows: list, cols: dict) -> pd.DataFrame:
+    df = pd.DataFrame(rows)
+    if "verdict" in df.columns:
+        df["verdict"] = df["verdict"].map(lambda v: str(v).replace("diagnostic_arm:", "diagnostic:"))
+    return _ml_frame(df, cols)
+
+
+_V61_PAH_COLS = {"model": "Model", "MAE": "MAE", "bias": "Bias", "MAE_heavy": "MAE heavy", "bias_heavy": "Bias heavy",
+                 "MAE_moderate": "MAE moderate", "bias_moderate": "Bias moderate", "diff_hi90": "Upper 90% of difference",
+                 "folds_better": "Folds better", "cross_conformal_winkler": "Winkler", "verdict": "Verdict"}
+
+
+def _v61_block() -> None:
+    res = MV.v6_1_refinements()
+    st.markdown("#### V6.1 Refinements: pre-specified follow-up of the Session 4 to 6 bottlenecks")
+    if _unavailable(res, "V6.1 refinement results"):
+        return
+    a, b, c = res["A"], res["B"], res["C"]
+    card = res["card"]
+    card_badge = (f":orange-badge[:material/science: Registered as experimental card {card['model_id']}]" if card else
+                  ":gray-badge[Not registered]")
+    st.markdown(f"**Exp C: class-bias-centred monotone boosting (ML-T2 soil PAH).** {T.grade_md('experimental', 'Experimental')} "
+                f"{card_badge}")
+    st.dataframe(_v61_frame(c["rows"], _V61_PAH_COLS), hide_index=True, width="stretch")
+    rows = {r["model"]: r for r in c["rows"]}
+    p, ref = rows.get(c["primary"]), rows.get("B_emp_fold")
+    if p and ref:
+        h = c["hypotheses"].get(c["primary"], {})
+        gates = h.get("gates", {})
+        passed = sum(bool(v) for v in gates.values())
+        st.caption(f"{c['primary']}: core MAE {p['MAE']:.4f} against {ref['MAE']:.4f} for the empirical curve, better in "
+                   f"{p['folds_better']}/5 folds; heavy bias {p['bias_heavy']:+.4f}, moderate bias {p['bias_moderate']:+.4f}; Winkler "
+                   f"{p['cross_conformal_winkler']:.4f} against {ref['cross_conformal_winkler']:.4f}. Gates (a) to (d): {passed} of "
+                   f"{len(gates)} passed. The offset per oiling class is estimated inside each training fold only.")
+    if card:
+        st.caption(f"Registry state: {card['state']} (card {card['card']}). Blocking gate not passed: "
+                   f"{', '.join(card['failed_gates']) or 'none'}. A post-hoc hypothesis tested on the same 61 Deepwater Horizon "
+                   "stations, with no treatment variable; it is not validated and is not used by any decision or by Scenario Studio.")
+    st.markdown(f"**Exp A: class-specific band and retreat geometry (process model).** {_FAILED_BADGE}")
+    st.dataframe(_v61_frame(a["rows"], _V61_PAH_COLS), hide_index=True, width="stretch")
+    st.caption(f"{a['primary']}: the moderate-class bottleneck is reduced (hypothesis {'holds' if a['H_A_holds'] else 'fails'}), "
+               f"but point gate (a) {'passes' if a['gates'].get('a_point') else 'fails'} against the empirical curve. Verdict: "
+               f"{_verdict_text(a['verdict'])}. The band-only diagnostic shows the initial band width is the bottleneck.")
+    st.markdown(f"**Exp B: leave-one-training-basin-out stack (ML-T1 marsh-edge loss).** {_FAILED_BADGE}")
+    st.dataframe(_v61_frame(b["rows"], {"model": "Model", "mae_pooled_3basin": "MAE, 3 basins", "heavy_bias": "Heavy-cell bias",
+                                        "pooled_diff_hi90": "Upper 90% of difference", "cross_conformal_coverage": "90% coverage",
+                                        "cross_conformal_winkler": "Winkler", "verdict": "Verdict"}),
+                 hide_index=True, width="stretch")
+    bb = b["bootstrap"]
+    st.caption(f"{b['primary']}: hypothesis {'supported' if b['H_B_supported'] else 'not supported'}; MAE against the 2 km block "
+               f"stack {bb['mae_diff']:+.4f} (90% block bootstrap {bb['lo90']:+.4f} to {bb['hi90']:+.4f}). Verdict: "
+               f"{_verdict_text(b['verdict'])}.")
+    st.caption(f"Protocol written and hashed before any score; results and limitations: {res['doc']}. Source: {res['source']}.")
+
+
 def _v6_tab() -> None:
     st.info(MV.V6_NOTE)
     _v6_process_block()
@@ -419,8 +475,10 @@ def _v6_tab() -> None:
     _v6_pah_block()
     st.divider()
     _v6_beach_block()
-    st.caption(f"Synthesis and methods: {MV.V6_FINDINGS_DOC}. Promotion status is set only in models/registry.json, which these "
-               "benchmarks did not change.")
+    st.divider()
+    _v61_block()
+    st.caption(f"Synthesis and methods: {MV.V6_FINDINGS_DOC}. Promotion status is set only in models/registry.json; the Session 4 to "
+               "6 benchmarks did not change it, and the one V6.1 card is registered as experimental.")
 
 
 def render_models() -> None:

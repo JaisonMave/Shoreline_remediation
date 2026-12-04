@@ -204,9 +204,10 @@ def edge_loss_scatter(path: str = "data/demo/p5_sites.csv") -> dict:
 # V6 process v3 and ML / GP benchmarks (Sessions 4 to 6). Read-only: these readers never change a registry state.
 
 V6_FINDINGS_DOC = "docs/V6_ML_AND_PROCESS_FINDINGS.md"
-V6_NOTE = ("Experimental benchmarks run on branch model_v6. They are diagnostics: none of these models is in the model registry or the "
-           "decision path, and none has been promoted. A gate shown as failed blocks owner review; 'candidate' would only mean "
-           "eligible for owner review, never validated.")
+V6_NOTE = ("Experimental benchmarks run on branch model_v6. They are diagnostics: none of the Session 4 to 6 models is in the model "
+           "registry or the decision path, and none has been promoted. A gate shown as failed blocks owner review; 'candidate' would "
+           "only mean eligible for owner review, never validated. After the V6.1 review the owner registered one Experiment C arm "
+           "as the experimental card pah_hgbr_l1_mono_v1, outside the decision path.")
 CANDIDATE = "candidate_for_owner_promotion_review"
 
 
@@ -315,3 +316,55 @@ def ml_beach() -> dict:
     return {"available": True, "source": rel, "table": pooled, "unit": "Integrated Brier Score (lower is better)",
             "baseline_ibs": float(base["ibs"].iloc[0]) if len(base) else None,
             "baseline_best": bool(len(base)) and pooled["model"].iloc[0] == "Baseline_Turnbull_4cat"}
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# V6.1 refinement study (pre-specified diagnostics A, B, C). Read-only.
+
+V61_RESULTS_DOC = "docs/V6_1_REFINEMENT_RESULTS.md"
+V61_SOURCE = "results/v6_1_refinements/v6_1_refinements.json"
+V61_CARD_ID = "pah_hgbr_l1_mono_v1"
+_V61_A_MODELS = ("B_emp_fold", "P_v3c_burial_calibrated", "P_v4_class_geometry", "P_v4_band_only")
+_V61_B_MODELS = ("OLS_M1", "Spline_GAM_L1", "Convex_Stack", "Stack_BlockCV_9", "Stack_LOTBO_9")
+_V61_C_MODELS = ("B_emp_fold", "HGBR_L1_Mono", "HGBR_L1_Mono_ClassMean", "Hybrid_Pv3_Plus_HGBR_Mono_ClassMean")
+_V61_PAH_KEYS = ("MAE", "bias", "MAE_heavy", "bias_heavy", "MAE_moderate", "bias_moderate", "diff_hi90", "folds_better",
+                 "cross_conformal_winkler", "verdict")
+_V61_EDGE_KEYS = ("mae_pooled_3basin", "heavy_bias", "pooled_diff_hi90", "cross_conformal_coverage", "cross_conformal_winkler",
+                  "verdict")
+
+
+def _v61_rows(block: dict, models: tuple, keys: tuple) -> list:
+    rows = []
+    for m in models:
+        r = block.get(m)
+        if r is None:
+            continue
+        rows.append({"model": m, **{k: r.get(k) for k in keys}})
+    return rows
+
+
+def v6_1_refinements() -> dict:
+    """Experiments A (class geometry, process), B (leave-one-training-basin-out stack, ML-T1) and C (class-bias-centred
+    monotone boosting, ML-T2) from the committed V6.1 summary, plus the registry state of the one registered card."""
+    try:
+        j = json.loads((ROOT / V61_SOURCE).read_text(encoding="utf-8"))
+        e = j["experiments"]
+        a, b, c = e["A"], e["B"], e["C"]
+        out = {"available": True, "source": V61_SOURCE, "doc": V61_RESULTS_DOC, "status": str(j.get("status", "")),
+               "A": {"primary": a["primary"], "verdict": a["verdict"], "H_A_holds": bool(a["H_A_holds"]),
+                     "gates": dict(a["gates"]), "rows": _v61_rows(a["core"], _V61_A_MODELS, _V61_PAH_KEYS)},
+               "B": {"primary": b["primary"], "verdict": b["rows"][b["primary"]]["verdict"], "H_B_supported": bool(b["H_B_supported"]),
+                     "bootstrap": dict(b["lotbo_vs_blockcv9_block_bootstrap"]),
+                     "rows": _v61_rows(b["rows"], _V61_B_MODELS, _V61_EDGE_KEYS)},
+               "C": {"primary": c["primary"] if isinstance(c["primary"], str) else list(c["primary"])[0],
+                     "hypotheses": {k: dict(v) for k, v in c["hypotheses"].items()},
+                     "rows": _v61_rows(c["core"], _V61_C_MODELS, _V61_PAH_KEYS),
+                     "extended": _v61_rows(c["extended"], ("B_emp_fold", "HGBR_L1_Mono_ClassMean"), _V61_PAH_KEYS)}}
+    except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
+        return _missing(f"{V61_SOURCE} could not be read ({type(exc).__name__})", V61_SOURCE)
+    if not (out["A"]["rows"] and out["B"]["rows"] and out["C"]["rows"]):
+        return _missing("expected V6.1 rows are missing", V61_SOURCE)
+    card = next((m for m in inventory() if m["model_id"] == V61_CARD_ID), None)
+    out["card"] = None if card is None else {"model_id": V61_CARD_ID, "state": card["state"], "card": card["card"],
+                                             "failed_gates": list(card["failed_gates"])}
+    return out

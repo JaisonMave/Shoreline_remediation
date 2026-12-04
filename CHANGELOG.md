@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-04: V6.1 refinement study (diagnostic; one experimental card registered; branch `model_v6`)
+
+- Pre-specified in `docs/V6_1_REFINEMENT_PROTOCOL.md` before any score. Run by `validation/v6_1_refinement_experiments.py`,
+  which writes only to `results/v6_1_refinements/`. Results are in `docs/V6_1_REFINEMENT_RESULTS.md`; 30/30 reproduction
+  checks passed.
+- **A `P_v4_class_geometry`:** H_A passes (moderate MAE 0.8986 -> 0.8472, bias -0.160 -> -0.027) but gate (a) fails
+  (0.7708 vs `B_emp_fold` 0.7635), giving `bottleneck_reduced_fails_gates`. The bottleneck is band width, not retreat.
+- **B `Stack_LOTBO_9`:** H_B supported (linear L1 chosen in 3/3 folds; MAE 1.2455 vs block-CV 1.2556), but the Session 5
+  verdict is unchanged (`point_gain_fails_gates`).
+- **C `HGBR_L1_Mono_ClassMean`:** passes gates (a)-(d) (MAE 0.6834, 5/5 folds, heavy bias -0.100 -> +0.025), giving
+  `candidate_for_owner_promotion_review`. The study run itself did not modify `models/registry.json`.
+- **Owner decisions after review:**
+  - C is registered as the **experimental** card `models/pah_hgbr_l1_mono_v1.json`, listed under `cards_without_adapter` in the registry.
+    - Complete governance.
+    - Gates (a)–(d) passed. A promotion-blocking `independent-spill-or-prospective-holdout` gate is not passed.
+    - Counts: 2 validated, 8 experimental.
+    - Not validated, and not wired into `run_decision()` or Scenario Studio.
+    - The count tests were updated deliberately.
+  - Models page, "V6 process & ML benchmark" tab: new "V6.1 Refinements" section.
+  - The shared wider `coverage -> band` process follow-up is deferred to the backlog.
+- Tests: `tests/test_v6_1_refinements.py` (anti-leakage, exact reduction, LOTBO folds and output guards).
+
 ## 2026-12-04: Platform V6 Session 7 three-outcome view and coupling check (branch `model_v6`)
 
 - **Three outcomes side by side** (`scenario_studio/bundle.py`, `shoreline-scenario-bundle/1`; export record

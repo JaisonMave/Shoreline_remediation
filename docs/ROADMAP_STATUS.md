@@ -14,9 +14,9 @@ Plan: [CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](./CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN
 | 5 | Marsh-edge ML/GP benchmark (`ML-T1`) and beach diagnostic (`ML-T3`) | No promotion (`bdfefcf`) |
 | 6 | Soil-PAH process + GP hybrid benchmark (`ML-T2`), `Models` page V6 tab | No promotion (`a4614d0`) |
 | 7 | Three-outcome view (retreat, cover, concentration side by side, ledger, replayable exports); Phase C coupling check | Delivered; coupling gate **FAIL**, outcomes stay uncoupled |
+| V6.1 | Pre-specified refinements: A class process geometry, B leave-one-training-basin-out stack, C class-bias-centred monotone boosting ([results](./V6_1_REFINEMENT_RESULTS.md)) | A and B fail gates. C passes gates (a)–(d) (soil PAH MAE 0.6834 vs 0.7635, 5/5 folds) and is registered as the **experimental** card `pah_hgbr_l1_mono_v1` only. The wider-band follow-up is in the backlog |
 
-`models/registry.json` and `run_decision()` are unchanged; no V6 ML/GP or `process_model_v3` model feeds Scenario Studio
-or the decision report.
+`run_decision()` is unchanged, and no V6 ML/GP or `process_model_v3` model feeds Scenario Studio or the decision report. `models/registry.json` was unchanged through Session 7. V6.1 added one experimental card (blocked from promotion by an unpassed independent-spill gate), giving 2 validated and 8 experimental entries.
 
 ## Delivered upgrade: Scenario Studio (Stages S1–S8.2 on `model_v5_5`, through `f4a65dc`)
 

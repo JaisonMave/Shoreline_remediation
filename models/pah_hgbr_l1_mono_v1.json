@@ -1,0 +1,126 @@
+{
+  "name": "pah-hgbr-l1-mono-v1",
+  "model_id": "pah_hgbr_l1_mono_v1",
+  "benchmark_arm": "HGBR_L1_Mono_ClassMean",
+  "status": "experimental",
+  "state": "experimental",
+  "decision_path": false,
+  "scenario_studio": false,
+  "built": "2026-12-04",
+  "registered_by_owner_decision": "Owner decision after the V6.1 review: register as a versioned experimental card only; not validated; not wired into run_decision() or Scenario Studio.",
+  "plan": "docs/V6_1_REFINEMENT_PROTOCOL.md (Experiment C; written and hashed before any V6.1 score)",
+  "results_doc": "docs/V6_1_REFINEMENT_RESULTS.md",
+  "validation_script": "validation/v6_1_refinement_experiments.py --experiments C",
+  "results_files": [
+    "results/v6_1_refinements/exp_c.json",
+    "results/v6_1_refinements/exp_c_pah_class_bias_leaderboard.csv",
+    "results/v6_1_refinements/exp_c_pah_class_bias_intervals.csv",
+    "results/v6_1_refinements/exp_c_class_offsets.csv",
+    "results/v6_1_refinements/summary.txt"
+  ],
+  "target": "obs = ln(PAH_sum(t) / PAH_sum(t0)) for 0-2 cm soil station x campaign cells at DIVER Deepwater Horizon marsh stations; t0 = the station's first positive campaign",
+  "outcome_unit": "ln relative PAH sum (dimensionless log-ratio)",
+  "architecture": {
+    "base_learner": "sklearn HistGradientBoostingRegressor, loss absolute_error (L1)",
+    "hyperparameters": {
+      "max_depth": 2,
+      "min_samples_leaf": 10,
+      "l2_regularization": 1.0,
+      "learning_rate": 0.05,
+      "max_iter": 200,
+      "monotonic_constraints": {"elapsed": -1}
+    },
+    "hyperparameter_note": "Session 6 ML-T2 small-n settings (validation/ml_pah_hybrid_benchmark.py HGB); not re-tuned in V6.1.",
+    "features": ["elapsed", "t0", "ln_pah0", "est_share0", "d_scat_m", "oil_ord", "lat", "lon"],
+    "feature_definitions": {
+      "elapsed": "years between the first campaign and the sampling campaign (monotone non-increasing effect)",
+      "t0": "years from the spill to the station's first positive campaign (the anchor)",
+      "ln_pah0": "ln PAH sum of the anchor cell",
+      "est_share0": "median share of the PAH sum made up of imputed non-detect values in the anchor (first-campaign) cell",
+      "d_scat_m": "distance from the station to the nearest SCAT maximum-oiling zone (m)",
+      "oil_ord": "SCAT oiling class as an ordinal (very_light 1, light 2, moderate 3, heavy 4)",
+      "lat": "latitude (decimal degrees)",
+      "lon": "longitude (decimal degrees)"
+    },
+    "class_bias_centring": {
+      "wrapper": "ClassBiasCentered(stat='mean', class_col='oil_class')",
+      "rule": "Inside each outer training fold only: inner station GroupKFold(4) out-of-fold predictions of the base learner on the training rows; offset[class] = station-weighted mean of (OOF prediction - observed) for that oiling class; unseen classes use the pooled station-weighted offset; prediction = base prediction - offset[class]. Outer held-out stations never contribute to any offset.",
+      "core_offsets_across_5_folds": {"heavy": [-0.190, -0.085], "moderate": [-0.114, 0.232]}
+    },
+    "intervals": "Whole-station cross-conformal 90% prediction intervals: offsets (finite-sample rank correction) from nested residuals with inner station GroupKFold(4) inside each outer training fold; the whole wrapper, including the class offsets, is refitted in every nested fold"
+  },
+  "held_out_units": "whole DIVER stations (5 outer station folds; rows of a station are never split)",
+  "training_range": {
+    "spill": "Deepwater Horizon (2010)",
+    "region": "Louisiana and northern Gulf of Mexico salt marsh",
+    "core_set": "61 stations, 130 cells, heavy (36 stations) and moderate (25 stations) oiling",
+    "extended_set": "85 stations, 188 cells, adds light oiling (diagnostic only)",
+    "matrix_depth": "soil, 0-2 cm",
+    "oiling_classes": ["moderate", "heavy"]
+  },
+  "baseline": "B_emp_fold: empirical first-order PAH decline curve refitted inside every outer training fold",
+  "core_metrics": {
+    "HGBR_L1_Mono_ClassMean": {
+      "MAE": 0.6834190031927581,
+      "bias": 0.014663118478735276,
+      "MAE_heavy": 0.6845384225867135,
+      "bias_heavy": 0.025100815760812748,
+      "MAE_moderate": 0.6818070392654625,
+      "bias_moderate": -0.00036716560745633895,
+      "diff_vs_B_emp_fold": -0.08010042293670308,
+      "diff_lo90": -0.14681765314232942,
+      "diff_hi90": -0.01433644285928334,
+      "folds_better": "5/5",
+      "cross_conformal_winkler": 4.453551435106957,
+      "cross_conformal_coverage_heavy": 0.9452054794520548,
+      "cross_conformal_coverage_moderate": 0.9122807017543859
+    },
+    "B_emp_fold": {
+      "MAE": 0.7635194261294612,
+      "bias": 0.02597112663130818,
+      "bias_heavy": -0.01627965906641831,
+      "bias_moderate": 0.08681225803603429,
+      "cross_conformal_winkler": 5.028502499489112,
+      "cross_conformal_coverage_heavy": 0.9315068493150684,
+      "cross_conformal_coverage_moderate": 0.8771929824561403
+    },
+    "HGBR_L1_Mono_uncentred_session6": {
+      "MAE": 0.675936379099792,
+      "bias_heavy": -0.10010167220720766,
+      "bias_moderate": 0.10904960013331669,
+      "note": "Session 6 arm; failed gate (b) heavy-class bias"
+    }
+  },
+  "extended_metrics_diagnostic": {
+    "HGBR_L1_Mono_ClassMean": {
+      "MAE": 0.6512200145132444,
+      "bias_heavy": 0.0058996586236289734,
+      "bias_moderate": -0.031157751313088976,
+      "bias_light": 0.06087858881921434,
+      "diff_hi90": -0.0025352274127684355,
+      "folds_better": "4/5",
+      "cross_conformal_winkler": 3.8621688934529246
+    },
+    "B_emp_fold": {"MAE": 0.7220}
+  },
+  "gates": {
+    "a_point": {"passed": true, "rule": "core MAE below B_emp_fold, paired station-bootstrap 90% upper bound of the difference below 0, and at least 3 of 5 folds better"},
+    "b_bias": {"passed": true, "rule": "|bias| overall, heavy and moderate each at most |B_emp_fold value| + 0.05"},
+    "c_winkler": {"passed": true, "rule": "cross-conformal 90% Winkler score at most B_emp_fold's"},
+    "d_class_coverage": {"passed": true, "rule": "heavy and moderate cross-conformal 90% coverage in [0.80, 0.97]"},
+    "verdict": "candidate_for_owner_promotion_review"
+  },
+  "baseline_beaten": true,
+  "interval_level": 0.9,
+  "interval_coverage": {"heavy": 0.9452054794520548, "moderate": 0.9122807017543859},
+  "interval_method": "whole-station cross-conformal 90% intervals",
+  "reproduction_checks": "Before scoring the new arms, Experiment C reproduced the committed Session 6 core and extended rows of B_emp_fold, P_v3c_burial_calibrated, HGBR_L1_Mono and Hybrid_Pv3_Plus_HGBR_Mono to within 1e-6 (results/v6_1_refinements/exp_c.json reproduction_checks).",
+  "anti_leakage_tests": "tests/test_v6_1_refinements.py: on synthetic data, corrupting the outer-test targets leaves every inner fit, class offset, out-of-fold residual and cross-conformal offset of the ClassBiasCentered wrapper bit-identical, while corrupting training targets changes them.",
+  "promotion_blocking_gate": {
+    "gate_id": "independent-spill-or-prospective-holdout",
+    "passed": false,
+    "rule": "Must beat B_emp_fold with passing bias and coverage gates on an independent spill or a prospective DWH hold-out collected after this registration before any 'validated' state can be considered."
+  },
+  "decision_path_statement": "Experimental card only. Not wired into decision_pipeline.run_decision() or Scenario Studio; no adapter; the registry holds it at experimental.",
+  "limits": "Post-Session-6 hypothesis: the class-bias centring was proposed after the Session 6 heavy-bias failure and tested on the same 61 DWH stations, so the gate pass is partly in-sample with respect to model design. One spill (Deepwater Horizon), Louisiana-dominated, heavy and moderate oiling only in the gated set. No treatment or cleanup variable: it predicts natural PAH-sum decline, not a remediation effect. Class offsets come from 17-32 training stations per class and the moderate offset changes sign across folds (-0.114 to +0.232). The outcome is the PAH sum (physical loss plus degradation), not degradation."
+}

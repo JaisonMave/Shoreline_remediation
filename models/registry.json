@@ -300,6 +300,62 @@
           }
         ]
       }
+    },
+    {
+      "model_id": "pah_hgbr_l1_mono_v1",
+      "title": "Soil PAH decline, class-centred monotone boosting v1 (experimental)",
+      "card": "models/pah_hgbr_l1_mono_v1.json",
+      "declared_state": "experimental",
+      "evidence_grade": "experimental: V6.1 gates (a)-(d) passed on 61 DWH stations; independent-spill gate not passed; outside the decision path",
+      "governance": {
+        "intended_use": "Research benchmark only: predicts the ln relative soil PAH sum (0-2 cm) at oiled marsh stations from time since the first campaign, initial PAH and site features. Not used by run_decision() or Scenario Studio; no adapter.",
+        "habitat_scope": "Salt marsh soil, 0-2 cm, heavy and moderate SCAT oiling (light oiling diagnostic only)",
+        "geographic_scope": "Deepwater Horizon, Louisiana marsh stations (DIVER); not shown elsewhere",
+        "training_data": "DIVER soil PAH station x campaign cells: 61 core stations (130 cells, 36 heavy and 25 moderate); 85 extended stations (188 cells) as a diagnostic",
+        "validation_data": "Same 61 core stations held out whole in 5 outer station folds (85 extended stations as a diagnostic)",
+        "validation_design": "Whole-station outer folds; class offsets, base fits and conformal offsets estimated inside each outer training fold only (inner station GroupKFold(4)); protocol hashed before scoring (docs/V6_1_REFINEMENT_PROTOCOL.md)",
+        "baseline": "Fold-refitted empirical decline curve B_emp_fold: core MAE 0.6834 against 0.7635 (difference -0.080, 90% interval -0.147 to -0.014), better in 5 of 5 folds; extended MAE 0.6512 against 0.7220",
+        "uncertainty_method": "Whole-station cross-conformal 90% intervals from nested inner-fold residuals",
+        "interval_status": "Cross-conformal 90% coverage heavy 0.945, moderate 0.912 and Winkler 4.4536 against 5.0285 on the same 61 stations; NOT independently validated.",
+        "limitations": "Class-bias centring was proposed after the Session 6 heavy-bias failure and tested on the same 61 DWH stations (post-hoc hypothesis). One spill; no treatment or cleanup variable; heavy and moderate offsets come from 17-32 training stations per class and the moderate offset changes sign across folds. The outcome is the PAH sum (physical loss plus degradation).",
+        "gates": [
+          {
+            "gate_id": "V6.1-C-a",
+            "description": "Point gate: core MAE below B_emp_fold, 90% station-bootstrap upper bound below 0, at least 3 of 5 folds better (5/5)",
+            "passed": true,
+            "blocks_promotion": true,
+            "source": "docs/V6_1_REFINEMENT_RESULTS.md; results/v6_1_refinements/exp_c.json"
+          },
+          {
+            "gate_id": "V6.1-C-b",
+            "description": "Bias gate: overall, heavy and moderate |bias| within |B_emp_fold| + 0.05 (heavy +0.0251, moderate -0.0004)",
+            "passed": true,
+            "blocks_promotion": true,
+            "source": "docs/V6_1_REFINEMENT_RESULTS.md; results/v6_1_refinements/exp_c.json"
+          },
+          {
+            "gate_id": "V6.1-C-c",
+            "description": "Winkler gate: cross-conformal 90% Winkler at most B_emp_fold's (4.4536 against 5.0285)",
+            "passed": true,
+            "blocks_promotion": true,
+            "source": "docs/V6_1_REFINEMENT_RESULTS.md; results/v6_1_refinements/exp_c.json"
+          },
+          {
+            "gate_id": "V6.1-C-d",
+            "description": "Class coverage gate: heavy and moderate cross-conformal 90% coverage in [0.80, 0.97] (0.945, 0.912)",
+            "passed": true,
+            "blocks_promotion": true,
+            "source": "docs/V6_1_REFINEMENT_RESULTS.md; results/v6_1_refinements/exp_c.json"
+          },
+          {
+            "gate_id": "independent-spill-or-prospective-holdout",
+            "description": "Beats the empirical decline curve with passing bias and coverage gates on an independent spill or a prospective DWH hold-out collected after registration",
+            "passed": false,
+            "blocks_promotion": true,
+            "source": "models/pah_hgbr_l1_mono_v1.json (promotion_blocking_gate); docs/V6_1_REFINEMENT_RESULTS.md"
+          }
+        ]
+      }
     }
   ]
 }

@@ -207,11 +207,11 @@ The 4-category baseline has the best pooled IBS and is best in MS and FL. `HGBC_
 | ML-T1 learners (19) | Benchmark rows only | None passes the interval gates; **no candidate** |
 | ML-T2 learners and hybrids (19) | Benchmark rows only | 4 pass the point gate, all fail heavy-bias gate (b); **no candidate** |
 | ML-T3 learners (6 + baseline) | Diagnostic only | Baseline best pooled (beaten only in AL by `HGBC_Mono_Horizon`) |
-| `models/registry.json` | Unchanged: 2 validated, 7 experimental | – |
+| `models/registry.json` | Unchanged by Sessions 4–7: 2 validated, 7 experimental. V6.1 owner decision: +1 experimental card `pah_hgbr_l1_mono_v1` (2 validated, 8 experimental; section 8) | – |
 | `decision_pipeline.py` | Unchanged; decision-report parity with `HEAD` verified each session | – |
 | Cross-endpoint coupling (Phase C) | Not offered; Scenario Studio endpoints stay uncoupled | Gate **FAIL** for cover → retreat and retreat → PAH (section 7) |
 
-Possible next steps (owner decisions, not done here):
+Possible next steps (owner decisions, not done here; the first three were tested as the pre-specified V6.1 study, section 8):
 - Leave-one-training-basin-out inner CV for ML-T1.
 - A heavy-class bias-penalised or class-reweighted boosting objective for ML-T2, pre-specified before any rerun.
 - More moderate-class process scenarios instead of a single shared scenario.
@@ -254,6 +254,25 @@ Adding retreat export does not improve the observation-operator model and is wor
 **Verdict: coupling gate FAIL.** Scenario Studio's three-outcome bundle states "Uncoupled" and derives no endpoint from another.
 Limitations: cover is a group-level proxy (4 groups × 2 years) at one site, so (a) has little power to detect a plot-level
 effect; a fair test needs plot-level cover paired with retreat at more sites.
+
+## 8. V6.1 addendum: pre-specified refinements of the Session 4–6 bottlenecks
+
+The protocol, [V6_1_REFINEMENT_PROTOCOL.md](./V6_1_REFINEMENT_PROTOCOL.md), was written and hashed before any score. The full results and limitations are in [V6_1_REFINEMENT_RESULTS.md](./V6_1_REFINEMENT_RESULTS.md). The outputs are in `results/v6_1_refinements/` only, and the Session 4–6 artifacts above are unchanged. Every score uses the same whole-station or whole-basin folds as Sessions 4–6.
+
+| Experiment | Primary arm | Key numbers (core) | Verdict |
+| --- | --- | --- | --- |
+| A: class-specific band and retreat geometry, calibrated on training folds (process) | `P_v4_class_geometry` | MAE 0.7708 vs `P_v3c` 0.7925 and `B_emp_fold` 0.7635; moderate MAE 0.8472 (bias −0.027) vs 0.8986 (−0.160) | Bottleneck reduced; gate (a) **FAIL** |
+| B: leave-one-training-basin-out inner CV for the stack (ML-T1) | `Stack_LOTBO_9` | Pooled MAE 1.2455 vs block-CV stack 1.2556 and `Convex_Stack` 1.2637; Winkler 11.2982 vs `OLS_M1` 11.2981 | H_B supported; gates (c) and (d) **FAIL** |
+| C: per-oiling-class bias centring on training folds (ML-T2) | `HGBR_L1_Mono_ClassMean` | MAE 0.6834 vs `B_emp_fold` 0.7635, 5/5 folds; heavy bias +0.0251 and moderate −0.0004 (uncentred −0.100 and +0.109); Winkler 4.4536 vs 5.0285 | Gates (a)–(d) **PASS** |
+
+- **A.** The band-only diagnostic (0.7697) does as well as the full class grid. The process model's bottleneck is the width of the initial band, not geometry specific to each class.
+  - The follow-up, one shared wider `coverage -> band` mapping, is **deferred to the backlog** by owner decision. It needs its own protocol.
+- **B.** Basin-grouped inner CV is the right stacking regime for transfer across basins, but no ML-T1 model passes the gates. `Spline_GAM_L1` (1.2420) remains at least as good as the stack.
+- **C.** Centring each oiling class on its training-fold mean residual removes Session 6's heavy-bias failure and keeps the 5/5 fold gain. On the extended set, which is a diagnostic only, MAE is 0.6512 vs 0.7220.
+  - By owner decision it is registered as the **experimental** card [`pah_hgbr_l1_mono_v1`](../models/pah_hgbr_l1_mono_v1.json). It is not validated.
+  - The card has a promotion-blocking `independent-spill-or-prospective-holdout` gate, which is not passed. The validated count stays at 2.
+  - It has no adapter and is not used by `run_decision()` or Scenario Studio.
+  - The hypothesis is post hoc to Session 6 and was tested on the same 61 Deepwater Horizon stations. There is no treatment variable and only one spill.
 
 ## Reproduce
 
