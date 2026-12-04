@@ -1,0 +1,115 @@
+V6 Session 5 - Multi-model ML and GP benchmark, part A (ML-T1 marsh-edge loss, ML-T3 sand beach)
+Research artefact only: registry, decision pipeline and all frozen cards untouched. Design and verdict rules pre-specified in validation/ml_edge_loss_benchmark.py.
+
+Reproduction checks:
+  OLS_M1 LOBO MAE: 1.2955798504036 vs card 1.2955798504036
+  P2 gated M1 pooled/barataria/breton: 1.3297/1.3065/1.3687 vs 1.3297/1.3065/1.3687
+  OLS_M1 cross-conformal cov/width/Winkler: 0.901/6.33/11.30 vs V5 P0 0.901/6.33/11.3
+  M0 LOBO MAE: 1.4164885444260 vs card 1.4164885444260
+  ML-T3 Baseline_Turnbull_4cat pooled IBS: 0.2156 vs V5 0.2156
+  ML-T3 PE_Survival pooled IBS: 0.2837 vs V5 0.2837
+  ML-T3 XGB_AFT_secondary pooled IBS: 0.3174 vs V5 0.3174
+
+ML-T1 leaderboard (outer leave-one-basin-out, 12,696 cells; MAE m/yr; cross-conformal 90%):
+  rank_pooled_mae | model | mae_pooled_3basin | mae_gated_pooled | mae_barataria | mae_breton | mae_terrebonne | heavy_bias | pooled_mae_diff_vs_OLS | pooled_diff_lo90 | pooled_diff_hi90 | cross_conformal_coverage | cross_conformal_winkler | cross_conformal_groups_in_band | cross_conformal_groups_n100 | verdict
+  1 | Spline_GAM_L1 | 1.2420 | 1.3045 | 1.2837 | 1.3396 | 1.1111 | -0.4365 | -0.0536 | -0.0657 | -0.0418 | 0.8953 | 11.3063 | 9 | 12 | point_gain_fails_gates
+  2 | Quantile_L1 | 1.2494 | 1.3104 | 1.2903 | 1.3441 | 1.1218 | -0.4804 | -0.0462 | -0.0568 | -0.0362 | 0.8952 | 11.3847 | 9 | 12 | point_gain_fails_gates
+  3 | Spline_GAM_Huber | 1.2510 | 1.3111 | 1.2884 | 1.3493 | 1.1250 | -0.4441 | -0.0446 | -0.0561 | -0.0338 | 0.8972 | 11.3347 | 8 | 12 | point_gain_fails_gates
+  4 | Huber | 1.2522 | 1.3126 | 1.2913 | 1.3485 | 1.1257 | -0.4639 | -0.0434 | -0.0532 | -0.0342 | 0.8955 | 11.3680 | 9 | 12 | point_gain_fails_gates
+  5 | Convex_Stack | 1.2637 | 1.3186 | 1.3027 | 1.3453 | 1.1488 | -0.4915 | -0.0319 | -0.0423 | -0.0215 | 0.8967 | 11.3124 | 9 | 12 | point_gain_fails_gates
+  6 | HGBR_L1_Mono | 1.2662 | 1.3230 | 1.3088 | 1.3469 | 1.1474 | -0.4903 | -0.0294 | -0.0408 | -0.0179 | 0.8966 | 11.3501 | 9 | 12 | point_gain_fails_gates
+  7 | HGBR_Quantile_Mono | 1.2662 | 1.3230 | 1.3088 | 1.3469 | 1.1474 | -0.4903 | -0.0294 | -0.0408 | -0.0179 | 0.8966 | 11.3501 | 9 | 12 | point_gain_fails_gates
+  8 | XGB_L1_Mono | 1.2684 | 1.3280 | 1.3143 | 1.3509 | 1.1438 | -0.5032 | -0.0272 | -0.0390 | -0.0155 | 0.8968 | 11.3347 | 9 | 12 | point_gain_fails_gates
+  9 | XGB_Quantile_Mono | 1.2685 | 1.3285 | 1.3155 | 1.3503 | 1.1429 | -0.4966 | -0.0271 | -0.0392 | -0.0152 | 0.8964 | 11.3172 | 9 | 12 | point_gain_fails_gates
+  10 | GP_Nystroem | 1.2781 | 1.3149 | 1.2985 | 1.3425 | 1.2010 | -0.4360 | -0.0175 | -0.0271 | -0.0085 | 0.8983 | 11.3546 | 9 | 12 | point_gain_fails_gates
+  11 | Ridge | 1.2813 | 1.3199 | 1.2987 | 1.3555 | 1.2006 | -0.4509 | -0.0142 | -0.0176 | -0.0108 | 0.8982 | 11.3337 | 9 | 12 | point_gain_fails_gates
+  12 | Spline_GAM_Ridge | 1.2848 | 1.3282 | 1.3052 | 1.3669 | 1.1940 | -0.4572 | -0.0107 | -0.0233 | 0.0012 | 0.8986 | 11.3756 | 9 | 12 | not_better_than_OLS_M1
+  13 | OLS_M1 | 1.2956 | 1.3297 | 1.3065 | 1.3687 | 1.2241 | -0.4459 | 0.0000 | 0.0000 | 0.0000 | 0.9005 | 11.2981 | 9 | 12 | reference
+  14 | Hybrid_OLS_Plus_HGBR_Mono | 1.2959 | 1.3490 | 1.3340 | 1.3742 | 1.1846 | -0.4353 | 0.0003 | -0.0083 | 0.0090 | 0.9011 | 11.2973 | 10 | 12 | not_better_than_OLS_M1
+  15 | ExtraTrees | 1.2961 | 1.3179 | 1.3067 | 1.3366 | 1.2506 | -0.3549 | 0.0005 | -0.0102 | 0.0111 | 0.8990 | 11.2656 | 9 | 12 | not_better_than_OLS_M1
+  16 | RandomForest | 1.3074 | 1.3332 | 1.3077 | 1.3762 | 1.2534 | -0.4510 | 0.0118 | 0.0005 | 0.0230 | 0.8973 | 11.3651 | 9 | 12 | not_better_than_OLS_M1
+  17 | M0 | 1.4165 | 1.4715 | 1.4993 | 1.4247 | 1.3013 | -0.4101 | 0.1209 | 0.0923 | 0.1473 | 0.8955 | 11.6872 | 9 | 12 | reference
+  18 | Hybrid_OLS_Plus_BlockGP | 1.4275 | 1.4836 | 1.4034 | 1.6183 | 1.3099 | -0.4324 | 0.1319 | 0.1048 | 0.1599 | 0.9036 | 11.5847 | 9 | 12 | not_better_than_OLS_M1
+  19 | GP_Block_Exact | 1.4896 | 1.5463 | 1.4745 | 1.6669 | 1.3708 | -0.5553 | 0.1940 | 0.1644 | 0.2258 | 0.8972 | 11.9642 | 9 | 12 | not_better_than_OLS_M1
+
+ML-T1 native and split-conformal intervals (pooled 3-basin):
+  model | split_conformal_coverage | split_conformal_width | split_conformal_winkler | native_coverage | native_width | native_winkler
+  Spline_GAM_L1 | 0.8823 | 5.4634 | 11.2773 | nan | nan | nan
+  Quantile_L1 | 0.8819 | 5.4590 | 11.3291 | 0.8842 | 5.8360 | 11.4474
+  Spline_GAM_Huber | 0.8804 | 5.3918 | 11.2857 | nan | nan | nan
+  Huber | 0.8822 | 5.4745 | 11.3284 | nan | nan | nan
+  Convex_Stack | 0.8763 | 5.3225 | 11.3092 | nan | nan | nan
+  HGBR_L1_Mono | 0.8745 | 5.2941 | 11.3703 | nan | nan | nan
+  HGBR_Quantile_Mono | 0.8745 | 5.2941 | 11.3703 | 0.8651 | 5.3300 | 11.1937
+  XGB_L1_Mono | 0.8750 | 5.3161 | 11.3537 | nan | nan | nan
+  XGB_Quantile_Mono | 0.8740 | 5.3337 | 11.3650 | 0.8643 | 5.4291 | 11.2439
+  GP_Nystroem | 0.8782 | 5.4356 | 11.4228 | nan | nan | nan
+  Ridge | 0.8809 | 5.4962 | 11.3522 | nan | nan | nan
+  Spline_GAM_Ridge | 0.8776 | 5.5441 | 11.4350 | nan | nan | nan
+  OLS_M1 | 0.8780 | 5.4350 | 11.3597 | nan | nan | nan
+  Hybrid_OLS_Plus_HGBR_Mono | 0.8754 | 5.3077 | 11.3287 | nan | nan | nan
+  ExtraTrees | 0.8762 | 5.4507 | 11.3937 | nan | nan | nan
+  RandomForest | 0.8737 | 5.4379 | 11.4391 | nan | nan | nan
+  M0 | 0.8852 | 6.0832 | 11.7733 | nan | nan | nan
+  Hybrid_OLS_Plus_BlockGP | 0.8703 | 5.6997 | 11.7677 | nan | nan | nan
+  GP_Block_Exact | 0.8663 | 5.8958 | 12.1127 | 0.9223 | 7.6143 | 11.7659
+
+Cross-conformal basin x class groups (n >= 100) outside [0.80, 0.97]:
+  M0: breton/Very_Light 0.990; terrebonne/Very_Light 0.702; terrebonne/Light 0.750
+  OLS_M1: breton/Very_Light 0.990; terrebonne/Very_Light 0.756; terrebonne/Light 0.795
+  Ridge: breton/Very_Light 0.990; terrebonne/Very_Light 0.756; terrebonne/Light 0.765
+  Huber: breton/Very_Light 0.990; terrebonne/Very_Light 0.714; terrebonne/Light 0.780
+  Quantile_L1: breton/Very_Light 0.990; terrebonne/Very_Light 0.702; terrebonne/Light 0.765
+  Spline_GAM_L1: breton/Very_Light 0.990; terrebonne/Very_Light 0.726; terrebonne/Light 0.765
+  Spline_GAM_Huber: barataria/Light 0.972; breton/Very_Light 0.990; terrebonne/Very_Light 0.756; terrebonne/Light 0.780
+  Spline_GAM_Ridge: breton/Very_Light 0.990; terrebonne/Very_Light 0.750; terrebonne/Light 0.750
+  HGBR_L1_Mono: breton/Very_Light 0.990; terrebonne/Very_Light 0.744; terrebonne/Light 0.788
+  HGBR_Quantile_Mono: breton/Very_Light 0.990; terrebonne/Very_Light 0.744; terrebonne/Light 0.788
+  XGB_L1_Mono: breton/Very_Light 0.990; terrebonne/Very_Light 0.732; terrebonne/Light 0.795
+  XGB_Quantile_Mono: breton/Very_Light 0.990; terrebonne/Very_Light 0.738; terrebonne/Light 0.795
+  RandomForest: breton/Very_Light 0.990; terrebonne/Very_Light 0.738; terrebonne/Light 0.720
+  ExtraTrees: breton/Very_Light 0.990; terrebonne/Very_Light 0.744; terrebonne/Light 0.720
+  GP_Block_Exact: breton/Very_Light 0.981; terrebonne/Very_Light 0.774; terrebonne/Light 0.712
+  GP_Nystroem: breton/Very_Light 0.990; terrebonne/Very_Light 0.738; terrebonne/Light 0.742
+  Hybrid_OLS_Plus_BlockGP: breton/Very_Light 0.981; terrebonne/Very_Light 0.786; terrebonne/Light 0.773
+  Hybrid_OLS_Plus_HGBR_Mono: breton/Very_Light 0.990; terrebonne/Very_Light 0.762
+  Convex_Stack: breton/Very_Light 0.990; terrebonne/Very_Light 0.726; terrebonne/Light 0.788
+
+Candidates for owner promotion review: none
+
+WITHIN-BASIN INTERPOLATION DIAGNOSTIC - NOT CROSS-BASIN TRANSFER (GroupKFold(5) by 2 km block inside each basin; never cross-basin evidence):
+  model | MAE | RMSE | bias | heavy_bias
+  HGBR_L1_Mono | 1.2105 | 2.1132 | 0.0630 | -0.3186
+  XGB_L1_Mono | 1.2125 | 2.1135 | 0.0644 | -0.3085
+  Spline_GAM_Huber | 1.2155 | 2.1194 | 0.0665 | -0.2947
+  Quantile_L1 | 1.2294 | 2.1468 | 0.0521 | -0.4631
+  Huber | 1.2305 | 2.1445 | 0.0465 | -0.4538
+  GP_Nystroem | 1.2388 | 2.1186 | -0.0065 | -0.3965
+  Hybrid_OLS_Plus_HGBR_Mono | 1.2433 | 2.1234 | 0.0607 | -0.2731
+  RandomForest | 1.2435 | 2.1045 | -0.0060 | -0.3074
+  OLS_M1 | 1.2712 | 2.1370 | -0.0067 | -0.3626
+  Hybrid_OLS_Plus_SpatialBlockGP | 1.2938 | 2.1005 | 0.0276 | -0.0450
+  M0 | 1.3888 | 2.2845 | 0.0000 | -0.6995
+  Hybrid_OLS_Plus_BlockGP | 1.3923 | 2.2387 | -0.0617 | -0.5471
+  GP_Block_Spatial | 1.4028 | 2.2393 | 0.1294 | -0.3330
+  GP_Block_Exact | 1.4316 | 2.2867 | -0.0737 | -0.7973
+
+ML-T3 sand-beach leave-one-state-out diagnostic (IBS; lower is better):
+  model | AL | MS | FL | pooled
+  Baseline_Turnbull_4cat | 0.2555 | 0.2277 | 0.1896 | 0.2156
+  PE_Survival | 0.3061 | 0.2702 | 0.2800 | 0.2837
+  XGB_AFT_secondary | 0.2941 | 0.2997 | 0.3377 | 0.3174
+  PE_Ridge_CountyTuned | 0.2751 | 0.2806 | 0.2388 | 0.2587
+  Convex_Baseline_PE | 0.2689 | 0.2367 | 0.1957 | 0.2242
+  Logistic_Horizon_CountyTuned | 0.2696 | 0.2622 | 0.2350 | 0.2506
+  HGBC_Mono_Horizon | 0.2408 | 0.2909 | 0.2470 | 0.2572
+
+ML-T3 365-day calibration (mean over states, percentage points) and diagnostic verdicts:
+  model | abs_diff_365_pp | calib_mae_365_pp | diagnostic_verdict
+  Baseline_Turnbull_4cat | 14.06 | 23.69 | reference
+  PE_Survival | 20.16 | 27.71 | diagnostic_not_better_than_baseline (0/3 states)
+  XGB_AFT_secondary | 23.10 | 30.20 | diagnostic_not_better_than_baseline (0/3 states)
+  PE_Ridge_CountyTuned | 22.59 | 25.56 | diagnostic_not_better_than_baseline (0/3 states)
+  Convex_Baseline_PE | 15.15 | 20.06 | diagnostic_not_better_than_baseline (0/3 states)
+  Logistic_Horizon_CountyTuned | 19.61 | 23.38 | diagnostic_not_better_than_baseline (0/3 states)
+  HGBC_Mono_Horizon | 18.51 | 21.49 | diagnostic_not_better_than_baseline (1/3 states)

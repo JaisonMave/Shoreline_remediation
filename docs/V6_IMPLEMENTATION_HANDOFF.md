@@ -43,9 +43,9 @@ Prior delivered baselines: [SCENARIO_STUDIO_HANDOFF.md](./SCENARIO_STUDIO_HANDOF
 | **Session 1** | Unified Map & Scenario Studio shell + `?page=studio` URL/nav aliasing | **Complete; committed on `model_v6` (`f5d2a6a` docs, `77641f5` code; not pushed)** | `ui_nav.py`, `ui_landing.py`, `ui_intl_cases.py`, `ui_scenario_studio.py`, `ui_theme.py`; record below |
 | **Session 2** | Visible provenance badges, identical-starter banner, workspace curve-shape selector & screening exclusion/harm annotations | **Complete; committed on `model_v6` (`77641f5`; not pushed)** | `scenario_studio/{badges,screening,workspace,editor,quick,report,replay}.py`, `technique_screening.json`, `scripts/build_technique_screening.py`, `ui_scenario_*.py`; record below |
 | **Session 3** | Bay Jimmy observation adapter (`Zengel 2015/2022`) + paired treatment schema / `OR&R 42` crosswalk validator & readiness matrix | **Complete; committed on `model_v6` (`7353a5d`; not pushed)** | `scenario_studio/evidence.py`, `treatment_records.py`, `validation/treatment_data_readiness.py`, `results/ml_benchmarks/treatment_data_readiness.*`; record below |
-| **Session 4** | Process model v3 (`adr_shoreline_transport_v1_2` erosion/burial/depth-operator ablations + per-fold empirical `k` refit) | **Complete (uncommitted on `model_v6` atop `7353a5d`, awaiting owner review). Gate FAIL: v3 stays experimental** | `shoreline_transport.py`, `validation/f5_process_v3.py`, `results/f5_process_v3/`, `models/process_model_v3.json`, `tests/test_f5_process_v3.py`; record below |
-| **Session 5** | Multi-model ML & GP residual benchmark Part A: Marsh-edge loss (`ML-T1` LOBO + block GP + monotone L1/quantile boosting/GAM) & sand-beach diagnostic (`ML-T3`) | Not started (next) | `ml_benchmark.py`, `validation/ml_edge_loss_benchmark.py`, `results/ml_benchmarks/edge_loss_*` |
-| **Session 6** | Multi-model ML & Hybrid Process+GP benchmark Part B: Soil PAH (`ML-T2` exact station GP on process/empirical OOF residuals) + `Models` page readout & synthesis report | Not started | `validation/ml_pah_hybrid_benchmark.py`, `ui_models.py`, `docs/V6_ML_AND_PROCESS_FINDINGS.md`, `results/ml_benchmarks/pah_*` |
+| **Session 4** | Process model v3 (`adr_shoreline_transport_v1_2` erosion/burial/depth-operator ablations + per-fold empirical `k` refit) | **Complete; committed on `model_v6` (`3ff8f41`; not pushed). Gate FAIL: v3 stays experimental** | `shoreline_transport.py`, `validation/f5_process_v3.py`, `results/f5_process_v3/`, `models/process_model_v3.json`, `tests/test_f5_process_v3.py`; record below |
+| **Session 5** | Multi-model ML & GP residual benchmark Part A: Marsh-edge loss (`ML-T1` LOBO + block GP + monotone L1/quantile boosting/GAM) & sand-beach diagnostic (`ML-T3`) | **Complete (uncommitted on `model_v6` atop `3ff8f41`, awaiting owner review). No candidate for promotion; registry unchanged** | `ml_benchmark.py`, `validation/ml_edge_loss_benchmark.py`, `tests/test_ml_benchmark.py`, `results/ml_benchmarks/{edge_loss_*,beach_loso_diagnostic.csv}`; record below |
+| **Session 6** | Multi-model ML & Hybrid Process+GP benchmark Part B: Soil PAH (`ML-T2` exact station GP on process/empirical OOF residuals) + `Models` page readout & synthesis report | Not started (next) | `validation/ml_pah_hybrid_benchmark.py`, `ui_models.py`, `docs/V6_ML_AND_PROCESS_FINDINGS.md`, `results/ml_benchmarks/pah_*` |
 | **Session 7** | Unified three-outcome scenario card/report (Phase A/B), gated coupling check (Phase C), full regression + Chromium journeys at `1440×900` & `390×844` | Not started | `scenario_studio/`, `README.md`, `CHANGELOG.md`, `docs/ROADMAP_STATUS.md` |
 
 ---
@@ -447,12 +447,12 @@ Each value is previewed with its compatibility verdict, then adopted one input a
 
 ---
 
-## Session 4 Record: Process Model v3 and Leak-Free F5 Retest (complete, uncommitted)
+## Session 4 Record: Process Model v3 and Leak-Free F5 Retest (complete, committed `3ff8f41`)
 
 **Starting state.**
 - Branch `model_v6`, `HEAD` `7353a5d` (Session 3), then `77641f5`, `f5d2a6a`, `f4a65dc`; not pushed.
 - `git status` was clean before Session 4 started.
-- All Session 4 work is **uncommitted** for owner review.
+- Session 4 was left uncommitted for owner review. The owner then authorised one local commit of exactly its six paths: `3ff8f41` "Add process model v3 and the leak-free F5 retest", not pushed.
 
 **Gate verdict: FAIL.**
 - `process_model_v3` (`P_v3c_burial`, calibrated) beats its own prior but **not** the leak-free empirical baseline `B_emp_fold` on the core set:
@@ -613,35 +613,252 @@ Each value is previewed with its compatibility verdict, then adopted one input a
 
 ---
 
-## Next Precise Task (Session 5)
+## Session 5 Record: Multi-Model ML and GP Benchmark, Part A (complete, uncommitted)
 
-Implement **Session 5** from [CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](./CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md): multi-model ML and GP benchmark Part A, covering marsh-edge loss (`ML-T1`) and the sand-beach diagnostic (`ML-T3`).
+**Starting state.**
+- Branch `model_v6`. Step 1 committed Session 4 as `3ff8f41`, local and not pushed; log `3ff8f41`, `7353a5d`, `77641f5`, `f5d2a6a`, `f4a65dc`.
+- `git status` was clean before Session 5 started.
+- All Session 5 work is **uncommitted** for owner review.
+
+**Verdict: no candidate for promotion.**
+- **ML-T1.** Eleven challengers beat `OLS_M1` on cross-basin point MAE, and in each the paired 2 km-block bootstrap 90% CI lies wholly below 0. Every one of them fails the interval gates: pooled cross-conformal Winkler (c) and basin-by-class coverage (d).
+- **ML-T3.** Nothing beats the 4-category Turnbull baseline on pooled IBS.
+- Nothing was wired into `decision_pipeline`, the registry, the UI or any model card.
+
+**Files.**
+
+| File | Change |
+| --- | --- |
+| `src/shoreline_remediation/ml_benchmark.py` | New. Reusable leakage-safe benchmark library. <ul><li>**Interface:** `TaskSpec`, then `Model.fit(train, spec)` / `predict(X without target)` / `predict_interval` / `artifacts()` / `describe()`.</li><li>**Models:** `MeanModel`, `OLSModel`, `LinearModel` (Ridge/Huber, standardised or B-spline basis, penalty tuned by inner grouped CV), `QuantileLinear` (L1/pinball, optional spline, native q05/q95), `HGBRModel` and `XGBModel` (monotone L1 or multi-quantile), `ForestModel`, `BlockGP`, `NystroemGP`, `ResidualHybrid`, `ConvexStack`.</li><li>**Inner-CV helpers:** `grouped_folds`, `oof_predictions`, `select_by_inner_cv`.</li><li>**Conformal:** `conformal_offsets`, `class_offsets`, `apply_offsets`, and `nested_residuals` (cross = leave-one-training-basin-out, else block `GroupKFold`; split = 25% of training blocks).</li><li>**Runner:** `run_outer_cv` (joblib, order-stable) and `collect_predictions`.</li><li>**Scoring:** `point_metrics`, `interval_metrics`, `winkler`, `group_coverage`, `block_bootstrap_mae_diff`.</li></ul> |
+| `validation/ml_edge_loss_benchmark.py` | New. Pre-specified design and verdict rules in the module docstring. Runs ML-T1 (LOBO, gated subset, quarantined within-basin diagnostic) and ML-T3 (LOSO). The `--models/--out/--skip-*` smoke mode refuses to write `results/ml_benchmarks/`. |
+| `tests/test_ml_benchmark.py` | New: 48 tests. |
+| `results/ml_benchmarks/` | New: `edge_loss_leaderboard.csv`, `edge_loss_per_basin.csv`, `edge_loss_intervals.csv`, `edge_loss_within_basin_diagnostic.csv`, `beach_loso_diagnostic.csv`, `edge_loss_summary.txt`. The Session 3 `treatment_data_readiness.*` files are untouched. |
+
+**Leakage contract** (enforced by tests).
+- **Outer split.** Every model is fitted only on outer-training rows. Test rows reach `predict` with the target column dropped; a test model asserts this inside outer, OOF, hybrid and stack calls.
+- **Inner tuning.** Penalties, spline-L1 α and the Nyström ridge, plus hybrid OOF residuals and the convex weight `w` with its candidate, all come from an inner `GroupKFold(5)` over 2 km blocks (`basin|cell_2km`, 575 blocks) inside the training rows.
+- **Conformal offsets.** These come from nested residuals of training rows only:
+  - cross-conformal: leave-one-training-basin-out;
+  - split-conformal: `GroupShuffleSplit` of 25% of training blocks.
+  - Both use the V5 Phase 0.2 rule: per-class rank-corrected offsets, falling back to all classes when a class has fewer than 100 calibration cells.
+- **No dense cell-level kernel.**
+  - The exact GP is fitted on 2 km block means only: blocks with at least 5 training cells, 287–347 rows per fold. `BlockGP` refuses more than 2,000 rows.
+  - Nyström landmarks (400) are drawn from training rows.
+  - No 12,696 × 12,696 kernel is ever built.
+
+**Pre-specified settings** (ASSUMED, fixed in the docstring before the gated run).
+- **Splines:** cubic B-splines, 5 quantile knots, constant extrapolation.
+- **Trees:** depth 3, minimum leaf / child weight 50, L2 1, learning rate 0.05, 300 rounds; XGB subsample 0.8.
+- **Monotone constraints:** + on `log_fetch` and `pre_rate`.
+- **Forests:** depth 6, minimum leaf 50.
+- **Block GP:** `C·Matern(ν=1.5, ARD) + White`, `normalize_y`, 2 restarts.
+- **Stack:** `w` in {0, 0.05, …, 1}. Candidates: `Quantile_L1`, `Huber`, `Spline_GAM_Huber`, `HGBR_L1_Mono`, `XGB_L1_Mono`, `GP_Block_Exact` and both hybrids.
+- **Bootstrap:** B = 2000, seed 20261114.
+- **Heavy-bias tolerance:** 0.10 m/yr (ASSUMED).
+- **Disclosed grid change.** One ML-T3 change was made after a smoke run and before the gated run. `PE_Ridge_CountyTuned` (λ = 100) and `Logistic_Horizon_CountyTuned` (C = 0.01) chose the edge of their grids, so each grid was widened by one decade: λ up to 1000, C down to 0.001. Inner CV then chose interior values (λ = 100; C = 0.01–0.1). No ML-T1 setting was changed after seeing outer results.
+
+**Verdict rule** (ML-T1). A model is `candidate_for_owner_promotion_review` only if all four hold:
+- **(a) Point accuracy.** Either it beats OLS in both gated folds, or its pooled 3-basin MAE is below OLS with at least 2 of 3 basins better and a worst-basin MAE no worse. In addition, the 90% paired block-bootstrap upper bound of the pooled MAE difference must be below 0.
+- **(b) Heavy bias.** |heavy-cell bias| ≤ |OLS heavy-cell bias| + 0.10.
+- **(c) Winkler.** Pooled cross-conformal Winkler ≤ OLS.
+- **(d) Group coverage.** Every basin-by-class group with n ≥ 100 has cross-conformal coverage in [0.80, 0.97].
+
+**Exact reproductions.**
+
+| Check | Result |
+| --- | --- |
+| `OLS_M1` LOBO MAE vs the `edge_loss_v1` card | 1.2955798504036 (card 1.2955798504035527; difference below 1e-12) |
+| `M0` vs the card | 1.4164885444260 |
+| P2 gated M1: pooled / Barataria / Breton | 1.3297 / 1.3065 / 1.3687 |
+| `OLS_M1` cross-conformal pooled (= V5 P0 gated method): coverage / width / Winkler | **0.901 / 6.33 / 11.30** |
+| Per-basin Winkler: Barataria / Breton / Terrebonne | 12.101 / 11.276 / 10.262, equal to V5 P0 |
+| ML-T3 pooled IBS: baseline / PE / XGB AFT | 0.2156 / 0.2837 / 0.3174, equal to V5 |
+
+**ML-T1 leaderboard** (outer LOBO, 12,696 cells, m/yr).
+- Δ is the pooled MAE difference against `OLS_M1`, with its paired 2 km-block bootstrap 90% CI.
+- Coverage and Winkler are pooled cross-conformal at 90%.
+- "Groups" counts basin-by-class groups with n ≥ 100 that are in band.
+- Gated = Barataria + Breton.
+
+| # | Model | MAE 3-basin | MAE gated | Barataria | Breton | Terrebonne | RMSE | Heavy bias | Δ vs OLS [90% CI] | Cov | Winkler | Groups | Verdict (fails) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `Spline_GAM_L1` | **1.2420** | **1.3045** | 1.2837 | 1.3396 | 1.1111 | 2.1654 | −0.437 | −0.0536 [−0.0657, −0.0418] | 0.895 | 11.306 | 9/12 | point gain, fails gates (c, d) |
+| 2 | `Quantile_L1` | 1.2494 | 1.3104 | 1.2903 | 1.3441 | 1.1218 | 2.1743 | −0.480 | −0.0462 [−0.0568, −0.0362] | 0.895 | 11.385 | 9/12 | point gain (c, d) |
+| 3 | `Spline_GAM_Huber` | 1.2510 | 1.3111 | 1.2884 | 1.3493 | 1.1250 | 2.1702 | −0.444 | −0.0446 [−0.0561, −0.0338] | 0.897 | 11.335 | 8/12 | point gain (c, d) |
+| 4 | `Huber` | 1.2522 | 1.3126 | 1.2913 | 1.3485 | 1.1257 | 2.1743 | −0.464 | −0.0434 [−0.0532, −0.0342] | 0.896 | 11.368 | 9/12 | point gain (c, d) |
+| 5 | `Convex_Stack` | 1.2637 | 1.3186 | 1.3027 | 1.3453 | 1.1488 | 2.1734 | −0.492 | −0.0319 [−0.0423, −0.0215] | 0.897 | 11.312 | 9/12 | point gain (c, d) |
+| 6 | `HGBR_L1_Mono` | 1.2662 | 1.3230 | 1.3088 | 1.3469 | 1.1474 | 2.1781 | −0.490 | −0.0294 [−0.0408, −0.0179] | 0.897 | 11.350 | 9/12 | point gain (c, d) |
+| 7 | `HGBR_Quantile_Mono` | 1.2662 | 1.3230 | 1.3088 | 1.3469 | 1.1474 | 2.1781 | −0.490 | −0.0294 [−0.0408, −0.0179] | 0.897 | 11.350 | 9/12 | point gain (c, d) |
+| 8 | `XGB_L1_Mono` | 1.2684 | 1.3280 | 1.3143 | 1.3509 | 1.1438 | 2.1762 | −0.503 | −0.0272 [−0.0390, −0.0155] | 0.897 | 11.335 | 9/12 | point gain (c, d) |
+| 9 | `XGB_Quantile_Mono` | 1.2685 | 1.3285 | 1.3155 | 1.3503 | 1.1429 | 2.1764 | −0.497 | −0.0271 [−0.0392, −0.0152] | 0.896 | 11.317 | 9/12 | point gain (c, d) |
+| 10 | `GP_Nystroem` | 1.2781 | 1.3149 | 1.2985 | 1.3425 | 1.2010 | 2.1931 | −0.436 | −0.0175 [−0.0271, −0.0085] | 0.898 | 11.355 | 9/12 | point gain (c, d) |
+| 11 | `Ridge` | 1.2813 | 1.3199 | 1.2987 | 1.3555 | 1.2006 | 2.1853 | −0.451 | −0.0142 [−0.0176, −0.0108] | 0.898 | 11.334 | 9/12 | point gain (c, d) |
+| 12 | `Spline_GAM_Ridge` | 1.2848 | 1.3282 | 1.3052 | 1.3669 | 1.1940 | 2.1917 | −0.457 | −0.0107 [−0.0233, +0.0012] | 0.899 | 11.376 | 9/12 | not better (a, c, d) |
+| 13 | **`OLS_M1`** | 1.2956 | 1.3297 | 1.3065 | 1.3687 | 1.2241 | 2.1888 | −0.446 | 0 | 0.901 | **11.298** | 9/12 | reference |
+| 14 | `Hybrid_OLS_Plus_HGBR_Mono` | 1.2959 | 1.3490 | 1.3340 | 1.3742 | 1.1846 | 2.1854 | −0.435 | +0.0003 [−0.0083, +0.0090] | 0.901 | 11.297 | 10/12 | not better (a, d) |
+| 15 | `ExtraTrees` | 1.2961 | 1.3179 | 1.3067 | 1.3366 | 1.2506 | 2.1879 | −0.355 | +0.0005 [−0.0102, +0.0111] | 0.899 | 11.266 | 9/12 | not better (a, d) |
+| 16 | `RandomForest` | 1.3074 | 1.3332 | 1.3077 | 1.3762 | 1.2534 | 2.2012 | −0.451 | +0.0118 [+0.0005, +0.0230] | 0.897 | 11.365 | 9/12 | not better (a, c, d) |
+| 17 | `M0` | 1.4165 | 1.4715 | 1.4993 | 1.4247 | 1.3013 | 2.3009 | −0.410 | +0.1209 [+0.0923, +0.1473] | 0.896 | 11.687 | 9/12 | reference |
+| 18 | `Hybrid_OLS_Plus_BlockGP` | 1.4275 | 1.4836 | 1.4034 | 1.6183 | 1.3099 | 2.2882 | −0.432 | +0.1319 [+0.1048, +0.1599] | 0.904 | 11.585 | 9/12 | not better (a, c, d) |
+| 19 | `GP_Block_Exact` | 1.4896 | 1.5463 | 1.4745 | 1.6669 | 1.3708 | 2.3712 | −0.555 | +0.1940 [+0.1644, +0.2258] | 0.897 | 11.964 | 9/12 | not better (a, b, c, d) |
+
+- Gated-subset MAE difference for the leader `Spline_GAM_L1`: −0.0252 [−0.0351, −0.0158].
+- Tuned values (inner CV, per outer fold):
+  - `Huber` penalty 100;
+  - `Ridge` 1000;
+  - `GP_Nystroem` ridge 100 (γ ≈ 0.084–0.090);
+  - `Spline_GAM_L1` α 1e-3 / 1e-3 / 1e-4;
+  - `Convex_Stack`: Terrebonne w = 0.95 `HGBR_L1_Mono`, Barataria w = 0.80 `XGB_L1_Mono`, Breton w = 0.90 `HGBR_L1_Mono`.
+
+**ML-T1 intervals** (90%; `edge_loss_intervals.csv` has every model × type × scope × basin-by-class row).
+- **Cross-conformal** (leave-one-training-basin-out; primary): pooled coverage 0.895–0.904; Winkler 11.27 (`ExtraTrees`) to 11.96 (`GP_Block_Exact`); OLS 11.298.
+  - Per-basin Winkler (OLS → `Spline_GAM_L1`): Barataria 12.101 → 12.224, Breton 11.276 → 11.189, Terrebonne 10.262 → 10.193.
+- **Group failures are shared by every model** (the V5 P0 pattern):
+  - Breton Very_Light over-covers (0.98–0.99);
+  - Terrebonne Very_Light under-covers (0.70–0.79);
+  - Terrebonne Light under-covers (0.71–0.80; only `Hybrid_OLS_Plus_HGBR_Mono` reaches 0.80+).
+  - `Spline_GAM_Huber` also has Barataria Light at 0.972.
+- **Split-conformal** (25% of training blocks) under-covers for every model: 0.866–0.885, width 5.29–6.08, Winkler 11.28–12.11.
+- **Native intervals:**
+  - `Quantile_L1` 0.884 / 5.84 / 11.45;
+  - `HGBR_Quantile_Mono` 0.865 / 5.33 / 11.19;
+  - `XGB_Quantile_Mono` 0.864 / 5.43 / 11.24;
+  - `GP_Block_Exact` (GP σ + within-block variance) 0.922 / 7.61 / 11.77.
+
+**Within-basin diagnostic.** Labelled in every row `WITHIN-BASIN INTERPOLATION DIAGNOSTIC - NOT CROSS-BASIN TRANSFER`: `GroupKFold(5)` by 2 km block inside each basin, point metrics only.
+
+| Model | MAE | RMSE | Bias | Heavy bias |
+| --- | --- | --- | --- | --- |
+| `HGBR_L1_Mono` | 1.2105 | 2.1132 | +0.063 | −0.319 |
+| `XGB_L1_Mono` | 1.2125 | 2.1135 | +0.064 | −0.309 |
+| `Spline_GAM_Huber` | 1.2155 | 2.1194 | +0.067 | −0.295 |
+| `Quantile_L1` | 1.2294 | 2.1468 | +0.052 | −0.463 |
+| `Huber` | 1.2305 | 2.1445 | +0.047 | −0.454 |
+| `GP_Nystroem` | 1.2388 | 2.1186 | −0.007 | −0.397 |
+| `Hybrid_OLS_Plus_HGBR_Mono` | 1.2433 | 2.1234 | +0.061 | −0.273 |
+| `RandomForest` | 1.2435 | 2.1045 | −0.006 | −0.307 |
+| `OLS_M1` | 1.2712 | 2.1370 | −0.007 | −0.363 |
+| `Hybrid_OLS_Plus_SpatialBlockGP` (ix, iy) | 1.2938 | **2.1005** | +0.028 | **−0.045** |
+| `M0` | 1.3888 | 2.2845 | 0.000 | −0.700 |
+| `Hybrid_OLS_Plus_BlockGP` | 1.3923 | 2.2387 | −0.062 | −0.547 |
+| `GP_Block_Spatial` (ix, iy) | 1.4028 | 2.2393 | +0.129 | −0.333 |
+| `GP_Block_Exact` | 1.4316 | 2.2867 | −0.074 | −0.797 |
+
+**ML-T3 sand-beach LOSO diagnostic.** 1,007 series; inner county `GroupKFold(5)`; IBS over 90/180/365/730 d on known-status rows.
+
+| Model | AL | MS | FL | Pooled IBS | Brier 365 | 365-d \|pred − Turnbull\| (pp, state mean) | Quintile calibration MAE 365 (pp) | Tuned (AL/MS/FL) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **`Baseline_Turnbull_4cat`** | 0.2555 | **0.2277** | **0.1896** | **0.2156** | 0.2155 | **14.1** | 23.7 | – |
+| `PE_Survival` (V5) | 0.3061 | 0.2702 | 0.2800 | 0.2837 | 0.2854 | 20.2 | 27.7 | – |
+| `XGB_AFT_secondary` (V5) | 0.2941 | 0.2997 | 0.3377 | 0.3174 | 0.3132 | 23.1 | 30.2 | – |
+| `PE_Ridge_CountyTuned` | 0.2751 | 0.2806 | 0.2388 | 0.2587 | 0.2601 | 22.6 | 25.6 | λ 100/100/100 |
+| `Convex_Baseline_PE` | 0.2689 | 0.2367 | 0.1957 | 0.2242 | 0.2247 | 15.1 | **20.1** | w 0.5/0.4/0.1 |
+| `Logistic_Horizon_CountyTuned` | 0.2696 | 0.2622 | 0.2350 | 0.2506 | 0.2537 | 19.6 | 23.4 | C 0.01/0.1/0.01 |
+| `HGBC_Mono_Horizon` | **0.2408** | 0.2909 | 0.2470 | 0.2572 | 0.2619 | 18.5 | 21.5 | iterations 150/50/150 |
+
+- Observed 365-d Turnbull persistence: AL 0.550, MS 0.541, FL 0.219.
+- Every learner under-predicts MS (0.17–0.38) and over-predicts FL (0.41–0.54).
+- Diagnostic verdicts: every challenger is `diagnostic_not_better_than_baseline`. `HGBC_Mono_Horizon` wins in AL only (1/3).
+
+**Scientific takeaways.**
+1. **The loss function matters more than flexibility.** Every L1 or robust linear model beats OLS on cross-basin MAE, in all three basins, with block-bootstrap CIs wholly below 0 (`Spline_GAM_L1` −0.054, i.e. −4.1%; `Quantile_L1` −0.046; `Huber` −0.043). But RMSE barely moves (2.165–2.174 vs 2.189), and pooled bias shifts from +0.009 to +0.05–0.08. These models estimate the **conditional median** of a heavy-tailed retreat rate, not the mean. Whether the decision quantity should be a median or a mean rate is an owner question; under a mean-loss framing OLS stays appropriate.
+2. **Extra flexibility adds little across basins.**
+   - Splines add only −0.007 over linear L1.
+   - Monotone shallow L1 boosting (gated 1.323) fixes P2's unconstrained L2 HGBR failure (gated 1.4118) but trails linear L1. Forests do not beat OLS.
+   - Inner block-CV inside the training basins rewards flexibility: `Convex_Stack` chose boosting with w 0.80–0.95, yet its outer gain (−0.032) is below that of plain `Quantile_L1`. Inner folds that mimic the outer grouping (leave-one-training-basin-out) are the obvious refinement. It was not tested here, to avoid post-hoc tuning.
+3. **Environmental-space GPs do not transfer.**
+   - The exact block-mean GP is worse than `M0` (1.490). Block means discard cell-level exposure variation, and the unseen basin's blocks lie off the training manifold.
+   - The OLS + block-GP residual hybrid degrades OLS (1.428). Its fitted residual length-scales are short (≈0.09–0.8 standardised units), so it learns basin-specific residual structure.
+   - Only the cell-level Nyström GP mean helps a little (1.278).
+4. **Interval failure is structural, not model-specific.**
+   - No model passes the basin-by-class coverage gate. All share V5 P0's Terrebonne Light/Very_Light under-coverage and Breton Very_Light over-coverage, a basin shift in residual scale that per-class conformal cannot absorb.
+   - Within-training-basin split-conformal is optimistic for a new basin (0.866–0.885), so leave-one-training-basin-out cross-conformal is the right calibration.
+   - Pooled Winkler differences between models are small (11.27–11.96).
+5. **Heavy-oiled cells are under-predicted by every model** (heavy bias −0.36 to −0.56 m/yr). The exposure features do not carry the oiling effect, so ML on these features cannot close the D32-type gap.
+6. **Within a basin, interpolation is easier and rewards flexibility** (boosting 1.211 vs OLS 1.271). A spatial (ix, iy) block-GP residual removes almost all heavy-cell bias (−0.045) and gives the lowest RMSE. This shows spatially autocorrelated, oiling-linked loss that does **not** transfer across basins. It is quarantined and is not evidence for cross-basin use.
+7. **ML-T3.** The 4-category Turnbull baseline remains best. County-tuned shrinkage substantially repairs the parametric PE model (0.2837 → 0.2587 at λ = 100), confirming that its covariates overfit across states. The baseline–PE convex blend is closest (0.2242) and best calibrated by quintile (20.1 pp). State shift (FL persistence 0.22 vs AL/MS 0.55) dominates every learner.
+
+**Tests** (`tests/test_ml_benchmark.py`, 48).
+- **Target corruption** of outer-test rows (×11 model types: tuned Ridge, spline Huber, spline L1 with quantiles, HGBR and XGB quantile, RF, block GP, Nyström, both hybrids, stack) leaves unchanged every artifact, the predictions, cross and split conformal offsets and residuals, and the tuned values:
+  - artifacts: scalers, spline knots, kernel θ and GP training set, landmarks and γ, penalties, quantile coefficients, OOF residuals, `w` and the training-row prediction fingerprint;
+  - checks are exact equality.
+- **Feature corruption** of outer-test rows leaves every fitted artifact unchanged (×11).
+- **Non-vacuity:** corrupting training-row targets changes the fit (×11).
+- Named inner artifacts are exposed.
+- No model's predict sees the target.
+- Hybrid residuals equal the inner OOF residuals and differ from in-sample residuals.
+- `ConvexStack` keeps w within [0, 1], gives w = 0 for an identical candidate, and gives w > 0.5 for OLS against the mean.
+- Nyström landmarks are training rows.
+- Exact GP refuses more than 2,000 rows.
+- Conformal, class-offset and Winkler helpers equal `validation/v5_p0_common.py` exactly.
+- Serial and parallel runs are identical.
+- The block bootstrap is paired and deterministic.
+- **Real data:**
+  - exact `OLS_M1`/`M0` card reproduction (< 1e-12), the P2 gated values and the V5 P0 interval triple;
+  - a cheap-model rerun (`M0`, `OLS_M1`, `Huber`, `Quantile_L1`) reproduces the committed per-basin, interval and leaderboard rows exactly;
+  - partial runs cannot overwrite `results/ml_benchmarks/`;
+  - the committed leaderboard is complete with allowed verdicts, and within-basin rows carry the quarantine label;
+  - beach reproductions are exact, and the λ = 0.01 ridge wrapper equals `fit_model`;
+  - nothing is wired into `decision_pipeline.py` or `registry.json`.
+
+**Verification.**
+- Benchmark run: `python -W ignore validation/ml_edge_loss_benchmark.py --n-jobs 15`, 434 s on 16 CPUs. Determinism rests on:
+  - fixed seeds;
+  - order-stable joblib collection;
+  - a serial vs parallel identity test;
+  - the cheap-model rerun test, which reproduces the committed CSV rows exactly.
+- Targeted: `tests/test_ml_benchmark.py` + `tests/test_current_status_docs.py`: **75 passed**.
+- Full suite: **1 failed, 1781 passed, 5 skipped** (1955 s). Session 4 had 1733 passed; Session 5 adds 48. The single failure is the pre-existing `tests/test_external_retreat.py::test_protocol_sections_1_to_8_are_unchanged_since_the_freeze`: the CRLF working-copy hash of `docs/EXTERNAL_RETREAT_PROTOCOL.md`, unrelated and unchanged since Session 2.
+- **Decision-report parity** vs a clean `git archive HEAD` (`3ff8f41`) extract with `scripts/capture_projection_baseline.py`:
+  - all four cases differ only in `version.source_tree`, `source_tree_changes` and `source_tree_note`;
+  - `summary.json` differs only in the four `report_sha256_normalized` values.
+- `git status`: no tracked file modified, only the 9 new untracked Session 5 paths. Therefore `decision_pipeline.py`, `models/registry.json`, `models/process_model_v*.json`, `results/f5_process*/`, `results/p2_basin_holdout/`, `results/v5_p0/` and `results/v5_beach/` have zero diff.
+- No UI file changed. CWV-1.0 remains NO-GO; EVTHD and Refugio remain closed and untouched.
+
+**Limitations.**
+- Tree, spline, GP and stack settings and the heavy-bias tolerance are ASSUMED.
+- ML-T3 monotone directions (+ on `sodistro`, `log_tb`) are ASSUMED.
+- The edge-loss target is cell-level NAIP retreat with the known `edge_loss_v1` measurement noise.
+- Within-basin numbers are interpolation diagnostics only.
+- The gated subset reuses the same LOBO fits as the 3-basin run, so it is not an independent test.
+
+---
+
+## Next Precise Task (Session 6)
+
+Implement **Session 6** from [CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](./CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md): multi-model ML and hybrid process + GP benchmark Part B, covering soil PAH (`ML-T2`), the `Models` page readout and the synthesis report.
 
 Starting state:
-- Branch `model_v6`, `HEAD` `7353a5d` (Session 3), preceded by `77641f5`, `f5d2a6a` from `f4a65dc`; not pushed.
-- Session 4 is **uncommitted** in the working tree, awaiting owner review:
-  - modified: `src/shoreline_remediation/shoreline_transport.py`;
-  - new: `validation/f5_process_v3.py`, `tests/test_f5_process_v3.py`, `results/f5_process_v3/`, `models/process_model_v3.json`.
+- Branch `model_v6`, `HEAD` `3ff8f41` (Session 4), preceded by `7353a5d`, `77641f5`, `f5d2a6a` from `f4a65dc`; not pushed.
+- Session 5 is **uncommitted**, awaiting owner review:
+  - new: `src/shoreline_remediation/ml_benchmark.py`, `validation/ml_edge_loss_benchmark.py`, `tests/test_ml_benchmark.py`;
+  - new: the six `results/ml_benchmarks/` files listed above;
+  - modified: this ledger.
 
-  Commit it (or have the owner commit it) before Session 5 starts, so that Session 5's parity and diff checks have a clean base.
-- Expected full-suite baseline after Session 4: **1 failed, 1733 passed, 5 skipped**. The only failure is the pre-existing external_retreat CRLF protocol-hash test.
-- `process_model_v3` is **experimental, gate FAIL**. Do not use it in any decision path.
-- Session 6 can train exact station GP residual hybrids directly from `results/f5_process_v3/station_predictions.csv`. Use `B_emp_fold` and `P_v3c_burial_calibrated` out-of-fold columns with the same `fold` column; do not recompute folds.
+  Commit it (or have the owner commit it) before Session 6, so that parity and diff checks have a clean base.
+- Expected full-suite baseline after Session 5: 1 failed, 1781 passed, 5 skipped (about 33 min). The only failure is the pre-existing external_retreat CRLF protocol-hash test.
+- **Reuse `ml_benchmark.py`.** Express ML-T2 as a `TaskSpec` with `block_col` set to station, so inner folds are whole stations. Then use:
+  - `run_outer_cv` with a precomputed `fold` column;
+  - `ResidualHybrid` and `ConvexStack`;
+  - `nested_residuals` / `class_offsets` for conformal intervals.
 
-Scope (plan, Session 5):
-- **Utilities.** Write `src/shoreline_remediation/ml_benchmark.py` with zero-leakage nested grouped-CV and split/cross-conformal utilities. Inner scalers, kernels, quantiles and conformal offsets must see zero test-group rows.
-- **`ML-T1`.** 12,696 NAIP cells: LOBO across all 3 basins, a gated 2-basin subset, and a quarantined within-basin `cell_2km` block-CV diagnostic.
-- **`ML-T3`.** LOSO sand-beach diagnostic.
-- **Models to compare:**
-  - `M0`, `OLS_M1`, `Quantile_L1`, `Huber`/`Ridge`, `Spline_GAM`;
-  - monotone L1/quantile `HistGradientBoosting` and `XGBoost`;
-  - regularized `RandomForest`/`ExtraTrees`;
-  - environmental-space block-level exact GP and Nyström GP;
-  - `OLS + GP_residual`, `OLS + HGBR_Mono_residual`, inner-CV `Convex_Stack`.
-- **Files.** `src/shoreline_remediation/ml_benchmark.py`, `validation/ml_edge_loss_benchmark.py`, `tests/test_ml_benchmark.py`, `results/ml_benchmarks/edge_loss_*`.
-- **Exit gate.**
-  - Leakage tests pass.
-  - No dense 12,696 × 12,696 kernel.
-  - Leaderboard with MAE, RMSE, heavy-cell bias, per-group 90% coverage and Winkler score.
-- Keep `run_decision()`, `models/registry.json`, CWV-1.0 (NO-GO), EVTHD/Refugio (closed), `results/f5_process*/`, `models/process_model_v*.json` and the frozen `results/` checksums untouched.
-- Re-verify with targeted and full pytest and capture-baseline parity.
+  Station-level exact GPs fit within `MAX_EXACT_GP_ROWS` directly; use `BlockGP(min_cells=1)` with the station as block, or a plain cell-level exact GP.
+- **Base predictions** come from `results/f5_process_v3/station_predictions.csv`: `B_emp_fold` and `P_v3c_burial_calibrated`, with its `fold` column. Do not recompute folds.
+  - Those base columns are already out-of-fold for the outer folds.
+  - A residual learner for outer fold k must still be trained only on inner-OOF base residuals of fold-k training stations. Where the process base cannot be refitted cheaply inside inner folds, document the approximation and test it.
+- **Lessons from Session 5:**
+  - match the inner grouping to the outer transfer question;
+  - report the median vs mean trade-off (MAE vs RMSE and bias);
+  - prefer cross-conformal over within-training split-conformal;
+  - expect GP residual hybrids to fail when the residual structure is group-specific.
+
+Scope (plan, Session 6):
+- **`ML-T2`.** 5-fold whole-station CV plus a leave-one-state-out diagnostic. Compare:
+  - `B_emp_fold`, `process_model_v3`;
+  - `Quantile_L1`, `Ridge`, monotone `HGBR`/`XGB` (−`elapsed_years`), `RF`, exact station-level GP;
+  - `P_v3 + GP_residual`, `P_v3 + HGBR_Mono_residual`, `B_emp_fold + GP_residual`, inner-CV `Convex_Stack`.
+- **Intervals.** Compare exact GP posterior intervals and conformal intervals on coverage and Winkler score.
+- **Synthesis and UI.** Write `docs/V6_ML_AND_PROCESS_FINDINGS.md` covering ML-T1, ML-T2 and ML-T3. Add a read-only V6 benchmark panel with honest `experimental` / gate badges to the `Models` page (`ui_models.py` or `model_validation_data.py`).
+- **Files.** `validation/ml_pah_hybrid_benchmark.py`, `tests/test_ml_pah_hybrid.py`, `results/ml_benchmarks/pah_*`, plus the UI and doc files above.
+- Keep `run_decision()`, `models/registry.json` (validated set), CWV-1.0 (NO-GO), EVTHD/Refugio (closed), `results/f5_process*/`, `models/process_model_v*.json`, the Session 5 `results/ml_benchmarks/edge_loss_*` and `beach_loso_diagnostic.csv`, and the frozen `results/` checksums untouched.
+- Re-verify with targeted and full pytest, capture-baseline parity, and a browser check of the `Models` page because the UI changes.

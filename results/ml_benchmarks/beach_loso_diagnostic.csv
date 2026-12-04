@@ -1,0 +1,29 @@
+task,model,holdout,n_series,ibs,brier_90,brier_180,brier_365,brier_730,pred_365,obs_turnbull_365,abs_diff_365_pp,calib_mae_365_pp,tuned,ibs_minus_baseline,diagnostic_verdict
+ML-T3,Baseline_Turnbull_4cat,AL,239,0.255469,0.256806,0.257165,0.2502,0.257703,0.484116,0.550011,6.589537,25.871024,,0.0,reference
+ML-T3,PE_Survival,AL,239,0.306077,0.29384,0.30503,0.305786,0.319652,0.501665,0.550011,4.834632,28.223364,,0.050608,diagnostic_not_better_than_baseline (0/3 states)
+ML-T3,XGB_AFT_secondary,AL,239,0.29409,0.298828,0.294463,0.284554,0.298514,0.480523,0.550011,6.948826,23.324631,,0.038621,diagnostic_not_better_than_baseline (0/3 states)
+ML-T3,PE_Ridge_CountyTuned,AL,239,0.275115,0.276553,0.276552,0.269119,0.278237,0.440667,0.550011,10.934414,21.127746,100,0.019647,diagnostic_not_better_than_baseline (0/3 states)
+ML-T3,Convex_Baseline_PE,AL,239,0.2689,0.263977,0.269267,0.266392,0.275964,0.49289,0.550011,5.712084,20.771942,0.5,0.013431,diagnostic_not_better_than_baseline (0/3 states)
+ML-T3,Logistic_Horizon_CountyTuned,AL,239,0.269624,0.276719,0.27401,0.268161,0.259606,0.46885,0.550011,8.116038,19.188198,0.01,0.014155,diagnostic_not_better_than_baseline (0/3 states)
+ML-T3,HGBC_Mono_Horizon,AL,239,0.240757,0.255547,0.252212,0.247833,0.207437,0.523161,0.550011,2.684959,11.004367,150,-0.014711,diagnostic_not_better_than_baseline (1/3 states)
+ML-T3,Baseline_Turnbull_4cat,MS,269,0.227747,0.236721,0.233721,0.233583,0.206963,0.378107,0.54082,16.271377,25.296584,,0.0,reference
+ML-T3,PE_Survival,MS,269,0.27016,0.292522,0.284117,0.277655,0.226345,0.307573,0.54082,23.324703,22.74067,,0.042413,diagnostic_not_better_than_baseline (0/3 states)
+ML-T3,XGB_AFT_secondary,MS,269,0.299666,0.254471,0.296896,0.342437,0.304861,0.16861,0.54082,37.221084,37.632569,,0.071919,diagnostic_not_better_than_baseline (0/3 states)
+ML-T3,PE_Ridge_CountyTuned,MS,269,0.28062,0.309418,0.299658,0.291357,0.222047,0.255772,0.54082,28.504888,27.31149,100,0.052873,diagnostic_not_better_than_baseline (0/3 states)
+ML-T3,Convex_Baseline_PE,MS,269,0.236709,0.250846,0.245626,0.243203,0.207159,0.349893,0.54082,19.092707,18.854869,0.4,0.008962,diagnostic_not_better_than_baseline (0/3 states)
+ML-T3,Logistic_Horizon_CountyTuned,MS,269,0.262206,0.258182,0.270696,0.284765,0.23518,0.310958,0.54082,22.986272,23.42395,0.1,0.034459,diagnostic_not_better_than_baseline (0/3 states)
+ML-T3,HGBC_Mono_Horizon,MS,269,0.290905,0.278995,0.293194,0.308121,0.283311,0.289193,0.54082,25.162792,25.840758,50,0.063158,diagnostic_not_better_than_baseline (1/3 states)
+ML-T3,Baseline_Turnbull_4cat,FL,499,0.189576,0.222352,0.209332,0.189665,0.136954,0.412116,0.218808,19.330791,19.890998,,0.0,reference
+ML-T3,PE_Survival,FL,499,0.279958,0.310683,0.301504,0.279576,0.22807,0.542138,0.218808,32.333034,32.152315,,0.090382,diagnostic_not_better_than_baseline (0/3 states)
+ML-T3,XGB_AFT_secondary,FL,499,0.337742,0.413656,0.348572,0.311953,0.276788,0.470225,0.218808,25.141712,29.639184,,0.148166,diagnostic_not_better_than_baseline (0/3 states)
+ML-T3,PE_Ridge_CountyTuned,FL,499,0.238763,0.270682,0.262933,0.239774,0.181662,0.502154,0.218808,28.334608,28.240683,100,0.049187,diagnostic_not_better_than_baseline (0/3 states)
+ML-T3,Convex_Baseline_PE,FL,499,0.195704,0.228712,0.215587,0.195342,0.143177,0.425118,0.218808,20.631016,20.555065,0.1,0.006128,diagnostic_not_better_than_baseline (0/3 states)
+ML-T3,Logistic_Horizon_CountyTuned,FL,499,0.234988,0.27815,0.258355,0.230831,0.172618,0.496018,0.218808,27.721008,27.519818,0.01,0.045413,diagnostic_not_better_than_baseline (0/3 states)
+ML-T3,HGBC_Mono_Horizon,FL,499,0.247028,0.264801,0.252999,0.245078,0.225233,0.495745,0.218808,27.693744,27.629266,150,0.057452,diagnostic_not_better_than_baseline (1/3 states)
+ML-T3,Baseline_Turnbull_4cat,pooled,1007,0.215577,0.234053,0.227126,0.215519,0.185611,,,14.063902,23.686202,,0.0,reference
+ML-T3,PE_Survival,pooled,1007,0.283742,0.301977,0.297627,0.285403,0.249958,,,20.164123,27.70545,,0.068164,diagnostic_not_better_than_baseline (0/3 states)
+ML-T3,XGB_AFT_secondary,pooled,1007,0.317425,0.344826,0.32193,0.313162,0.289781,,,23.103874,30.198794,,0.101848,diagnostic_not_better_than_baseline (0/3 states)
+ML-T3,PE_Ridge_CountyTuned,pooled,1007,0.258708,0.282403,0.276053,0.260073,0.216303,,,22.591303,25.559973,AL:100; MS:100; FL:100,0.043131,diagnostic_not_better_than_baseline (0/3 states)
+ML-T3,Convex_Baseline_PE,pooled,1007,0.224205,0.242679,0.236277,0.224741,0.193122,,,15.145269,20.060626,AL:0.5; MS:0.4; FL:0.1,0.008628,diagnostic_not_better_than_baseline (0/3 states)
+ML-T3,Logistic_Horizon_CountyTuned,pooled,1007,0.25062,0.272471,0.265358,0.253658,0.210992,,,19.607773,23.377322,AL:0.01; MS:0.1; FL:0.01,0.035042,diagnostic_not_better_than_baseline (0/3 states)
+ML-T3,HGBC_Mono_Horizon,pooled,1007,0.25722,0.266497,0.263685,0.261904,0.236795,,,18.513832,21.491464,AL:150; MS:50; FL:150,0.041643,diagnostic_not_better_than_baseline (1/3 states)
