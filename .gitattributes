@@ -1,5 +1,7 @@
 # Preserve the exact bytes of the frozen CWV-1.0 protocol across checkouts.
 CWV_FIELD_TRANSECT_PROTOCOL.md -text whitespace=cr-at-eol
+# Preserve the exact LF bytes of the frozen IV-2.0 protocol (SHA-256 in results/intl_validation_iv2/protocol_freeze.txt).
+results/intl_validation_iv2/protocol_IV-2.0_frozen.md -text
 # Preserve the exact LF bytes of the catalogued Grand Bay GB-1.0 metadata extracts (SHA-256 in data/meta/catalogue.csv).
 data/external/grand_bay_gps/line_records.csv -text
 data/external/grand_bay_gps/point_site_dates.csv -text
