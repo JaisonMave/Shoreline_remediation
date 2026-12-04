@@ -19,9 +19,8 @@ Rules carried into the UI:
   is drawn by render_benchmark_panel, never by the case panel or the decision pathway.
 - Selecting a case never changes the Louisiana cell selection. Returning to the Louisiana view restores the selected cell's
   site picker and drops a stored run that belongs to an external case.
-- V6 Session 1: every catalogued location (cases and benchmarks) offers "Open in Scenario Studio workspace" (studio_action),
-  a hypothetical workspace at the study-area marker with no points or values. Only Grand Bay and (V6 Session 3) Bay Jimmy
-  plot-group records are adoptable there.
+- The former "Open in Scenario Studio workspace" hand-off (V6 Session 1) was removed with the multi-point workspace editor UI;
+  Scenario Studio is the click-anywhere quick view of the "Any shoreline point" mode.
 """
 from __future__ import annotations
 
@@ -44,8 +43,8 @@ VIEW_LABELS = {LOUISIANA: "Mapped Louisiana marsh", WORLD: "Study & benchmark lo
                STUDIO: "Any shoreline point (Scenario Studio)"}
 VIEW_HELP = ("Mapped Louisiana marsh: the Deepwater Horizon 2010 salt-marsh cells, the Bay Jimmy worked example and the Evidence "
              "Assessment. Study & benchmark locations: Bay Jimmy, the external spill cases and two research benchmark "
-             "locations (evidence only). Any shoreline point: Scenario Studio, hypothetical scenarios at any clicked point or "
-             "at several named points (multi-point workspace).")
+             "locations (evidence only). Any shoreline point: Scenario Studio, a hypothetical scenario at any clicked or "
+             "typed point.")
 CASE = "intl_case"
 SEEN = "intl_map_seen"
 ZOOM = "intl_zoom"
@@ -340,7 +339,6 @@ def _actions(case_id: str, c: dict) -> None:
     if case_id == I.LOCAL_CASE:
         st.button("Open the Bay Jimmy detail view", key="intl_open_bj", icon=":material/map:", type="primary",
                   on_click=return_to_louisiana, kwargs={"select_bay_jimmy": True}, width="stretch")
-        studio_action(case_id)
         return
     if screening_request(case_id) is not None:
         st.button("Run habitat screening (no site record)", key=f"intl_screen_{case_id}", icon=":material/play_arrow:",
@@ -350,27 +348,6 @@ def _actions(case_id: str, c: dict) -> None:
         st.caption(c["screening_note"])
     else:
         st.caption(c["screening_note"])
-    studio_action(case_id)
-
-
-def studio_action(study_id: str) -> None:
-    """One-click hand-off to a Scenario Studio workspace at this study location (V6 Session 1). Grand Bay and (V6 S3) Bay
-    Jimmy records can be adopted there; every other location's evidence is context only. Nothing is calculated or adopted
-    by the click."""
-    from src.shoreline_remediation import ui_scenario_studio as SS
-    from src.shoreline_remediation.scenario_studio import editor as ED, evidence as EV
-    if study_id not in ED.study_locations():
-        return
-    st.button("Open in Scenario Studio workspace", key=f"intl_studio_{study_id}", icon=":material/science:",
-              on_click=SS.open_study_location, args=(study_id,), width="stretch",
-              help="Opens a hypothetical multi-point workspace at this study-area marker, with no points or values.")
-    adopt = ("Grand Bay records can be inspected there and adopted deliberately." if study_id == EV.GB_ID else
-             "Bay Jimmy plot-group records can be inspected there and adopted deliberately, never as the NAIP edge cell."
-             if study_id == EV.BJ_ID else
-             "Evidence for this location is context only there; no value can be adopted from it.")
-    replace = " It replaces the open workspace, so save that first." if st.session_state.get(SS.DRAFT) else ""
-    st.caption(f"Scenario Studio: the workspace starts at the study-area marker, which is not a sampling station. {adopt}"
-               f"{replace}")
 
 
 def render_endpoint(e: pd.Series, evaluation: dict | None) -> None:
@@ -745,7 +722,6 @@ def render_benchmark_panel(bench_id: str) -> None:
                                key=f"bench_dl_csv_{key}", icon=":material/download:", width="stretch")
             st.caption("Exports hold derived summaries only (scores, counts, provenance), never source lines, polygons or "
                        "transect positions.")
-        studio_action(bench_id)
 
 
 # ------------------------------------------------------------------ page section

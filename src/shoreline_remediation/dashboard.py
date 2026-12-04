@@ -3,7 +3,7 @@
 Run: streamlit run src/shoreline_remediation/dashboard.py
 Pages (ui_nav.PAGES; short labels Map & Studio, Assessment, Evidence, Models, Research): Map & Studio (landing, V6 Session 1: one
 map-led page with three spatial modes, ui_landing: mapped Louisiana marsh with the site and spill scenario panel; study and
-benchmark locations; any shoreline point, i.e. Scenario Studio's quick view and multi-point workspace editor, which never calls
+benchmark locations; any shoreline point, i.e. Scenario Studio's click-anywhere quick view, which never calls
 the assessment; ?page=studio and ui_nav.go("studio") are aliases for that mode), Site assessment (real data, habitat switcher,
 decision pipeline), Evidence explorer and Model validation (V5.2: ui_evidence_explorer, ui_models), Legacy and research (legacy rule
 screening and illustrative process model, kept for comparison; it does not drive production recommendations).
@@ -26,7 +26,6 @@ st.set_page_config(page_title="Shoreline Remediation Decision Support", page_ico
 from src.shoreline_remediation import ui_components as C, ui_evidence_explorer, ui_intl_cases, ui_landing, ui_map, ui_models, ui_nav, ui_site_panel  # noqa: E402
 from src.shoreline_remediation.site_view import HABITAT_BY_KEY, render_site_evidence, scenario_state_keys, select_site  # noqa: E402
 from src.shoreline_remediation.ui_scenario import render_scenario_view  # noqa: E402
-from src.shoreline_remediation.ui_scenario_studio import MODE as STUDIO_MODE  # noqa: E402
 from src.shoreline_remediation import ui_scenario_quick  # noqa: E402
 
 LEGACY_WARNING = ("This is the legacy scenario screening and illustrative process model. It is kept for comparison and research "
@@ -51,7 +50,7 @@ def _back_home() -> None:
 def main() -> None:
     C.inject_css()
     ui_nav.keep_alive(("site_habitat", "site_mode") + SITE_PICKER_KEYS + ui_map.STATE_KEYS + ui_site_panel.STATE_KEYS + scenario_state_keys() + ui_evidence_explorer.STATE_KEYS
-                      + ui_models.STATE_KEYS + ui_intl_cases.STATE_KEYS + (STUDIO_MODE,) + ui_scenario_quick.STATE_KEYS)
+                      + ui_models.STATE_KEYS + ui_intl_cases.STATE_KEYS + ui_scenario_quick.STATE_KEYS)
     page = ui_nav.render_nav()
     if page == "landing":
         ui_landing.render_landing(on_open_site=open_site, on_navigate=ui_nav.go)

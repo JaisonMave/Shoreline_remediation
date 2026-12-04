@@ -1,8 +1,8 @@
 """V6 Session 7: the multi-endpoint scenario bundle (three outcomes side by side).
 
 Checks the pure bundle module (builder, per-endpoint independence, checkpoints, ledger, exports), its run-folder and command-line
-replay contract, that it leaves every existing identity and single-endpoint run folder unchanged, and the Scenario Studio page
-(quick view and workspace editor) through Streamlit AppTest. Hypothetical synthetic inputs only; not scientific validation.
+replay contract, that it leaves every existing identity and single-endpoint run folder unchanged, and the Scenario Studio
+quick view through Streamlit AppTest. Hypothetical synthetic inputs only; not scientific validation.
 """
 from __future__ import annotations
 
@@ -294,11 +294,10 @@ APP = str(ROOT / "src" / "shoreline_remediation" / "dashboard.py")
 
 def _quick(habitat):
     from streamlit.testing.v1 import AppTest
-    from src.shoreline_remediation import ui_intl_cases as U, ui_scenario_quick as QV, ui_scenario_studio as UI
+    from src.shoreline_remediation import ui_intl_cases as U, ui_scenario_quick as QV
     at = AppTest.from_file(APP, default_timeout=600).run()
     at.segmented_control(key="page").set_value("landing").run()
     at.segmented_control(key=U.VIEW).set_value(U.STUDIO).run()
-    assert at.segmented_control(key=UI.MODE).value == "quick"
     at.session_state[QV.POINT] = (29.45, -89.9)
     at.run()
     at.selectbox(key=QV.HABITAT).set_value(habitat).run()
@@ -329,45 +328,3 @@ def test_quick_view_sand_beach_shows_cover_as_not_applicable_beside_the_others()
     assert status.iloc[0][BD.TITLES[C]] == "Not applicable here"
     assert status.iloc[0][BD.TITLES[R]] == status.iloc[0][BD.TITLES[K]] == "Calculated"
     assert [m.label for m in at.metric].count("Reference at end") == 2
-
-
-def test_workspace_editor_builder_and_independent_live_view():
-    from streamlit.testing.v1 import AppTest
-    from src.shoreline_remediation import ui_intl_cases as U, ui_scenario_studio as UI
-    at = AppTest.from_file(APP, default_timeout=600).run()
-    at.segmented_control(key="page").set_value("landing").run()
-    at.segmented_control(key=U.VIEW).set_value(U.STUDIO).run()
-    at.segmented_control(key=UI.MODE).set_value("workspace").run()
-    at.text_input(key="ss_new_name").set_value("Bundle shore")
-    at.number_input(key="ss_new_lat").set_value(29.45)
-    at.number_input(key="ss_new_lon").set_value(-89.9)
-    at.button(key="FormSubmitter:ss_new_form-Create custom location").click().run()
-    k = lambda *p: "ss" + str(at.session_state[UI.GEN]) + "|" + "|".join(p)        # noqa: E731
-    at.text_input(key=k("add_name")).set_value("Marsh")
-    at.number_input(key=k("add_lat")).set_value(29.45)
-    at.number_input(key=k("add_lon")).set_value(-89.9)
-    at.button(key=k("add_btn")).click().run()
-    assert not at.exception, [e.message for e in at.exception]
-    d = at.session_state[UI.DRAFT]
-    [pid] = ED.point_ids(d)
-    ED.point(d, pid)["habitat"] = "salt_marsh"
-    at.toggle(key=k("bundle", "starters")).set_value(True)
-    at.text_input(key=k("bundle", "name")).set_value("Planting")
-    at.button(key=k("bundle", "go")).click().run()
-    assert not at.exception, [e.message for e in at.exception]
-    d = at.session_state[UI.DRAFT]
-    eps = [s["endpoint"] for s in d["scenarios"] if (s.get("intervention") or {}).get("name") == "Planting"]
-    assert sorted(eps) == sorted(BD.ENDPOINTS)
-    t = _text(at)
-    assert "Three outcomes side by side" in t
-    status = next(x.value for x in at.dataframe if BD.TITLES[C] in x.value.columns)
-    row = status[status["Arm"] == "Planting"].iloc[0]
-    assert row[BD.TITLES[R]] == row[BD.TITLES[C]] == row[BD.TITLES[K]] == "Calculated"
-    # A concentration input that fails validation: retreat and cover are still calculated, concentration is reported.
-    conc = next(s["scenario_id"] for s in d["scenarios"] if s["endpoint"] == K and s.get("intervention"))
-    ED.set_input(d, conc, "reference", pid, "background", value=1000.0, origin="user_assumption")
-    at.run()
-    assert not at.exception, [e.message for e in at.exception]
-    status = next(x.value for x in at.dataframe if BD.TITLES[C] in x.value.columns)
-    row = status[status["Arm"] == "Planting"].iloc[0]
-    assert (row[BD.TITLES[R]], row[BD.TITLES[C]], row[BD.TITLES[K]]) == ("Calculated", "Calculated", "Invalid input")

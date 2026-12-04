@@ -21,8 +21,8 @@ S8.1 additions:
   Session 1, "studio" is a ui_nav alias for the Map & Studio page in its "Any shoreline point" mode; the link form is unchanged.
 
 State: the placed point, the user's overrides, effects, timing and the map view live in session keys prefixed "qs_". The
-quick workspace is rebuilt from them on every run (deterministic), so there is no stale copy. "Open in the workspace
-editor" copies it into the full Scenario Studio workspace.
+quick workspace is rebuilt from them on every run (deterministic), so there is no stale copy. The downloaded workspace JSON
+replays with the scenario_studio command line; the multi-point workspace editor UI was removed.
 """
 from __future__ import annotations
 
@@ -145,13 +145,6 @@ def _reset_overrides() -> None:
     st.session_state[OVER_REV] = st.session_state.get(OVER_REV, 0) + 1     # new widget keys: no stale browser values
 
 
-def _open_editor(draft: dict, on_mode) -> None:
-    from src.shoreline_remediation import ui_scenario_studio as S
-    S._replace(draft, "Opened the quick scenario in the workspace editor. Its values are the starter assumptions or the "
-                      "values you entered; you can now add points, run sensitivity ranges, save and prepare a report.")
-    on_mode("workspace")
-
-
 def _apply_link() -> None:
     """Once per session: a shared link (?qlat=&qlon=&qshore=) places its point and shoreline type."""
     if st.session_state.get(LINK_DONE):
@@ -209,7 +202,7 @@ def _ranges(req: Q.QuickRequest, spread: float) -> Q.RangeResult:
     return Q.ranges(req, spread)
 
 
-def render_quick(on_mode, on_navigate) -> None:
+def render_quick(on_navigate=None) -> None:
     st.session_state.setdefault(VIEW_REV, 0)
     _apply_link()
     st.caption(HEADLINE)
@@ -242,7 +235,7 @@ def render_quick(on_mode, on_navigate) -> None:
     _trajectories(req, draft, run, rr, rows_by_option)
     _assumptions(req, draft)
     _outcomes(draft, run)
-    _actions(req, draft, run, rr, report, rows_by_option, on_mode)
+    _actions(req, draft, run, rr, report, rows_by_option)
 
 
 def _outcomes(draft: dict, run) -> None:
@@ -648,12 +641,10 @@ def _assumptions(req: Q.QuickRequest, draft: dict) -> None:
                   disabled=not (st.session_state.get(OVER) or st.session_state.get(TIMING) or st.session_state.get(EFFECTS)))
 
 
-def _actions(req, draft: dict, run, rr, report, rows_by_option: dict, on_mode) -> None:
+def _actions(req, draft: dict, run, rr, report, rows_by_option: dict) -> None:
     status = {o: f"{r['status']}: {r['reason']}" for o, r in rows_by_option.items()}
     screening = str(getattr(report, "decision_outcome_label", "") or "") if report is not None else ""
     with st.container(horizontal=True):
-        st.button("Open in the workspace editor", key="qs_open_editor", icon=":material/edit:", on_click=_open_editor,
-                  args=(draft, on_mode), help="Add more points, sensitivity ranges, comparisons, saving and the report.")
         st.download_button("Download summary (HTML)",
                            Q.summary_html(req, draft, run, screening=screening, ranges_result=rr, arm_status=status),
                            file_name="quick_scenario_summary.html", mime="text/html", key="qs_dl_html",

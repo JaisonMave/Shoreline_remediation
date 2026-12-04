@@ -66,7 +66,7 @@ def _url_page(at: AppTest):
 
 
 def test_map_page_offers_three_spatial_modes_and_each_renders():
-    from src.shoreline_remediation import ui_intl_cases as U, ui_landing, ui_scenario_studio as S
+    from src.shoreline_remediation import ui_intl_cases as U, ui_landing
     at = new_app()
     seg = at.segmented_control(key=U.VIEW)
     assert seg.value == U.LOUISIANA and seg.options == ["Mapped Louisiana marsh", "Study & benchmark locations",
@@ -77,20 +77,22 @@ def test_map_page_offers_three_spatial_modes_and_each_renders():
     assert not at.exception and ui_landing.WORLD_LINE in md() and at.selectbox(key=U.CASE)
     at.segmented_control(key=U.VIEW).set_value(U.STUDIO).run()
     assert not at.exception, at.exception
-    assert ui_landing.STUDIO_LINE in md() and at.segmented_control(key=S.MODE).value == "quick"
+    assert ui_landing.STUDIO_LINE in md() and any("Click a shoreline on the map" in i.value for i in at.info)
+    assert "ss_mode" not in at.session_state                      # no editor switch: the quick view is the only view
     assert at.session_state["page"] == "landing" and _url_page(at) == "studio"    # address bar keeps the S8.1 link form
     at.segmented_control(key=U.VIEW).set_value(U.LOUISIANA).run()
     assert not at.exception and _url_page(at) == "landing" and at.button(key="home_run")
 
 
 def test_page_studio_url_opens_the_map_page_in_studio_mode_with_its_shared_point():
-    from src.shoreline_remediation import ui_intl_cases as U, ui_scenario_quick as QV, ui_scenario_studio as S
+    from src.shoreline_remediation import ui_intl_cases as U, ui_scenario_quick as QV
     at = AppTest.from_file(APP, default_timeout=300)
     at.query_params.update({"page": "studio", "qlat": "29.4", "qlon": "-89.9", "qshore": "marsh"})
     at.run()
     assert not at.exception, at.exception
     assert at.session_state["page"] == "landing" and at.segmented_control(key="page").value == "landing"
-    assert at.session_state[U.VIEW] == U.STUDIO and at.session_state[S.MODE] == "quick"
+    assert at.session_state[U.VIEW] == U.STUDIO and "ss_mode" not in at.session_state
+    assert any(t.label == "Shoreline retreat" for t in at.tabs)    # the quick view's trajectories are drawn directly
     assert at.session_state[QV.POINT] == (29.4, -89.9) and at.session_state[QV.HABITAT] == "marsh"
     assert {k: at.query_params.get(k) for k in ("page", "qlat", "qlon", "qshore")} == \
         {"page": "studio", "qlat": "29.400000", "qlon": "-89.900000", "qshore": "marsh"}
@@ -105,19 +107,17 @@ def test_stale_studio_page_value_resolves_to_the_studio_mode():
     assert at.session_state["page"] == "landing" and at.session_state[U.VIEW] == U.STUDIO
 
 
-def test_study_location_opens_a_scenario_studio_workspace_at_its_marker():
-    from src.shoreline_remediation import ui_intl_cases as U, ui_scenario_studio as S
-    from src.shoreline_remediation.scenario_studio import evidence as EV
-    at = new_app()
-    at.segmented_control(key=U.VIEW).set_value(U.WORLD).run()
-    at.selectbox(key=U.CASE).set_value(EV.GB_ID).run()
-    assert "Grand Bay records can be inspected there" in " ".join(c.value for c in at.caption)
-    at.button(key=f"intl_studio_{EV.GB_ID}").click().run()
+def test_bare_page_studio_url_opens_the_quick_view_without_an_editor():
+    from src.shoreline_remediation import ui_intl_cases as U
+    at = AppTest.from_file(APP, default_timeout=300)
+    at.query_params["page"] = "studio"
+    at.run()
     assert not at.exception, at.exception
-    assert at.session_state[U.VIEW] == U.STUDIO and at.segmented_control(key=S.MODE).value == "workspace"
-    loc = at.session_state[S.DRAFT]["location"]
-    assert loc["origin"] == "existing_study" and loc["study_ref"] == EV.GB_ID
-    assert loc["context"]["kind"] == "study_area_centroid" and at.session_state[S.DRAFT]["points"] == []
+    assert at.session_state["page"] == "landing" and at.session_state[U.VIEW] == U.STUDIO
+    assert any("Click a shoreline on the map" in i.value for i in at.info)
+    assert not any("workspace editor" in b.label.lower() for b in at.button)
+    assert not any(str(b.key or "").startswith(("ss_open_", "intl_studio_", "qs_open_editor")) for b in at.button)
+    assert _url_page(at) == "studio"
     assert SV.BOARD_RUN_KEY not in at.session_state                 # nothing was screened or calculated
 
 

@@ -5,7 +5,7 @@ prediction.
 One map-led page, three spatial modes (ui_intl_cases.render_view_switch; st.session_state[ui_nav.MAP_VIEW_KEY]):
 - Mapped Louisiana marsh: the NAIP salt-marsh cells (ui_map, ui_site_panel) and the Run button to the Evidence Assessment.
 - Study & benchmark locations: the external spill cases and GB-1.0 / GV-1.0 evidence panels (ui_intl_cases).
-- Any shoreline point: Scenario Studio (ui_scenario_studio: the click-anywhere quick view and the multi-point workspace editor).
+- Any shoreline point: Scenario Studio (ui_scenario_studio: the click-anywhere quick view, ui_scenario_quick).
 Each mode keeps its own point-designation line, so a clicked coordinate or a study-area marker is never shown as a station."""
 from __future__ import annotations
 

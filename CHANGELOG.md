@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-04: Scenario Studio workspace editor UI removed (branch `model_v6`)
+
+- The multi-point "Workspace editor (multi-point, advanced)" view is removed from the dashboard. Scenario Studio now
+  renders only the click-anywhere quick view (`ui_scenario_quick.render_quick`), with its screening, up to three treatment
+  options against the reference, assumption bands and drivers, editable starter assumptions, three-outcome view and
+  HTML/JSON/CSV downloads unchanged.
+- `ui_scenario_studio.py`: mode switch, editor panels, callbacks and session state removed; keeps `render_studio`, the
+  header, hypothetical-scenario banner, the "Open Evidence Assessment" button and the shared `STATUS_LABELS`,
+  `PARAM_TEXT` and `_axis_title`.
+- `ui_scenario_quick.py`: "Open in the workspace editor" button and `on_mode` parameter removed.
+- `ui_scenario_bundle.py`: editor-only builder and `editor_panel` removed. `ui_intl_cases.py`: `studio_action` and the
+  "Open in Scenario Studio workspace" buttons removed; Bay Jimmy and screening actions kept. `dashboard.py`: `STUDIO_MODE`
+  keep-alive removed. `?page=studio` and `qlat`/`qlon`/`qshore` links still open the quick view.
+- Unchanged: the `scenario_studio/` package and its CLI replay, `decision_pipeline.py`, the Evidence Assessment flow,
+  `results/` and `models/registry.json`.
+- Tests: editor UI tests removed from `tests/test_scenario_studio_ui.py`, `tests/test_scenario_bundle.py` and
+  `tests/test_v54_shell.py`; new checks that the studio has no editor switch or hand-off, that `?page=studio` opens the
+  quick view, and that no study location offers the removed hand-off (`tests/test_intl_explorer.py`).
+
 ## 2026-12-04: V6.1 refinement study (diagnostic; one experimental card registered; branch `model_v6`)
 
 - Pre-specified in `docs/V6_1_REFINEMENT_PROTOCOL.md` before any score. Run by `validation/v6_1_refinement_experiments.py`,

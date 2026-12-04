@@ -1,4 +1,4 @@
-"""V6 Session 7: three outcomes side by side in Scenario Studio (quick view and workspace editor).
+"""V6 Session 7: three outcomes side by side in the Scenario Studio quick view.
 
 Draws a scenario_studio.bundle.Bundle: one synchronized panel per endpoint (shoreline retreat, total vegetation cover, soil
 contaminant concentration) on a shared time axis, a status per panel, the synchronized checkpoint table, the consolidated
@@ -14,8 +14,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from src.shoreline_remediation.scenario_studio import (bundle as BD, editor as ED, equations as EQ, retreat as RT,
-                                                       screening as SC, workspace as WS)
+from src.shoreline_remediation.scenario_studio import bundle as BD, equations as EQ, retreat as RT, screening as SC
 
 HEADER = "Three outcomes side by side"
 CELL_LABELS = {"calculated": "Calculated", "missing_inputs": "Missing inputs", "domain_error": "Outside the equation's domain",
@@ -174,100 +173,3 @@ def render(b, *, prefix: str, files: dict | None = None, stem: str = "outcomes")
                                    icon=icon, on_click="ignore")
         st.caption("These files replay and verify with `python -m src.shoreline_remediation.scenario_studio run --input "
                    "<workspace JSON> --output <new folder> --reference <these files>`.")
-
-
-# ---------------------------------------------------------------------------------------------------------------------
-# Workspace editor: builder and live view
-
-BUILD_KEYS = ("pts", "start", "years", "name", "tech", "a", "b", "peak", "starters")
-
-
-def _bkey(S, part: str) -> str:
-    return S.key("bundle", part)
-
-
-def _build_bundle() -> None:
-    from src.shoreline_remediation import ui_scenario_studio as S
-    d = S._draft()
-    g = lambda p: st.session_state.get(_bkey(S, p))     # noqa: E731
-    start = g("start")
-    peak = g("peak")
-    spec = BD.BundleSpec(point_ids=tuple(g("pts") or ()), start_date=start.isoformat() if start else "",
-                         horizon_years=int(g("years") or 0), intervention_name=(g("name") or "").strip(),
-                         effect_start_years=int(g("a") or 0), effect_end_years=int(g("b") or 0),
-                         peak_years=int(peak) if peak else None, technique_code=g("tech") or "",
-                         starters=bool(g("starters")))
-    try:
-        out = BD.add_to_draft(d, spec)
-    except BD.BundleError as exc:
-        st.session_state[S.FLASH] = ("error", f"No scenario was added: {exc}.")
-        return
-    made = [sid for sid in out.values() if sid in ED.scenario_ids(d)]
-    skipped = [BD.TITLES[e] for e, v in out.items() if v not in made]
-    if made:
-        st.session_state[S.SCEN] = made[0]
-    st.session_state[S.FLASH] = ("success", f"Added {len(made)} scenario(s), one per outcome: {', '.join(made)}"
-                                 + (f". Not created (not applicable to the chosen points): {', '.join(skipped)}" if skipped
-                                    else "")
-                                 + (". Inputs start as labelled illustrative starters." if spec.starters
-                                    else ". Inputs are not entered yet; nothing is set to zero."))
-
-
-def builder(d: dict) -> None:
-    from src.shoreline_remediation import ui_scenario_studio as S
-    with st.expander("Add one schedule for all three outcomes", icon=":material/view_column:", key="ss_exp_bundle",
-                     on_change="rerun"):
-        st.caption("Configure the points, horizon and one named intervention schedule once. One ordinary scenario is added "
-                   "per outcome (shoreline retreat, total vegetation cover where the point is vegetated, soil contaminant "
-                   "concentration); each keeps its own equation and inputs and stays editable above.")
-        pts = ED.point_ids(d)
-        names = {p["point_id"]: p.get("name") or p["point_id"] for p in d.get("points", [])}
-        kp = _bkey(S, "pts")
-        if kp in st.session_state:                          # created before the points existed, or a point was removed
-            cur = list(st.session_state[kp] or [])
-            valid = [p for p in cur if p in pts] or pts[:1]
-            if valid != cur:
-                st.session_state[kp] = valid
-        st.multiselect("Points", pts, default=None if kp in st.session_state else pts[:1], key=kp,
-                       format_func=lambda p: f"{names.get(p, p)} ({p})")
-        c1, c2 = st.columns(2)
-        c1.date_input("Start date", value=dt.date(dt.date.today().year, 1, 1), key=_bkey(S, "start"),
-                      min_value=dt.date(1900, 1, 1), max_value=dt.date(2200, 12, 31))
-        c2.number_input("Horizon (years)", 1, WS.MAX_HORIZON_YEARS, value=10, step=1, key=_bkey(S, "years"))
-        st.text_input("Intervention name (empty: reference only)", value="Assumed intervention", max_chars=80,
-                      key=_bkey(S, "name"))
-        codes = [""] + list(SC.technique_codes())
-        st.selectbox("Evidence Assessment technique (optional; a screening annotation, never an effect)", codes,
-                     key=_bkey(S, "tech"), format_func=lambda c: "None (not screened)" if not c else SC.technique_label(c))
-        c3, c4, c5 = st.columns(3)
-        c3.number_input("Effect starts (years after start)", 0, WS.MAX_HORIZON_YEARS, value=1, step=1, key=_bkey(S, "a"),
-                        help="Also the date of the instantaneous concentration event.")
-        c4.number_input("Effect ends (years after start)", 1, WS.MAX_HORIZON_YEARS, value=6, step=1, key=_bkey(S, "b"))
-        c5.number_input("Cover peak (years after start; optional)", 0, WS.MAX_HORIZON_YEARS, value=None, step=1,
-                        key=_bkey(S, "peak"), help="Used by the temporary-change cover equation; default midway.")
-        st.toggle("Start from the labelled illustrative starters", value=False, key=_bkey(S, "starters"),
-                  help="Round illustrative values, labelled as starters (none for retreat rates on rocky shores). Off: "
-                       "every input is left not entered.")
-        st.button("Add the scenarios", key=_bkey(S, "go"), on_click=_build_bundle, icon=":material/add:",
-                  disabled=not pts)
-
-
-def editor_panel(d: dict) -> None:
-    """Live three-outcome view of the current draft, valid or not (per-endpoint independence)."""
-    from src.shoreline_remediation import ui_scenario_studio as S
-    st.subheader(HEADER)
-    builder(d)
-    eps = {s.get("endpoint") for s in d.get("scenarios", []) if isinstance(s, dict)} & set(BD.ENDPOINTS)
-    if len(eps) < 2:
-        st.caption("Shown when the workspace has scenarios of at least two of the three outcomes. Use 'Add one schedule "
-                   "for all three outcomes' above, or add scenarios of other endpoints.")
-        return
-    b = BD.from_draft(d)
-    files = None
-    ws, _ = ED.check(d)
-    if ws is not None:
-        files = BD.artifacts(ws, RT.run(ws), WS.runtime_provenance())
-    elif b.cells:
-        st.caption(":material/info: Downloads appear when every scenario is valid; until then each outcome is still "
-                   "calculated on its own.")
-    render(b, prefix=S.key("bundle", "view"), files=files, stem=str(d.get("workspace_id") or "workspace"))

@@ -121,6 +121,22 @@ def test_bay_jimmy_case_opens_the_louisiana_detail_view():
     assert any(b.key == "home_run" for b in at.button)
 
 
+@pytest.mark.parametrize("case_id", ALL + tuple(U.BE.location_ids()))
+def test_no_location_offers_the_removed_scenario_studio_workspace_hand_off(case_id):
+    """The multi-point workspace editor UI was removed, so no location hands off to it; the other actions are kept."""
+    at = world_app()
+    at.selectbox(key=U.CASE).set_value(case_id).run()
+    assert not at.exception, at.exception
+    assert not any(str(b.key or "").startswith("intl_studio_") for b in at.button)
+    assert not any("Open in Scenario Studio workspace" in b.label for b in at.button)
+    keys = {b.key for b in at.button}
+    if case_id == I.LOCAL_CASE:
+        assert "intl_open_bj" in keys
+    if case_id in ("INTL-B120-RAMISLAND", "INTL-FLORIDA-WILDHARBOR"):
+        assert f"intl_screen_{case_id}" in keys
+    assert not hasattr(U, "studio_action")
+
+
 def test_exports_carry_case_endpoint_status_provenance_and_benchmark():
     ev = I.load_evaluation()
     assert ev is not None, "run python -m validation.intl_benchmark first"

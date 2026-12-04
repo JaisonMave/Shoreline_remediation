@@ -15,7 +15,8 @@ Plan: [docs/CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](docs/CLAUDE_V6_UNIFIED_MAP_AND
   vegetation cover (%) and soil contaminant concentration (stated analyte, matrix, depth, basis and unit) side by side, with
   an assumption-provenance and screening ledger and HTML/CSV/JSON exports that the command line replays and verifies.
   Each outcome is calculated independently: a missing, non-applicable or out-of-domain outcome never blocks or fills in
-  another ([three outcomes](docs/SCENARIO_STUDIO_WORKSPACE.md#three-outcomes-side-by-side-v6-session-7)).
+  another ([three outcomes](docs/SCENARIO_STUDIO_WORKSPACE.md#three-outcomes-side-by-side-v6-session-7)). The multi-point
+  workspace editor UI was later removed; the three-outcome view stays in the click-anywhere quick view (see below).
 - **Science (Sessions 4–7), all diagnostic:** `process_model_v3` physical-loss ablations, the marsh-edge and soil-PAH
   ML/Gaussian-process benchmarks and the Phase C cross-endpoint coupling check **all failed their pre-specified gates**.
   No model was promoted, `models/registry.json` and `run_decision()` are unchanged, and no V6 ML/GP or `process_model_v3`
@@ -32,34 +33,28 @@ Plan: [docs/CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](docs/CLAUDE_V6_UNIFIED_MAP_AND
 
 ## Delivered workflow: Scenario Studio (Stages S1–S8.2 on `model_v5_5`)
 
-Hypothetical multi-point and click-anywhere shoreline scenarios are delivered on `model_v5_5`,
-with optional evidence and a separate retained Evidence Assessment mode. They support
-custom points and detailed location views without requiring observational datasets.
-This is delivered software, not expanded model validation. Stages S1-S8.2 are implemented and committed
-([docs/SCENARIO_STUDIO_WORKSPACE.md](docs/SCENARIO_STUDIO_WORKSPACE.md)): Scenario Studio is the **Any shoreline point
-(Scenario Studio)** mode of the **Map & Studio** page since V6 Session 1 (`?page=studio` and its shareable
-`qlat`/`qlon`/`qshore` links still open it directly). It lets you open a labelled Grand Bay demonstration or a custom location, manage
-several points, enter assumptions, compare a user-defined no-intervention reference with one assumed intervention,
-and download, re-import and replay the workspace. Evidence is optional: Grand Bay GB-1.0 local rates and transect
-anchors can be inspected and deliberately adopted (adopted values stay labelled assumptions), and other study locations
-show context only. Besides retreat, scenarios can model total vegetation cover (a constant reference plus an assumed
-temporary change in percentage points, kept within 0-100 %, or logistic recovery towards a target) and a soil contaminant
-concentration (first-order decline to
-a stated background with an explicit analyte, matrix, depth and basis, plus an assumed instantaneous reduction of the
-excess). These are hypothetical arithmetic, not recovery forecasts or chemical fate models. Optional S6 tools add
-one-input-at-a-time sensitivity over user-chosen bounds (a span of evaluated perturbations, not an interval or a
-probability), compatibility-checked comparisons, opt-in weighted summaries with disclosed weights, and a downloadable
-HTML report with a replayable analysis export. A command line replays a downloaded analysis into a new run folder and
-verifies it against the browser downloads (`python -m src.shoreline_remediation.scenario_studio run --input <analysis
-export> --output <new folder> --reference <downloads>`). It is not an operationally
-validated release; assumed interventions in the workspace editor carry Evidence Assessment screening annotations since V6 Session 2.
-**S8–S8.2 quick view** (the page's default view): click anywhere on the map (or type a coordinate), choose the shoreline type,
-and see the Evidence Assessment's habitat-level screening next to three hypothetical trajectories at that point (shoreline
-retreat, vegetation cover where the shore is vegetated, soil contaminant concentration), with recovery-shaped curves by
-default, up to three named treatment comparisons with screening annotations, one-at-a-time assumption-range bands, a
-shareable point link and a one-page HTML summary. The trajectories start from a
-labelled set of illustrative starter assumptions (`quick-starter/2`, not measurements) that you can edit; the screening is
-not location-specific, and nothing in the trajectories feeds it.
+Click-anywhere hypothetical shoreline scenarios are delivered on `model_v5_5`, with optional evidence and a separate
+retained Evidence Assessment mode. They do not require observational datasets. This is delivered software, not expanded
+model validation, and not an operationally validated release. Scenario Studio is the **Any shoreline point (Scenario
+Studio)** mode of the **Map & Studio** page since V6 Session 1 (`?page=studio` and its shareable `qlat`/`qlon`/`qshore`
+links still open it directly).
+
+**Quick view (S8-S8.2), the only Scenario Studio UI:** click anywhere on the map (or type a coordinate), choose the
+shoreline type, and see the Evidence Assessment's habitat-level screening next to three hypothetical trajectories at that
+point (shoreline retreat, vegetation cover where the shore is vegetated, soil contaminant concentration). Curves are
+recovery-shaped by default, with up to three named treatment comparisons against the no-intervention reference, screening
+annotations, one-at-a-time assumption-range bands and drivers, editable starter assumptions, a **Three outcomes side by
+side** view, a shareable point link, and HTML/JSON/CSV downloads. The trajectories start from a labelled set of
+illustrative starter assumptions (`quick-starter/2`, not measurements); the screening is not location-specific, and
+nothing in the trajectories feeds it. These are hypothetical arithmetic, not recovery forecasts or chemical fate models.
+
+**Workspace editor UI removed (2026-12-04, `model_v6`):** the multi-point "Workspace editor (multi-point, advanced)" view,
+its hand-off buttons from the quick view and from study locations, and its panels were removed from the dashboard to keep
+Scenario Studio around the click-anywhere quick view. The pure-Python `src/shoreline_remediation/scenario_studio/`
+package is unchanged: its workspace and analysis schemas, programmatic use and command-line replay still work
+(`python -m src.shoreline_remediation.scenario_studio run --input <analysis export> --output <new folder> --reference
+<downloads>`). [docs/SCENARIO_STUDIO_WORKSPACE.md](docs/SCENARIO_STUDIO_WORKSPACE.md) describes the package and the
+historical editor UI.
 See the [Scenario Studio roadmap](docs/SCENARIO_STUDIO_ROADMAP.md) and
 [Scenario Studio handoff](docs/SCENARIO_STUDIO_HANDOFF.md).
 
