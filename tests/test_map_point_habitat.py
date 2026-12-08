@@ -59,3 +59,43 @@ def test_loader_and_summary():
     assert len(s) == 6 and s.n_points.astype(int).sum() == 288
     gb = s.set_index("location_id").loc["GB-1.0"]
     assert int(gb.n_worldcover_marsh_confirmed_by_ccap) <= int(gb.n_worldcover_marsh)
+
+
+# ------------------------------------------------------------------ habitat warnings (display convention)
+
+def test_location_warnings_follow_the_declared_thresholds():
+    from src.shoreline_remediation import atlas_habitat as H
+    t = H.warnings_table().set_index("location_id")
+    assert len(t) == 6
+    for loc, w in t.iterrows():
+        vc, vn = H.visual_confirmation(loc)
+        cc, cn = H.ccap_confirmation(loc)
+        v = vc / vn if vn else None
+        c = cc / cn if cn else None
+        if v is not None and v < H.STRONG_BELOW:
+            assert w.level == "strong"
+        elif (v is not None and v < H.CAUTION_BELOW) or (c is not None and c < H.CAUTION_BELOW):
+            assert w.level == "caution"
+        else:
+            assert w.level == "checked"
+    # the three non-US locations have no independent saltmarsh map and a low visual confirmation
+    assert set(t.index[t.level == "strong"]) == {"GV-1.0", "INTL-AMOCO-ILEGRANDE", "INTL-HEBEI-TAEAN"}
+
+
+def test_warnings_never_touch_points_or_forecasts_and_skip_louisiana_and_texas():
+    from src.shoreline_remediation import atlas_habitat as H, atlas_points as AP
+    assert H.location_warning("barataria") is None and H.location_warning("texas") is None
+    pts = AP.load_points()
+    before = pts.copy()
+    for pid in pts[pts.location_id == "GV-1.0"].point_id.head(20):
+        H.point_notes(pid)
+    pd.testing.assert_frame_equal(before, AP.load_points())
+    assert "not expert review" in H.WARNING_NOTE and "extrapolation" in H.WARNING_NOTE
+
+
+def test_point_notes_report_the_visual_label_of_sampled_points():
+    from src.shoreline_remediation import atlas_habitat as H
+    lab = H._labels()
+    r = lab.iloc[0]
+    notes = H.point_notes(r.point_id)
+    assert notes and H.VISUAL_LABELS[r.label] in notes[0]
