@@ -245,6 +245,16 @@ DATASETS = [
          notes="Derived points, no observation; only WorldCover herbaceous-wetland edges get forecasts; every forecast "
                "is an extrapolation (SOURCE.md)",
          used_by="atlas_points, point_forecasts, ui_atlas, Scenario Studio model reference"),
+    dict(id="DER-MAP-POINTS-V61-HABITAT", role="derived", patterns=["data/external/map_points_v6_1_habitat/*"],
+         name="V6.1 map points: independent habitat (NOAA C-CAP) and land/water edge (JRC GSW) check",
+         source="NOAA C-CAP CONUS 2016 land cover; JRC Global Surface Water v1.3 occurrence 1984-2020 (Pekel et al. 2016), "
+                "via Microsoft Planetary Computer",
+         licence="C-CAP: US Government work (public domain); JRC GSW: free use with attribution", acquired="2026-12-08",
+         method="scripts/check_map_point_habitat.py; raw cache data/raw/map_points_v6_1_habitat/ (Git-ignored)",
+         checksums="SHA256SUMS.txt and per-file below",
+         notes="Data-quality check only (C-CAP class 18 for US locations; GSW edge for all); changes no point, input, "
+               "forecast or grade",
+         used_by="atlas_habitat, ui_atlas"),
     dict(id="DER-HT-REV3", role="derived", patterns=["data/external/ht_rev3/*"],
          name="HT-1.0 revision-3 candidate covariates: wind-weighted fetch and within-site lidar elevation per edge cell",
          source="NAIP 2010/2012 (Planetary Computer); NOAA CO-OPS wind 8761724 (2005-2009), 8771013 (2006-2011); "

@@ -1,0 +1,289 @@
+point_id,location_id,worldcover_marsh,ccap_class,ccap_marsh,gsw_occurrence,gsw_edge,agreement,note,ccap_class_name,ccap_marsh_share,gsw_water_share,ccap_year
+GB-1.0:3642_33625,GB-1.0,True,18,True,16.2,True,agree,,Estuarine Emergent Wetland,1.0,0.128,2016
+GB-1.0:3607_33598,GB-1.0,True,18,True,23.3,True,agree,,Estuarine Emergent Wetland,1.0,0.475,2016
+GB-1.0:3642_33616,GB-1.0,True,18,True,49.5,True,agree,,Estuarine Emergent Wetland,1.0,0.615,2016
+GB-1.0:3654_33631,GB-1.0,True,18,True,21.6,False,agree,GSW 1984-2020 shows no land/water edge in the 200 m box,Estuarine Emergent Wetland,1.0,0.043,2016
+GB-1.0:3661_33624,GB-1.0,True,18,True,87.6,True,agree,,Estuarine Emergent Wetland,1.0,0.785,2016
+GB-1.0:3673_33626,GB-1.0,True,18,True,71.8,True,agree,,Estuarine Emergent Wetland,1.0,0.73,2016
+GB-1.0:3657_33632,GB-1.0,True,18,True,67.4,True,agree,,Estuarine Emergent Wetland,1.0,0.52,2016
+GB-1.0:3650_33599,GB-1.0,True,18,True,40.5,True,agree,,Estuarine Emergent Wetland,1.0,0.48,2016
+GB-1.0:3627_33592,GB-1.0,True,18,True,58.0,True,agree,,Estuarine Emergent Wetland,1.0,0.63,2016
+GB-1.0:3654_33604,GB-1.0,True,18,True,92.7,True,agree,,Estuarine Emergent Wetland,1.0,0.79,2016
+GB-1.0:3645_33610,GB-1.0,True,18,True,69.7,True,agree,,Estuarine Emergent Wetland,1.0,0.705,2016
+GB-1.0:3593_33590,GB-1.0,True,18,True,51.4,True,agree,,Estuarine Emergent Wetland,1.0,0.637,2016
+GB-1.0:3647_33627,GB-1.0,True,18,True,34.1,True,agree,,Estuarine Emergent Wetland,1.0,0.165,2016
+GB-1.0:3639_33603,GB-1.0,True,18,True,11.2,True,agree,,Estuarine Emergent Wetland,1.0,0.165,2016
+GB-1.0:3666_33628,GB-1.0,True,18,True,44.4,True,agree,,Estuarine Emergent Wetland,1.0,0.205,2016
+GB-1.0:3645_33589,GB-1.0,True,18,True,64.2,True,agree,,Estuarine Emergent Wetland,1.0,0.632,2016
+GB-1.0:3591_33602,GB-1.0,True,18,True,27.9,True,agree,,Estuarine Emergent Wetland,1.0,0.195,2016
+GB-1.0:3630_33602,GB-1.0,True,18,True,10.1,True,agree,,Estuarine Emergent Wetland,0.893,0.115,2016
+GB-1.0:3635_33595,GB-1.0,True,18,True,61.4,True,agree,,Estuarine Emergent Wetland,1.0,0.542,2016
+GB-1.0:3642_33599,GB-1.0,True,18,True,85.8,True,agree,,Estuarine Emergent Wetland,1.0,0.75,2016
+GB-1.0:3649_33608,GB-1.0,True,18,True,47.9,True,agree,,Estuarine Emergent Wetland,1.0,0.268,2016
+GB-1.0:3634_33608,GB-1.0,True,18,True,25.3,True,agree,,Estuarine Emergent Wetland,1.0,0.302,2016
+GB-1.0:3604_33612,GB-1.0,True,18,True,7.0,False,agree,GSW 1984-2020 shows no land/water edge in the 200 m box,Estuarine Emergent Wetland,1.0,0.04,2016
+GB-1.0:3613_33612,GB-1.0,True,18,True,46.4,True,agree,,Estuarine Emergent Wetland,1.0,0.31,2016
+GB-1.0:3591_33608,GB-1.0,True,18,True,20.5,False,agree,GSW 1984-2020 shows no land/water edge in the 200 m box,Estuarine Emergent Wetland,1.0,0.09,2016
+GB-1.0:3626_33604,GB-1.0,True,18,True,43.9,True,agree,,Estuarine Emergent Wetland,1.0,0.247,2016
+GB-1.0:3588_33581,GB-1.0,True,18,True,40.0,True,agree,,Estuarine Emergent Wetland,1.0,0.537,2016
+GB-1.0:3613_33599,GB-1.0,True,18,True,28.6,True,agree,,Estuarine Emergent Wetland,1.0,0.34,2016
+GB-1.0:3646_33605,GB-1.0,True,18,True,20.0,True,agree,,Estuarine Emergent Wetland,1.0,0.422,2016
+GB-1.0:3619_33604,GB-1.0,True,18,True,36.4,True,agree,,Estuarine Emergent Wetland,1.0,0.398,2016
+GB-1.0:3668_33632,GB-1.0,True,18,True,66.3,True,agree,,Estuarine Emergent Wetland,1.0,0.33,2016
+GB-1.0:3627_33595,GB-1.0,True,18,True,33.1,True,agree,,Estuarine Emergent Wetland,1.0,0.315,2016
+GB-1.0:3617_33596,GB-1.0,True,18,True,25.8,True,agree,,Estuarine Emergent Wetland,1.0,0.4,2016
+GB-1.0:3600_33608,GB-1.0,True,18,True,8.9,False,agree,GSW 1984-2020 shows no land/water edge in the 200 m box,Estuarine Emergent Wetland,1.0,0.077,2016
+GB-1.0:3649_33611,GB-1.0,True,18,True,68.1,True,agree,,Estuarine Emergent Wetland,1.0,0.785,2016
+GB-1.0:3606_33601,GB-1.0,True,18,True,5.8,False,agree,GSW 1984-2020 shows no land/water edge in the 200 m box,Estuarine Emergent Wetland,1.0,0.065,2016
+GB-1.0:3649_33592,GB-1.0,True,18,True,53.9,True,agree,,Estuarine Emergent Wetland,1.0,0.545,2016
+GB-1.0:3595_33580,GB-1.0,True,18,True,55.4,True,agree,,Estuarine Emergent Wetland,1.0,0.36,2016
+GB-1.0:3612_33602,GB-1.0,True,18,True,48.4,True,agree,,Estuarine Emergent Wetland,1.0,0.268,2016
+GB-1.0:3638_33614,GB-1.0,True,18,True,46.7,True,agree,,Estuarine Emergent Wetland,1.0,0.362,2016
+GB-1.0:3661_33628,GB-1.0,True,18,True,36.9,True,agree,,Estuarine Emergent Wetland,1.0,0.583,2016
+GB-1.0:3631_33609,GB-1.0,True,18,True,75.0,True,agree,,Estuarine Emergent Wetland,1.0,0.515,2016
+GB-1.0:3597_33602,GB-1.0,True,18,True,52.5,True,agree,,Estuarine Emergent Wetland,1.0,0.44,2016
+GB-1.0:3635_33590,GB-1.0,True,18,True,61.4,True,agree,,Estuarine Emergent Wetland,1.0,0.755,2016
+GB-1.0:3646_33584,GB-1.0,True,18,True,40.7,True,agree,,Estuarine Emergent Wetland,1.0,0.422,2016
+GB-1.0:3649_33588,GB-1.0,True,18,True,33.1,True,agree,,Estuarine Emergent Wetland,1.0,0.485,2016
+GB-1.0:3622_33598,GB-1.0,True,18,True,32.5,True,agree,,Estuarine Emergent Wetland,1.0,0.275,2016
+GB-1.0:3617_33593,GB-1.0,True,18,True,48.8,True,agree,,Estuarine Emergent Wetland,1.0,0.375,2016
+GB-1.0:3651_33582,GB-1.0,True,18,True,89.7,True,agree,,Estuarine Emergent Wetland,1.0,0.748,2016
+GB-1.0:3616_33618,GB-1.0,True,18,True,46.3,True,agree,,Estuarine Emergent Wetland,1.0,0.31,2016
+GB-1.0:3651_33603,GB-1.0,True,18,True,22.9,True,agree,,Estuarine Emergent Wetland,1.0,0.233,2016
+GB-1.0:3656_33598,GB-1.0,True,18,True,24.6,True,agree,,Estuarine Emergent Wetland,1.0,0.355,2016
+GB-1.0:3660_33634,GB-1.0,True,18,True,8.6,True,agree,,Estuarine Emergent Wetland,1.0,0.14,2016
+GB-1.0:3612_33608,GB-1.0,True,18,True,20.0,True,agree,,Estuarine Emergent Wetland,1.0,0.335,2016
+GB-1.0:3613_33632,GB-1.0,True,15,False,2.7,False,disagree,WorldCover marsh; C-CAP 2016 majority land class is Palustrine Emergent Wetland; GSW 1984-2020 shows no land/water edge in the 200 m box,Palustrine Emergent Wetland,0.0,0.0,2016
+GB-1.0:3639_33593,GB-1.0,True,18,True,22.0,True,agree,,Estuarine Emergent Wetland,1.0,0.367,2016
+GB-1.0:3654_33623,GB-1.0,True,18,True,25.2,True,agree,,Estuarine Emergent Wetland,1.0,0.315,2016
+GB-1.0:3609_33580,GB-1.0,True,18,True,28.8,True,agree,,Estuarine Emergent Wetland,1.0,0.44,2016
+GB-1.0:3638_33597,GB-1.0,True,18,True,8.3,True,agree,,Estuarine Emergent Wetland,1.0,0.355,2016
+GB-1.0:3656_33638,GB-1.0,True,18,True,49.0,True,agree,,Estuarine Emergent Wetland,1.0,0.32,2016
+GB-1.0:3617_33604,GB-1.0,False,18,True,43.4,True,disagree,WorldCover not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,0.724,0.395,2016
+GB-1.0:3613_33609,GB-1.0,False,18,True,57.8,True,disagree,WorldCover not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,1.0,0.38,2016
+GB-1.0:3621_33621,GB-1.0,False,18,True,44.5,True,disagree,WorldCover not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,0.78,0.215,2016
+GB-1.0:3618_33619,GB-1.0,False,18,True,38.8,True,disagree,WorldCover not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,1.0,0.33,2016
+GB-1.0:3615_33617,GB-1.0,False,18,True,31.0,True,disagree,WorldCover not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,0.957,0.318,2016
+GB-1.0:3616_33622,GB-1.0,False,18,True,22.7,True,disagree,WorldCover not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,0.68,0.17,2016
+GB-1.0:3611_33624,GB-1.0,False,18,True,18.7,True,disagree,WorldCover not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,1.0,0.172,2016
+GB-1.0:3613_33629,GB-1.0,False,15,False,8.8,False,agree,GSW 1984-2020 shows no land/water edge in the 200 m box,Palustrine Emergent Wetland,0.0,0.095,2016
+GB-1.0:3601_33562,GB-1.0,False,18,True,19.3,True,disagree,WorldCover not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,1.0,0.305,2016
+GB-1.0:3625_33604,GB-1.0,False,18,True,1.6,True,disagree,WorldCover not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,0.649,0.142,2016
+GB-1.0:3650_33579,GB-1.0,False,18,True,52.8,True,disagree,WorldCover not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,1.0,0.598,2016
+GB-1.0:3614_33606,GB-1.0,False,18,True,32.7,True,disagree,WorldCover not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,0.536,0.432,2016
+GB-1.0:3628_33608,GB-1.0,False,18,True,42.1,True,disagree,WorldCover not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,0.965,0.318,2016
+GV-1.0:7542_40500,GV-1.0,True,,,11.7,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.022,
+GV-1.0:7548_40528,GV-1.0,True,,,62.2,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.682,
+GV-1.0:7535_40506,GV-1.0,True,,,23.4,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+GV-1.0:7550_40504,GV-1.0,True,,,18.0,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+GV-1.0:7539_40516,GV-1.0,True,,,11.1,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.025,
+GV-1.0:7556_40534,GV-1.0,True,,,26.5,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+GV-1.0:7517_40506,GV-1.0,True,,,37.2,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.477,
+GV-1.0:7530_40498,GV-1.0,True,,,61.9,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.347,
+GV-1.0:7511_40504,GV-1.0,True,,,14.4,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.26,
+GV-1.0:7501_40542,GV-1.0,True,,,2.7,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.255,
+GV-1.0:7500_40534,GV-1.0,True,,,73.4,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.94,
+GV-1.0:7530_40542,GV-1.0,True,,,3.5,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.19,
+GV-1.0:7517_40534,GV-1.0,True,,,17.6,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.065,
+GV-1.0:7538_40506,GV-1.0,True,,,38.1,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.23,
+GV-1.0:7548_40544,GV-1.0,True,,,40.8,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.328,
+GV-1.0:7552_40521,GV-1.0,True,,,20.2,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+GV-1.0:7532_40507,GV-1.0,True,,,18.0,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.007,
+GV-1.0:7531_40537,GV-1.0,True,,,0.0,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.2,
+GV-1.0:7552_40546,GV-1.0,True,,,34.1,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.365,
+GV-1.0:7556_40537,GV-1.0,True,,,29.2,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+GV-1.0:7495_40506,GV-1.0,True,,,34.5,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.615,
+GV-1.0:7510_40534,GV-1.0,True,,,21.4,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.43,
+GV-1.0:7545_40521,GV-1.0,True,,,13.0,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.295,
+GV-1.0:7505_40538,GV-1.0,True,,,19.4,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.39,
+GV-1.0:7525_40499,GV-1.0,True,,,25.1,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.365,
+GV-1.0:7566_40528,GV-1.0,True,,,16.6,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+GV-1.0:7542_40543,GV-1.0,True,,,74.1,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.545,
+GV-1.0:7498_40500,GV-1.0,True,,,56.5,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.598,
+GV-1.0:7537_40544,GV-1.0,True,,,36.4,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.443,
+GV-1.0:7555_40547,GV-1.0,True,,,48.9,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.34,
+GV-1.0:7559_40546,GV-1.0,True,,,29.0,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.122,
+GV-1.0:7521_40539,GV-1.0,True,,,89.2,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.708,
+GV-1.0:7520_40508,GV-1.0,True,,,56.4,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.743,
+GV-1.0:7511_40526,GV-1.0,True,,,42.5,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.568,
+GV-1.0:7494_40541,GV-1.0,True,,,89.3,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.785,
+GV-1.0:7517_40525,GV-1.0,True,,,17.4,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.223,
+GV-1.0:7500_40510,GV-1.0,True,,,0.0,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+GV-1.0:7553_40526,GV-1.0,True,,,29.3,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+GV-1.0:7497_40543,GV-1.0,True,,,57.1,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.51,
+GV-1.0:7540_40503,GV-1.0,True,,,50.8,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.72,
+GV-1.0:7559_40532,GV-1.0,True,,,26.7,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+GV-1.0:7492_40506,GV-1.0,True,,,17.4,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.31,
+GV-1.0:7503_40518,GV-1.0,True,,,45.5,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.575,
+GV-1.0:7547_40507,GV-1.0,True,,,4.3,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.015,
+GV-1.0:7533_40510,GV-1.0,True,,,52.9,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.482,
+GV-1.0:7516_40538,GV-1.0,True,,,60.0,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.662,
+GV-1.0:7509_40537,GV-1.0,True,,,1.6,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.198,
+GV-1.0:7507_40500,GV-1.0,True,,,0.0,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.113,
+GV-1.0:7512_40509,GV-1.0,True,,,41.2,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.395,
+GV-1.0:7559_40527,GV-1.0,True,,,26.1,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+GV-1.0:7523_40502,GV-1.0,True,,,48.3,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.3,
+GV-1.0:7494_40510,GV-1.0,True,,,30.7,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.515,
+GV-1.0:7508_40510,GV-1.0,True,,,26.2,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.318,
+GV-1.0:7515_40519,GV-1.0,True,,,10.8,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.263,
+GV-1.0:7523_40510,GV-1.0,True,,,61.7,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.843,
+GV-1.0:7559_40538,GV-1.0,True,,,20.8,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+GV-1.0:7538_40497,GV-1.0,True,,,17.8,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.14,
+GV-1.0:7507_40503,GV-1.0,True,,,56.7,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.507,
+GV-1.0:7499_40496,GV-1.0,True,,,17.7,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.37,
+GV-1.0:7513_40537,GV-1.0,True,,,38.5,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.68,
+GV-1.0:7521_40532,GV-1.0,False,,,22.5,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.32,
+GV-1.0:7557_40528,GV-1.0,False,,,26.1,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+GV-1.0:7561_40550,GV-1.0,False,,,10.9,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.195,
+GV-1.0:7561_40562,GV-1.0,False,,,21.8,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.228,
+GV-1.0:7504_40512,GV-1.0,False,,,0.0,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+GV-1.0:7536_40529,GV-1.0,False,,,75.5,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,1.0,
+GV-1.0:7547_40540,GV-1.0,False,,,12.4,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+GV-1.0:7556_40539,GV-1.0,False,,,9.8,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+GV-1.0:7491_40523,GV-1.0,False,,,16.0,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.217,
+GV-1.0:7490_40533,GV-1.0,False,,,33.8,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.443,
+GV-1.0:7560_40532,GV-1.0,False,,,13.2,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+GV-1.0:7564_40529,GV-1.0,False,,,27.0,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+GV-1.0:7548_40543,GV-1.0,False,,,49.4,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.295,
+GV-1.0:7537_40532,GV-1.0,False,,,72.5,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,1.0,
+GV-1.0:7501_40511,GV-1.0,False,,,0.0,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+GV-1.0:7496_40519,GV-1.0,False,,,0.6,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.048,
+GV-1.0:7541_40532,GV-1.0,False,,,80.1,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,1.0,
+GV-1.0:7505_40501,GV-1.0,False,,,14.3,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.188,
+GV-1.0:7563_40547,GV-1.0,False,,,7.7,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.107,
+GV-1.0:7480_40515,GV-1.0,False,,,29.7,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.378,
+INTL-B120-RAMISLAND:3473_46074,INTL-B120-RAMISLAND,True,20,False,54.5,True,disagree,WorldCover marsh; C-CAP 2016 majority land class is Bare Land,Bare Land,0.039,0.55,2016
+INTL-B120-RAMISLAND:3493_46097,INTL-B120-RAMISLAND,True,20,False,16.9,True,disagree,WorldCover marsh; C-CAP 2016 majority land class is Bare Land,Bare Land,0.074,0.338,2016
+INTL-B120-RAMISLAND:3483_46106,INTL-B120-RAMISLAND,True,18,True,1.0,True,agree,,Estuarine Emergent Wetland,1.0,0.3,2016
+INTL-B120-RAMISLAND:3490_46097,INTL-B120-RAMISLAND,True,19,False,52.5,True,disagree,WorldCover marsh; C-CAP 2016 majority land class is Unconsolidated Shore,Unconsolidated Shore,0.074,0.542,2016
+INTL-B120-RAMISLAND:3496_46090,INTL-B120-RAMISLAND,True,20,False,79.6,True,disagree,WorldCover marsh; C-CAP 2016 majority land class is Bare Land,Bare Land,0.134,0.818,2016
+INTL-B120-RAMISLAND:3488_46105,INTL-B120-RAMISLAND,True,18,True,42.5,True,agree,,Estuarine Emergent Wetland,1.0,0.398,2016
+INTL-B120-RAMISLAND:3497_46114,INTL-B120-RAMISLAND,True,20,False,29.4,True,disagree,WorldCover marsh; C-CAP 2016 majority land class is Bare Land,Bare Land,0.268,0.38,2016
+INTL-B120-RAMISLAND:3491_46118,INTL-B120-RAMISLAND,True,18,True,37.9,True,agree,,Estuarine Emergent Wetland,0.798,0.46,2016
+INTL-B120-RAMISLAND:3485_46110,INTL-B120-RAMISLAND,True,18,True,10.0,False,agree,GSW 1984-2020 shows no land/water edge in the 200 m box,Estuarine Emergent Wetland,1.0,0.0,2016
+INTL-B120-RAMISLAND:3482_46103,INTL-B120-RAMISLAND,True,18,True,40.5,True,agree,,Estuarine Emergent Wetland,0.457,0.48,2016
+INTL-B120-RAMISLAND:3479_46066,INTL-B120-RAMISLAND,True,18,True,47.9,True,agree,,Estuarine Emergent Wetland,0.65,0.537,2016
+INTL-B120-RAMISLAND:3475_46097,INTL-B120-RAMISLAND,False,20,False,58.4,True,agree,,Bare Land,0.0,0.557,2016
+INTL-B120-RAMISLAND:3478_46099,INTL-B120-RAMISLAND,False,4,False,59.1,True,agree,,Low Intensity Developed,0.0,0.545,2016
+INTL-B120-RAMISLAND:3497_46100,INTL-B120-RAMISLAND,False,4,False,42.3,True,agree,,Low Intensity Developed,0.0,0.36,2016
+INTL-B120-RAMISLAND:3488_46100,INTL-B120-RAMISLAND,False,18,True,37.6,True,disagree,WorldCover not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,0.795,0.43,2016
+INTL-B120-RAMISLAND:3488_46106,INTL-B120-RAMISLAND,False,18,True,9.4,True,disagree,WorldCover not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,0.968,0.297,2016
+INTL-B120-RAMISLAND:3476_46072,INTL-B120-RAMISLAND,False,18,True,16.8,True,disagree,WorldCover not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,0.771,0.27,2016
+INTL-B120-RAMISLAND:3470_46097,INTL-B120-RAMISLAND,False,20,False,9.3,True,agree,,Bare Land,0.0,0.292,2016
+INTL-B120-RAMISLAND:3473_46073,INTL-B120-RAMISLAND,False,18,True,56.7,True,disagree,WorldCover not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,1.0,0.52,2016
+INTL-B120-RAMISLAND:3480_46068,INTL-B120-RAMISLAND,False,18,True,47.0,True,disagree,WorldCover not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,0.855,0.618,2016
+INTL-B120-RAMISLAND:3497_46089,INTL-B120-RAMISLAND,False,20,False,43.6,True,agree,,Bare Land,0.0,0.52,2016
+INTL-B120-RAMISLAND:3485_46098,INTL-B120-RAMISLAND,False,20,False,58.0,True,agree,,Bare Land,0.0,0.583,2016
+INTL-B120-RAMISLAND:3498_46111,INTL-B120-RAMISLAND,False,4,False,9.5,True,agree,,Low Intensity Developed,0.0,0.355,2016
+INTL-B120-RAMISLAND:3493_46117,INTL-B120-RAMISLAND,False,20,False,1.6,True,agree,,Bare Land,0.0,0.258,2016
+INTL-B120-RAMISLAND:3474_46076,INTL-B120-RAMISLAND,False,18,True,73.7,True,disagree,WorldCover not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,0.55,0.68,2016
+INTL-B120-RAMISLAND:3494_46097,INTL-B120-RAMISLAND,False,20,False,56.9,True,agree,,Bare Land,0.444,0.585,2016
+INTL-B120-RAMISLAND:3500_46104,INTL-B120-RAMISLAND,False,18,True,35.6,True,disagree,WorldCover not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,0.55,0.46,2016
+INTL-B120-RAMISLAND:3482_46102,INTL-B120-RAMISLAND,False,4,False,29.9,True,agree,,Low Intensity Developed,0.0,0.425,2016
+INTL-B120-RAMISLAND:3499_46108,INTL-B120-RAMISLAND,False,20,False,30.9,True,agree,,Bare Land,0.0,0.42,2016
+INTL-FLORIDA-WILDHARBOR:3638_46092,INTL-FLORIDA-WILDHARBOR,True,4,False,6.9,False,disagree,WorldCover marsh; C-CAP 2016 majority land class is Low Intensity Developed; GSW 1984-2020 shows no land/water edge in the 200 m box,Low Intensity Developed,0.19,0.025,2016
+INTL-FLORIDA-WILDHARBOR:3635_46102,INTL-FLORIDA-WILDHARBOR,True,18,True,12.9,True,agree,,Estuarine Emergent Wetland,0.7,0.312,2016
+INTL-FLORIDA-WILDHARBOR:3646_46117,INTL-FLORIDA-WILDHARBOR,True,5,False,44.7,True,disagree,WorldCover marsh; C-CAP 2016 majority land class is Developed Open Space,Developed Open Space,0.0,0.2,2016
+INTL-FLORIDA-WILDHARBOR:3648_46122,INTL-FLORIDA-WILDHARBOR,True,18,True,57.4,True,agree,,Estuarine Emergent Wetland,1.0,0.355,2016
+INTL-FLORIDA-WILDHARBOR:3637_46077,INTL-FLORIDA-WILDHARBOR,True,18,True,12.1,False,agree,GSW 1984-2020 shows no land/water edge in the 200 m box,Estuarine Emergent Wetland,0.93,0.05,2016
+INTL-FLORIDA-WILDHARBOR:3638_46104,INTL-FLORIDA-WILDHARBOR,True,18,True,17.2,True,agree,,Estuarine Emergent Wetland,0.76,0.125,2016
+INTL-FLORIDA-WILDHARBOR:3631_46107,INTL-FLORIDA-WILDHARBOR,False,20,False,38.5,True,agree,,Bare Land,0.0,0.46,2016
+INTL-FLORIDA-WILDHARBOR:3643_46121,INTL-FLORIDA-WILDHARBOR,False,4,False,0.7,False,agree,GSW 1984-2020 shows no land/water edge in the 200 m box,Low Intensity Developed,0.0,0.04,2016
+INTL-FLORIDA-WILDHARBOR:3628_46111,INTL-FLORIDA-WILDHARBOR,False,3,False,60.3,True,agree,,Medium Intensity Developed,0.0,0.545,2016
+INTL-FLORIDA-WILDHARBOR:3636_46119,INTL-FLORIDA-WILDHARBOR,False,3,False,46.9,True,agree,,Medium Intensity Developed,0.134,0.297,2016
+INTL-FLORIDA-WILDHARBOR:3647_46097,INTL-FLORIDA-WILDHARBOR,False,10,False,18.0,True,agree,,Evergreen Forest,0.0,0.233,2016
+INTL-FLORIDA-WILDHARBOR:3633_46094,INTL-FLORIDA-WILDHARBOR,False,20,False,50.4,True,agree,,Bare Land,0.0,0.51,2016
+INTL-FLORIDA-WILDHARBOR:3625_46076,INTL-FLORIDA-WILDHARBOR,False,20,False,85.1,True,agree,,Bare Land,0.0,0.723,2016
+INTL-FLORIDA-WILDHARBOR:3639_46120,INTL-FLORIDA-WILDHARBOR,False,4,False,1.2,True,agree,,Low Intensity Developed,0.0,0.228,2016
+INTL-FLORIDA-WILDHARBOR:3645_46124,INTL-FLORIDA-WILDHARBOR,False,18,True,35.7,True,disagree,WorldCover not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,0.36,0.42,2016
+INTL-FLORIDA-WILDHARBOR:3640_46103,INTL-FLORIDA-WILDHARBOR,False,4,False,19.9,True,agree,,Low Intensity Developed,0.0,0.27,2016
+INTL-FLORIDA-WILDHARBOR:3627_46081,INTL-FLORIDA-WILDHARBOR,False,20,False,29.8,True,agree,,Bare Land,0.0,0.405,2016
+INTL-FLORIDA-WILDHARBOR:3648_46119,INTL-FLORIDA-WILDHARBOR,False,18,True,37.9,True,disagree,WorldCover not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,0.957,0.352,2016
+INTL-FLORIDA-WILDHARBOR:3628_46134,INTL-FLORIDA-WILDHARBOR,False,20,False,22.7,True,agree,,Bare Land,0.0,0.315,2016
+INTL-FLORIDA-WILDHARBOR:3626_46117,INTL-FLORIDA-WILDHARBOR,False,3,False,5.4,True,agree,,Medium Intensity Developed,0.0,0.24,2016
+INTL-FLORIDA-WILDHARBOR:3625_46110,INTL-FLORIDA-WILDHARBOR,False,18,True,34.9,True,disagree,WorldCover not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,0.453,0.42,2016
+INTL-FLORIDA-WILDHARBOR:3635_46133,INTL-FLORIDA-WILDHARBOR,False,20,False,78.4,True,agree,,Bare Land,0.25,0.728,2016
+INTL-FLORIDA-WILDHARBOR:3634_46102,INTL-FLORIDA-WILDHARBOR,False,9,False,61.5,True,agree,,Deciduous Forest,0.14,0.45,2016
+INTL-FLORIDA-WILDHARBOR:3632_46098,INTL-FLORIDA-WILDHARBOR,False,20,False,44.8,True,agree,,Bare Land,0.0,0.475,2016
+INTL-FLORIDA-WILDHARBOR:3628_46105,INTL-FLORIDA-WILDHARBOR,False,20,False,4.4,True,agree,,Bare Land,0.0,0.417,2016
+INTL-FLORIDA-WILDHARBOR:3631_46103,INTL-FLORIDA-WILDHARBOR,False,13,False,39.6,True,agree,,Palustrine Forested Wetland,0.07,0.39,2016
+INTL-AMOCO-ILEGRANDE:4595_54049,INTL-AMOCO-ILEGRANDE,True,,,79.3,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.812,
+INTL-AMOCO-ILEGRANDE:4575_54047,INTL-AMOCO-ILEGRANDE,True,,,54.7,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.48,
+INTL-AMOCO-ILEGRANDE:4550_54035,INTL-AMOCO-ILEGRANDE,True,,,38.1,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.465,
+INTL-AMOCO-ILEGRANDE:4591_54046,INTL-AMOCO-ILEGRANDE,True,,,58.8,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.453,
+INTL-AMOCO-ILEGRANDE:4602_54056,INTL-AMOCO-ILEGRANDE,True,,,27.7,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.225,
+INTL-AMOCO-ILEGRANDE:4572_54046,INTL-AMOCO-ILEGRANDE,True,,,39.0,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.51,
+INTL-AMOCO-ILEGRANDE:4559_54053,INTL-AMOCO-ILEGRANDE,True,,,64.5,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.562,
+INTL-AMOCO-ILEGRANDE:4574_54043,INTL-AMOCO-ILEGRANDE,True,,,56.5,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.552,
+INTL-AMOCO-ILEGRANDE:4602_54063,INTL-AMOCO-ILEGRANDE,True,,,19.1,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.357,
+INTL-AMOCO-ILEGRANDE:4555_54057,INTL-AMOCO-ILEGRANDE,True,,,59.9,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.688,
+INTL-AMOCO-ILEGRANDE:4574_54050,INTL-AMOCO-ILEGRANDE,True,,,4.8,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.055,
+INTL-AMOCO-ILEGRANDE:4564_54026,INTL-AMOCO-ILEGRANDE,True,,,52.4,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.85,
+INTL-AMOCO-ILEGRANDE:4587_54085,INTL-AMOCO-ILEGRANDE,True,,,69.3,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.968,
+INTL-AMOCO-ILEGRANDE:4552_54057,INTL-AMOCO-ILEGRANDE,True,,,55.1,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.588,
+INTL-AMOCO-ILEGRANDE:4605_54059,INTL-AMOCO-ILEGRANDE,True,,,77.1,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.755,
+INTL-AMOCO-ILEGRANDE:4547_54030,INTL-AMOCO-ILEGRANDE,True,,,70.8,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.873,
+INTL-AMOCO-ILEGRANDE:4598_54052,INTL-AMOCO-ILEGRANDE,True,,,58.1,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.772,
+INTL-AMOCO-ILEGRANDE:4551_54032,INTL-AMOCO-ILEGRANDE,True,,,40.4,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.185,
+INTL-AMOCO-ILEGRANDE:4569_54061,INTL-AMOCO-ILEGRANDE,True,,,48.0,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.505,
+INTL-AMOCO-ILEGRANDE:4584_54070,INTL-AMOCO-ILEGRANDE,True,,,66.4,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.818,
+INTL-AMOCO-ILEGRANDE:4569_54053,INTL-AMOCO-ILEGRANDE,True,,,13.0,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.212,
+INTL-AMOCO-ILEGRANDE:4599_54063,INTL-AMOCO-ILEGRANDE,True,,,29.0,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.412,
+INTL-AMOCO-ILEGRANDE:4547_54036,INTL-AMOCO-ILEGRANDE,True,,,65.1,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.882,
+INTL-AMOCO-ILEGRANDE:4562_54034,INTL-AMOCO-ILEGRANDE,True,,,66.0,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.82,
+INTL-AMOCO-ILEGRANDE:4605_54064,INTL-AMOCO-ILEGRANDE,True,,,26.5,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.27,
+INTL-AMOCO-ILEGRANDE:4576_54068,INTL-AMOCO-ILEGRANDE,True,,,67.0,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.828,
+INTL-AMOCO-ILEGRANDE:4580_54044,INTL-AMOCO-ILEGRANDE,True,,,27.8,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.18,
+INTL-AMOCO-ILEGRANDE:4582_54051,INTL-AMOCO-ILEGRANDE,True,,,2.8,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+INTL-AMOCO-ILEGRANDE:4578_54047,INTL-AMOCO-ILEGRANDE,True,,,18.0,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.105,
+INTL-AMOCO-ILEGRANDE:4590_54059,INTL-AMOCO-ILEGRANDE,False,,,41.6,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.517,
+INTL-AMOCO-ILEGRANDE:4601_54058,INTL-AMOCO-ILEGRANDE,False,,,51.8,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.615,
+INTL-AMOCO-ILEGRANDE:4569_54050,INTL-AMOCO-ILEGRANDE,False,,,5.8,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.3,
+INTL-AMOCO-ILEGRANDE:4553_54054,INTL-AMOCO-ILEGRANDE,False,,,15.1,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.472,
+INTL-AMOCO-ILEGRANDE:4563_54019,INTL-AMOCO-ILEGRANDE,False,,,32.0,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.39,
+INTL-AMOCO-ILEGRANDE:4577_54066,INTL-AMOCO-ILEGRANDE,False,,,20.7,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.345,
+INTL-AMOCO-ILEGRANDE:4574_54033,INTL-AMOCO-ILEGRANDE,False,,,45.1,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.525,
+INTL-AMOCO-ILEGRANDE:4588_54082,INTL-AMOCO-ILEGRANDE,False,,,28.1,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.55,
+INTL-AMOCO-ILEGRANDE:4552_54034,INTL-AMOCO-ILEGRANDE,False,,,19.6,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.367,
+INTL-AMOCO-ILEGRANDE:4586_54069,INTL-AMOCO-ILEGRANDE,False,,,39.4,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.352,
+INTL-AMOCO-ILEGRANDE:4573_54038,INTL-AMOCO-ILEGRANDE,False,,,3.0,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.335,
+INTL-AMOCO-ILEGRANDE:4569_54028,INTL-AMOCO-ILEGRANDE,False,,,20.1,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.4,
+INTL-AMOCO-ILEGRANDE:4551_54057,INTL-AMOCO-ILEGRANDE,False,,,37.4,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.42,
+INTL-AMOCO-ILEGRANDE:4586_54059,INTL-AMOCO-ILEGRANDE,False,,,20.3,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.367,
+INTL-AMOCO-ILEGRANDE:4561_54044,INTL-AMOCO-ILEGRANDE,False,,,40.6,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.53,
+INTL-AMOCO-ILEGRANDE:4554_54048,INTL-AMOCO-ILEGRANDE,False,,,23.3,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.295,
+INTL-AMOCO-ILEGRANDE:4597_54064,INTL-AMOCO-ILEGRANDE,False,,,49.6,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.485,
+INTL-AMOCO-ILEGRANDE:4607_54080,INTL-AMOCO-ILEGRANDE,False,,,15.0,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.335,
+INTL-AMOCO-ILEGRANDE:4557_54054,INTL-AMOCO-ILEGRANDE,False,,,18.0,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.225,
+INTL-AMOCO-ILEGRANDE:4588_54051,INTL-AMOCO-ILEGRANDE,False,,,56.1,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.728,
+INTL-HEBEI-TAEAN:2486_40663,INTL-HEBEI-TAEAN,True,,,72.5,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.718,
+INTL-HEBEI-TAEAN:2435_40725,INTL-HEBEI-TAEAN,True,,,25.8,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.085,
+INTL-HEBEI-TAEAN:2502_40761,INTL-HEBEI-TAEAN,True,,,67.9,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.665,
+INTL-HEBEI-TAEAN:2493_40786,INTL-HEBEI-TAEAN,True,,,47.0,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.41,
+INTL-HEBEI-TAEAN:2502_40830,INTL-HEBEI-TAEAN,True,,,63.3,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.715,
+INTL-HEBEI-TAEAN:2532_40804,INTL-HEBEI-TAEAN,True,,,63.5,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.632,
+INTL-HEBEI-TAEAN:2531_40710,INTL-HEBEI-TAEAN,True,,,52.1,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.585,
+INTL-HEBEI-TAEAN:2518_40802,INTL-HEBEI-TAEAN,True,,,48.4,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.42,
+INTL-HEBEI-TAEAN:2476_40773,INTL-HEBEI-TAEAN,True,,,9.3,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.045,
+INTL-HEBEI-TAEAN:2486_40660,INTL-HEBEI-TAEAN,True,,,23.8,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.287,
+INTL-HEBEI-TAEAN:2456_40720,INTL-HEBEI-TAEAN,True,,,3.4,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+INTL-HEBEI-TAEAN:2468_40663,INTL-HEBEI-TAEAN,False,,,0.0,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+INTL-HEBEI-TAEAN:2483_40797,INTL-HEBEI-TAEAN,False,,,60.5,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.61,
+INTL-HEBEI-TAEAN:2452_40759,INTL-HEBEI-TAEAN,False,,,11.0,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.245,
+INTL-HEBEI-TAEAN:2433_40672,INTL-HEBEI-TAEAN,False,,,4.0,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.013,
+INTL-HEBEI-TAEAN:2482_40801,INTL-HEBEI-TAEAN,False,,,14.4,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.19,
+INTL-HEBEI-TAEAN:2492_40791,INTL-HEBEI-TAEAN,False,,,0.0,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.138,
+INTL-HEBEI-TAEAN:2502_40784,INTL-HEBEI-TAEAN,False,,,9.8,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.29,
+INTL-HEBEI-TAEAN:2465_40714,INTL-HEBEI-TAEAN,False,,,2.1,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.005,
+INTL-HEBEI-TAEAN:2507_40664,INTL-HEBEI-TAEAN,False,,,31.5,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.025,
+INTL-HEBEI-TAEAN:2431_40665,INTL-HEBEI-TAEAN,False,,,78.4,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.62,
+INTL-HEBEI-TAEAN:2510_40825,INTL-HEBEI-TAEAN,False,,,32.6,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+INTL-HEBEI-TAEAN:2492_40660,INTL-HEBEI-TAEAN,False,,,5.5,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.21,
+INTL-HEBEI-TAEAN:2511_40670,INTL-HEBEI-TAEAN,False,,,22.7,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.105,
+INTL-HEBEI-TAEAN:2493_40698,INTL-HEBEI-TAEAN,False,,,0.3,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+INTL-HEBEI-TAEAN:2514_40676,INTL-HEBEI-TAEAN,False,,,6.1,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.015,
+INTL-HEBEI-TAEAN:2434_40726,INTL-HEBEI-TAEAN,False,,,6.8,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+INTL-HEBEI-TAEAN:2497_40757,INTL-HEBEI-TAEAN,False,,,0.5,False,no_independent_source,no dedicated saltmarsh layer reachable for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,
+INTL-HEBEI-TAEAN:2472_40755,INTL-HEBEI-TAEAN,False,,,2.4,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.188,
+INTL-HEBEI-TAEAN:2469_40809,INTL-HEBEI-TAEAN,False,,,15.9,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.265,
+INTL-HEBEI-TAEAN:2484_40772,INTL-HEBEI-TAEAN,False,,,75.2,True,no_independent_source,no dedicated saltmarsh layer reachable for this location,,,0.75,
