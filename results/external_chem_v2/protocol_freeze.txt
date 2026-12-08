@@ -1,0 +1,6 @@
+Protocol: CHEM-2.0
+Protocol file: docs/EXTERNAL_CHEMISTRY_BENCHMARK_PROTOCOL_V2.md
+Status: frozen 2026-12-07; direct protocol audit completed
+Hashing: whole file, UTF-8, CRLF normalized to LF
+SHA-256: 3cfb6a1e8eacc0ef47c9174160f5967e61446d360183df9872197ecc98d3cd10
+Outcome disposition: No chemistry outcome access or score; GRIIDC quarantined, EVTHD excluded from frozen-model score, EDI pending, Piles Creek scope-gated exclusion, and no new DIVER query.

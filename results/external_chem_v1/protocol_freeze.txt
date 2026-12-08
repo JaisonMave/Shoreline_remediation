@@ -1,0 +1,8 @@
+Protocol: CHEM-1.1
+Protocol file: docs/EXTERNAL_CHEMISTRY_BENCHMARK_PROTOCOL.md
+Status: frozen 2026-12-07; direct protocol review accepted by user
+Amends: CHEM-1.0; superseded SHA-256: 767481aa82008b35a51c8cf0fb855b24a49903477beaa55e37e1f647aa2d217a
+Amendment: Clarified DIVER metadata-only eligibility gates after the CHEM-1.0 freeze. Between versions, only ERDDAP schema descriptors were queried; no outcome rows or values were requested or accessed.
+Hashing: whole file, UTF-8, CRLF normalized to LF
+SHA-256: 1edcf0bcba44e30d54e6486206bb7e4d7cf6d8a87f12f92704e8300ff92548b8
+Outcome disposition: GRIIDC/EDI remain gated; DIVER metadata-only cohort qualification may proceed before any outcome columns are opened.

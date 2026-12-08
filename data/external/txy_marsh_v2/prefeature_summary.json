@@ -1,0 +1,18 @@
+{
+  "cohort_rows": 350,
+  "eligible_rows_after_predeclared_gates": 279,
+  "excluded_rows_by_predeclared_gate": 71,
+  "eligibility_reason": "Predeclared valid-feature subset; exclusions failed the coverage/agreement gate.",
+  "feature_columns": [
+    "land_fraction_2012",
+    "water_1km_t0",
+    "water_250m_t0",
+    "fetch_mean_m",
+    "log_fetch",
+    "land_fraction_A",
+    "land_fraction_B",
+    "pre_rate"
+  ],
+  "has_water_1km_t0": true,
+  "no_mndwi_feature": true
+}

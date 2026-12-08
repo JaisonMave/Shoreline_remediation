@@ -1,0 +1,33 @@
+{
+  "checked_utc": "2026-12-07T11:14:54.924316+00:00",
+  "protected_snapshot_files": 150,
+  "protected_baseline_count": 87,
+  "missing": [],
+  "changed": [],
+  "protocols_normalized_lf": {
+    "docs/GALVESTON_TXY_EDGE_PROTOCOL.md": "b5e7ccc9b3e860471c5530fb2cce28b2145938b386d3fa7b464bb598714f7799",
+    "docs/EXTERNAL_CHEMISTRY_BENCHMARK_PROTOCOL.md": "1edcf0bcba44e30d54e6486206bb7e4d7cf6d8a87f12f92704e8300ff92548b8",
+    "docs/EXTERNAL_BEACH_MANGROVE_PROTOCOL.md": "95d3dc82a80ccca3b3e0b03811b88923eab8538046362fc0b17f1292a474ae67",
+    "docs/EXTERNAL_RETREAT_PROTOCOL_V2.md": "02ec91729eb7b3629c6518c8486790d0bc1ec5bcd2984429b232f94f0ae1d612",
+    "docs/EXTERNAL_CHEMISTRY_BENCHMARK_PROTOCOL_V2.md": "3cfb6a1e8eacc0ef47c9174160f5967e61446d360183df9872197ecc98d3cd10",
+    "docs/EXTERNAL_BEACH_MANGROVE_PROTOCOL_V2.md": "db4f48be3ea519f83b6123a58895cc469e24f57ab4fe359dc08a27ba9d41268b",
+    "docs/EXTERNAL_RETREAT_PROTOCOL_V3.md": "c62f6f0ecc55de07cdd56726275a60af6d8e15eb230f80d8a779775da81f73ef",
+    "docs/EXTERNAL_CHEMISTRY_BENCHMARK_PROTOCOL_V3.md": "4ab0ca3f47c12c1f708f52efb998357bd3f77210742a4031accb8c3c469b2670"
+  },
+  "prefreeze_audit_limitation": "Three unsuffixed V1 protocol documents omitted from pre-outcome snapshot; matched previous freeze hashes after outcome access.",
+  "v3_artifacts_raw_sha256": {
+    "docs\\EXTERNAL_CHEMISTRY_BENCHMARK_PROTOCOL_V3.md": "8d8e9dd52bb047e38cf7d5a4e664413ee725925073bd815d25c9aaf30a946cf6",
+    "docs\\EXTERNAL_RETREAT_PROTOCOL_V3.md": "19affc73871f4c4f6aead7cea7baf37de48cc10ae623659288465635eeae47c7",
+    "reports\\EXTERNAL_OPEN_DATA_VALIDATION_V2.md": "de85f5ff50f478c8964f370bf717e94cbd2f8f60d8ae147a5db43e11af49cab6",
+    "results\\external_chem_v3\\evthd_results.json": "7c544c95f6067922f88f064b91ce0bf4c16deacdcfc7cca5b028c7af09de2a7d",
+    "results\\external_chem_v3\\evthd_scored_station_dates.csv": "ab70eaa14d49900af692a427d39b756e1f42788c1d7ebe0c68c01ca4643622a2",
+    "results\\external_chem_v3\\protocol_freeze.txt": "b1465d12324db2d9b72c7bbb5e88828c87a422880702037fab5b7b2555c369dd",
+    "results\\txy_edge_v3\\cell_results.csv": "db76d9eb925d8bee15acf118b472434b9acabea39c31cf7a50500d075e66ade6",
+    "results\\txy_edge_v3\\protected_baseline_sha256.json": "44d4b188e914f1d7344bfee4597765c39a3315012abdb4153592f8b8bc495747",
+    "results\\txy_edge_v3\\protocol_freeze.txt": "b1c230b16a7ff8bc5b97568c12cc5dcb0c0dce31e45f32b893b85ac970b6aa93",
+    "results\\txy_edge_v3\\scene_inventory.json": "e6eb44c4d221b5c0d2bb5571fd741342f1010662cd2edd7be35a06cf56ee6a54",
+    "results\\txy_edge_v3\\txy_results.json": "4c160efdff006f3894daee0fd476bf941e8d3c81bcedf786d0a5e153594abfb2",
+    "scripts\\run_external_chem_v3.py": "bca3832ab16488ab538467ec89826ce47a1d6aadcac713e7cf0988c3715d9b9f",
+    "scripts\\run_txy_edge_v3.py": "9494ca521c01aa5dde8f3235c0343407b2debe4297d95ed692feb69a3dbd2c86"
+  }
+}

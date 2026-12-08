@@ -1,0 +1,4 @@
+protocol: TXY-3.0
+file: docs/EXTERNAL_RETREAT_PROTOCOL_V3.md
+sha256_lf: c62f6f0ecc55de07cdd56726275a60af6d8e15eb230f80d8a779775da81f73ef
+frozen_utc: 2026-12-07T11:04:55.920485+00:00

@@ -1,0 +1,23 @@
+{
+  "track": "A",
+  "wave": 1,
+  "stage": "pre-freeze qualification",
+  "bounds_lon_lat": [
+    -94.96,
+    29.28,
+    -94.68,
+    29.52
+  ],
+  "grid_crs": "EPSG:32615",
+  "cell_size_m": 100,
+  "grid_origin_convention": "ix=floor(x/100), iy=floor(y/100); cell=[ix*100,(ix+1)*100] x [iy*100,(iy+1)*100]",
+  "cohort_rule": "NOAA ESIP ESI=10A polygons intersect 100 m cell; cell centroid within requested lon/lat bounds",
+  "candidate_count_before_stride": 5031,
+  "retained_count": 350,
+  "stride": "rank-spaced 350 of sorted (ix,iy)",
+  "sorted_key": [
+    "ix",
+    "iy"
+  ],
+  "imagery_accessed_before_cohort_written": false
+}

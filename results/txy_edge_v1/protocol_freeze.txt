@@ -1,0 +1,6 @@
+Protocol: TXY-1.0
+Protocol file: docs/GALVESTON_TXY_EDGE_PROTOCOL.md
+Status: frozen 2026-12-07; direct protocol review accepted by user
+Hashing: whole file, UTF-8, CRLF normalized to LF
+SHA-256: b5e7ccc9b3e860471c5530fb2cce28b2145938b386d3fa7b464bb598714f7799
+Outcome disposition: No scoring authorized under current target-alignment, shoreline-cohort, and rights gates.

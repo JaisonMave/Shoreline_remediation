@@ -1,0 +1,11 @@
+measure,shore_type_recorded,n,n_sites,q1,median,q3,min,max,units
+oil/(o+sed),armored,6,1,0.00019946425,0.00050408,0.00122193375,2.78638e-05,0.006595041,dimensionless fraction/ratio as named in source header
+oil/(o+sed),"armored, slope",4,1,0.00190293,0.0048698165,0.00747902525,0.000398016,0.007910906,dimensionless fraction/ratio as named in source header
+oil/(o+sed),breakwater,10,2,0.00015189525,0.000364311,0.001443,9.35961e-05,0.002389573,dimensionless fraction/ratio as named in source header
+oil/(o+sed),rubble accumulation,15,1,0.001309305,0.002420016,0.0031542465,0.00043792,0.008248595,dimensionless fraction/ratio as named in source header
+oil/(o+sed),"rubble, slope",1,1,0.000601108,0.000601108,0.000601108,0.000601108,0.000601108,dimensionless fraction/ratio as named in source header
+oil/sed,armored,6,1,0.000199505,0.000504402,0.00122349775,2.78646e-05,0.006638825,dimensionless fraction/ratio as named in source header
+oil/sed,"armored, slope",4,1,0.00190731675,0.004899815,0.0075354465,0.000398175,0.007973988,dimensionless fraction/ratio as named in source header
+oil/sed,breakwater,10,2,0.0001519215,0.0003644435,0.00144518775,9.36048e-05,0.002395297,dimensionless fraction/ratio as named in source header
+oil/sed,rubble accumulation,15,1,0.001311024,0.002425887,0.0031643665,0.000438112,0.0083172,dimensionless fraction/ratio as named in source header
+oil/sed,"rubble, slope",1,1,0.00060147,0.00060147,0.00060147,0.00060147,0.00060147,dimensionless fraction/ratio as named in source header

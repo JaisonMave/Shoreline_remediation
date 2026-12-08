@@ -1,0 +1,106 @@
+{
+  "counts": {
+    "qualified_groups": 100,
+    "qualified_metadata_rows": 766,
+    "ambiguous_result_sins_excluded": 2,
+    "matched_result_rows": 685,
+    "units": {
+      "": 675,
+      "<no unambiguous result>": 81,
+      "ng/g wet": 10
+    },
+    "result_qc": {
+      "GOOD": 685,
+      "<no unambiguous result>": 81
+    },
+    "censored_rows": 0,
+    "missing_or_nonnumeric_rows": 81,
+    "nonpositive_rows": 1,
+    "positive_explicit_basis_rows": 10,
+    "stations_with_explicit_positive_baseline": 2,
+    "scored_followup_dates": 1,
+    "scored_stations": 1
+  },
+  "rate_interval": [
+    0.09508191777228331,
+    0.19975423070891793
+  ],
+  "caveats": [
+    "MLLW depth is not a core horizon",
+    "MDL correction unverified",
+    "station keys are inferred",
+    "GRIIDC held after pre-freeze exposure",
+    "Fewer than 10 stations: bootstrap intervals are unstable and not inferential"
+  ],
+  "status": "SCORED: cross-spill exploratory transfer",
+  "estimates": {
+    "M1": {
+      "ln_mae": 0.3524227942556726,
+      "ln_rmse": 0.3524227942556726,
+      "bias": 0.3524227942556726
+    },
+    "M0": {
+      "ln_mae": 0.5363488722844201,
+      "ln_rmse": 0.5363488722844201,
+      "bias": 0.5363488722844201
+    },
+    "very_light": {
+      "ln_mae": 0.426743944153003,
+      "ln_rmse": 0.426743944153003,
+      "bias": 0.426743944153003
+    },
+    "light": {
+      "ln_mae": 0.2333087627703887,
+      "ln_rmse": 0.2333087627703887,
+      "bias": 0.2333087627703887
+    },
+    "moderate": {
+      "ln_mae": 0.06339610021049813,
+      "ln_rmse": 0.06339610021049813,
+      "bias": 0.06339610021049813
+    },
+    "heavy": {
+      "ln_mae": 0.0019164254568533323,
+      "ln_rmse": 0.0019164254568533323,
+      "bias": -0.0019164254568533323
+    }
+  },
+  "paired_ln_mae_difference": -0.1839260780287475,
+  "bootstrap_90": {
+    "M1_ln_mae": {
+      "lower": 0.3524227942556726,
+      "upper": 0.3524227942556726,
+      "finite_draws": 1000
+    },
+    "M1_ln_rmse": {
+      "lower": 0.3524227942556726,
+      "upper": 0.3524227942556726,
+      "finite_draws": 1000
+    },
+    "M1_bias": {
+      "lower": 0.3524227942556726,
+      "upper": 0.3524227942556726,
+      "finite_draws": 1000
+    },
+    "M0_ln_mae": {
+      "lower": 0.5363488722844201,
+      "upper": 0.5363488722844201,
+      "finite_draws": 1000
+    },
+    "M0_ln_rmse": {
+      "lower": 0.5363488722844201,
+      "upper": 0.5363488722844201,
+      "finite_draws": 1000
+    },
+    "M0_bias": {
+      "lower": 0.5363488722844201,
+      "upper": 0.5363488722844201,
+      "finite_draws": 1000
+    },
+    "paired_ln_mae_difference": {
+      "lower": -0.1839260780287475,
+      "upper": -0.1839260780287475,
+      "finite_draws": 1000
+    }
+  }
+}

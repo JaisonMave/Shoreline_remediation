@@ -1,0 +1,22 @@
+{
+  "status": "CORRECTED_COHORT",
+  "bounds_lon_lat": [
+    -94.96,
+    29.28,
+    -94.68,
+    29.52
+  ],
+  "geometry_source": "NOAA ESIL shoreline lines; ESI field contains literal 10A",
+  "grid_crs": "EPSG:32615",
+  "cell_size_m": 100,
+  "grid_origin_convention": "ix=floor(x/100), iy=floor(y/100); square=[ix*100,(ix+1)*100] x [iy*100,(iy+1)*100]",
+  "cell_rule": "line geometry intersects 100 m cell; cell centroid is within requested lon/lat bounds",
+  "candidate_count_before_sampling": 1920,
+  "retained_count": 350,
+  "sampling": "350 rank-spaced records from sorted (ix,iy), indices round(linspace(0,N-1,350))",
+  "sampling_sort": [
+    "ix",
+    "iy"
+  ],
+  "imagery_accessed_before_sampling": false
+}

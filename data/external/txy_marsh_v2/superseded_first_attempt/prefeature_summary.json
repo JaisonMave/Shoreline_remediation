@@ -1,0 +1,20 @@
+{
+  "feature_rows": 350,
+  "naip_2012_item_count": 19,
+  "landsat_early_items": 67,
+  "landsat_late_items": 82,
+  "landsat_windows": {
+    "early": "2000-01-01T00:00:00Z/2002-12-31T23:59:59Z",
+    "late": "2009-01-01T00:00:00Z/2011-12-31T23:59:59Z"
+  },
+  "naip_window": "2012-01-01T00:00:00Z/2012-12-31T23:59:59Z",
+  "landsat_clear_mask": "Landsat C2 QA_PIXEL excludes fill, dilated cloud, cloud, cloud shadow, snow; requires >=5 clear observations per sampled 10 m cell and >=90% valid area",
+  "landsat_water_definition": "MNDWI=(scaled green SR - scaled SWIR1 SR)/(green+SWIR1), water if >0; pre_rate=(late water fraction - early water fraction)*100/9 m/yr equivalent proxy",
+  "naip_water_definition": "2012 NAIP MNDWI=(green-NIR)/(green+NIR), water if >0; 10 m resampling; circular 250 m/1 km masks",
+  "fetch_definition": "from nearest classified water pixel within 250 m, mean of 16 radial contiguous-water lengths capped at 1000 m",
+  "post_2012_naip_query_or_access": false,
+  "post_spill_outcome_query_or_access": false,
+  "protocol_frozen": false,
+  "naip_complete_rows": 350,
+  "landsat_complete_rows": 350
+}

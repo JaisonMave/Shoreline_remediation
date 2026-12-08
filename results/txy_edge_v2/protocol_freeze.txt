@@ -1,0 +1,6 @@
+Protocol: TXY-2.0
+Protocol file: docs/EXTERNAL_RETREAT_PROTOCOL_V2.md
+Status: frozen 2026-12-07; direct protocol audit completed
+Hashing: whole file, UTF-8, CRLF normalized to LF
+SHA-256: 02ec91729eb7b3629c6518c8486790d0bc1ec5bcd2984429b232f94f0ae1d612
+Outcome disposition: Post-freeze 2012-2015 NAIP retreat transfer comparison only; no causal oil-effect claim. No TXY outcome data accessed before this freeze.

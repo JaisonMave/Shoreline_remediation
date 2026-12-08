@@ -1,0 +1,2 @@
+location,LAT,LONG,date,basis,value,aliquots,baseline_date,station,baseline_value,dt,y0,y
+CRABB,60.072,-147.997,1990-08-07,ng/g wet,38.45,1,1989-05-07,18,65.74,1.2511978097193703,4.185707568236073,3.649358695951653

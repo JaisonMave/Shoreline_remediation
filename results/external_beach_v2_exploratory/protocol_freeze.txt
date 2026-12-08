@@ -1,0 +1,6 @@
+Protocol: BEACH-MANGROVE-2.0
+Protocol file: docs/EXTERNAL_BEACH_MANGROVE_PROTOCOL_V2.md
+Status: frozen 2026-12-07; direct protocol audit completed
+Hashing: whole file, UTF-8, CRLF normalized to LF
+SHA-256: db4f48be3ea519f83b6123a58895cc469e24f57ab4fe359dc08a27ba9d41268b
+Outcome disposition: Non-blinded exploratory descriptions of the 2015 EVOS survey files only, subject to the frozen definition, join, and rights gates. No V2 outcome rows accessed before this freeze.

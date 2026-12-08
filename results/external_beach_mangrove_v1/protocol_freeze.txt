@@ -1,0 +1,6 @@
+Protocol: BEACH-MANGROVE-1.0
+Protocol file: docs/EXTERNAL_BEACH_MANGROVE_PROTOCOL.md
+Status: frozen 2026-12-07; direct protocol review accepted by user
+Hashing: whole file, UTF-8, CRLF normalized to LF
+SHA-256: 95d3dc82a80ccca3b3e0b03811b88923eab8538046362fc0b17f1292a474ae67
+Outcome disposition: No outcome access or scoring in this run; EVOS, Brazil, and Galeta are quarantined.
