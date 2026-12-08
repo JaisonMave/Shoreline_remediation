@@ -255,6 +255,16 @@ DATASETS = [
          notes="Data-quality check only (C-CAP class 18 for US locations; GSW edge for all); changes no point, input, "
                "forecast or grade",
          used_by="atlas_habitat, ui_atlas"),
+    dict(id="DER-MAP-POINTS-V61-NAIP", role="derived", patterns=["data/external/map_points_v6_1_naip/*"],
+         name="V6.1 map points: second edge-retreat trend from 1 m NAIP at the US external locations",
+         source="USDA FPAC-BC NAIP 4-band (MS 2014/2021, AL 2013/2021, MA 2014/2021) via Microsoft Planetary Computer",
+         licence="Public domain (USDA NAIP)", acquired="2026-12-08",
+         method="scripts/build_map_points_naip.py; classification from scripts/naip_edge_extract.py; raw cache "
+                "data/raw/map_points_v6_1_naip/ (Git-ignored)",
+         checksums="SHA256SUMS.txt and per-file below",
+         notes="Input-uncertainty check on the Landsat pre_rate; shown beside it as a spread, feeds no forecast or model "
+               "fit; no tide correction",
+         used_by="atlas_naip, ui_atlas"),
     dict(id="DER-HT-REV3", role="derived", patterns=["data/external/ht_rev3/*"],
          name="HT-1.0 revision-3 candidate covariates: wind-weighted fetch and within-site lidar elevation per edge cell",
          source="NAIP 2010/2012 (Planetary Computer); NOAA CO-OPS wind 8761724 (2005-2009), 8771013 (2006-2011); "
