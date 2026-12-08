@@ -12,7 +12,7 @@ assignment against sources that WorldCover was not built from:
    the 100 m cell, and the water share (occurrence >= 50%) in a 200 m box centred on the cell (the cell plus 50 m).
    gsw_edge = the box holds both land and water (water share between 0.10 and 0.90).
 
-3. Global tidal marshes 2020 v2.6 (Worthington et al. 2024; 10 m; Zenodo record 8420753, CC BY 4.0), for all six
+3. Global tidal marshes 2020 v2.6 (Worthington et al.; 10 m; Zenodo record 8420753, CC BY 4.0), for all six
    locations. Per point: the tidal-marsh share of the land pixels in the 100 m cell, land being JRC GSW occurrence < 50%
    on the same 10 m grid. tm_marsh = that share >= 0.5 (the same majority-of-land rule as C-CAP), declared before any
    tidal-marsh value was looked at. The map is 1 = tidal marsh, 0 = anything else or not mapped.
@@ -23,7 +23,10 @@ The edge check (gsw_edge) is reported separately. Nothing here changes a point, 
 
 Outputs: data/external/map_points_v6_1_habitat/habitat_crosscheck.csv, location_summary.csv, SHA256SUMS.txt.
 Raw cache: data/raw/map_points_v6_1_habitat/ (Git-ignored); the tidal-marsh archive in its tidal_marsh/ folder.
-Usage: python scripts/check_map_point_habitat.py [--refresh]
+--inventory tidal_marsh checks the rebuilt inventory (data/external/map_points_v6_1_tm/, marsh from the tidal-marsh
+map) into data/external/map_points_v6_1_tm_habitat/: the inventory's marsh flag is `inventory_marsh`, `worldcover_marsh`
+(WorldCover class 90) is kept for comparison, and the tidal-marsh agreement is near-circular there by construction.
+Usage: python scripts/check_map_point_habitat.py [--refresh] [--inventory worldcover|tidal_marsh]
 """
 from __future__ import annotations
 
@@ -71,6 +74,7 @@ TM_FILES = {"tidal_marsh_v2_6.zip": "1bab179f7506b3525d2e9a2c28e27001",
             "TidalMarsh_Exports.dbf": "6796f108da9098b48417947719d1e738",
             "TidalMarsh_Exports.prj": "770edf0b1e8912c4dfe2b5d3a79d8eba",
             "TidalMarsh_Exports.cpg": "ae3b3df9970b49b6523e608759bc957d"}
+FLAG, INV_NAME, CACHE_PREFIX = "worldcover_marsh", "WorldCover", ""
 COLUMNS = ["point_id", "location_id", "worldcover_marsh", "ccap_class", "ccap_marsh", "gsw_occurrence", "gsw_edge",
            "agreement", "note", "ccap_class_name", "ccap_marsh_share", "gsw_water_share", "ccap_year",
            "tm_marsh", "tm_marsh_share", "tm_agreement"]
@@ -104,7 +108,7 @@ def warp(hrefs, crs, t, w, h, nodata):
 
 
 def rasters(loc_id: str, g: pd.DataFrame, cat, refresh: bool):
-    cache = RAW / f"habitat_{loc_id}.npz"
+    cache = RAW / f"{CACHE_PREFIX}habitat_{loc_id}.npz"
     if cache.exists() and not refresh:
         z = np.load(cache)
         return z["ccap"] if z["ccap"].size else None, z["gsw"]
@@ -165,7 +169,7 @@ def tm_tiles(bbox) -> list[Path]:
 
 
 def tidal_marsh(loc_id: str, g: pd.DataFrame, refresh: bool) -> np.ndarray:
-    cache = RAW / f"tidal_marsh_{loc_id}.npz"
+    cache = RAW / f"{CACHE_PREFIX}tidal_marsh_{loc_id}.npz"
     if cache.exists() and not refresh:
         return np.load(cache)["tm"]
     fetch_tidal_marsh()
@@ -184,6 +188,16 @@ def window(a: np.ndarray, g0, ix: int, iy: int, buf: float) -> np.ndarray:
     return a[r0:r0 + n, c0:c0 + n]
 
 
+def use_inventory(name: str) -> None:
+    """Point the module at an inventory: worldcover (the first build) or tidal_marsh (the rebuilt one)."""
+    global POINTS, OUT, FLAG, INV_NAME, CACHE_PREFIX, COLUMNS
+    if name == "tidal_marsh":
+        POINTS = ROOT / "data" / "external" / "map_points_v6_1_tm" / "points_inputs.csv"
+        OUT = ROOT / "data" / "external" / "map_points_v6_1_tm_habitat"
+        FLAG, INV_NAME, CACHE_PREFIX = "inventory_marsh", "Inventory (tidal-marsh map)", "tm_inventory_"
+        COLUMNS = [FLAG if c == "worldcover_marsh" else c for c in COLUMNS] + ["worldcover_marsh"]
+
+
 def check_location(loc_id: str, g: pd.DataFrame, cat, refresh: bool) -> list[dict]:
     ccap, gsw = rasters(loc_id, g, cat, refresh)
     tm = tidal_marsh(loc_id, g, refresh)
@@ -192,7 +206,7 @@ def check_location(loc_id: str, g: pd.DataFrame, cat, refresh: bool) -> list[dic
     rows = []
     for p in g.itertuples():
         wc_marsh = bool(p.marsh_edge)
-        r = {"point_id": p.point_id, "location_id": loc_id, "worldcover_marsh": wc_marsh, "ccap_class": "",
+        r = {"point_id": p.point_id, "location_id": loc_id, FLAG: wc_marsh, "ccap_class": "",
              "ccap_marsh": "", "ccap_class_name": "", "ccap_marsh_share": "", "ccap_year": ""}
         notes = []
         # C-CAP habitat
@@ -231,7 +245,7 @@ def check_location(loc_id: str, g: pd.DataFrame, cat, refresh: bool) -> list[dic
             notes.append("GSW shows no land in the 100 m cell, so the tidal-marsh share is undefined")
         r["tm_agreement"] = "agree" if wc_marsh == r["tm_marsh"] else "disagree"
         if r["tm_agreement"] == "disagree":
-            notes.append(f"WorldCover {'marsh' if wc_marsh else 'not marsh'}; tidal-marsh map {TM_YEAR} "
+            notes.append(f"{INV_NAME} {'marsh' if wc_marsh else 'not marsh'}; tidal-marsh map {TM_YEAR} "
                          f"{'marsh' if r['tm_marsh'] else 'not marsh'}")
         # habitat agreement
         if r["ccap_marsh"] == "":
@@ -240,11 +254,13 @@ def check_location(loc_id: str, g: pd.DataFrame, cat, refresh: bool) -> list[dic
         else:
             r["agreement"] = "agree" if wc_marsh == r["ccap_marsh"] else "disagree"
             if r["agreement"] == "disagree":
-                notes.append(f"WorldCover {'marsh' if wc_marsh else 'not marsh'}; C-CAP {CCAP_YEAR} majority land class "
+                notes.append(f"{INV_NAME} {'marsh' if wc_marsh else 'not marsh'}; C-CAP {CCAP_YEAR} majority land class "
                              f"is {r['ccap_class_name']}")
         if r["gsw_edge"] is False:
             notes.append("GSW 1984-2020 shows no land/water edge in the 200 m box")
         r["note"] = "; ".join(notes)
+        if FLAG != "worldcover_marsh":
+            r["worldcover_marsh"] = bool(int(p.wc_class) == 90)
         rows.append(r)
     return rows
 
@@ -252,20 +268,20 @@ def check_location(loc_id: str, g: pd.DataFrame, cat, refresh: bool) -> list[dic
 def summarise(d: pd.DataFrame) -> pd.DataFrame:
     out = []
     for loc_id, g in d.groupby("location_id", sort=False):
-        m = g[g.worldcover_marsh]
+        m = g[g[FLAG].astype(bool)]
         has_ccap = (g.agreement != "no_independent_source").any()
         decided = g[g.agreement.isin(["agree", "disagree"])]
         edge = g[g.gsw_edge.isin([True, False])]
         out.append({
-            "location_id": loc_id, "n_points": len(g), "n_worldcover_marsh": len(m),
+            "location_id": loc_id, "n_points": len(g), f"n_{FLAG}": len(m),
             "n_ccap_checked": int(has_ccap and len(decided)),
-            "n_worldcover_marsh_confirmed_by_ccap": int((m.ccap_marsh == True).sum()) if has_ccap else "",  # noqa: E712
-            "n_ccap_marsh_not_worldcover_marsh": int((g[~g.worldcover_marsh].ccap_marsh == True).sum()) if has_ccap else "",  # noqa: E712
+            f"n_{FLAG}_confirmed_by_ccap": int((m.ccap_marsh == True).sum()) if has_ccap else "",  # noqa: E712
+            f"n_ccap_marsh_not_{FLAG}": int((g[~g[FLAG].astype(bool)].ccap_marsh == True).sum()) if has_ccap else "",  # noqa: E712
             "habitat_agreement_rate": round(float((decided.agreement == "agree").mean()), 3) if len(decided) else "",
             "n_gsw_checked": len(edge), "n_on_gsw_edge": int((edge.gsw_edge == True).sum()),  # noqa: E712
-            "n_worldcover_marsh_on_gsw_edge": int((m.gsw_edge == True).sum()),  # noqa: E712
-            "n_worldcover_marsh_confirmed_by_tidal_marsh": int((m.tm_marsh == True).sum()),  # noqa: E712
-            "n_tidal_marsh_not_worldcover_marsh": int((g[~g.worldcover_marsh].tm_marsh == True).sum()),  # noqa: E712
+            f"n_{FLAG}_on_gsw_edge": int((m.gsw_edge == True).sum()),  # noqa: E712
+            f"n_{FLAG}_confirmed_by_tidal_marsh": int((m.tm_marsh == True).sum()),  # noqa: E712
+            f"n_tidal_marsh_not_{FLAG}": int((g[~g[FLAG].astype(bool)].tm_marsh == True).sum()),  # noqa: E712
             "tidal_marsh_agreement_rate": round(float((g.tm_agreement == "agree").mean()), 3),
             "independent_habitat_source": (f"NOAA C-CAP {CCAP_YEAR}; " if has_ccap else "")
                                           + f"Global tidal marshes {TM_YEAR} v{TM_VERSION}",
@@ -276,7 +292,9 @@ def summarise(d: pd.DataFrame) -> pd.DataFrame:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--refresh", action="store_true", help="re-download instead of using the raw cache")
+    ap.add_argument("--inventory", choices=("worldcover", "tidal_marsh"), default="worldcover")
     a = ap.parse_args(argv)
+    use_inventory(a.inventory)
     pts = pd.read_csv(POINTS)
     cat = catalog()
     rows = []

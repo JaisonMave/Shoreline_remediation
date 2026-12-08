@@ -45,7 +45,7 @@ ROLES = [
     (r"^data/oil_properties\.csv$", "reference_table", "oil library (name match only)"),
     (r"^data/meta/", "catalogue", "data catalogue"),
     (r"^scripts/build_catalogue\.py$", "catalogue", "data catalogue metadata"),
-    (r"^data/(external|raw)/map_points_v6_1(_[a-z]+)?/", "display_inputs",
+    (r"^data/(external|raw)/map_points_v6_1(_[a-z]+)*/", "display_inputs",
      "V6.1 comprehensive-map point inputs (WorldCover/Landsat around each study location; read only by atlas_points for display, no model fit)"),
     (r"^data/raw/map_point_external_check_v1/", "external_check_inputs",
      "MPX-1.0 scorer inputs (pre-window Landsat and observation-unit structure); scored against, never fitted"),

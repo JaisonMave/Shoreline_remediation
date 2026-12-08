@@ -1,5 +1,42 @@
 # Changelog
 
+## 2026-12-08: V6.1 map points rebuilt from the global tidal-marsh map (branch `model_v6.1`, owner request)
+
+- **Rebuilt inventory** (`data/external/map_points_v6_1_tm/`; `scripts/build_map_points.py --habitat tidal_marsh`):
+  - A point is marsh when the Global tidal marshes 2020 v2.6 map (Worthington et al., doi:10.5281/zenodo.8420753,
+    CC BY 4.0) covers at least half of its cell's WorldCover land pixels. The rule was declared before values were seen.
+  - 259 points (was 288), 146 of them marsh edge: Grand Bay 60, Guadalete 39, Ram Island 16, Wild Harbor 11,
+    Ile Grande 13, Taean 7. Non-marsh points keep their WorldCover class and get no number.
+  - Land/water inputs still come from WorldCover 2021 and the trend from Landsat 8. Every forecast outside Louisiana
+    stays an extrapolation.
+  - The map, point panel, legend credits and CSV download use the new inventory. The first (WorldCover-only) build
+    and its checks stay in `data/external/map_points_v6_1*/` as the record.
+- **Checks of the rebuilt inventory** (data-quality only; no point, input, forecast or grade changed by them):
+  - NOAA C-CAP 2016 (`data/external/map_points_v6_1_tm_habitat/`): Grand Bay 59/60, Ram Island 8/16, Wild Harbor
+    5/11. The first build had 59/60, 6/11 and 4/6.
+  - Blind visual check of 60 new sample points (`data/external/map_points_v6_1_tm_imagecheck/`). The labels are AI
+    visual interpretation by a fresh subagent that saw only the images, not expert review.
+    - Marsh-edge points confirmed: 14/39 (first build 15/38).
+    - By location: Grand Bay 7/7, Wild Harbor 3/7, Ram Island 2/7, Guadalete 2/6, Ile Grande 0/5, Taean 0/7.
+    - Overall agreement: 25/54 = 0.46 (Wilson 95% 0.34–0.59).
+  - Second NAIP trend for the rebuilt US points (`data/external/map_points_v6_1_tm_naip/`): 139 of 140 points;
+    Spearman −0.07, median absolute difference 0.94 m/yr, same sign at 39%.
+- **Habitat warnings:** the tidal-marsh map now defines the marsh points, so it no longer counts as a check. The
+  warnings use the visual check and C-CAP:
+  - "Habitat largely confirmed": Grand Bay.
+  - "Habitat unreliable here": Guadalete, Ile Grande, Ram Island, Wild Harbor and Taean.
+- **Reading:** the rebuild did not make the points look more like marsh edges. Outside Grand Bay the habitat stays
+  unreliable, and at the two Massachusetts sites the checks are lower than for the first build. The samples are
+  small, so these differences are within sampling noise.
+- **Not changed:** MPX-1.0 (it uses its own units), registry states, scope tiers, `run_decision()` and frozen artifacts.
+- **Code and tests:**
+  - Scripts: `--inventory tidal_marsh` in `check_map_point_habitat.py`, `build_map_points_naip.py` and
+    `build_map_point_image_check.py`.
+  - Loaders: `atlas_points`, `atlas_naip` and `atlas_habitat` read the new folders.
+  - Audit: the `display_inputs` audit role covers the new folders.
+  - Catalogue: four new entries.
+  - Tests: new `tests/test_map_points_tm.py`; updated map tests.
+
 ## 2026-12-08: V6.1 follow-up: map-point quality checks, habitat warnings and the MPX-1.0 external check (branch `model_v6.1`)
 
 - **UI fixes** (`ui_atlas.py`, `atlas_points.py`):

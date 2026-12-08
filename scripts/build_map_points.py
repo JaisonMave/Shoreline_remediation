@@ -17,9 +17,18 @@ For each study location without NAIP-era inputs in the repository (Grand Bay GB-
 These inputs differ from the training inputs (NAIP 2010 at 1 m, Landsat 5 1999-2008), so every forecast made from them
 is an extrapolation. No observation is read or implied at any point: a point is a derived shoreline location.
 
-Outputs: data/external/map_points_v6_1/points_inputs.csv, landsat_scene_inventory.csv, SHA256SUMS.txt.
-Raw cache: data/raw/map_points_v6_1/ (Git-ignored).
-Usage: python scripts/build_map_points.py [--only LOCATION_ID ...]
+Habitat source (--habitat):
+- worldcover (the first build, kept as a record): marsh = majority WorldCover class 90 of the cell's land pixels.
+  Outputs data/external/map_points_v6_1/.
+- tidal_marsh (owner request, 2026-12-08; the comprehensive map uses this build): marsh = the Global tidal marshes 2020
+  v2.6 map (Worthington et al., Zenodo 8420753, CC BY 4.0) covers at least half of the cell's WorldCover land pixels
+  (the majority-of-land rule of scripts/check_map_point_habitat.py). WorldCover still defines land and water, the edge
+  cells, the exposure inputs and the Landsat endmembers; caps, spacing and seed are unchanged.
+  Outputs data/external/map_points_v6_1_tm/ (raw cache data/raw/map_points_v6_1_tm/).
+
+Outputs: points_inputs.csv, landsat_scene_inventory.csv, SHA256SUMS.txt in the habitat's output folder.
+Raw cache: data/raw/map_points_v6_1/ (WorldCover, shared) and the habitat's raw folder (Git-ignored).
+Usage: python scripts/build_map_points.py [--habitat worldcover|tidal_marsh] [--only LOCATION_ID ...] [--merge-only]
 """
 from __future__ import annotations
 
@@ -45,6 +54,9 @@ import run_txy_edge_v2 as TXY  # noqa: E402  (exposure_features, cell_land_fract
 
 RAW = ROOT / "data" / "raw" / "map_points_v6_1"
 OUT = ROOT / "data" / "external" / "map_points_v6_1"
+RAW_TM = ROOT / "data" / "raw" / "map_points_v6_1_tm"
+OUT_TM = ROOT / "data" / "external" / "map_points_v6_1_tm"
+TM_MAJORITY = 0.5
 STAC = "https://planetarycomputer.microsoft.com/api/stac/v1"
 CELL, RES16, RES8 = 100, 16.0, 8.0
 MARGIN = 11000.0                 # fetch rays reach 10 km beyond a point
@@ -111,7 +123,30 @@ def worldcover(loc_id: str, loc: dict, cat) -> tuple:
     return cls, land16, crs, centre, t8, from_origin(x0, y1, RES16, RES16)
 
 
-def pick_points(loc_id: str, loc: dict, cls, land16, centre, t8, t16) -> pd.DataFrame:
+def tidal_marsh8(loc_id: str, loc: dict) -> np.ndarray:
+    """Global tidal marshes 2020 v2.6 on the location's 8 m grid (1 = tidal marsh, 0 = anything else), cached."""
+    import check_map_point_habitat as CH          # Zenodo download, MD5 check and tile extraction
+    cache = RAW_TM / f"tm8_{loc_id}.npz"
+    if cache.exists():
+        return np.load(cache)["tm"]
+    crs, _, x0, y1, n16 = grid(loc)
+    n8 = 2 * n16
+    t8 = from_origin(x0, y1, RES8, RES8)
+    bbox = rasterio.warp.transform_bounds(crs, "EPSG:4326", x0, y1 - n8 * RES8, x0 + n8 * RES8, y1)
+    CH.fetch_tidal_marsh()
+    tiles = CH.tm_tiles(bbox)
+    tm = np.zeros((n8, n8), dtype="uint8")
+    for path in tiles:
+        with rasterio.open(path) as src, WarpedVRT(src, crs=crs, transform=t8, width=n8, height=n8,
+                                                   resampling=Resampling.nearest, nodata=0) as vrt:
+            a = vrt.read(1)
+        tm = np.where(tm == 0, a, tm)
+    RAW_TM.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(cache, tm=tm, tiles=np.array([p.name for p in tiles]))
+    return tm
+
+
+def pick_points(loc_id: str, loc: dict, cls, land16, centre, t8, t16, tm8=None) -> pd.DataFrame:
     cx, cy = centre
     r = loc["radius_m"]
     ix = np.arange(int((cx - r) // CELL), int((cx + r) // CELL) + 1)
@@ -124,18 +159,26 @@ def pick_points(loc_id: str, loc: dict, cls, land16, centre, t8, t16) -> pd.Data
                                                                     "land_valid_fraction_2012": "land_valid_wc2021"})
     cand = cand.merge(lf, on="cell_id")
     cand = cand[(cand.land_fraction_wc2021 >= EDGE_LO) & (cand.land_fraction_wc2021 <= EDGE_HI)].copy()
-    hab = []
+    hab, tms = [], []
     for c in cand.itertuples():
         c0 = int((c.ix * CELL - t8.c) / RES8)
         r0 = int((t8.f - (c.iy + 1) * CELL) / RES8)
-        block = cls[r0:r0 + int(CELL / RES8) + 1, c0:c0 + int(CELL / RES8) + 1].ravel()
-        block = block[(block != 80) & (block != 0)]
-        hab.append(int(np.bincount(block).argmax()) if block.size else 0)
+        sl = (slice(r0, r0 + int(CELL / RES8) + 1), slice(c0, c0 + int(CELL / RES8) + 1))
+        block = cls[sl].ravel()
+        land = (block != 80) & (block != 0)
+        hab.append(int(np.bincount(block[land]).argmax()) if land.any() else 0)
+        if tm8 is not None:
+            tms.append(float((tm8[sl].ravel()[land] == 1).mean()) if land.any() else 0.0)
     cand["wc_class"] = hab
+    if tm8 is not None:
+        cand["tm_share_land"] = tms
+        cand["marsh"] = cand.tm_share_land >= TM_MAJORITY
+    else:
+        cand["marsh"] = cand.wc_class == MARSH_CLASS
     rng = np.random.default_rng(SEED)
     out = []
     for marsh, cap in ((True, MAX_MARSH), (False, MAX_OTHER)):
-        pool = cand[(cand.wc_class == MARSH_CLASS) == marsh].sample(frac=1.0, random_state=int(rng.integers(1e9)))
+        pool = cand[cand.marsh == marsh].sample(frac=1.0, random_state=int(rng.integers(1e9)))
         kept = []
         for c in pool.itertuples():
             p = np.array([c.ix, c.iy]) * CELL
@@ -224,11 +267,12 @@ def landsat_epoch(cells, crs, cls, t8, epoch, cat):
     return pd.DataFrame(rows), inventory
 
 
-def build(loc_id: str, cat) -> tuple[pd.DataFrame, list]:
+def build(loc_id: str, cat, habitat: str = "worldcover") -> tuple[pd.DataFrame, list]:
     from pyproj import Transformer
     loc = LOCATIONS[loc_id]
     cls, land16, crs, centre, t8, t16 = worldcover(loc_id, loc, cat)
-    pts = pick_points(loc_id, loc, cls, land16, centre, t8, t16)
+    tm8 = tidal_marsh8(loc_id, loc) if habitat == "tidal_marsh" else None
+    pts = pick_points(loc_id, loc, cls, land16, centre, t8, t16, tm8)
     pts["crs"] = crs
     expo = TXY.exposure_features(pts, land16, t16)
     pts = pts.merge(expo, on="cell_id")
@@ -242,7 +286,9 @@ def build(loc_id: str, cat) -> tuple[pd.DataFrame, list]:
         (pts.ix * CELL + CELL / 2).values, (pts.iy * CELL + CELL / 2).values)
     pts["lat"], pts["lon"] = lat, lon
     pts["habitat"] = pts.wc_class.map(WC_CLASSES).fillna("unclassified")
-    pts["marsh_edge"] = pts.wc_class == MARSH_CLASS
+    pts["marsh_edge"] = pts.marsh.astype(bool)
+    if habitat == "tidal_marsh":
+        pts.loc[pts.marsh_edge, "habitat"] = "tidal marsh"
     pts["location_label"] = loc["label"]
     pts["point_id"] = loc_id + ":" + pts.cell_id
     print(f"{loc_id}: {len(pts)} points ({int(pts.marsh_edge.sum())} marsh edge), trend available for "
@@ -254,25 +300,33 @@ def build(loc_id: str, cat) -> tuple[pd.DataFrame, list]:
 COLUMNS = ["point_id", "location_id", "location_label", "cell_id", "lat", "lon", "crs", "ix", "iy", "habitat", "wc_class",
            "marsh_edge", "land_fraction_wc2021", "water_1km_t0", "water_250m_t0", "fetch_mean_m", "land_fraction_A",
            "land_fraction_B", "n_scenes_A", "n_scenes_B", "pre_rate"]
+COLUMNS_TM = COLUMNS + ["tm_share_land"]
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--only", nargs="*", default=None)
+    ap.add_argument("--habitat", choices=("worldcover", "tidal_marsh"), default="worldcover")
+    ap.add_argument("--merge-only", action="store_true", help="only merge the per-location raw files")
     a = ap.parse_args(argv)
+    raw, out = (RAW_TM, OUT_TM) if a.habitat == "tidal_marsh" else (RAW, OUT)
+    cols = COLUMNS_TM if a.habitat == "tidal_marsh" else COLUMNS
     RAW.mkdir(parents=True, exist_ok=True)
-    OUT.mkdir(parents=True, exist_ok=True)
-    cat = catalog()
-    for loc_id in (a.only or list(LOCATIONS)):
-        pts, inv = build(loc_id, cat)
-        pts[COLUMNS].to_csv(RAW / f"points_{loc_id}.csv", index=False)
-        pd.DataFrame(inv).to_csv(RAW / f"scenes_{loc_id}.csv", index=False)
-    frames = [pd.read_csv(RAW / f"points_{k}.csv") for k in LOCATIONS if (RAW / f"points_{k}.csv").exists()]
-    scenes = [pd.read_csv(RAW / f"scenes_{k}.csv") for k in LOCATIONS if (RAW / f"scenes_{k}.csv").exists()]
-    pd.concat(frames).round(6).to_csv(OUT / "points_inputs.csv", index=False)
-    pd.concat(scenes).to_csv(OUT / "landsat_scene_inventory.csv", index=False)
-    sums = [f"{hashlib.sha256((OUT / n).read_bytes()).hexdigest()}  {n}" for n in ("points_inputs.csv", "landsat_scene_inventory.csv")]
-    (OUT / "SHA256SUMS.txt").write_text("\n".join(sums) + "\n", encoding="utf-8")
+    raw.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
+    if not a.merge_only:
+        cat = catalog()
+        for loc_id in (a.only or list(LOCATIONS)):
+            pts, inv = build(loc_id, cat, a.habitat)
+            pts[cols].to_csv(raw / f"points_{loc_id}.csv", index=False)
+            pd.DataFrame(inv).to_csv(raw / f"scenes_{loc_id}.csv", index=False)
+    OUT_ = out
+    frames = [pd.read_csv(raw / f"points_{k}.csv") for k in LOCATIONS if (raw / f"points_{k}.csv").exists()]
+    scenes = [pd.read_csv(raw / f"scenes_{k}.csv") for k in LOCATIONS if (raw / f"scenes_{k}.csv").exists()]
+    pd.concat(frames).round(6).to_csv(OUT_ / "points_inputs.csv", index=False)
+    pd.concat(scenes).to_csv(OUT_ / "landsat_scene_inventory.csv", index=False)
+    sums = [f"{hashlib.sha256((OUT_ / n).read_bytes()).hexdigest()}  {n}" for n in ("points_inputs.csv", "landsat_scene_inventory.csv")]
+    (OUT_ / "SHA256SUMS.txt").write_text("\n".join(sums) + "\n", encoding="utf-8")
     print(json.dumps({"points": int(sum(len(f) for f in frames))}))
     return 0
 

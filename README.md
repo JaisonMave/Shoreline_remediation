@@ -34,18 +34,23 @@ Plan: [docs/CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](docs/CLAUDE_V6_UNIFIED_MAP_AND
   *Study & benchmark locations* modes are one **Comprehensive map**. It shows each location in its own colour:
   - the three Louisiana basins;
   - the 350 Texas TXY cells;
-  - 288 derived shoreline points around Grand Bay, Guadalete, Ram Island, Wild Harbor, Ile Grande and Taean, from ESA
-    WorldCover 2021 and Landsat 8.
+  - 259 derived shoreline points around Grand Bay, Guadalete, Ram Island, Wild Harbor, Ile Grande and Taean. Since the
+    tidal-marsh rebuild (8 Dec 2026), a point is marsh when the global tidal-marsh map 2020 covers at least half of its
+    cell's land. Land and water come from ESA WorldCover 2021, and the trend comes from Landsat 8. The first
+    WorldCover-only build (288 points) is kept as the record.
 
   Every salt-marsh edge point with valid inputs shows **`edge_loss_v1` and HT-1.0 rev. 2 side by side** with the no-change
   reference. Outside Louisiana, `edge_loss_v1` is an extrapolation and HT-1.0 is a development model that is not ready.
   Other habitats show no number. Scenario Studio can take the reference retreat rate from either model (badge
-  *Derived*, with a citation to the model card). Data: [data/external/map_points_v6_1/SOURCE.md](data/external/map_points_v6_1/SOURCE.md).
+  *Derived*, with a citation to the model card). Data: [data/external/map_points_v6_1_tm/SOURCE.md](data/external/map_points_v6_1_tm/SOURCE.md).
 - **V6.1 map-point checks (8 Dec 2026):**
-  - **Habitat check:** C-CAP, the global tidal-marsh map 2020 (Worthington et al., CC BY 4.0), surface water and a
-    blind visual sample show that the WorldCover marsh-edge points are mostly right at the US locations but mostly
-    wrong at Guadalete, Ile Grande and Taean. Those three locations carry a **Habitat unreliable here** warning; the
-    US locations carry a caution.
+  - **Habitat check of the rebuilt points:** NOAA C-CAP and a blind visual sample (AI interpretation, not expert review)
+    were used. The tidal-marsh map no longer counts, because it now defines the points.
+    - C-CAP confirms Grand Bay 59/60, Ram Island 8/16 and Wild Harbor 5/11.
+    - The visual sample confirms 14 of 39 marsh-edge points, against 15 of 38 for the first build.
+    - The rebuild did not make the points look more like marsh edges.
+    - Grand Bay is **Habitat largely confirmed**. The other five locations carry a **Habitat unreliable here**
+      warning.
   - **External check:** MPX-1.0 was pre-registered before scoring. At Grand Bay both models beat no change (weak
     evidence, 11 units); the other locations were not assessed. No model's status changed.
   - Details: [docs/MAP_POINT_EXTERNAL_CHECK_RESULTS.md](docs/MAP_POINT_EXTERNAL_CHECK_RESULTS.md).

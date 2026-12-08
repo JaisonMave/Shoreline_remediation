@@ -34,7 +34,7 @@ FORECAST_CSS = ("<style>.st-key-atlas_fc_metrics [data-testid='stMetric']{paddin
 FAINT_ALPHA, SOLID_ALPHA = 70, 225
 POINT_KIND = {"louisiana_basin": "Louisiana NAIP edge cell (training data of both models)",
               "texas": "Texas upper-coast cell (TXY-3.0 footprint)",
-              "external": "Derived shoreline point (WorldCover 2021 and Landsat 8); no observation here"}
+              "external": "Derived shoreline point (tidal-marsh map 2020, WorldCover 2021 and Landsat 8); no observation here"}
 
 
 def _loc_label(loc_id: str) -> str:
@@ -344,6 +344,7 @@ def summary_with_warnings() -> pd.DataFrame:
     w = w.rename(columns={"habitat_warning": "Habitat check", "visual_confirmed": "Visual check (marsh edge)",
                           "ccap_confirmed": "NOAA C-CAP (salt marsh)", "tidal_marsh_confirmed": "Tidal-marsh map 2020"})
     cols = ["Habitat check", "Visual check (marsh edge)", "NOAA C-CAP (salt marsh)", "Tidal-marsh map 2020"]
+    cols = [c for c in cols if (w[c].astype(str) != "").any()]          # drop a source that checks nothing here
     return s.merge(w[["Location"] + cols], on="Location", how="left").fillna({c: "" for c in cols})
 
 

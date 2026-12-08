@@ -66,7 +66,9 @@ def test_points_without_a_naip_pair_say_why(trend):
 
 def test_loader_returns_a_labelled_record_and_none_elsewhere(trend):
     from src.shoreline_remediation import atlas_naip as N
-    pid = trend.dropna(subset=["pre_rate_naip"]).point_id.iloc[0]
+    tm = pd.read_csv(ROOT / "data" / "external" / "map_points_v6_1_tm_naip" / "naip_trend.csv")   # the map's inventory
+    assert N.PATH.parent.name == "map_points_v6_1_tm_naip"
+    pid = tm.dropna(subset=["pre_rate_naip"]).point_id.iloc[0]
     rec = N.naip_trend(pid)
     assert rec["point_id"] == pid and isinstance(rec["pre_rate_naip"], float)
     assert "public domain" in rec["source"] and "Landsat" in rec["note_text"]
@@ -77,6 +79,7 @@ def test_loader_returns_a_labelled_record_and_none_elsewhere(trend):
 
 def test_naip_trend_is_not_read_by_any_forecast_or_model_code():
     src = ROOT / "src" / "shoreline_remediation"
-    readers = {p.name for p in src.rglob("*.py") if "map_points_v6_1_naip" in p.read_text(encoding="utf-8")}
+    readers = {p.name for p in src.rglob("*.py")
+               if any(k in p.read_text(encoding="utf-8") for k in ("map_points_v6_1_naip", "map_points_v6_1_tm_naip"))}
     assert readers <= {"atlas_naip.py"}
     assert "atlas_naip" not in (src / "point_forecasts.py").read_text(encoding="utf-8")

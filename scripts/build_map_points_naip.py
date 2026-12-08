@@ -236,6 +236,12 @@ def build(loc_id: str, points: pd.DataFrame, cat) -> tuple[pd.DataFrame, pd.Data
 
 
 def main() -> int:
+    global POINTS, RAW, OUT
+    if "--inventory" in sys.argv and sys.argv[sys.argv.index("--inventory") + 1] == "tidal_marsh":
+        # the rebuilt inventory (marsh from the tidal-marsh map), into its own folders
+        POINTS = ROOT / "data" / "external" / "map_points_v6_1_tm" / "points_inputs.csv"
+        RAW = ROOT / "data" / "raw" / "map_points_v6_1_tm_naip"
+        OUT = ROOT / "data" / "external" / "map_points_v6_1_tm_naip"
     RAW.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     pts = pd.read_csv(POINTS)

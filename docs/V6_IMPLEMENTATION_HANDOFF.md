@@ -1366,3 +1366,33 @@ V6 Sessions 1–7 are complete, committed and published on `origin/model_v6`. Re
   - (c) pre-register MPX-1.1 with a longer Landsat 5 window or a lower scene minimum for Guadalete (a new protocol
     version, never a rerun of MPX-1.0).
 
+## V6.1 map points rebuilt from the global tidal-marsh map (2026-12-08; branch `model_v6.1`, owner request)
+
+- **Done:** the external map-point inventory was rebuilt so that marsh points come from Global tidal marshes 2020 v2.6.
+  - Rule: tidal-marsh share of the cell's WorldCover land pixels >= 0.5.
+  - Result: 259 points, 146 marsh.
+  - The checks were rerun on the new inventory: C-CAP, JRC GSW, NAIP second trend and a blind visual check by a fresh
+    subagent.
+  - The map now reads the new inventory, and the first build is kept as the record. Numbers are in the CHANGELOG entry.
+- **Result:**
+  - Grand Bay is "largely confirmed".
+  - Guadalete, Ile Grande, Ram Island, Wild Harbor and Taean are "Habitat unreliable here". The visual confirmation
+    there is 0/5 to 3/7, and C-CAP gives Ram Island 8/16 and Wild Harbor 5/11.
+  - The rebuild did not improve habitat reliability over the first build. The differences are within sampling noise.
+- **Files:**
+  - Scripts: `scripts/{build_map_points,check_map_point_habitat,build_map_points_naip,build_map_point_image_check,build_catalogue}.py`.
+  - Code: `src/shoreline_remediation/{atlas_points,atlas_naip,atlas_habitat,ui_atlas,ui_landing,site_evidence}.py`.
+  - Validation: `validation/intl_independence_audit.py`.
+  - Data: `data/external/map_points_v6_1_tm{,_habitat,_naip,_imagecheck}/` and
+    `results/map_points_v6_1_tm_imagecheck/sheets/`.
+  - Tests: `tests/test_map_points_tm.py` (new); `tests/test_{comprehensive_map,map_point_habitat,map_points_naip,intl_cases}.py`.
+- **Tests:** `python -m pytest -q -p no:cacheprovider` gave 1982 passed, 3 skipped and 0 failed (22 min).
+- **Not changed:** registry, scope tiers, `run_decision()`, MPX-1.0, frozen artifacts, HT-1.0 stop decision, and the
+  Texas Tier 2 data (unopened).
+- **Open (owner choice):**
+  - (a) Keep the rebuilt inventory on the map, or switch the map back to the first build (one line:
+    `atlas_points.EXT_PATH` and the three check paths).
+  - (b) Restrict the external map to locations with a confirmed habitat (today Grand Bay only), or keep all six with
+    warnings.
+  - (c) Get a second, independent labeller (expert or field) for the non-US sample before drawing firmer conclusions.
+

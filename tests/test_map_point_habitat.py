@@ -66,18 +66,23 @@ def test_tidal_marsh_source_is_pinned_to_the_zenodo_record_and_its_md5s():
     assert "8420753" in src and "CC BY 4.0" in src and "Worthington" in src
 
 
+TM_DIR = ROOT / "data" / "external" / "map_points_v6_1_tm_habitat"      # checks of the inventory the map uses
+
+
 def test_loader_and_summary():
-    us_pt = pd.read_csv(DIR / "habitat_crosscheck.csv").query("location_id == 'GB-1.0'").point_id.iloc[0]
+    assert AH.DIR == TM_DIR and AH.FLAG == "inventory_marsh"
+    us_pt = pd.read_csv(TM_DIR / "habitat_crosscheck.csv").query("location_id == 'GB-1.0'").point_id.iloc[0]
     r = AH.habitat_check(us_pt)
     assert r and r["agreement"] in ("agree", "disagree") and r["summary"]
-    assert isinstance(r["worldcover_marsh"], bool)
-    gv = AH.habitat_check(pd.read_csv(POINTS).query("location_id == 'GV-1.0'").point_id.iloc[0])
-    assert gv["agreement"] == "no_independent_source" and "tidal-marsh map" in gv["summary"]
+    assert isinstance(r["inventory_marsh"], bool) and isinstance(r["worldcover_marsh"], bool)
+    gv_pt = pd.read_csv(TM_DIR / "habitat_crosscheck.csv").query("location_id == 'GV-1.0'").point_id.iloc[0]
+    gv = AH.habitat_check(gv_pt)
+    assert gv["agreement"] == "no_independent_source" and "C-CAP does not cover" in gv["summary"]
     assert AH.habitat_check("louisiana:barataria:no-such-cell") is None
     s = AH.location_agreement()
-    assert len(s) == 6 and s.n_points.astype(int).sum() == 288
+    assert len(s) == 6 and s.n_points.astype(int).sum() == 259
     gb = s.set_index("location_id").loc["GB-1.0"]
-    assert int(gb.n_worldcover_marsh_confirmed_by_ccap) <= int(gb.n_worldcover_marsh)
+    assert int(gb.n_inventory_marsh_confirmed_by_ccap) <= int(gb.n_inventory_marsh)
 
 
 # ------------------------------------------------------------------ habitat warnings (display convention)
@@ -91,11 +96,8 @@ def test_location_warnings_follow_the_declared_thresholds():
         shares = [a / b for a, b in pairs if b]
         lo = min(shares)
         assert w.level == ("strong" if lo < H.STRONG_BELOW else "caution" if lo < H.CAUTION_BELOW else "checked")
-    # the three non-US locations: low visual confirmation, and the tidal-marsh map confirms under half
-    assert set(t.index[t.level == "strong"]) == {"GV-1.0", "INTL-AMOCO-ILEGRANDE", "INTL-HEBEI-TAEAN"}
-    for loc in ("GV-1.0", "INTL-AMOCO-ILEGRANDE", "INTL-HEBEI-TAEAN"):
-        tc, tn = H.tm_confirmation(loc)
-        assert tn and tc / tn < H.STRONG_BELOW
+        # the tidal-marsh map defines the map's marsh points, so it never counts as an independent check here
+        assert H.tm_confirmation(loc) == (None, None)
 
 
 def test_warnings_never_touch_points_or_forecasts_and_skip_louisiana_and_texas():

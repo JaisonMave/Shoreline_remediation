@@ -20,7 +20,8 @@ APP = str(ROOT / "src" / "shoreline_remediation" / "dashboard.py")
 from src.shoreline_remediation import atlas_points as AP, point_forecasts as PF, site_evidence as SE  # noqa: E402
 from src.shoreline_remediation.scenario_studio import equations as EQ, quick as Q, workspace as WS, editor as ED  # noqa: E402
 
-EXT = ROOT / "data" / "external" / "map_points_v6_1"
+EXT = ROOT / "data" / "external" / "map_points_v6_1_tm"              # the inventory the map uses (tidal-marsh rebuild)
+EXT_RECORD = ROOT / "data" / "external" / "map_points_v6_1"         # first WorldCover-only build, kept as a record
 
 
 def _point(location_id: str, marsh: bool = True) -> dict:
@@ -43,14 +44,15 @@ def test_every_location_has_points_and_its_own_colour():
 def test_derived_points_carry_no_observation_and_their_files_match_checksums():
     d = AP.load_points()
     ext = d[d.status == "external_point"]
-    assert len(ext) == 288 and ext.observed_rate.isna().all()
+    assert len(ext) == 259 and ext.observed_rate.isna().all()
     assert set(ext.observed_label) == {"No observation at this derived point"}
-    for line in (EXT / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines():
-        digest, name = line.split()
-        assert hashlib.sha256((EXT / name).read_bytes()).hexdigest() == digest, name
+    for folder in (EXT, EXT_RECORD):
+        for line in (folder / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines():
+            digest, name = line.split()
+            assert hashlib.sha256((folder / name).read_bytes()).hexdigest() == digest, (folder.name, name)
     raw = pd.read_csv(EXT / "points_inputs.csv")
     assert raw.water_1km_t0.between(0, 1).all() and raw.water_250m_t0.between(0, 1).all()
-    assert raw.fetch_mean_m.between(0, 10000).all() and (raw.marsh_edge == (raw.wc_class == 90)).all()
+    assert raw.fetch_mean_m.between(0, 10000).all() and (raw.marsh_edge == (raw.tm_share_land >= 0.5)).all()
 
 
 def test_nearest_point_matches_only_close_coordinates():
@@ -105,7 +107,7 @@ def test_ht_forecast_refuses_invalid_inputs_and_uncalibrated_interval_is_from_th
 def test_forecast_table_has_one_row_per_point_and_reasons_for_blanks():
     d = AP.load_points()
     t = PF.forecast_table(d[d.location_id == "INTL-HEBEI-TAEAN"], lambda _k: None)
-    assert len(t) == 31 and t.ht_rev2_m_per_yr.notna().sum() == 11
+    assert len(t) == 27 and t.ht_rev2_m_per_yr.notna().sum() == 7          # rebuilt inventory: 7 tidal-marsh points
     assert t[t.ht_rev2_m_per_yr.isna()].no_forecast_reason.notna().all()
 
 

@@ -1,0 +1,260 @@
+point_id,location_id,inventory_marsh,ccap_class,ccap_marsh,gsw_occurrence,gsw_edge,agreement,note,ccap_class_name,ccap_marsh_share,gsw_water_share,ccap_year,tm_marsh,tm_marsh_share,tm_agreement,worldcover_marsh
+GB-1.0:3649_33598,GB-1.0,True,18,True,76.4,True,agree,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh,Estuarine Emergent Wetland,1.0,0.65,2016,False,0.45,disagree,True
+GB-1.0:3669_33627,GB-1.0,True,18,True,39.1,True,agree,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh,Estuarine Emergent Wetland,1.0,0.485,2016,False,0.344,disagree,True
+GB-1.0:3639_33626,GB-1.0,True,18,True,6.3,False,agree,GSW 1984-2020 shows no land/water edge in the 200 m box,Estuarine Emergent Wetland,1.0,0.035,2016,True,0.78,agree,True
+GB-1.0:3638_33600,GB-1.0,True,18,True,28.9,True,agree,,Estuarine Emergent Wetland,1.0,0.32,2016,True,0.727,agree,True
+GB-1.0:3627_33611,GB-1.0,True,18,True,12.3,False,agree,GSW 1984-2020 shows no land/water edge in the 200 m box,Estuarine Emergent Wetland,1.0,0.022,2016,True,0.777,agree,True
+GB-1.0:3614_33592,GB-1.0,True,18,True,38.3,True,agree,,Estuarine Emergent Wetland,1.0,0.475,2016,True,0.635,agree,True
+GB-1.0:3632_33591,GB-1.0,True,18,True,68.0,True,agree,,Estuarine Emergent Wetland,0.769,0.85,2016,True,0.703,agree,True
+GB-1.0:3598_33598,GB-1.0,True,18,True,82.3,True,agree,,Estuarine Emergent Wetland,1.0,0.682,2016,True,0.852,agree,True
+GB-1.0:3595_33580,GB-1.0,True,18,True,55.4,True,agree,,Estuarine Emergent Wetland,1.0,0.36,2016,True,0.843,agree,True
+GB-1.0:3636_33595,GB-1.0,True,18,True,23.2,True,agree,,Estuarine Emergent Wetland,1.0,0.477,2016,True,0.532,agree,True
+GB-1.0:3650_33587,GB-1.0,True,18,True,36.9,True,agree,,Estuarine Emergent Wetland,1.0,0.537,2016,True,0.9,agree,True
+GB-1.0:3631_33610,GB-1.0,True,18,True,32.5,True,agree,,Estuarine Emergent Wetland,1.0,0.292,2016,True,0.5,agree,True
+GB-1.0:3619_33595,GB-1.0,True,18,True,39.6,True,agree,,Estuarine Emergent Wetland,1.0,0.15,2016,True,0.972,agree,True
+GB-1.0:3651_33579,GB-1.0,True,18,True,43.1,True,agree,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh,Estuarine Emergent Wetland,0.907,0.555,2016,False,0.268,disagree,True
+GB-1.0:3654_33637,GB-1.0,True,18,True,50.9,True,agree,,Estuarine Emergent Wetland,1.0,0.35,2016,True,0.929,agree,True
+GB-1.0:3645_33605,GB-1.0,True,18,True,51.7,True,agree,,Estuarine Emergent Wetland,1.0,0.352,2016,True,0.52,agree,True
+GB-1.0:3590_33608,GB-1.0,True,18,True,27.3,True,agree,,Estuarine Emergent Wetland,1.0,0.13,2016,True,0.6,agree,True
+GB-1.0:3634_33606,GB-1.0,True,18,True,68.4,True,agree,,Estuarine Emergent Wetland,1.0,0.427,2016,True,0.741,agree,True
+GB-1.0:3657_33589,GB-1.0,True,18,True,55.6,True,agree,,Estuarine Emergent Wetland,1.0,0.54,2016,True,0.7,agree,True
+GB-1.0:3619_33604,GB-1.0,True,18,True,36.4,True,agree,,Estuarine Emergent Wetland,1.0,0.398,2016,True,0.788,agree,True
+GB-1.0:3618_33623,GB-1.0,True,14,False,7.1,True,disagree,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh; Inventory (tidal-marsh map) marsh; C-CAP 2016 majority land class is Palustrine Scrub/Shrub Wetland,Palustrine Scrub/Shrub Wetland,0.234,0.27,2016,False,0.357,disagree,False
+GB-1.0:3622_33603,GB-1.0,True,18,True,32.9,True,agree,,Estuarine Emergent Wetland,1.0,0.32,2016,True,0.594,agree,True
+GB-1.0:3592_33597,GB-1.0,True,18,True,45.3,True,agree,,Estuarine Emergent Wetland,1.0,0.603,2016,True,0.944,agree,True
+GB-1.0:3654_33633,GB-1.0,True,18,True,44.5,True,agree,,Estuarine Emergent Wetland,1.0,0.453,2016,True,0.842,agree,True
+GB-1.0:3595_33590,GB-1.0,True,18,True,51.0,True,agree,,Estuarine Emergent Wetland,1.0,0.315,2016,True,0.783,agree,True
+GB-1.0:3653_33583,GB-1.0,True,18,True,34.7,True,agree,,Estuarine Emergent Wetland,1.0,0.255,2016,True,0.815,agree,True
+GB-1.0:3657_33599,GB-1.0,True,18,True,40.0,True,agree,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh,Estuarine Emergent Wetland,1.0,0.552,2016,False,0.421,disagree,True
+GB-1.0:3632_33601,GB-1.0,True,18,True,8.4,True,agree,,Estuarine Emergent Wetland,1.0,0.212,2016,True,0.967,agree,True
+GB-1.0:3672_33621,GB-1.0,True,18,True,37.5,True,agree,,Estuarine Emergent Wetland,1.0,0.525,2016,True,0.8,agree,True
+GB-1.0:3657_33626,GB-1.0,True,18,True,50.3,True,agree,,Estuarine Emergent Wetland,1.0,0.562,2016,True,0.78,agree,True
+GB-1.0:3622_33596,GB-1.0,True,18,True,55.0,True,agree,,Estuarine Emergent Wetland,1.0,0.51,2016,True,0.762,agree,True
+GB-1.0:3653_33624,GB-1.0,True,18,True,14.9,True,agree,,Estuarine Emergent Wetland,1.0,0.1,2016,True,0.705,agree,True
+GB-1.0:3643_33623,GB-1.0,True,18,True,10.0,True,agree,,Estuarine Emergent Wetland,1.0,0.152,2016,True,1.0,agree,True
+GB-1.0:3615_33615,GB-1.0,True,18,True,42.8,True,agree,,Estuarine Emergent Wetland,1.0,0.37,2016,True,0.82,agree,False
+GB-1.0:3643_33628,GB-1.0,True,18,True,33.4,True,agree,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh,Estuarine Emergent Wetland,1.0,0.307,2016,False,0.415,disagree,True
+GB-1.0:3612_33607,GB-1.0,True,18,True,8.3,True,agree,,Estuarine Emergent Wetland,1.0,0.237,2016,True,0.815,agree,True
+GB-1.0:3617_33600,GB-1.0,True,18,True,34.7,True,agree,,Estuarine Emergent Wetland,1.0,0.5,2016,True,0.873,agree,True
+GB-1.0:3606_33600,GB-1.0,True,18,True,18.0,False,agree,GSW 1984-2020 shows no land/water edge in the 200 m box,Estuarine Emergent Wetland,1.0,0.065,2016,True,0.82,agree,True
+GB-1.0:3633_33598,GB-1.0,True,18,True,31.8,True,agree,,Estuarine Emergent Wetland,1.0,0.412,2016,True,0.743,agree,True
+GB-1.0:3646_33592,GB-1.0,True,18,True,43.7,True,agree,,Estuarine Emergent Wetland,1.0,0.405,2016,True,0.727,agree,True
+GB-1.0:3598_33607,GB-1.0,True,18,True,39.0,True,agree,,Estuarine Emergent Wetland,1.0,0.405,2016,True,0.672,agree,True
+GB-1.0:3608_33570,GB-1.0,True,18,True,23.8,True,agree,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh,Estuarine Emergent Wetland,1.0,0.393,2016,False,0.264,disagree,True
+GB-1.0:3588_33581,GB-1.0,True,18,True,40.0,True,agree,,Estuarine Emergent Wetland,1.0,0.537,2016,True,0.536,agree,True
+GB-1.0:3640_33593,GB-1.0,True,18,True,22.2,True,agree,,Estuarine Emergent Wetland,1.0,0.472,2016,True,0.667,agree,True
+GB-1.0:3651_33635,GB-1.0,True,18,True,44.9,True,agree,,Estuarine Emergent Wetland,1.0,0.292,2016,True,0.95,agree,True
+GB-1.0:3666_33628,GB-1.0,True,18,True,44.4,True,agree,,Estuarine Emergent Wetland,1.0,0.205,2016,True,0.759,agree,True
+GB-1.0:3601_33609,GB-1.0,True,18,True,18.6,True,agree,,Estuarine Emergent Wetland,1.0,0.188,2016,True,0.787,agree,True
+GB-1.0:3603_33598,GB-1.0,True,18,True,41.0,True,agree,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh,Estuarine Emergent Wetland,1.0,0.398,2016,False,0.491,disagree,True
+GB-1.0:3643_33612,GB-1.0,True,18,True,34.8,True,agree,,Estuarine Emergent Wetland,1.0,0.388,2016,True,0.8,agree,True
+GB-1.0:3656_33582,GB-1.0,True,18,True,6.6,True,agree,,Estuarine Emergent Wetland,1.0,0.23,2016,True,0.53,agree,True
+GB-1.0:3642_33600,GB-1.0,True,18,True,60.1,True,agree,,Estuarine Emergent Wetland,1.0,0.598,2016,True,0.564,agree,True
+GB-1.0:3649_33607,GB-1.0,True,18,True,37.1,True,agree,,Estuarine Emergent Wetland,1.0,0.185,2016,True,0.588,agree,True
+GB-1.0:3639_33615,GB-1.0,True,18,True,46.3,True,agree,,Estuarine Emergent Wetland,1.0,0.375,2016,True,0.857,agree,True
+GB-1.0:3630_33605,GB-1.0,True,18,True,5.4,False,agree,GSW 1984-2020 shows no land/water edge in the 200 m box,Estuarine Emergent Wetland,1.0,0.0,2016,True,1.0,agree,True
+GB-1.0:3654_33628,GB-1.0,True,18,True,20.6,True,agree,,Estuarine Emergent Wetland,1.0,0.475,2016,True,0.912,agree,True
+GB-1.0:3660_33585,GB-1.0,True,18,True,2.5,True,agree,,Estuarine Emergent Wetland,1.0,0.2,2016,True,0.63,agree,True
+GB-1.0:3627_33599,GB-1.0,True,18,True,45.5,True,agree,,Estuarine Emergent Wetland,0.864,0.328,2016,True,0.836,agree,True
+GB-1.0:3590_33604,GB-1.0,True,18,True,17.4,True,agree,,Estuarine Emergent Wetland,1.0,0.345,2016,True,0.925,agree,True
+GB-1.0:3592_33579,GB-1.0,True,18,True,79.4,True,agree,,Estuarine Emergent Wetland,1.0,0.625,2016,True,0.692,agree,True
+GB-1.0:3653_33588,GB-1.0,True,18,True,38.1,True,agree,,Estuarine Emergent Wetland,1.0,0.525,2016,True,0.924,agree,True
+GB-1.0:3641_33613,GB-1.0,False,18,True,39.8,True,disagree,Inventory (tidal-marsh map) not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,1.0,0.225,2016,False,0.395,agree,True
+GB-1.0:3627_33592,GB-1.0,False,18,True,58.0,True,disagree,Inventory (tidal-marsh map) not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,1.0,0.63,2016,False,0.0,agree,True
+GB-1.0:3597_33601,GB-1.0,False,18,True,48.7,True,disagree,Inventory (tidal-marsh map) not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,1.0,0.542,2016,False,0.24,agree,True
+GB-1.0:3650_33609,GB-1.0,False,18,True,57.1,True,disagree,Inventory (tidal-marsh map) not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,1.0,0.455,2016,False,0.0,agree,True
+GB-1.0:3671_33618,GB-1.0,False,18,True,82.7,True,disagree,Inventory (tidal-marsh map) not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,1.0,0.757,2016,False,0.0,agree,True
+GB-1.0:3592_33595,GB-1.0,False,18,True,51.2,True,disagree,Inventory (tidal-marsh map) not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,1.0,0.818,2016,False,0.0,agree,True
+GB-1.0:3656_33628,GB-1.0,False,18,True,29.5,True,disagree,Inventory (tidal-marsh map) not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,1.0,0.463,2016,False,0.065,agree,True
+GB-1.0:3661_33624,GB-1.0,False,18,True,87.6,True,disagree,Inventory (tidal-marsh map) not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,1.0,0.785,2016,False,0.0,agree,True
+GB-1.0:3610_33624,GB-1.0,False,18,True,30.0,True,disagree,Inventory (tidal-marsh map) not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,1.0,0.212,2016,False,0.219,agree,True
+GB-1.0:3671_33628,GB-1.0,False,18,True,65.2,True,disagree,Inventory (tidal-marsh map) not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,1.0,0.58,2016,False,0.0,agree,True
+GB-1.0:3612_33596,GB-1.0,False,18,True,96.3,True,disagree,"GSW shows no land in the 100 m cell, so the tidal-marsh share is undefined; Inventory (tidal-marsh map) not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland",Estuarine Emergent Wetland,1.0,0.9,2016,False,,agree,True
+GB-1.0:3589_33581,GB-1.0,False,18,True,78.1,True,disagree,Inventory (tidal-marsh map) not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,1.0,0.65,2016,False,0.379,agree,True
+GB-1.0:3588_33605,GB-1.0,False,18,True,19.2,True,disagree,Inventory (tidal-marsh map) not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,1.0,0.388,2016,False,0.0,agree,True
+GB-1.0:3649_33585,GB-1.0,False,18,True,80.0,True,disagree,Inventory (tidal-marsh map) not marsh; tidal-marsh map 2020 marsh; Inventory (tidal-marsh map) not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,1.0,0.657,2016,True,0.619,disagree,True
+GB-1.0:3591_33599,GB-1.0,False,18,True,47.2,True,disagree,Inventory (tidal-marsh map) not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,1.0,0.438,2016,False,0.34,agree,True
+GB-1.0:3613_33630,GB-1.0,False,15,False,4.9,False,agree,GSW 1984-2020 shows no land/water edge in the 200 m box,Palustrine Emergent Wetland,0.0,0.075,2016,False,0.0,agree,False
+GB-1.0:3624_33603,GB-1.0,False,18,True,30.4,True,disagree,Inventory (tidal-marsh map) not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,0.873,0.27,2016,False,0.433,agree,False
+GB-1.0:3660_33633,GB-1.0,False,18,True,41.6,True,disagree,Inventory (tidal-marsh map) not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,1.0,0.285,2016,False,0.304,agree,True
+GB-1.0:3650_33592,GB-1.0,False,18,True,73.3,True,disagree,Inventory (tidal-marsh map) not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,1.0,0.713,2016,False,0.0,agree,True
+GB-1.0:3648_33603,GB-1.0,False,18,True,36.3,True,disagree,Inventory (tidal-marsh map) not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,1.0,0.455,2016,False,0.0,agree,True
+GV-1.0:7517_40525,GV-1.0,True,,,17.5,True,no_independent_source,no C-CAP for this location,,,0.223,,True,0.5,agree,True
+GV-1.0:7498_40500,GV-1.0,True,,,56.5,True,no_independent_source,no C-CAP for this location,,,0.598,,True,0.583,agree,True
+GV-1.0:7501_40496,GV-1.0,True,,,68.2,True,no_independent_source,no C-CAP for this location,,,0.59,,True,1.0,agree,True
+GV-1.0:7502_40541,GV-1.0,True,,,38.3,True,no_independent_source,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh; no C-CAP for this location,,,0.492,,False,0.354,disagree,True
+GV-1.0:7509_40537,GV-1.0,True,,,1.6,True,no_independent_source,no C-CAP for this location,,,0.198,,True,0.714,agree,True
+GV-1.0:7505_40538,GV-1.0,True,,,19.4,True,no_independent_source,no C-CAP for this location,,,0.39,,True,0.68,agree,True
+GV-1.0:7523_40503,GV-1.0,True,,,39.4,True,no_independent_source,no C-CAP for this location,,,0.302,,True,0.533,agree,True
+GV-1.0:7510_40507,GV-1.0,True,,,74.9,True,no_independent_source,no C-CAP for this location,,,0.555,,True,0.952,agree,True
+GV-1.0:7534_40494,GV-1.0,True,,,24.1,True,no_independent_source,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh; no C-CAP for this location,,,0.12,,False,0.37,disagree,True
+GV-1.0:7499_40504,GV-1.0,True,,,4.0,False,no_independent_source,no C-CAP for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.037,,True,0.75,agree,True
+GV-1.0:7543_40519,GV-1.0,True,,,8.9,False,no_independent_source,no C-CAP for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,,True,0.6,agree,True
+GV-1.0:7540_40517,GV-1.0,True,,,32.3,False,no_independent_source,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh; no C-CAP for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.08,,False,0.353,disagree,True
+GV-1.0:7507_40504,GV-1.0,True,,,65.1,True,no_independent_source,no C-CAP for this location,,,0.583,,True,0.688,agree,True
+GV-1.0:7498_40543,GV-1.0,True,,,48.1,True,no_independent_source,no C-CAP for this location,,,0.453,,True,0.52,agree,True
+GV-1.0:7532_40497,GV-1.0,True,,,63.4,True,no_independent_source,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh; no C-CAP for this location,,,0.398,,False,0.433,disagree,True
+GV-1.0:7511_40504,GV-1.0,True,,,14.1,True,no_independent_source,no C-CAP for this location,,,0.26,,True,0.753,agree,True
+GV-1.0:7524_40507,GV-1.0,True,,,47.1,True,no_independent_source,no C-CAP for this location,,,0.445,,True,0.731,agree,True
+GV-1.0:7528_40540,GV-1.0,True,,,56.1,True,no_independent_source,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh; no C-CAP for this location,,,0.557,,False,0.476,disagree,True
+GV-1.0:7515_40519,GV-1.0,True,,,10.8,True,no_independent_source,no C-CAP for this location,,,0.263,,True,0.773,agree,True
+GV-1.0:7527_40498,GV-1.0,True,,,24.4,True,no_independent_source,no C-CAP for this location,,,0.35,,True,0.847,agree,True
+GV-1.0:7525_40539,GV-1.0,True,,,17.6,True,no_independent_source,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh; no C-CAP for this location,,,0.338,,False,0.4,disagree,True
+GV-1.0:7514_40505,GV-1.0,True,,,15.8,True,no_independent_source,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh; no C-CAP for this location,,,0.245,,False,0.357,disagree,True
+GV-1.0:7495_40543,GV-1.0,True,,,13.3,True,no_independent_source,no C-CAP for this location,,,0.335,,True,0.902,agree,True
+GV-1.0:7544_40522,GV-1.0,True,,,56.8,True,no_independent_source,no C-CAP for this location,,,0.56,,True,0.625,agree,True
+GV-1.0:7495_40503,GV-1.0,True,,,40.8,True,no_independent_source,no C-CAP for this location,,,0.425,,True,0.69,agree,True
+GV-1.0:7514_40539,GV-1.0,True,,,37.4,True,no_independent_source,no C-CAP for this location,,,0.438,,True,0.714,agree,True
+GV-1.0:7537_40512,GV-1.0,True,,,24.2,False,no_independent_source,no C-CAP for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.028,,True,0.6,agree,True
+GV-1.0:7514_40522,GV-1.0,True,,,52.4,True,no_independent_source,no C-CAP for this location,,,0.482,,True,1.0,agree,True
+GV-1.0:7536_40542,GV-1.0,True,,,31.5,True,no_independent_source,no C-CAP for this location,,,0.403,,True,0.866,agree,True
+GV-1.0:7532_40541,GV-1.0,True,,,72.6,True,no_independent_source,no C-CAP for this location,,,0.532,,True,0.769,agree,True
+GV-1.0:7547_40520,GV-1.0,True,,,53.0,True,no_independent_source,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh; no C-CAP for this location,,,0.557,,False,0.486,disagree,True
+GV-1.0:7501_40493,GV-1.0,True,,,44.3,True,no_independent_source,no C-CAP for this location,,,0.47,,True,0.78,agree,False
+GV-1.0:7500_40507,GV-1.0,True,,,0.0,False,no_independent_source,no C-CAP for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,,True,0.84,agree,True
+GV-1.0:7534_40509,GV-1.0,True,,,20.4,False,no_independent_source,no C-CAP for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,,True,0.58,agree,True
+GV-1.0:7536_40538,GV-1.0,True,,,0.5,True,no_independent_source,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh; no C-CAP for this location,,,0.212,,False,0.4,disagree,False
+GV-1.0:7542_40543,GV-1.0,True,,,74.1,True,no_independent_source,no C-CAP for this location,,,0.545,,True,0.7,agree,True
+GV-1.0:7497_40507,GV-1.0,True,,,1.9,False,no_independent_source,no C-CAP for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.04,,True,0.71,agree,True
+GV-1.0:7539_40543,GV-1.0,True,,,31.9,True,no_independent_source,no C-CAP for this location,,,0.44,,True,0.769,agree,True
+GV-1.0:7552_40507,GV-1.0,True,,,5.3,False,no_independent_source,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh; no C-CAP for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,,False,0.44,disagree,True
+GV-1.0:7501_40509,GV-1.0,False,,,5.1,False,no_independent_source,no C-CAP for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,,False,0.0,agree,True
+GV-1.0:7518_40506,GV-1.0,False,,,40.6,True,no_independent_source,no C-CAP for this location,,,0.578,,False,0.0,agree,True
+GV-1.0:7496_40528,GV-1.0,False,,,13.9,True,no_independent_source,no C-CAP for this location,,,0.34,,False,0.0,agree,False
+GV-1.0:7485_40539,GV-1.0,False,,,45.3,True,no_independent_source,no C-CAP for this location,,,0.42,,False,0.0,agree,False
+GV-1.0:7535_40505,GV-1.0,False,,,37.3,True,no_independent_source,no C-CAP for this location,,,0.205,,False,0.0,agree,True
+GV-1.0:7540_40502,GV-1.0,False,,,59.4,True,no_independent_source,no C-CAP for this location,,,0.74,,False,0.0,agree,True
+GV-1.0:7483_40535,GV-1.0,False,,,29.5,True,no_independent_source,no C-CAP for this location,,,0.365,,False,0.0,agree,False
+GV-1.0:7528_40541,GV-1.0,False,,,63.4,True,no_independent_source,no C-CAP for this location,,,0.545,,False,0.0,agree,True
+GV-1.0:7508_40505,GV-1.0,False,,,48.0,True,no_independent_source,Inventory (tidal-marsh map) not marsh; tidal-marsh map 2020 marsh; no C-CAP for this location,,,0.395,,True,0.552,disagree,True
+GV-1.0:7564_40558,GV-1.0,False,,,30.0,True,no_independent_source,no C-CAP for this location,,,0.172,,False,0.0,agree,False
+GV-1.0:7487_40542,GV-1.0,False,,,47.0,True,no_independent_source,no C-CAP for this location,,,0.45,,False,0.0,agree,False
+GV-1.0:7525_40510,GV-1.0,False,,,53.2,True,no_independent_source,no C-CAP for this location,,,0.76,,False,0.0,agree,True
+GV-1.0:7562_40550,GV-1.0,False,,,21.7,True,no_independent_source,no C-CAP for this location,,,0.19,,False,0.0,agree,False
+GV-1.0:7504_40518,GV-1.0,False,,,9.7,True,no_independent_source,no C-CAP for this location,,,0.25,,False,0.0,agree,True
+GV-1.0:7555_40518,GV-1.0,False,,,7.4,False,no_independent_source,no C-CAP for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.007,,False,0.0,agree,False
+GV-1.0:7562_40546,GV-1.0,False,,,6.3,True,no_independent_source,no C-CAP for this location,,,0.1,,False,0.0,agree,False
+GV-1.0:7538_40531,GV-1.0,False,,,73.0,False,no_independent_source,"GSW shows no land in the 100 m cell, so the tidal-marsh share is undefined; no C-CAP for this location; GSW 1984-2020 shows no land/water edge in the 200 m box",,,1.0,,False,,agree,False
+GV-1.0:7510_40509,GV-1.0,False,,,28.6,True,no_independent_source,no C-CAP for this location,,,0.425,,False,0.0,agree,True
+GV-1.0:7558_40532,GV-1.0,False,,,29.3,False,no_independent_source,no C-CAP for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,,False,0.0,agree,True
+GV-1.0:7553_40527,GV-1.0,False,,,25.1,False,no_independent_source,no C-CAP for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,,False,0.0,agree,True
+INTL-B120-RAMISLAND:3482_46107,INTL-B120-RAMISLAND,True,18,True,50.1,True,agree,,Estuarine Emergent Wetland,1.0,0.328,2016,True,0.685,agree,True
+INTL-B120-RAMISLAND:3473_46074,INTL-B120-RAMISLAND,True,20,False,54.5,True,disagree,Inventory (tidal-marsh map) marsh; C-CAP 2016 majority land class is Bare Land,Bare Land,0.039,0.55,2016,True,0.95,agree,True
+INTL-B120-RAMISLAND:3495_46098,INTL-B120-RAMISLAND,True,4,False,49.8,True,disagree,Inventory (tidal-marsh map) marsh; C-CAP 2016 majority land class is Low Intensity Developed,Low Intensity Developed,0.0,0.425,2016,True,0.913,agree,False
+INTL-B120-RAMISLAND:3493_46117,INTL-B120-RAMISLAND,True,20,False,1.6,True,disagree,Inventory (tidal-marsh map) marsh; C-CAP 2016 majority land class is Bare Land,Bare Land,0.0,0.258,2016,True,0.96,agree,False
+INTL-B120-RAMISLAND:3480_46101,INTL-B120-RAMISLAND,True,20,False,27.5,True,disagree,Inventory (tidal-marsh map) marsh; C-CAP 2016 majority land class is Bare Land,Bare Land,0.0,0.36,2016,True,0.894,agree,False
+INTL-B120-RAMISLAND:3479_46067,INTL-B120-RAMISLAND,True,18,True,54.3,True,agree,,Estuarine Emergent Wetland,1.0,0.445,2016,True,0.705,agree,False
+INTL-B120-RAMISLAND:3487_46101,INTL-B120-RAMISLAND,True,18,True,42.6,True,agree,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh,Estuarine Emergent Wetland,1.0,0.5,2016,False,0.37,disagree,False
+INTL-B120-RAMISLAND:3472_46097,INTL-B120-RAMISLAND,True,20,False,11.5,True,disagree,Inventory (tidal-marsh map) marsh; C-CAP 2016 majority land class is Bare Land,Bare Land,0.0,0.28,2016,True,0.7,agree,False
+INTL-B120-RAMISLAND:3486_46108,INTL-B120-RAMISLAND,True,18,True,21.6,True,agree,,Estuarine Emergent Wetland,0.905,0.328,2016,True,0.852,agree,True
+INTL-B120-RAMISLAND:3476_46072,INTL-B120-RAMISLAND,True,18,True,16.8,True,agree,,Estuarine Emergent Wetland,0.771,0.27,2016,True,0.5,agree,False
+INTL-B120-RAMISLAND:3481_46104,INTL-B120-RAMISLAND,True,18,True,19.1,True,agree,,Estuarine Emergent Wetland,0.469,0.297,2016,True,1.0,agree,True
+INTL-B120-RAMISLAND:3497_46114,INTL-B120-RAMISLAND,True,20,False,29.4,True,disagree,Inventory (tidal-marsh map) marsh; C-CAP 2016 majority land class is Bare Land,Bare Land,0.268,0.38,2016,True,0.939,agree,True
+INTL-B120-RAMISLAND:3490_46097,INTL-B120-RAMISLAND,True,19,False,52.5,True,disagree,Inventory (tidal-marsh map) marsh; C-CAP 2016 majority land class is Unconsolidated Shore,Unconsolidated Shore,0.074,0.542,2016,True,0.628,agree,True
+INTL-B120-RAMISLAND:3479_46070,INTL-B120-RAMISLAND,True,20,False,43.8,True,disagree,Inventory (tidal-marsh map) marsh; C-CAP 2016 majority land class is Bare Land,Bare Land,0.0,0.412,2016,True,0.536,agree,False
+INTL-B120-RAMISLAND:3485_46105,INTL-B120-RAMISLAND,True,18,True,46.1,True,agree,,Estuarine Emergent Wetland,1.0,0.625,2016,True,0.593,agree,True
+INTL-B120-RAMISLAND:3488_46104,INTL-B120-RAMISLAND,True,18,True,8.2,True,agree,,Estuarine Emergent Wetland,1.0,0.21,2016,True,0.978,agree,True
+INTL-B120-RAMISLAND:3470_46097,INTL-B120-RAMISLAND,False,20,False,9.3,True,agree,,Bare Land,0.0,0.292,2016,False,0.176,agree,False
+INTL-B120-RAMISLAND:3477_46098,INTL-B120-RAMISLAND,False,20,False,73.9,True,agree,,Bare Land,0.0,0.627,2016,False,0.0,agree,False
+INTL-B120-RAMISLAND:3486_46096,INTL-B120-RAMISLAND,False,20,False,68.4,True,agree,,Bare Land,0.0,0.647,2016,False,0.0,agree,False
+INTL-B120-RAMISLAND:3497_46099,INTL-B120-RAMISLAND,False,20,False,67.4,True,agree,,Bare Land,0.377,0.677,2016,False,0.0,agree,False
+INTL-B120-RAMISLAND:3498_46111,INTL-B120-RAMISLAND,False,4,False,9.5,True,agree,,Low Intensity Developed,0.0,0.355,2016,False,0.0,agree,False
+INTL-B120-RAMISLAND:3497_46088,INTL-B120-RAMISLAND,False,20,False,24.6,True,agree,,Bare Land,0.0,0.573,2016,False,0.0,agree,True
+INTL-B120-RAMISLAND:3473_46097,INTL-B120-RAMISLAND,False,20,False,23.0,True,agree,,Bare Land,0.0,0.378,2016,False,0.36,agree,False
+INTL-B120-RAMISLAND:3482_46102,INTL-B120-RAMISLAND,False,4,False,29.9,True,agree,,Low Intensity Developed,0.0,0.425,2016,False,0.071,agree,False
+INTL-B120-RAMISLAND:3499_46108,INTL-B120-RAMISLAND,False,20,False,30.9,True,agree,,Bare Land,0.0,0.42,2016,False,0.0,agree,False
+INTL-B120-RAMISLAND:3494_46097,INTL-B120-RAMISLAND,False,20,False,56.9,True,agree,,Bare Land,0.444,0.585,2016,False,0.261,agree,False
+INTL-B120-RAMISLAND:3500_46105,INTL-B120-RAMISLAND,False,20,False,75.7,True,agree,,Bare Land,0.154,0.64,2016,False,0.0,agree,False
+INTL-B120-RAMISLAND:3500_46102,INTL-B120-RAMISLAND,False,20,False,83.1,True,agree,,Bare Land,0.0,0.625,2016,False,0.0,agree,False
+INTL-B120-RAMISLAND:3477_46071,INTL-B120-RAMISLAND,False,13,False,3.1,True,agree,,Palustrine Forested Wetland,0.02,0.13,2016,False,0.27,agree,False
+INTL-FLORIDA-WILDHARBOR:3631_46103,INTL-FLORIDA-WILDHARBOR,True,13,False,39.6,True,disagree,Inventory (tidal-marsh map) marsh; C-CAP 2016 majority land class is Palustrine Forested Wetland,Palustrine Forested Wetland,0.07,0.39,2016,True,0.739,agree,False
+INTL-FLORIDA-WILDHARBOR:3625_46078,INTL-FLORIDA-WILDHARBOR,True,20,False,20.2,True,disagree,Inventory (tidal-marsh map) marsh; C-CAP 2016 majority land class is Bare Land,Bare Land,0.18,0.287,2016,True,0.789,agree,False
+INTL-FLORIDA-WILDHARBOR:3636_46094,INTL-FLORIDA-WILDHARBOR,True,18,True,16.3,True,agree,,Estuarine Emergent Wetland,0.554,0.11,2016,True,1.0,agree,True
+INTL-FLORIDA-WILDHARBOR:3628_46084,INTL-FLORIDA-WILDHARBOR,True,20,False,3.2,True,disagree,Inventory (tidal-marsh map) marsh; C-CAP 2016 majority land class is Bare Land,Bare Land,0.132,0.24,2016,True,0.596,agree,False
+INTL-FLORIDA-WILDHARBOR:3628_46105,INTL-FLORIDA-WILDHARBOR,True,20,False,4.4,True,disagree,Inventory (tidal-marsh map) marsh; C-CAP 2016 majority land class is Bare Land,Bare Land,0.0,0.417,2016,True,0.606,agree,False
+INTL-FLORIDA-WILDHARBOR:3636_46102,INTL-FLORIDA-WILDHARBOR,True,18,True,27.4,True,agree,,Estuarine Emergent Wetland,0.789,0.315,2016,True,0.542,agree,False
+INTL-FLORIDA-WILDHARBOR:3635_46098,INTL-FLORIDA-WILDHARBOR,True,4,False,9.7,True,disagree,Inventory (tidal-marsh map) marsh; C-CAP 2016 majority land class is Low Intensity Developed,Low Intensity Developed,0.0,0.158,2016,True,0.83,agree,False
+INTL-FLORIDA-WILDHARBOR:3630_46076,INTL-FLORIDA-WILDHARBOR,True,18,True,40.0,True,agree,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh,Estuarine Emergent Wetland,0.979,0.443,2016,False,0.431,disagree,False
+INTL-FLORIDA-WILDHARBOR:3627_46081,INTL-FLORIDA-WILDHARBOR,True,20,False,29.8,True,disagree,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh; Inventory (tidal-marsh map) marsh; C-CAP 2016 majority land class is Bare Land,Bare Land,0.0,0.405,2016,False,0.286,disagree,False
+INTL-FLORIDA-WILDHARBOR:3639_46092,INTL-FLORIDA-WILDHARBOR,True,18,True,4.7,False,agree,GSW 1984-2020 shows no land/water edge in the 200 m box,Estuarine Emergent Wetland,0.52,0.0,2016,True,0.96,agree,True
+INTL-FLORIDA-WILDHARBOR:3637_46077,INTL-FLORIDA-WILDHARBOR,True,18,True,12.1,False,agree,GSW 1984-2020 shows no land/water edge in the 200 m box,Estuarine Emergent Wetland,0.93,0.05,2016,True,0.933,agree,True
+INTL-FLORIDA-WILDHARBOR:3647_46117,INTL-FLORIDA-WILDHARBOR,False,10,False,0.0,False,agree,GSW 1984-2020 shows no land/water edge in the 200 m box,Evergreen Forest,0.0,0.065,2016,False,0.0,agree,False
+INTL-FLORIDA-WILDHARBOR:3632_46076,INTL-FLORIDA-WILDHARBOR,False,4,False,1.7,True,agree,,Low Intensity Developed,0.0,0.198,2016,False,0.0,agree,False
+INTL-FLORIDA-WILDHARBOR:3628_46088,INTL-FLORIDA-WILDHARBOR,False,3,False,29.3,True,agree,,Medium Intensity Developed,0.0,0.51,2016,False,0.0,agree,False
+INTL-FLORIDA-WILDHARBOR:3637_46102,INTL-FLORIDA-WILDHARBOR,False,11,False,21.6,True,agree,,Mixed Forest,0.456,0.215,2016,False,0.317,agree,False
+INTL-FLORIDA-WILDHARBOR:3628_46117,INTL-FLORIDA-WILDHARBOR,False,4,False,22.8,True,agree,,Low Intensity Developed,0.0,0.37,2016,False,0.0,agree,False
+INTL-FLORIDA-WILDHARBOR:3631_46119,INTL-FLORIDA-WILDHARBOR,False,20,False,25.7,True,agree,,Bare Land,0.041,0.407,2016,False,0.0,agree,False
+INTL-FLORIDA-WILDHARBOR:3631_46108,INTL-FLORIDA-WILDHARBOR,False,20,False,27.4,True,agree,,Bare Land,0.0,0.375,2016,False,0.0,agree,False
+INTL-FLORIDA-WILDHARBOR:3640_46103,INTL-FLORIDA-WILDHARBOR,False,4,False,19.9,True,agree,,Low Intensity Developed,0.0,0.27,2016,False,0.0,agree,False
+INTL-FLORIDA-WILDHARBOR:3649_46122,INTL-FLORIDA-WILDHARBOR,False,21,False,26.5,True,agree,C-CAP shows no land in the 100 m cell,no C-CAP land in the cell,0.0,0.362,2016,False,0.0,agree,False
+INTL-FLORIDA-WILDHARBOR:3628_46134,INTL-FLORIDA-WILDHARBOR,False,20,False,22.7,True,agree,,Bare Land,0.0,0.315,2016,False,0.0,agree,False
+INTL-FLORIDA-WILDHARBOR:3645_46120,INTL-FLORIDA-WILDHARBOR,False,5,False,0.0,False,agree,GSW 1984-2020 shows no land/water edge in the 200 m box,Developed Open Space,0.0,0.0,2016,False,0.0,agree,False
+INTL-FLORIDA-WILDHARBOR:3624_46109,INTL-FLORIDA-WILDHARBOR,False,8,False,40.1,True,agree,,Grassland/Herbaceous,0.451,0.425,2016,False,0.0,agree,False
+INTL-FLORIDA-WILDHARBOR:3638_46120,INTL-FLORIDA-WILDHARBOR,False,4,False,3.2,True,agree,,Low Intensity Developed,0.226,0.265,2016,False,0.0,agree,False
+INTL-FLORIDA-WILDHARBOR:3642_46122,INTL-FLORIDA-WILDHARBOR,False,20,False,4.4,True,agree,,Bare Land,0.0,0.212,2016,False,0.0,agree,False
+INTL-FLORIDA-WILDHARBOR:3629_46111,INTL-FLORIDA-WILDHARBOR,False,18,True,61.9,True,disagree,Inventory (tidal-marsh map) not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,0.359,0.552,2016,False,0.0,agree,False
+INTL-FLORIDA-WILDHARBOR:3644_46094,INTL-FLORIDA-WILDHARBOR,False,18,True,57.0,True,disagree,Inventory (tidal-marsh map) not marsh; C-CAP 2016 majority land class is Estuarine Emergent Wetland,Estuarine Emergent Wetland,0.857,0.393,2016,False,0.0,agree,False
+INTL-FLORIDA-WILDHARBOR:3625_46115,INTL-FLORIDA-WILDHARBOR,False,20,False,28.2,True,agree,,Bare Land,0.0,0.4,2016,False,0.0,agree,False
+INTL-FLORIDA-WILDHARBOR:3632_46098,INTL-FLORIDA-WILDHARBOR,False,20,False,44.8,True,agree,,Bare Land,0.0,0.475,2016,False,0.0,agree,False
+INTL-FLORIDA-WILDHARBOR:3627_46076,INTL-FLORIDA-WILDHARBOR,False,8,False,5.8,True,agree,,Grassland/Herbaceous,0.0,0.2,2016,False,0.219,agree,False
+INTL-FLORIDA-WILDHARBOR:3633_46095,INTL-FLORIDA-WILDHARBOR,False,20,False,38.3,True,agree,,Bare Land,0.0,0.44,2016,False,0.0,agree,False
+INTL-AMOCO-ILEGRANDE:4578_54045,INTL-AMOCO-ILEGRANDE,True,,,43.1,True,no_independent_source,no C-CAP for this location,,,0.6,,True,0.957,agree,True
+INTL-AMOCO-ILEGRANDE:4574_54050,INTL-AMOCO-ILEGRANDE,True,,,4.8,False,no_independent_source,no C-CAP for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.055,,True,0.97,agree,True
+INTL-AMOCO-ILEGRANDE:4597_54049,INTL-AMOCO-ILEGRANDE,True,,,78.2,True,no_independent_source,no C-CAP for this location,,,0.655,,True,1.0,agree,True
+INTL-AMOCO-ILEGRANDE:4572_54046,INTL-AMOCO-ILEGRANDE,True,,,38.9,True,no_independent_source,no C-CAP for this location,,,0.51,,True,0.958,agree,True
+INTL-AMOCO-ILEGRANDE:4575_54047,INTL-AMOCO-ILEGRANDE,True,,,54.7,True,no_independent_source,no C-CAP for this location,,,0.48,,True,1.0,agree,True
+INTL-AMOCO-ILEGRANDE:4574_54043,INTL-AMOCO-ILEGRANDE,True,,,56.6,True,no_independent_source,no C-CAP for this location,,,0.552,,True,0.882,agree,True
+INTL-AMOCO-ILEGRANDE:4592_54047,INTL-AMOCO-ILEGRANDE,True,,,62.1,True,no_independent_source,no C-CAP for this location,,,0.74,,True,0.95,agree,True
+INTL-AMOCO-ILEGRANDE:4589_54048,INTL-AMOCO-ILEGRANDE,True,,,28.3,True,no_independent_source,no C-CAP for this location,,,0.39,,True,0.924,agree,True
+INTL-AMOCO-ILEGRANDE:4605_54058,INTL-AMOCO-ILEGRANDE,True,,,33.2,True,no_independent_source,no C-CAP for this location,,,0.557,,True,0.812,agree,True
+INTL-AMOCO-ILEGRANDE:4605_54064,INTL-AMOCO-ILEGRANDE,True,,,26.5,True,no_independent_source,no C-CAP for this location,,,0.27,,True,0.917,agree,True
+INTL-AMOCO-ILEGRANDE:4582_54051,INTL-AMOCO-ILEGRANDE,True,,,2.8,False,no_independent_source,no C-CAP for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,,True,0.8,agree,True
+INTL-AMOCO-ILEGRANDE:4602_54056,INTL-AMOCO-ILEGRANDE,True,,,28.3,True,no_independent_source,no C-CAP for this location,,,0.228,,True,0.514,agree,True
+INTL-AMOCO-ILEGRANDE:4591_54044,INTL-AMOCO-ILEGRANDE,True,,,11.9,False,no_independent_source,no C-CAP for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.043,,True,0.86,agree,True
+INTL-AMOCO-ILEGRANDE:4560_54057,INTL-AMOCO-ILEGRANDE,False,,,66.8,True,no_independent_source,no C-CAP for this location,,,0.642,,False,0.0,agree,False
+INTL-AMOCO-ILEGRANDE:4552_54034,INTL-AMOCO-ILEGRANDE,False,,,19.7,True,no_independent_source,no C-CAP for this location,,,0.367,,False,0.0,agree,False
+INTL-AMOCO-ILEGRANDE:4550_54048,INTL-AMOCO-ILEGRANDE,False,,,30.8,True,no_independent_source,no C-CAP for this location,,,0.515,,False,0.0,agree,False
+INTL-AMOCO-ILEGRANDE:4556_54022,INTL-AMOCO-ILEGRANDE,False,,,62.7,True,no_independent_source,no C-CAP for this location,,,0.74,,False,0.0,agree,False
+INTL-AMOCO-ILEGRANDE:4569_54056,INTL-AMOCO-ILEGRANDE,False,,,47.1,True,no_independent_source,no C-CAP for this location,,,0.46,,False,0.0,agree,False
+INTL-AMOCO-ILEGRANDE:4568_54061,INTL-AMOCO-ILEGRANDE,False,,,29.5,True,no_independent_source,no C-CAP for this location,,,0.615,,False,0.0,agree,True
+INTL-AMOCO-ILEGRANDE:4601_54051,INTL-AMOCO-ILEGRANDE,False,,,32.6,True,no_independent_source,no C-CAP for this location,,,0.405,,False,0.106,agree,False
+INTL-AMOCO-ILEGRANDE:4558_54054,INTL-AMOCO-ILEGRANDE,False,,,36.3,True,no_independent_source,no C-CAP for this location,,,0.412,,False,0.0,agree,False
+INTL-AMOCO-ILEGRANDE:4555_54057,INTL-AMOCO-ILEGRANDE,False,,,59.9,True,no_independent_source,no C-CAP for this location,,,0.688,,False,0.0,agree,True
+INTL-AMOCO-ILEGRANDE:4569_54051,INTL-AMOCO-ILEGRANDE,False,,,5.1,True,no_independent_source,no C-CAP for this location,,,0.26,,False,0.0,agree,False
+INTL-AMOCO-ILEGRANDE:4562_54041,INTL-AMOCO-ILEGRANDE,False,,,26.0,True,no_independent_source,no C-CAP for this location,,,0.527,,False,0.0,agree,False
+INTL-AMOCO-ILEGRANDE:4587_54068,INTL-AMOCO-ILEGRANDE,False,,,48.2,True,no_independent_source,no C-CAP for this location,,,0.49,,False,0.0,agree,False
+INTL-AMOCO-ILEGRANDE:4587_54083,INTL-AMOCO-ILEGRANDE,False,,,13.7,True,no_independent_source,no C-CAP for this location,,,0.323,,False,0.0,agree,False
+INTL-AMOCO-ILEGRANDE:4601_54055,INTL-AMOCO-ILEGRANDE,False,,,41.0,True,no_independent_source,Inventory (tidal-marsh map) not marsh; tidal-marsh map 2020 marsh; no C-CAP for this location,,,0.608,,True,0.556,disagree,False
+INTL-AMOCO-ILEGRANDE:4570_54022,INTL-AMOCO-ILEGRANDE,False,,,51.1,True,no_independent_source,no C-CAP for this location,,,0.485,,False,0.0,agree,False
+INTL-AMOCO-ILEGRANDE:4565_54017,INTL-AMOCO-ILEGRANDE,False,,,51.5,True,no_independent_source,no C-CAP for this location,,,0.5,,False,0.0,agree,False
+INTL-AMOCO-ILEGRANDE:4566_54054,INTL-AMOCO-ILEGRANDE,False,,,23.6,True,no_independent_source,no C-CAP for this location,,,0.495,,False,0.0,agree,False
+INTL-AMOCO-ILEGRANDE:4574_54033,INTL-AMOCO-ILEGRANDE,False,,,45.2,True,no_independent_source,no C-CAP for this location,,,0.525,,False,0.0,agree,False
+INTL-AMOCO-ILEGRANDE:4599_54080,INTL-AMOCO-ILEGRANDE,False,,,38.2,True,no_independent_source,no C-CAP for this location,,,0.545,,False,0.0,agree,False
+INTL-AMOCO-ILEGRANDE:4551_54051,INTL-AMOCO-ILEGRANDE,False,,,6.5,True,no_independent_source,no C-CAP for this location,,,0.35,,False,0.0,agree,False
+INTL-HEBEI-TAEAN:2491_40788,INTL-HEBEI-TAEAN,True,,,26.1,True,no_independent_source,no C-CAP for this location,,,0.278,,True,0.97,agree,False
+INTL-HEBEI-TAEAN:2494_40786,INTL-HEBEI-TAEAN,True,,,48.2,True,no_independent_source,no C-CAP for this location,,,0.497,,True,0.839,agree,True
+INTL-HEBEI-TAEAN:2498_40747,INTL-HEBEI-TAEAN,True,,,16.4,True,no_independent_source,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh; no C-CAP for this location,,,0.223,,False,0.494,disagree,False
+INTL-HEBEI-TAEAN:2496_40756,INTL-HEBEI-TAEAN,True,,,14.1,True,no_independent_source,no C-CAP for this location,,,0.14,,True,0.77,agree,False
+INTL-HEBEI-TAEAN:2501_40830,INTL-HEBEI-TAEAN,True,,,69.2,True,no_independent_source,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh; no C-CAP for this location,,,0.598,,False,0.0,disagree,False
+INTL-HEBEI-TAEAN:2504_40829,INTL-HEBEI-TAEAN,True,,,68.6,True,no_independent_source,no C-CAP for this location,,,0.637,,True,1.0,agree,True
+INTL-HEBEI-TAEAN:2496_40753,INTL-HEBEI-TAEAN,True,,,38.8,True,no_independent_source,Inventory (tidal-marsh map) marsh; tidal-marsh map 2020 not marsh; no C-CAP for this location,,,0.472,,False,0.357,disagree,False
+INTL-HEBEI-TAEAN:2456_40696,INTL-HEBEI-TAEAN,False,,,44.0,True,no_independent_source,no C-CAP for this location,,,0.52,,False,0.0,agree,False
+INTL-HEBEI-TAEAN:2453_40759,INTL-HEBEI-TAEAN,False,,,26.9,True,no_independent_source,no C-CAP for this location,,,0.307,,False,0.0,agree,False
+INTL-HEBEI-TAEAN:2511_40674,INTL-HEBEI-TAEAN,False,,,64.7,True,no_independent_source,no C-CAP for this location,,,0.547,,False,0.0,agree,False
+INTL-HEBEI-TAEAN:2442_40737,INTL-HEBEI-TAEAN,False,,,21.6,True,no_independent_source,no C-CAP for this location,,,0.28,,False,0.0,agree,False
+INTL-HEBEI-TAEAN:2484_40802,INTL-HEBEI-TAEAN,False,,,3.6,False,no_independent_source,no C-CAP for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.052,,False,0.0,agree,False
+INTL-HEBEI-TAEAN:2493_40784,INTL-HEBEI-TAEAN,False,,,7.8,True,no_independent_source,no C-CAP for this location,,,0.12,,False,0.0,agree,False
+INTL-HEBEI-TAEAN:2476_40807,INTL-HEBEI-TAEAN,False,,,72.1,True,no_independent_source,"GSW shows no land in the 100 m cell, so the tidal-marsh share is undefined; no C-CAP for this location",,,0.748,,False,,agree,False
+INTL-HEBEI-TAEAN:2521_40685,INTL-HEBEI-TAEAN,False,,,17.7,True,no_independent_source,no C-CAP for this location,,,0.155,,False,0.0,agree,False
+INTL-HEBEI-TAEAN:2472_40796,INTL-HEBEI-TAEAN,False,,,4.7,False,no_independent_source,no C-CAP for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.072,,False,0.0,agree,False
+INTL-HEBEI-TAEAN:2510_40665,INTL-HEBEI-TAEAN,False,,,5.4,False,no_independent_source,no C-CAP for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,,False,0.0,agree,False
+INTL-HEBEI-TAEAN:2440_40746,INTL-HEBEI-TAEAN,False,,,13.3,True,no_independent_source,no C-CAP for this location,,,0.247,,False,0.0,agree,False
+INTL-HEBEI-TAEAN:2493_40753,INTL-HEBEI-TAEAN,False,,,24.7,True,no_independent_source,no C-CAP for this location,,,0.318,,False,0.0,agree,False
+INTL-HEBEI-TAEAN:2488_40660,INTL-HEBEI-TAEAN,False,,,21.9,True,no_independent_source,no C-CAP for this location,,,0.325,,False,0.0,agree,False
+INTL-HEBEI-TAEAN:2487_40709,INTL-HEBEI-TAEAN,False,,,6.7,False,no_independent_source,no C-CAP for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.003,,False,0.0,agree,False
+INTL-HEBEI-TAEAN:2449_40719,INTL-HEBEI-TAEAN,False,,,7.2,False,no_independent_source,no C-CAP for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.0,,False,0.0,agree,False
+INTL-HEBEI-TAEAN:2456_40692,INTL-HEBEI-TAEAN,False,,,50.5,True,no_independent_source,no C-CAP for this location,,,0.463,,False,0.0,agree,False
+INTL-HEBEI-TAEAN:2477_40773,INTL-HEBEI-TAEAN,False,,,20.8,True,no_independent_source,no C-CAP for this location,,,0.177,,False,0.0,agree,False
+INTL-HEBEI-TAEAN:2514_40676,INTL-HEBEI-TAEAN,False,,,6.1,False,no_independent_source,no C-CAP for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.013,,False,0.0,agree,False
+INTL-HEBEI-TAEAN:2522_40681,INTL-HEBEI-TAEAN,False,,,30.8,True,no_independent_source,no C-CAP for this location,,,0.302,,False,0.0,agree,False
+INTL-HEBEI-TAEAN:2498_40743,INTL-HEBEI-TAEAN,False,,,1.6,False,no_independent_source,no C-CAP for this location; GSW 1984-2020 shows no land/water edge in the 200 m box,,,0.075,,False,0.0,agree,False

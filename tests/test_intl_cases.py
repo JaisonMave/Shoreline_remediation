@@ -184,8 +184,8 @@ def test_independence_audit_finds_the_training_rows_and_no_use_of_the_other_case
         used = hits[(hits.case_id == cid) & hits.role.isin(["training_data", "evidence_or_prior", "model_card"]) & (hits.ambiguity == "")]
         assert used.empty, used[["file", "line", "excerpt"]].to_string()
     # V6.1 map points carry the study location id as a tag only (satellite inputs, no case outcome, no model fit)
-    tags = hits[hits.file.str.startswith("data/external/map_points_v6_1/")]
-    assert set(tags.role) <= {"display_inputs"}
+    tags = hits[hits.file.str.match(r"data/external/map_points_v6_1(_[a-z]+)*/")]     # first build and tidal-marsh rebuild
+    assert not tags.empty and set(tags.role) <= {"display_inputs"}
 
 
 # ------------------------------------------------------------------ benchmark

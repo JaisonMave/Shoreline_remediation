@@ -1,0 +1,61 @@
+chip_id,label,confidence,reason
+C01,open_water,medium,shallow nearshore water with small rock/pier off houses
+C02,upland_or_built,low,"green land beside dike and aquaculture ponds, 10 m blurry"
+C03,unclear,low,vegetated spit meets water; vegetation type unreadable at 10 m
+C04,upland_or_built,high,marina parking lot and docks
+C05,tidal_flat_or_beach,low,"pale sand ribbon by dark vegetation and lagoon water, 10 m"
+C06,marsh_edge,high,brown marsh around dark pond/creek
+C07,upland_or_built,medium,coastal road with trees and houses
+C08,open_water,medium,water just off a narrow shore/sand spit
+C09,open_water,low,"wide canal edge with bank also in cell, 10 m"
+C10,upland_or_built,medium,woodland with houses and small dark patch
+C11,marsh_edge,medium,brown marsh with dark pools and creeks
+C12,upland_or_built,medium,dike road between aquaculture ponds and green land
+C13,upland_or_built,medium,harbour town buildings
+C14,marsh_edge,high,marsh island edge against open water
+C15,upland_or_built,low,"point with building, gravel/beach and some water"
+C16,marsh_edge,medium,green marsh patch beside estuary water and trees
+C17,upland_or_built,low,"green fields with tracks, 10 m"
+C18,upland_or_built,low,"dike between bay water and aquaculture ponds, 10 m"
+C19,open_water,medium,water just off rocky vegetated shore
+C20,marsh_edge,low,grey mud/shallow pool with marsh fringe among houses
+C21,upland_or_built,low,"dark vegetation near village and inlet, 10 m hard to read"
+C22,upland_or_built,medium,grid of aquaculture ponds and dikes
+C23,upland_or_built,medium,dike road between salt pans and lagoon
+C24,open_water,medium,turquoise water among rocky islets
+C25,marsh_edge,low,green vegetation patch against dark cove water
+C26,marsh_edge,medium,green marsh patch bordered by dark water
+C27,marsh_edge,high,tidal creek mouth cutting brown marsh
+C28,tidal_flat_or_beach,medium,narrow sandy beach between water and trees
+C29,unclear,low,"small island tip with rock, vegetation and water at 10 m"
+C30,upland_or_built,high,houses trees and roads beside a pond
+C31,marsh_edge,low,"brown fringe below seawall meets pale shallow water/flat, 10 m"
+C32,upland_or_built,medium,aquaculture ponds and dikes
+C33,marsh_edge,low,green vegetation patches in shallow cove water
+C34,upland_or_built,medium,lawn and road along shoreline
+C35,upland_or_built,medium,fields and buildings with orange roofs
+C36,marsh_edge,high,tidal channel junction in brown marsh
+C37,marsh_edge,medium,vegetated spit edge against grey water
+C38,tidal_flat_or_beach,low,"beach near harbour breakwater, 10 m"
+C39,upland_or_built,high,orchards/fields with tracks and road
+C40,upland_or_built,low,"structure by channel and dark vegetation, 10 m unclear"
+C41,marsh_edge,medium,olive marsh bordering pale mud/shallow water
+C42,marsh_edge,medium,marsh peninsula edge with dark water
+C43,marsh_edge,medium,small marsh point in river channel
+C44,upland_or_built,low,"track loop in fields near river, 10 m"
+C45,unclear,low,"mix of sand spit, vegetation and channel at 10 m"
+C46,open_water,low,"shallow water with dark weed/sand patches, 10 m"
+C47,open_water,medium,shallow surf water off sandy beach
+C48,unclear,low,"dark vegetation inside pale curved band, 10 m"
+C49,open_water,medium,mostly water; marsh and causeway only at corners
+C50,open_water,high,open bay water
+C51,marsh_edge,low,"brown flats/marsh bordering pale river channel, 10 m"
+C52,open_water,medium,bay water near sandy shore
+C53,open_water,medium,shallow water beside coastal road
+C54,marsh_edge,low,lagoon marsh fringe meeting wooded yards and a house
+C55,upland_or_built,medium,shore road with houses and lawns
+C56,marsh_edge,medium,channel bend through brown marsh
+C57,unclear,low,"shoreline mix of water, beach and village at 10 m"
+C58,open_water,low,"pale river channel between fields, 10 m"
+C59,unclear,low,"dark strip between pale water areas, 10 m"
+C60,upland_or_built,medium,salt pans/evaporation ponds and roads

@@ -1,3 +1,7 @@
+> **Superseded on the map (2026-12-08).** The comprehensive map now uses the rebuilt inventory in
+> `data/external/map_points_v6_1_tm/`, whose marsh points come from the global tidal-marsh map. This WorldCover-only
+> build is kept unchanged as the record that `map_points_v6_1_habitat/`, `_naip/` and `_imagecheck/` describe.
+
 # V6.1 comprehensive map: derived shoreline points and forecast inputs around external study locations
 
 - Files: `points_inputs.csv` (288 points: Grand Bay 73, Guadalete 80, Ile Grande 49, Taean 31, Ram Island 29, Wild Harbor 26),

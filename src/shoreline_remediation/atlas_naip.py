@@ -1,6 +1,7 @@
 """Second, 1 m NAIP edge-retreat trend at the US external map points (V6.1 comprehensive map).
 
-Reads data/external/map_points_v6_1_naip/naip_trend.csv (built by scripts/build_map_points_naip.py). The NAIP trend is
+Reads data/external/map_points_v6_1_tm_naip/naip_trend.csv (built by scripts/build_map_points_naip.py --inventory
+tidal_marsh, for the rebuilt points). The NAIP trend is
 an input-uncertainty check on the 30 m Landsat trend (pre_rate) used by the point forecasts: it is shown beside the
 Landsat value, never substituted for it, and feeds no model fit. Only Grand Bay, Ram Island and Wild Harbor have NAIP.
 """
@@ -13,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-PATH = ROOT / "data" / "external" / "map_points_v6_1_naip" / "naip_trend.csv"
+PATH = ROOT / "data" / "external" / "map_points_v6_1_tm_naip" / "naip_trend.csv"
 SOURCE = ("USDA FPAC-BC National Agriculture Imagery Program (NAIP), public domain, via Microsoft Planetary Computer; "
           "1 m land fractions classified as in scripts/naip_edge_extract.py")
 NOTE = ("Second trend estimate from 1 m NAIP aerial imagery, on the same 100 m cell as the Landsat trend. It shows how "

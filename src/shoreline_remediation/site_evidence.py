@@ -52,8 +52,9 @@ STATUS_TEXT = {
     # V6.1 comprehensive map points (owner decision 8 December 2026: forecast where inputs exist, labelled).
     "texas_cell": "Out of scope: Texas upper coast cell (TXY-3.0 footprint), inputs from 2012 NAIP and Landsat; the model "
                   "was not fitted here and did worse than assuming no change in the Texas test.",
-    "external_point": "Out of scope: a derived shoreline point outside Louisiana; inputs from ESA WorldCover 2021 and "
-                      "Landsat 8 (2013-2022), not the NAIP 2010 and Landsat 5 inputs the model was fitted on.",
+    "external_point": "Out of scope: a derived shoreline point outside Louisiana; marsh from the global tidal-marsh map "
+                      "2020, inputs from ESA WorldCover 2021 and Landsat 8 (2013-2022), not the NAIP 2010 and Landsat 5 "
+                      "inputs the model was fitted on.",
 }
 
 # Tool treatment -> evidence group (D13, approved by Jaison 2026-11-11). natural_attenuation is the baseline.

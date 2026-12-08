@@ -42,6 +42,19 @@ POINTS = ROOT / "data" / "external" / "map_points_v6_1" / "points_inputs.csv"
 OUT = ROOT / "data" / "external" / "map_points_v6_1_imagecheck"
 RAW = ROOT / "data" / "raw" / "map_points_v6_1_imagecheck"
 SHEETS = ROOT / "results" / "map_points_v6_1_imagecheck" / "sheets"
+FLAG_COL = "worldcover_marsh_edge"   # the inventory's marsh flag, as named in labels.csv
+
+
+def use_inventory(name: str) -> None:
+    """worldcover: the first build (default). tidal_marsh: the rebuilt inventory (marsh from the tidal-marsh map),
+    checked into its own folders with the flag column `inventory_marsh_edge`."""
+    global POINTS, OUT, RAW, SHEETS, FLAG_COL
+    if name == "tidal_marsh":
+        POINTS = ROOT / "data" / "external" / "map_points_v6_1_tm" / "points_inputs.csv"
+        OUT = ROOT / "data" / "external" / "map_points_v6_1_tm_imagecheck"
+        RAW = ROOT / "data" / "raw" / "map_points_v6_1_tm_imagecheck"
+        SHEETS = ROOT / "results" / "map_points_v6_1_tm_imagecheck" / "sheets"
+        FLAG_COL = "inventory_marsh_edge"
 STAC = "https://planetarycomputer.microsoft.com/api/stac/v1"
 
 SEED = 20261208
@@ -191,12 +204,12 @@ def score(labels: pd.DataFrame) -> dict:
     """Agreement of the visual marsh-edge call with the WorldCover flag (unclear chips excluded)."""
     clear = labels[labels.label != "unclear"]
     vis = clear.label == "marsh_edge"
-    wc = clear.worldcover_marsh_edge.astype(bool)
+    wc = clear[FLAG_COL].astype(bool)
     k, n = int((vis == wc).sum()), int(len(clear))
 
     def block(sub):
         v = sub.label == "marsh_edge"
-        w = sub.worldcover_marsh_edge.astype(bool)
+        w = sub[FLAG_COL].astype(bool)
         kk, nn = int((v == w).sum()), int(len(sub))
         lo, hi = wilson(kk, nn)
         return {"n": nn, "agree": kk, "agreement": kk / nn if nn else float("nan"), "wilson95": [lo, hi]}
@@ -228,15 +241,15 @@ def join() -> dict:
     bad = set(lab.label) - set(LABELS) | set(lab.confidence) - set(CONFIDENCE)
     if bad:
         raise SystemExit(f"labels_input.csv has values outside the vocabulary: {sorted(bad)}")
-    pts = pd.read_csv(POINTS)[["point_id", "marsh_edge"]].rename(columns={"marsh_edge": "worldcover_marsh_edge"})
+    pts = pd.read_csv(POINTS)[["point_id", "marsh_edge"]].rename(columns={"marsh_edge": FLAG_COL})
     out = (sample.merge(chips[["chip_id", "image_source", "image_date"]], on="chip_id")
            .merge(lab[["chip_id", "label", "confidence", "reason"]], on="chip_id")
            .merge(pts, on="point_id"))
     vis = out.label == "marsh_edge"
-    out["agree"] = np.where(out.label == "unclear", "", np.where(vis == out.worldcover_marsh_edge.astype(bool),
+    out["agree"] = np.where(out.label == "unclear", "", np.where(vis == out[FLAG_COL].astype(bool),
                                                                  "yes", "no"))
     out = out[["point_id", "chip_id", "location_id", "image_source", "image_date", "label", "confidence", "reason",
-               "worldcover_marsh_edge", "agree"]].sort_values(["location_id", "point_id"])
+               FLAG_COL, "agree"]].sort_values(["location_id", "point_id"])
     out.to_csv(OUT / "labels.csv", index=False)
     res = score(out)
     (OUT / "agreement.json").write_text(json.dumps(res, indent=2) + "\n")
@@ -254,7 +267,9 @@ def write_sums():
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("step", choices=["sample", "chips", "join"])
+    ap.add_argument("--inventory", choices=("worldcover", "tidal_marsh"), default="worldcover")
     a = ap.parse_args(argv)
+    use_inventory(a.inventory)
     OUT.mkdir(parents=True, exist_ok=True)
     if a.step == "sample":
         s = draw_sample()

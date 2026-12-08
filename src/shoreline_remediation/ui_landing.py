@@ -108,9 +108,10 @@ def render_comprehensive() -> None:
     ui_atlas.render_tables()
     with st.expander(COVERAGE_TITLE, icon=":material/public:"):
         st.markdown(f"{ui_map.LEGEND_WHAT}: a sample of at most {ui_map.M.LAYER_CAP:,} cells per basin (Terrebonne, Barataria, "
-                    "Breton). Texas: the 350 TXY-3.0 cells. Around each external study location: shoreline points derived "
-                    "from ESA WorldCover 2021, with Landsat 8 trends; only WorldCover herbaceous-wetland edges count as salt "
-                    "marsh, every other point is drawn faint with no forecast.")
+                    "Breton). Texas: the 350 TXY-3.0 cells. Around each external study location: shoreline points at the "
+                    "land/water edge of ESA WorldCover 2021, with Landsat 8 trends; a point counts as salt marsh when the "
+                    "global tidal-marsh map 2020 covers most of its land, every other point is drawn faint with no "
+                    "forecast.")
         rows = coverage_rows()
         if rows:
             import pandas as pd

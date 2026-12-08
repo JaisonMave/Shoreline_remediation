@@ -1,0 +1,61 @@
+point_id,chip_id,location_id,image_source,image_date,label,confidence,reason,inventory_marsh_edge,agree
+GB-1.0:3618_33623,C43,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,medium,small marsh point in river channel,True,yes
+GB-1.0:3627_33599,C41,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,medium,olive marsh bordering pale mud/shallow water,True,yes
+GB-1.0:3631_33610,C56,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,medium,channel bend through brown marsh,True,yes
+GB-1.0:3641_33613,C11,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,medium,brown marsh with dark pools and creeks,False,no
+GB-1.0:3643_33628,C27,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,high,tidal creek mouth cutting brown marsh,True,yes
+GB-1.0:3649_33585,C37,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,medium,vegetated spit edge against grey water,False,no
+GB-1.0:3654_33628,C42,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,medium,marsh peninsula edge with dark water,True,yes
+GB-1.0:3654_33633,C14,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,high,marsh island edge against open water,True,yes
+GB-1.0:3660_33633,C36,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,high,tidal channel junction in brown marsh,False,no
+GB-1.0:3666_33628,C06,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,high,brown marsh around dark pond/creek,True,yes
+GV-1.0:7496_40528,C60,GV-1.0,Sentinel-2 L2A 10 m (TCI),2021-09-18,upland_or_built,medium,salt pans/evaporation ponds and roads,False,yes
+GV-1.0:7499_40504,C44,GV-1.0,Sentinel-2 L2A 10 m (TCI),2021-09-18,upland_or_built,low,"track loop in fields near river, 10 m",True,no
+GV-1.0:7501_40509,C39,GV-1.0,Sentinel-2 L2A 10 m (TCI),2021-09-18,upland_or_built,high,orchards/fields with tracks and road,False,yes
+GV-1.0:7509_40537,C51,GV-1.0,Sentinel-2 L2A 10 m (TCI),2021-09-18,marsh_edge,low,"brown flats/marsh bordering pale river channel, 10 m",True,yes
+GV-1.0:7524_40507,C48,GV-1.0,Sentinel-2 L2A 10 m (TCI),2021-09-18,unclear,low,"dark vegetation inside pale curved band, 10 m",True,
+GV-1.0:7528_40540,C09,GV-1.0,Sentinel-2 L2A 10 m (TCI),2021-09-18,open_water,low,"wide canal edge with bank also in cell, 10 m",True,no
+GV-1.0:7535_40505,C59,GV-1.0,Sentinel-2 L2A 10 m (TCI),2021-09-18,unclear,low,"dark strip between pale water areas, 10 m",False,
+GV-1.0:7536_40538,C23,GV-1.0,Sentinel-2 L2A 10 m (TCI),2021-09-18,upland_or_built,medium,dike road between salt pans and lagoon,True,no
+GV-1.0:7542_40543,C58,GV-1.0,Sentinel-2 L2A 10 m (TCI),2021-09-18,open_water,low,"pale river channel between fields, 10 m",True,no
+GV-1.0:7543_40519,C31,GV-1.0,Sentinel-2 L2A 10 m (TCI),2021-09-18,marsh_edge,low,"brown fringe below seawall meets pale shallow water/flat, 10 m",True,yes
+INTL-AMOCO-ILEGRANDE:4551_54051,C29,INTL-AMOCO-ILEGRANDE,Sentinel-2 L2A 10 m (TCI),2021-07-18,unclear,low,"small island tip with rock, vegetation and water at 10 m",False,
+INTL-AMOCO-ILEGRANDE:4558_54054,C05,INTL-AMOCO-ILEGRANDE,Sentinel-2 L2A 10 m (TCI),2021-07-18,tidal_flat_or_beach,low,"pale sand ribbon by dark vegetation and lagoon water, 10 m",False,yes
+INTL-AMOCO-ILEGRANDE:4569_54051,C57,INTL-AMOCO-ILEGRANDE,Sentinel-2 L2A 10 m (TCI),2021-07-18,unclear,low,"shoreline mix of water, beach and village at 10 m",False,
+INTL-AMOCO-ILEGRANDE:4572_54046,C24,INTL-AMOCO-ILEGRANDE,Sentinel-2 L2A 10 m (TCI),2021-07-18,open_water,medium,turquoise water among rocky islets,True,no
+INTL-AMOCO-ILEGRANDE:4575_54047,C46,INTL-AMOCO-ILEGRANDE,Sentinel-2 L2A 10 m (TCI),2021-07-18,open_water,low,"shallow water with dark weed/sand patches, 10 m",True,no
+INTL-AMOCO-ILEGRANDE:4582_54051,C45,INTL-AMOCO-ILEGRANDE,Sentinel-2 L2A 10 m (TCI),2021-07-18,unclear,low,"mix of sand spit, vegetation and channel at 10 m",True,
+INTL-AMOCO-ILEGRANDE:4592_54047,C52,INTL-AMOCO-ILEGRANDE,Sentinel-2 L2A 10 m (TCI),2021-07-18,open_water,medium,bay water near sandy shore,True,no
+INTL-AMOCO-ILEGRANDE:4602_54056,C03,INTL-AMOCO-ILEGRANDE,Sentinel-2 L2A 10 m (TCI),2021-07-18,unclear,low,vegetated spit meets water; vegetation type unreadable at 10 m,True,
+INTL-AMOCO-ILEGRANDE:4605_54058,C50,INTL-AMOCO-ILEGRANDE,Sentinel-2 L2A 10 m (TCI),2021-07-18,open_water,high,open bay water,True,no
+INTL-AMOCO-ILEGRANDE:4605_54064,C21,INTL-AMOCO-ILEGRANDE,Sentinel-2 L2A 10 m (TCI),2021-07-18,upland_or_built,low,"dark vegetation near village and inlet, 10 m hard to read",True,no
+INTL-B120-RAMISLAND:3473_46074,C08,INTL-B120-RAMISLAND,NAIP 1 m,2021-09-04,open_water,medium,water just off a narrow shore/sand spit,True,no
+INTL-B120-RAMISLAND:3476_46072,C28,INTL-B120-RAMISLAND,NAIP 1 m,2021-09-04,tidal_flat_or_beach,medium,narrow sandy beach between water and trees,True,no
+INTL-B120-RAMISLAND:3479_46067,C49,INTL-B120-RAMISLAND,NAIP 1 m,2021-09-04,open_water,medium,mostly water; marsh and causeway only at corners,True,no
+INTL-B120-RAMISLAND:3482_46102,C04,INTL-B120-RAMISLAND,NAIP 1 m,2021-09-04,upland_or_built,high,marina parking lot and docks,False,yes
+INTL-B120-RAMISLAND:3486_46108,C26,INTL-B120-RAMISLAND,NAIP 1 m,2021-09-04,marsh_edge,medium,green marsh patch bordered by dark water,True,yes
+INTL-B120-RAMISLAND:3487_46101,C19,INTL-B120-RAMISLAND,NAIP 1 m,2021-09-04,open_water,medium,water just off rocky vegetated shore,True,no
+INTL-B120-RAMISLAND:3488_46104,C33,INTL-B120-RAMISLAND,NAIP 1 m,2021-09-04,marsh_edge,low,green vegetation patches in shallow cove water,True,yes
+INTL-B120-RAMISLAND:3495_46098,C55,INTL-B120-RAMISLAND,NAIP 1 m,2021-09-04,upland_or_built,medium,shore road with houses and lawns,True,no
+INTL-B120-RAMISLAND:3497_46099,C01,INTL-B120-RAMISLAND,NAIP 1 m,2021-09-04,open_water,medium,shallow nearshore water with small rock/pier off houses,False,yes
+INTL-B120-RAMISLAND:3500_46105,C25,INTL-B120-RAMISLAND,NAIP 1 m,2021-09-04,marsh_edge,low,green vegetation patch against dark cove water,False,no
+INTL-FLORIDA-WILDHARBOR:3627_46081,C53,INTL-FLORIDA-WILDHARBOR,NAIP 1 m,2021-09-04,open_water,medium,shallow water beside coastal road,True,no
+INTL-FLORIDA-WILDHARBOR:3628_46084,C07,INTL-FLORIDA-WILDHARBOR,NAIP 1 m,2021-09-04,upland_or_built,medium,coastal road with trees and houses,True,no
+INTL-FLORIDA-WILDHARBOR:3628_46105,C15,INTL-FLORIDA-WILDHARBOR,NAIP 1 m,2021-09-04,upland_or_built,low,"point with building, gravel/beach and some water",True,no
+INTL-FLORIDA-WILDHARBOR:3631_46103,C54,INTL-FLORIDA-WILDHARBOR,NAIP 1 m,2021-09-04,marsh_edge,low,lagoon marsh fringe meeting wooded yards and a house,True,yes
+INTL-FLORIDA-WILDHARBOR:3631_46119,C34,INTL-FLORIDA-WILDHARBOR,NAIP 1 m,2021-09-04,upland_or_built,medium,lawn and road along shoreline,False,yes
+INTL-FLORIDA-WILDHARBOR:3633_46095,C47,INTL-FLORIDA-WILDHARBOR,NAIP 1 m,2021-09-04,open_water,medium,shallow surf water off sandy beach,False,yes
+INTL-FLORIDA-WILDHARBOR:3635_46098,C30,INTL-FLORIDA-WILDHARBOR,NAIP 1 m,2021-09-04,upland_or_built,high,houses trees and roads beside a pond,True,no
+INTL-FLORIDA-WILDHARBOR:3636_46094,C20,INTL-FLORIDA-WILDHARBOR,NAIP 1 m,2021-09-04,marsh_edge,low,grey mud/shallow pool with marsh fringe among houses,True,yes
+INTL-FLORIDA-WILDHARBOR:3636_46102,C16,INTL-FLORIDA-WILDHARBOR,NAIP 1 m,2021-09-04,marsh_edge,medium,green marsh patch beside estuary water and trees,True,yes
+INTL-FLORIDA-WILDHARBOR:3647_46117,C10,INTL-FLORIDA-WILDHARBOR,NAIP 1 m,2021-09-04,upland_or_built,medium,woodland with houses and small dark patch,False,yes
+INTL-HEBEI-TAEAN:2440_40746,C38,INTL-HEBEI-TAEAN,Sentinel-2 L2A 10 m (TCI),2021-08-15,tidal_flat_or_beach,low,"beach near harbour breakwater, 10 m",False,yes
+INTL-HEBEI-TAEAN:2442_40737,C13,INTL-HEBEI-TAEAN,Sentinel-2 L2A 10 m (TCI),2021-08-15,upland_or_built,medium,harbour town buildings,False,yes
+INTL-HEBEI-TAEAN:2491_40788,C18,INTL-HEBEI-TAEAN,Sentinel-2 L2A 10 m (TCI),2021-08-15,upland_or_built,low,"dike between bay water and aquaculture ponds, 10 m",True,no
+INTL-HEBEI-TAEAN:2494_40786,C22,INTL-HEBEI-TAEAN,Sentinel-2 L2A 10 m (TCI),2021-08-15,upland_or_built,medium,grid of aquaculture ponds and dikes,True,no
+INTL-HEBEI-TAEAN:2496_40753,C02,INTL-HEBEI-TAEAN,Sentinel-2 L2A 10 m (TCI),2021-08-15,upland_or_built,low,"green land beside dike and aquaculture ponds, 10 m blurry",True,no
+INTL-HEBEI-TAEAN:2496_40756,C12,INTL-HEBEI-TAEAN,Sentinel-2 L2A 10 m (TCI),2021-08-15,upland_or_built,medium,dike road between aquaculture ponds and green land,True,no
+INTL-HEBEI-TAEAN:2498_40747,C32,INTL-HEBEI-TAEAN,Sentinel-2 L2A 10 m (TCI),2021-08-15,upland_or_built,medium,aquaculture ponds and dikes,True,no
+INTL-HEBEI-TAEAN:2501_40830,C40,INTL-HEBEI-TAEAN,Sentinel-2 L2A 10 m (TCI),2021-08-15,upland_or_built,low,"structure by channel and dark vegetation, 10 m unclear",True,no
+INTL-HEBEI-TAEAN:2504_40829,C17,INTL-HEBEI-TAEAN,Sentinel-2 L2A 10 m (TCI),2021-08-15,upland_or_built,low,"green fields with tracks, 10 m",True,no
+INTL-HEBEI-TAEAN:2522_40681,C35,INTL-HEBEI-TAEAN,Sentinel-2 L2A 10 m (TCI),2021-08-15,upland_or_built,medium,fields and buildings with orange roofs,False,yes

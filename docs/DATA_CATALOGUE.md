@@ -34,9 +34,13 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | DER-CRMS-SCAT | derived | CRMS sites matched to SCAT oiling | EXT-CRMS + EXT-SCAT | as inputs | 2026-11-11 | 2 |
 | DER-LANDSAT-NDVI | derived | Landsat NDVI per SCAT segment, northern Barataria Bay, 2006-2016 | EXT-LANDSAT + EXT-SCAT | as inputs | 2026-11-11 | 7 |
 | DER-MAP-POINTS-V61 | derived | V6.1 comprehensive map: derived shoreline points and forecast inputs around six external study locations | ESA WorldCover 10 m 2021 v200 and Landsat 8 C2 L2 (Microsoft Planetary Computer) | WorldCover CC BY 4.0; Landsat public domain (USGS) | 2026-12-08 | 3 |
-| DER-MAP-POINTS-V61-HABITAT | derived | V6.1 map points: independent habitat (NOAA C-CAP, global tidal-marsh map) and land/water edge (JRC GSW) check | NOAA C-CAP CONUS 2016 land cover; JRC Global Surface Water v1.3 occurrence 1984-2020 (Pekel et al. 2016), via Microsoft Planetary Computer; Global tidal marshes 2020 v2.6 (Worthington et al. 2024), Zenodo 8420753 | C-CAP: US Government work (public domain); JRC GSW: free use with attribution; tidal-marsh map: CC BY 4.0 | 2026-12-08 | 3 |
+| DER-MAP-POINTS-V61-HABITAT | derived | V6.1 map points: independent habitat (NOAA C-CAP, global tidal-marsh map) and land/water edge (JRC GSW) check | NOAA C-CAP CONUS 2016 land cover; JRC Global Surface Water v1.3 occurrence 1984-2020 (Pekel et al. 2016), via Microsoft Planetary Computer; Global tidal marshes 2020 v2.6 (Worthington et al.), Zenodo 8420753 | C-CAP: US Government work (public domain); JRC GSW: free use with attribution; tidal-marsh map: CC BY 4.0 | 2026-12-08 | 3 |
 | DER-MAP-POINTS-V61-NAIP | derived | V6.1 map points: second edge-retreat trend from 1 m NAIP at the US external locations | USDA FPAC-BC NAIP 4-band (MS 2014/2021, AL 2013/2021, MA 2014/2021) via Microsoft Planetary Computer | Public domain (USDA NAIP) | 2026-12-08 | 3 |
 | DER-MAP-POINTS-V61-IMAGECHECK | derived | V6.1 map points: blind visual image check of a stratified sample (AI visual interpretation, not expert review) | NAIP 1 m 2021 (USDA) and Sentinel-2 L2A 10 m 2021 (Copernicus), via Microsoft Planetary Computer | NAIP public domain; contains modified Copernicus Sentinel data 2021 | 2026-12-08 | 6 |
+| DER-MAP-POINTS-V61-TM | derived | V6.1 comprehensive map points rebuilt with the global tidal-marsh map (the inventory the map uses) | Global tidal marshes 2020 v2.6 (Worthington et al., Zenodo 8420753); ESA WorldCover 2021 v200 and Landsat 8 C2 L2 (Microsoft Planetary Computer) | Tidal-marsh map CC BY 4.0; WorldCover CC BY 4.0; Landsat public domain (USGS) | 2026-12-08 | 3 |
+| DER-MAP-POINTS-V61-TM-HABITAT | derived | Rebuilt map points: NOAA C-CAP, JRC GSW and tidal-marsh check | As DER-MAP-POINTS-V61-HABITAT | As DER-MAP-POINTS-V61-HABITAT | 2026-12-08 | 3 |
+| DER-MAP-POINTS-V61-TM-NAIP | derived | Rebuilt map points: second 1 m NAIP edge-retreat trend at the US locations | As DER-MAP-POINTS-V61-NAIP | Public domain (USDA NAIP) | 2026-12-08 | 3 |
+| DER-MAP-POINTS-V61-TM-IMAGECHECK | derived | Rebuilt map points: blind visual image check (AI visual interpretation, not expert review) | NAIP 1 m 2021 (USDA) and Sentinel-2 L2A 10 m 2021 (Copernicus), via Microsoft Planetary Computer | NAIP public domain; contains modified Copernicus Sentinel data 2021 | 2026-12-08 | 6 |
 | DER-HT-REV3 | derived | HT-1.0 revision-3 candidate covariates: wind-weighted fetch and within-site lidar elevation per edge cell | NAIP 2010/2012 (Planetary Computer); NOAA CO-OPS wind 8761724 (2005-2009), 8771013 (2006-2011); Louisiana Statewide Lidar 5 m DEM (LOSCO/LSU Atlas); USGS 3DEP TX_Galveston_2006 DTM | public domain (USDA, NOAA, USGS); LSU Atlas lidar: cite 'Atlas: The Louisiana Statewide GIS' | 2026-12-08 | 3 |
 | DER-NAIP-EDGE | derived | NAIP edge cells, Barataria Bay box, 2010-2017 | EXT-NAIP + EXT-SCAT | as inputs | 2026-11-11 | 4 |
 | DER-P1 | derived | P1 exposure and Landsat epochs for the Barataria box | EXT-NAIP + EXT-LANDSAT | as inputs | 2026-11-11 | 4 |
@@ -490,8 +494,8 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 - Obtained: 2026-12-08
 - How obtained and read: scripts/build_map_points.py; raw cache data/raw/map_points_v6_1/ (Git-ignored)
 - Checksums: SHA256SUMS.txt and per-file below
-- Used by: atlas_points, point_forecasts, ui_atlas, Scenario Studio model reference
-- Notes: Derived points, no observation; only WorldCover herbaceous-wetland edges get forecasts; every forecast is an extrapolation (SOURCE.md)
+- Used by: record; habitat, NAIP and image checks of the first build
+- Notes: First (WorldCover-only) build, superseded on the map on 2026-12-08 by DER-MAP-POINTS-V61-TM; kept unchanged as the record its habitat checks describe (SOURCE.md)
 
 | File | Rows | SHA-256 (first 12) |
 | --- | --- | --- |
@@ -502,7 +506,7 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 ## DER-MAP-POINTS-V61-HABITAT: V6.1 map points: independent habitat (NOAA C-CAP, global tidal-marsh map) and land/water edge (JRC GSW) check
 
 - Role: derived
-- Source: NOAA C-CAP CONUS 2016 land cover; JRC Global Surface Water v1.3 occurrence 1984-2020 (Pekel et al. 2016), via Microsoft Planetary Computer; Global tidal marshes 2020 v2.6 (Worthington et al. 2024), Zenodo 8420753
+- Source: NOAA C-CAP CONUS 2016 land cover; JRC Global Surface Water v1.3 occurrence 1984-2020 (Pekel et al. 2016), via Microsoft Planetary Computer; Global tidal marshes 2020 v2.6 (Worthington et al.), Zenodo 8420753
 - Licence: C-CAP: US Government work (public domain); JRC GSW: free use with attribution; tidal-marsh map: CC BY 4.0
 - Obtained: 2026-12-08
 - How obtained and read: scripts/check_map_point_habitat.py; raw cache data/raw/map_points_v6_1_habitat/ (Git-ignored)
@@ -552,6 +556,77 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | `data/external/map_points_v6_1_imagecheck/labels.csv` | 59 | 0a08c06b1294 |
 | `data/external/map_points_v6_1_imagecheck/labels_input.csv` | 59 | a714160570e9 |
 | `data/external/map_points_v6_1_imagecheck/sample.csv` | 59 | 899db31eae54 |
+
+## DER-MAP-POINTS-V61-TM: V6.1 comprehensive map points rebuilt with the global tidal-marsh map (the inventory the map uses)
+
+- Role: derived
+- Source: Global tidal marshes 2020 v2.6 (Worthington et al., Zenodo 8420753); ESA WorldCover 2021 v200 and Landsat 8 C2 L2 (Microsoft Planetary Computer)
+- Licence: Tidal-marsh map CC BY 4.0; WorldCover CC BY 4.0; Landsat public domain (USGS)
+- Obtained: 2026-12-08
+- How obtained and read: scripts/build_map_points.py --habitat tidal_marsh; raw cache data/raw/map_points_v6_1_tm/ (Git-ignored)
+- Checksums: SHA256SUMS.txt and per-file below
+- Used by: atlas_points, point_forecasts, ui_atlas, Scenario Studio model reference
+- Notes: 259 derived points, 146 marsh (tidal-marsh majority of land); no observation; every forecast is an extrapolation (SOURCE.md)
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/map_points_v6_1_tm/SHA256SUMS.txt` |  | 20a04a9f8afb |
+| `data/external/map_points_v6_1_tm/landsat_scene_inventory.csv` | 316 | 541cc8242587 |
+| `data/external/map_points_v6_1_tm/points_inputs.csv` | 259 | b5a412f1e204 |
+
+## DER-MAP-POINTS-V61-TM-HABITAT: Rebuilt map points: NOAA C-CAP, JRC GSW and tidal-marsh check
+
+- Role: derived
+- Source: As DER-MAP-POINTS-V61-HABITAT
+- Licence: As DER-MAP-POINTS-V61-HABITAT
+- Obtained: 2026-12-08
+- How obtained and read: scripts/check_map_point_habitat.py --inventory tidal_marsh
+- Checksums: SHA256SUMS.txt and per-file below
+- Used by: atlas_habitat, ui_atlas
+- Notes: Data-quality check only; the tidal-marsh agreement is near-circular for this inventory
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/map_points_v6_1_tm_habitat/SHA256SUMS.txt` |  | dac25617ec5a |
+| `data/external/map_points_v6_1_tm_habitat/habitat_crosscheck.csv` | 259 | 774afba3df4a |
+| `data/external/map_points_v6_1_tm_habitat/location_summary.csv` | 6 | d84cc463a91b |
+
+## DER-MAP-POINTS-V61-TM-NAIP: Rebuilt map points: second 1 m NAIP edge-retreat trend at the US locations
+
+- Role: derived
+- Source: As DER-MAP-POINTS-V61-NAIP
+- Licence: Public domain (USDA NAIP)
+- Obtained: 2026-12-08
+- How obtained and read: scripts/build_map_points_naip.py --inventory tidal_marsh
+- Checksums: SHA256SUMS.txt and per-file below
+- Used by: atlas_naip, ui_atlas
+- Notes: Input-uncertainty check shown beside the Landsat trend; feeds no forecast or model fit
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/map_points_v6_1_tm_naip/SHA256SUMS.txt` |  | 9f2493c15615 |
+| `data/external/map_points_v6_1_tm_naip/naip_tile_inventory.csv` | 30 | e6915193aa39 |
+| `data/external/map_points_v6_1_tm_naip/naip_trend.csv` | 140 | 011eeb00fa47 |
+
+## DER-MAP-POINTS-V61-TM-IMAGECHECK: Rebuilt map points: blind visual image check (AI visual interpretation, not expert review)
+
+- Role: derived
+- Source: NAIP 1 m 2021 (USDA) and Sentinel-2 L2A 10 m 2021 (Copernicus), via Microsoft Planetary Computer
+- Licence: NAIP public domain; contains modified Copernicus Sentinel data 2021
+- Obtained: 2026-12-08
+- How obtained and read: scripts/build_map_point_image_check.py --inventory tidal_marsh; labels by a fresh subagent that saw only the contact sheets results/map_points_v6_1_tm_imagecheck/sheets/
+- Checksums: SHA256SUMS.txt and per-file below
+- Used by: atlas_habitat, ui_atlas
+- Notes: Data-quality check only; changes no forecast
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/map_points_v6_1_tm_imagecheck/SHA256SUMS.txt` |  | 0099dd09d41a |
+| `data/external/map_points_v6_1_tm_imagecheck/agreement.json` |  | 6898121af0c0 |
+| `data/external/map_points_v6_1_tm_imagecheck/chips.csv` | 60 | 5f47f3ea8b6d |
+| `data/external/map_points_v6_1_tm_imagecheck/labels.csv` | 60 | 58f05912f521 |
+| `data/external/map_points_v6_1_tm_imagecheck/labels_input.csv` | 60 | 50ec3f3e691a |
+| `data/external/map_points_v6_1_tm_imagecheck/sample.csv` | 60 | 4d99dda26bb3 |
 
 ## DER-HT-REV3: HT-1.0 revision-3 candidate covariates: wind-weighted fetch and within-site lidar elevation per edge cell
 
