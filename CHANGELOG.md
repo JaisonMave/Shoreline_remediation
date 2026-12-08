@@ -28,7 +28,12 @@
   - New: `src/shoreline_remediation/model_scorecard.py` (data layer), `src/shoreline_remediation/ui_model_overview.py`
     (view), `tests/test_model_scorecard.py` (18 tests).
   - Changed: `src/shoreline_remediation/ui_models.py` (new tab), `tests/test_ui_stage3.py` (5 Models tabs).
-- **Not changed:** the registry, every model status and scope, `run_decision()`, frozen artifacts, the map points.
+- **Not changed by the tab:** the registry, every model status and scope, `run_decision()`, frozen artifacts, the map points.
+- **Registry wording (owner request, same day):** the HT-1.0 habitat scope now names the tidal-marsh map that defines
+  the external marsh points ("ESI 10A in Louisiana; elsewhere a WorldCover edge cell at least half of whose land the
+  Global tidal marshes 2020 map (v2.6) classes as tidal marsh"). The text changed in `models/registry.json` and
+  `scripts/build_ht_card.py`. `models/hier_transfer_v1.json` was rebuilt: only the builder's hash changed. No
+  state, gate or number changed.
 
 ## 2026-12-08: V6.1 map points rebuilt from the global tidal-marsh map (branch `model_v6.1`, owner request)
 

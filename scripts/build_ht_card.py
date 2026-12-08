@@ -108,7 +108,7 @@ REGISTRY_ENTRY = {
                       "shown next to edge_loss_v1 on the map and in Scenario Studio at the owner's request; outside the decision path",
     "governance": {
         "intended_use": "Display only: natural marsh-edge loss rate at a salt-marsh edge point, next to edge_loss_v1. Not used by run_decision().",
-        "habitat_scope": "Salt marsh edge (ESI 10A, or WorldCover herbaceous wetland edge) only",
+        "habitat_scope": "Salt marsh edge only: ESI 10A in Louisiana; elsewhere a WorldCover edge cell at least half of whose land the Global tidal marshes 2020 map (v2.6) classes as tidal marsh",
         "geographic_scope": "Fitted on three Louisiana basins; calibrated in Texas (TXY footprint); elsewhere uncalibrated extrapolation",
         "training_data": "12,696 Louisiana in-scope NAIP edge cells (2010-2015 rate); Texas TXY-3.0 2012-2018 calibration cells",
         "validation_data": "Tier 0 leave-one-basin-out (Louisiana); Tier 1 Texas 2012-2018 (opened, diagnostic). Tier 2 blind test not run.",

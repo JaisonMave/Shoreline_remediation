@@ -1414,8 +1414,11 @@ V6 Sessions 1–7 are complete, committed and published on `origin/model_v6`. Re
   - New: `src/shoreline_remediation/{model_scorecard,ui_model_overview}.py` and `tests/test_model_scorecard.py`.
   - Changed: `src/shoreline_remediation/ui_models.py` and `tests/test_ui_stage3.py`.
 - **Tests:** `python -m pytest -q -p no:cacheprovider` gave 2000 passed, 3 skipped and 0 failed (20 min).
-- **Not changed:** registry, statuses, scope tiers, `run_decision()`, frozen artifacts and the map points.
-- **Open:** `models/registry.json` still words the HT-1.0 habitat scope as "WorldCover herbaceous wetland edge". The
-  map points now use the tidal-marsh map. Rewording the registry entry is left to the owner, because the registry is
-  hash- and test-pinned.
+- **Not changed by the tab:** registry, statuses, scope tiers, `run_decision()`, frozen artifacts and the map points.
+- **Follow-up (owner request, same day):** HT-1.0's registry habitat scope now reads "Salt marsh edge only: ESI 10A in
+  Louisiana; elsewhere a WorldCover edge cell at least half of whose land the Global tidal marshes 2020 map (v2.6)
+  classes as tidal marsh" (was "ESI 10A, or WorldCover herbaceous wetland edge"). The same text is in
+  `scripts/build_ht_card.py`. The card `models/hier_transfer_v1.json` was rebuilt from it: only the builder's
+  recorded hash changed, and every fitted number is identical. The model's state, gates and geographic scope
+  are unchanged.
 

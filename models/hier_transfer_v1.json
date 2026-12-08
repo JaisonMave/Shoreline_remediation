@@ -97,7 +97,7 @@
  "provenance": {
   "code_sha256_portable_text_v1": {
    "src/shoreline_remediation/hier_transfer.py": "8d6a0065f64d319cbc20fe9d1cdafeba77215249dd6b6469fd73af31e91263b6",
-   "scripts/build_ht_card.py": "105f391b0aa837961de4d04fdc52613be972f2dc364605721e85955723632d68"
+   "scripts/build_ht_card.py": "53c659493472ddfb94ea4b28f722f6b4a0b52746dd863e49906782965e8e4932"
   },
   "inputs_sha256_portable_text_v1": {
    "data/demo/p5_sites.csv": "4f9efac3e4dd9852aa017afd1cfdce74aad7620a9bd76e8ad6e1b0c7f046c097",
