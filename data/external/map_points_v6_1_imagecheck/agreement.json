@@ -1,0 +1,92 @@
+{
+  "rule": "visual marsh edge = label marsh_edge; unclear excluded; Wilson score 95% interval",
+  "n_sampled": 59,
+  "n_unclear": 4,
+  "overall": {
+    "n": 55,
+    "agree": 31,
+    "agreement": 0.5636363636363636,
+    "wilson95": [
+      0.4326981624671141,
+      0.6862655772681886
+    ]
+  },
+  "table_2x2": {
+    "wc_edge_vis_edge": 15,
+    "wc_edge_vis_not": 23,
+    "wc_not_vis_edge": 1,
+    "wc_not_vis_not": 16
+  },
+  "precision_wc_edge": 0.39473684210526316,
+  "secondary_marsh_present": {
+    "agree": 31,
+    "n": 55,
+    "agreement": 0.5636363636363636,
+    "wilson95": [
+      0.4326981624671141,
+      0.6862655772681886
+    ]
+  },
+  "per_location": {
+    "GB-1.0": {
+      "n": 10,
+      "agree": 8,
+      "agreement": 0.8,
+      "wilson95": [
+        0.4901624691221323,
+        0.9433178490622331
+      ],
+      "n_unclear": 0
+    },
+    "GV-1.0": {
+      "n": 9,
+      "agree": 4,
+      "agreement": 0.4444444444444444,
+      "wilson95": [
+        0.18877851977054566,
+        0.7333487081991259
+      ],
+      "n_unclear": 1
+    },
+    "INTL-AMOCO-ILEGRANDE": {
+      "n": 9,
+      "agree": 3,
+      "agreement": 0.3333333333333333,
+      "wilson95": [
+        0.12058381743407343,
+        0.6457978664749412
+      ],
+      "n_unclear": 1
+    },
+    "INTL-B120-RAMISLAND": {
+      "n": 10,
+      "agree": 7,
+      "agreement": 0.7,
+      "wilson95": [
+        0.3967781453459709,
+        0.892208733443606
+      ],
+      "n_unclear": 0
+    },
+    "INTL-FLORIDA-WILDHARBOR": {
+      "n": 9,
+      "agree": 7,
+      "agreement": 0.7777777777777778,
+      "wilson95": [
+        0.4525889666922117,
+        0.9367748934594303
+      ],
+      "n_unclear": 0
+    },
+    "INTL-HEBEI-TAEAN": {
+      "n": 8,
+      "agree": 2,
+      "agreement": 0.25,
+      "wilson95": [
+        0.07147921209795555,
+        0.5907245720727483
+      ],
+      "n_unclear": 2
+    }
+  }
+}

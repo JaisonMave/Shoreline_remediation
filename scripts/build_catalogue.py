@@ -265,6 +265,16 @@ DATASETS = [
          notes="Input-uncertainty check on the Landsat pre_rate; shown beside it as a spread, feeds no forecast or model "
                "fit; no tide correction",
          used_by="atlas_naip, ui_atlas"),
+    dict(id="DER-MAP-POINTS-V61-IMAGECHECK", role="derived", patterns=["data/external/map_points_v6_1_imagecheck/*"],
+         name="V6.1 map points: blind visual image check of a stratified sample (AI visual interpretation, not expert review)",
+         source="NAIP 1 m 2021 (USDA) and Sentinel-2 L2A 10 m 2021 (Copernicus), via Microsoft Planetary Computer",
+         licence="NAIP public domain; contains modified Copernicus Sentinel data 2021", acquired="2026-12-08",
+         method="scripts/build_map_point_image_check.py; contact sheets results/map_points_v6_1_imagecheck/sheets/; raw "
+                "chips data/raw/map_points_v6_1_imagecheck/ (Git-ignored)",
+         checksums="SHA256SUMS.txt and per-file below",
+         notes="59 points, seed 20261208; labels by a Claude subagent, blind to the WorldCover flag; data-quality check "
+               "only, changes no forecast",
+         used_by="ui_atlas (location habitat note)"),
     dict(id="DER-HT-REV3", role="derived", patterns=["data/external/ht_rev3/*"],
          name="HT-1.0 revision-3 candidate covariates: wind-weighted fetch and within-site lidar elevation per edge cell",
          source="NAIP 2010/2012 (Planetary Computer); NOAA CO-OPS wind 8761724 (2005-2009), 8771013 (2006-2011); "

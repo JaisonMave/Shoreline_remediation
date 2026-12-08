@@ -1,0 +1,60 @@
+chip_id,label,confidence,reason
+C01,marsh_edge,low,ditched marsh in upper half of cell meets a sand road/berm and dark water
+C02,upland_or_built,medium,bright green field ringed by bare sand embankments in a wooded setting
+C03,open_water,medium,dark water with lighter shoals; no vegetation at the point
+C04,tidal_flat_or_beach,medium,sandy beach strip with thin grass between water and wooded upland
+C05,unclear,low,green patch beside a small channel between a village and a sandy river mouth; cover not resolvable at 10 m
+C06,marsh_edge,medium,brown marsh beside a meandering tidal creek
+C07,upland_or_built,high,road causeway with houses and lawns
+C08,open_water,medium,turquoise shallow water about 100 m off a beach line
+C09,upland_or_built,medium,boundary of bright bare/yellow rectangular fields and green fields
+C10,upland_or_built,high,rocky headland with houses
+C11,open_water,medium,cell mostly in a tidal channel; sandy bank at the top edge
+C12,unclear,low,shore of a turbid estuary against green land; fringe marsh or fields not resolvable at 10 m
+C13,tidal_flat_or_beach,low,turbid water or mudflat body near built shore; no vegetation at the point
+C14,marsh_edge,medium,edge of a patchy vegetated marsh island against water
+C15,marsh_edge,medium,small treed hummock within marsh grass beside a channel
+C16,open_water,medium,pond with some floating vegetation inside woodland; not tidal marsh
+C17,upland_or_built,medium,vegetation next to bare/built plots above a sea dike; tidal flat beyond the dike
+C18,upland_or_built,high,woodland with houses
+C19,marsh_edge,medium,light-green herbaceous fringe against water next to a parking lot and marina
+C20,marsh_edge,medium,water in a marsh pond or channel bordered by marsh grass
+C21,tidal_flat_or_beach,low,tip of a small headland with beach and shallows
+C22,upland_or_built,high,house and wooded bank on a narrow channel
+C23,tidal_flat_or_beach,medium,bare pale flat or sand; marsh edge only at the cell corner
+C24,marsh_edge,medium,brown marsh dissected by small creeks
+C25,upland_or_built,medium,wooded shore with a sandy track; submerged vegetation offshore
+C26,tidal_flat_or_beach,medium,small bright islet or shoal in open water
+C27,upland_or_built,medium,boundary of green rectangular fields and bare reclaimed ground
+C28,open_water,medium,water just off a bright sand islet
+C29,marsh_edge,low,vegetated bank of a tidal channel; parcel lines suggest it may be pasture
+C30,marsh_edge,medium,treed hummock in marsh grass beside a pond
+C31,upland_or_built,medium,forested river bank; tree line at the water
+C32,upland_or_built,medium,rectangular ponds or paddies with roads
+C33,open_water,medium,water off a wooded shore with a thin grass fringe
+C34,open_water,medium,pond with floating vegetation bordered by trees and houses
+C35,upland_or_built,medium,vegetated corner beside sand embankments and a bright green pond
+C36,upland_or_built,medium,dike between water and reclaimed fields
+C37,upland_or_built,high,industrial or aquaculture ponds and roads
+C38,upland_or_built,medium,dark green woodland near a village and rectangular ponds
+C39,marsh_edge,high,brown marsh at a meandering tidal creek bank
+C40,upland_or_built,medium,woodland and fields
+C41,upland_or_built,low,on a dike between a channelled wetland and fields
+C42,marsh_edge,high,marsh peninsula edge against open water or flat
+C43,upland_or_built,medium,road or dike between ploughed and green fields; salt pans nearby
+C44,marsh_edge,low,forest edge against channelled brown marsh
+C45,tidal_flat_or_beach,low,rocky islet shore in shallow water; no marsh visible
+C46,upland_or_built,low,embanked rectangular fields meeting tidal water; no marsh fringe visible
+C47,open_water,high,open water
+C48,unclear,low,green-brown flat next to an industrial pad and a dike; reclaimed flat or marsh not resolvable
+C49,upland_or_built,high,salt evaporation pans
+C50,open_water,medium,water with submerged vegetation next to a road on a sand berm
+C51,marsh_edge,medium,tidal channel with marsh grass on both banks
+C52,marsh_edge,medium,dark vegetated fringe of a ditched marsh against water
+C53,marsh_edge,medium,dark marsh patch against a pale flat
+C54,open_water,medium,water beside a small islet
+C55,tidal_flat_or_beach,low,sandy shore against turquoise shallows and channels
+C56,upland_or_built,low,road between strip parcels
+C57,tidal_flat_or_beach,medium,water beside a sandy spit or beach
+C58,marsh_edge,high,brown marsh at the edge of a pond or channel
+C59,unclear,low,tip of a small vegetated promontory in turbid water; cover not resolvable at 10 m
