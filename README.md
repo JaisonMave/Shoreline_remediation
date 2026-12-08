@@ -42,9 +42,10 @@ Plan: [docs/CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](docs/CLAUDE_V6_UNIFIED_MAP_AND
   Other habitats show no number. Scenario Studio can take the reference retreat rate from either model (badge
   *Derived*, with a citation to the model card). Data: [data/external/map_points_v6_1/SOURCE.md](data/external/map_points_v6_1/SOURCE.md).
 - **V6.1 map-point checks (8 Dec 2026):**
-  - **Habitat check:** C-CAP, surface water and a blind visual sample show that the WorldCover marsh-edge points
-    are mostly right at the US locations but mostly wrong at Guadalete, Ile Grande and Taean. Those three locations
-    carry a **Habitat unreliable here** warning.
+  - **Habitat check:** C-CAP, the global tidal-marsh map 2020 (Worthington et al., CC BY 4.0), surface water and a
+    blind visual sample show that the WorldCover marsh-edge points are mostly right at the US locations but mostly
+    wrong at Guadalete, Ile Grande and Taean. Those three locations carry a **Habitat unreliable here** warning; the
+    US locations carry a caution.
   - **External check:** MPX-1.0 was pre-registered before scoring. At Grand Bay both models beat no change (weak
     evidence, 11 units); the other locations were not assessed. No model's status changed.
   - Details: [docs/MAP_POINT_EXTERNAL_CHECK_RESULTS.md](docs/MAP_POINT_EXTERNAL_CHECK_RESULTS.md).

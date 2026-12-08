@@ -246,14 +246,15 @@ DATASETS = [
                "is an extrapolation (SOURCE.md)",
          used_by="atlas_points, point_forecasts, ui_atlas, Scenario Studio model reference"),
     dict(id="DER-MAP-POINTS-V61-HABITAT", role="derived", patterns=["data/external/map_points_v6_1_habitat/*"],
-         name="V6.1 map points: independent habitat (NOAA C-CAP) and land/water edge (JRC GSW) check",
+         name="V6.1 map points: independent habitat (NOAA C-CAP, global tidal-marsh map) and land/water edge (JRC GSW) check",
          source="NOAA C-CAP CONUS 2016 land cover; JRC Global Surface Water v1.3 occurrence 1984-2020 (Pekel et al. 2016), "
-                "via Microsoft Planetary Computer",
-         licence="C-CAP: US Government work (public domain); JRC GSW: free use with attribution", acquired="2026-12-08",
+                "via Microsoft Planetary Computer; Global tidal marshes 2020 v2.6 (Worthington et al. 2024), Zenodo 8420753",
+         licence="C-CAP: US Government work (public domain); JRC GSW: free use with attribution; tidal-marsh map: CC BY 4.0",
+         acquired="2026-12-08",
          method="scripts/check_map_point_habitat.py; raw cache data/raw/map_points_v6_1_habitat/ (Git-ignored)",
          checksums="SHA256SUMS.txt and per-file below",
-         notes="Data-quality check only (C-CAP class 18 for US locations; GSW edge for all); changes no point, input, "
-               "forecast or grade",
+         notes="Data-quality check only (C-CAP class 18 for US locations; tidal-marsh majority of land and GSW edge for "
+               "all); changes no point, input, forecast or grade",
          used_by="atlas_habitat, ui_atlas"),
     dict(id="DER-MAP-POINTS-V61-NAIP", role="derived", patterns=["data/external/map_points_v6_1_naip/*"],
          name="V6.1 map points: second edge-retreat trend from 1 m NAIP at the US external locations",

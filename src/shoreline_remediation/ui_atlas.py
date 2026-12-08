@@ -342,8 +342,8 @@ def summary_with_warnings() -> pd.DataFrame:
         return s
     w = w.assign(Location=[AP.location(i).label if AP.location(i) else i for i in w.location_id])
     w = w.rename(columns={"habitat_warning": "Habitat check", "visual_confirmed": "Visual check (marsh edge)",
-                          "ccap_confirmed": "NOAA C-CAP (salt marsh)"})
-    cols = ["Habitat check", "Visual check (marsh edge)", "NOAA C-CAP (salt marsh)"]
+                          "ccap_confirmed": "NOAA C-CAP (salt marsh)", "tidal_marsh_confirmed": "Tidal-marsh map 2020"})
+    cols = ["Habitat check", "Visual check (marsh edge)", "NOAA C-CAP (salt marsh)", "Tidal-marsh map 2020"]
     return s.merge(w[["Location"] + cols], on="Location", how="left").fillna({c: "" for c in cols})
 
 

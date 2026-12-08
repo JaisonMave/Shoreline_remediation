@@ -12,7 +12,11 @@
   land-share agreement check (median disagreement 0.52). This is not a bug, and the check is unchanged.
 - **Habitat checks** (data-quality only; no point, input, forecast or grade changed):
   - NOAA C-CAP 2016 and JRC surface water (`data/external/map_points_v6_1_habitat/`): C-CAP confirms 69 of 77
-    WorldCover marsh points at the US locations. No independent saltmarsh map was reachable for Spain, France or Korea.
+    WorldCover marsh points at the US locations.
+  - The global tidal-marsh map 2020 v2.6 (Worthington et al., Zenodo 8420753, CC BY 4.0; `zenodo.org` allowed by the
+    owner) covers all six locations. It confirms the WorldCover marsh points at Grand Bay 46/60, Ram Island 9/11 and
+    Wild Harbor 4/6. Outside the US the counts are Guadalete 12/60, Ile Grande 12/29 and Taean 1/11. The rule is a
+    tidal-marsh majority of the cell's land pixels, declared before the values were seen.
   - A blind visual check of 59 sampled points (`data/external/map_points_v6_1_imagecheck/`), labelled by AI visual
     interpretation, not expert review:
     - WorldCover marsh edge confirmed at 14 of 20 US sample points, but 1 of 18 outside the US.
@@ -20,10 +24,14 @@
   - A second 1 m NAIP trend at the US locations (`data/external/map_points_v6_1_naip/`) disagrees with the Landsat trend.
     Median absolute difference 0.99 m/yr; same sign at 48% of points. The trend input is therefore uncertain by about
     ±1 m/yr.
-- **Habitat warnings** (`atlas_habitat.location_warning`). This is a declared display convention: below 50% visual
-  confirmation the location shows "Habitat unreliable here" (Guadalete, Ile Grande, Taean); below 80% it shows a caution
-  (Ram Island, Wild Harbor); otherwise "largely confirmed" (Grand Bay). Warnings appear in the point panel, the location
-  table and the CSV download. Forecasts are still computed, and every one outside Louisiana stays an extrapolation.
+- **Habitat warnings** (`atlas_habitat.location_warning`). This is a declared display convention, applied to the lowest
+  confirmation share among the visual check, C-CAP and the tidal-marsh map:
+  - below 50%: "Habitat unreliable here" (Guadalete, Ile Grande, Taean);
+  - below 80%: "Habitat partly confirmed" (Ram Island, Wild Harbor, and Grand Bay, whose tidal-marsh confirmation is
+    46/60, so the tidal-marsh map moved it from "largely confirmed");
+  - otherwise: "largely confirmed".
+
+  Warnings appear in the point panel, the location table and the CSV download. Forecasts are still computed, and every one outside Louisiana stays an extrapolation.
 - **MPX-1.0 external check:**
   - Protocol `docs/MAP_POINT_EXTERNAL_CHECK_PROTOCOL.md` was committed in `5f0cf58` before scoring. Results are in
     `docs/MAP_POINT_EXTERNAL_CHECK_RESULTS.md` and `results/map_point_external_check_v1/`.

@@ -1352,14 +1352,17 @@ V6 Sessions 1–7 are complete, committed and published on `origin/model_v6`. Re
 - Not changed: registry states, `run_decision()`, frozen artifacts, the HT-1.0 stop decision, Texas Tier 2 data
   (unopened).
 - Open:
-  - The habitat at Guadalete, Ile Grande and Taean is mostly not marsh edge. Replacing WorldCover there needs a
-    dedicated saltmarsh layer: the global tidal-marsh map on zenodo.org (host not allowed), or a national inventory.
+  - The habitat at Guadalete, Ile Grande and Taean is mostly not marsh edge. The global tidal-marsh map (added
+    2026-12-08, `zenodo.org` allowed) confirms only 25 of their 100 WorldCover marsh points. Replacing the WorldCover
+    point selection with the tidal-marsh map there would change the point inventory: it needs an owner decision and a
+    rebuild of `data/external/map_points_v6_1/`.
   - The trend input is uncertain by about ±1 m/yr, and no model interval includes this.
   - The Grand Bay MPX-1.0 pass supports only a proposed scope note, which needs owner sign-off.
   - No basemap in the sandbox browser check; the selected-point ring sits off-centre in headless Chromium.
 - Next precise task (owner choice):
   - (a) decide whether to record a Grand Bay scope note;
-  - (b) allow zenodo.org to add the global tidal-marsh map for the non-US habitat check;
+  - (b) done: zenodo.org allowed and the tidal-marsh map added. Next would be whether to rebuild the point inventory
+    from it (an owner decision);
   - (c) pre-register MPX-1.1 with a longer Landsat 5 window or a lower scene minimum for Guadalete (a new protocol
     version, never a rerun of MPX-1.0).
 

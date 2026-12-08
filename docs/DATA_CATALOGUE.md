@@ -34,7 +34,7 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | DER-CRMS-SCAT | derived | CRMS sites matched to SCAT oiling | EXT-CRMS + EXT-SCAT | as inputs | 2026-11-11 | 2 |
 | DER-LANDSAT-NDVI | derived | Landsat NDVI per SCAT segment, northern Barataria Bay, 2006-2016 | EXT-LANDSAT + EXT-SCAT | as inputs | 2026-11-11 | 7 |
 | DER-MAP-POINTS-V61 | derived | V6.1 comprehensive map: derived shoreline points and forecast inputs around six external study locations | ESA WorldCover 10 m 2021 v200 and Landsat 8 C2 L2 (Microsoft Planetary Computer) | WorldCover CC BY 4.0; Landsat public domain (USGS) | 2026-12-08 | 3 |
-| DER-MAP-POINTS-V61-HABITAT | derived | V6.1 map points: independent habitat (NOAA C-CAP) and land/water edge (JRC GSW) check | NOAA C-CAP CONUS 2016 land cover; JRC Global Surface Water v1.3 occurrence 1984-2020 (Pekel et al. 2016), via Microsoft Planetary Computer | C-CAP: US Government work (public domain); JRC GSW: free use with attribution | 2026-12-08 | 3 |
+| DER-MAP-POINTS-V61-HABITAT | derived | V6.1 map points: independent habitat (NOAA C-CAP, global tidal-marsh map) and land/water edge (JRC GSW) check | NOAA C-CAP CONUS 2016 land cover; JRC Global Surface Water v1.3 occurrence 1984-2020 (Pekel et al. 2016), via Microsoft Planetary Computer; Global tidal marshes 2020 v2.6 (Worthington et al. 2024), Zenodo 8420753 | C-CAP: US Government work (public domain); JRC GSW: free use with attribution; tidal-marsh map: CC BY 4.0 | 2026-12-08 | 3 |
 | DER-MAP-POINTS-V61-NAIP | derived | V6.1 map points: second edge-retreat trend from 1 m NAIP at the US external locations | USDA FPAC-BC NAIP 4-band (MS 2014/2021, AL 2013/2021, MA 2014/2021) via Microsoft Planetary Computer | Public domain (USDA NAIP) | 2026-12-08 | 3 |
 | DER-MAP-POINTS-V61-IMAGECHECK | derived | V6.1 map points: blind visual image check of a stratified sample (AI visual interpretation, not expert review) | NAIP 1 m 2021 (USDA) and Sentinel-2 L2A 10 m 2021 (Copernicus), via Microsoft Planetary Computer | NAIP public domain; contains modified Copernicus Sentinel data 2021 | 2026-12-08 | 6 |
 | DER-HT-REV3 | derived | HT-1.0 revision-3 candidate covariates: wind-weighted fetch and within-site lidar elevation per edge cell | NAIP 2010/2012 (Planetary Computer); NOAA CO-OPS wind 8761724 (2005-2009), 8771013 (2006-2011); Louisiana Statewide Lidar 5 m DEM (LOSCO/LSU Atlas); USGS 3DEP TX_Galveston_2006 DTM | public domain (USDA, NOAA, USGS); LSU Atlas lidar: cite 'Atlas: The Louisiana Statewide GIS' | 2026-12-08 | 3 |
@@ -499,22 +499,22 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | `data/external/map_points_v6_1/landsat_scene_inventory.csv` | 316 | 6039540ad12e |
 | `data/external/map_points_v6_1/points_inputs.csv` | 288 | d8c0fbda747c |
 
-## DER-MAP-POINTS-V61-HABITAT: V6.1 map points: independent habitat (NOAA C-CAP) and land/water edge (JRC GSW) check
+## DER-MAP-POINTS-V61-HABITAT: V6.1 map points: independent habitat (NOAA C-CAP, global tidal-marsh map) and land/water edge (JRC GSW) check
 
 - Role: derived
-- Source: NOAA C-CAP CONUS 2016 land cover; JRC Global Surface Water v1.3 occurrence 1984-2020 (Pekel et al. 2016), via Microsoft Planetary Computer
-- Licence: C-CAP: US Government work (public domain); JRC GSW: free use with attribution
+- Source: NOAA C-CAP CONUS 2016 land cover; JRC Global Surface Water v1.3 occurrence 1984-2020 (Pekel et al. 2016), via Microsoft Planetary Computer; Global tidal marshes 2020 v2.6 (Worthington et al. 2024), Zenodo 8420753
+- Licence: C-CAP: US Government work (public domain); JRC GSW: free use with attribution; tidal-marsh map: CC BY 4.0
 - Obtained: 2026-12-08
 - How obtained and read: scripts/check_map_point_habitat.py; raw cache data/raw/map_points_v6_1_habitat/ (Git-ignored)
 - Checksums: SHA256SUMS.txt and per-file below
 - Used by: atlas_habitat, ui_atlas
-- Notes: Data-quality check only (C-CAP class 18 for US locations; GSW edge for all); changes no point, input, forecast or grade
+- Notes: Data-quality check only (C-CAP class 18 for US locations; tidal-marsh majority of land and GSW edge for all); changes no point, input, forecast or grade
 
 | File | Rows | SHA-256 (first 12) |
 | --- | --- | --- |
-| `data/external/map_points_v6_1_habitat/SHA256SUMS.txt` |  | 4f94d8457afb |
-| `data/external/map_points_v6_1_habitat/habitat_crosscheck.csv` | 288 | 2e865a27fdc7 |
-| `data/external/map_points_v6_1_habitat/location_summary.csv` | 6 | d8e829fcb36a |
+| `data/external/map_points_v6_1_habitat/SHA256SUMS.txt` |  | fcde48080ca2 |
+| `data/external/map_points_v6_1_habitat/habitat_crosscheck.csv` | 288 | 192ce54eb4ed |
+| `data/external/map_points_v6_1_habitat/location_summary.csv` | 6 | 786f42478497 |
 
 ## DER-MAP-POINTS-V61-NAIP: V6.1 map points: second edge-retreat trend from 1 m NAIP at the US external locations
 

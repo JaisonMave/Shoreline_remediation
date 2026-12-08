@@ -1,7 +1,7 @@
-location_id,n_points,n_worldcover_marsh,n_ccap_checked,n_worldcover_marsh_confirmed_by_ccap,n_ccap_marsh_not_worldcover_marsh,habitat_agreement_rate,n_gsw_checked,n_on_gsw_edge,n_worldcover_marsh_on_gsw_edge,independent_habitat_source
-GB-1.0,73,60,73,59,12,0.822,73,66,54,NOAA C-CAP 2016
-GV-1.0,80,60,0,,,,80,52,43,none reachable
-INTL-B120-RAMISLAND,29,11,29,6,7,0.586,29,28,10,NOAA C-CAP 2016
-INTL-FLORIDA-WILDHARBOR,26,6,26,4,3,0.808,26,23,4,NOAA C-CAP 2016
-INTL-AMOCO-ILEGRANDE,49,29,0,,,,49,46,26,none reachable
-INTL-HEBEI-TAEAN,31,11,0,,,,31,19,8,none reachable
+location_id,n_points,n_worldcover_marsh,n_ccap_checked,n_worldcover_marsh_confirmed_by_ccap,n_ccap_marsh_not_worldcover_marsh,habitat_agreement_rate,n_gsw_checked,n_on_gsw_edge,n_worldcover_marsh_on_gsw_edge,n_worldcover_marsh_confirmed_by_tidal_marsh,n_tidal_marsh_not_worldcover_marsh,tidal_marsh_agreement_rate,independent_habitat_source
+GB-1.0,73,60,73,59,12,0.822,73,66,54,46,4,0.753,NOAA C-CAP 2016; Global tidal marshes 2020 v2.6
+GV-1.0,80,60,0,,,,80,52,43,12,0,0.4,Global tidal marshes 2020 v2.6
+INTL-B120-RAMISLAND,29,11,29,6,7,0.586,29,28,10,9,7,0.69,NOAA C-CAP 2016; Global tidal marshes 2020 v2.6
+INTL-FLORIDA-WILDHARBOR,26,6,26,4,3,0.808,26,23,4,4,3,0.808,NOAA C-CAP 2016; Global tidal marshes 2020 v2.6
+INTL-AMOCO-ILEGRANDE,49,29,0,,,,49,46,26,12,0,0.653,Global tidal marshes 2020 v2.6
+INTL-HEBEI-TAEAN,31,11,0,,,,31,19,8,1,0,0.677,Global tidal marshes 2020 v2.6
