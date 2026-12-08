@@ -150,6 +150,7 @@ def test_comprehensive_map_shows_both_forecasts_and_hands_a_point_to_scenario_st
     at.run()
     assert not at.exception, at.exception
     assert [m.label for m in at.metric][:3] == [PF.EL_NAME, PF.HT_NAME, "No change"]
+    assert any("Habitat unreliable here" in w.value for w in at.warning)          # Guadalete habitat warning
     at.button(key="atlas_to_studio").click().run()
     assert not at.exception, at.exception
     assert at.session_state[U.VIEW] == U.STUDIO and at.session_state[QV.HABITAT] == "marsh"
@@ -166,3 +167,72 @@ def test_louisiana_cell_keeps_the_evidence_assessment_run_button_and_adds_the_fo
     assert not at.button(key="home_run").disabled
     assert [m.label for m in at.metric][:3] == [PF.EL_NAME, PF.HT_NAME, "No change"]
     assert UA.SEL not in at.session_state or at.session_state[UA.SEL] in (None, "la:8018_32612")
+
+
+# --- V6.1 QC: attribution, Texas gate reasons, hypothetical-only hand-off --------------------------------------------
+
+def test_worldcover_and_landsat_credits_are_defined_once_and_used_per_location():
+    assert "© ESA WorldCover project 2021" in AP.WORLDCOVER_CREDIT
+    assert "Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium" in AP.WORLDCOVER_CREDIT
+    assert "U.S. Geological Survey" in AP.LANDSAT_CREDIT
+    for loc in AP.LOCATIONS:
+        text = AP.attribution(loc.location_id)
+        assert AP.LANDSAT_CREDIT in text
+        assert (AP.WORLDCOVER_CREDIT in text) == (loc.kind == "external")
+
+
+def test_downloaded_forecast_table_carries_the_data_credit_on_every_row():
+    import io
+    from src.shoreline_remediation import ui_atlas as UA
+    d = AP.load_points()
+    t = PF.forecast_table(d[d.location_id == "GV-1.0"].head(5), lambda _k: None)
+    out = pd.read_csv(io.BytesIO(UA.download_csv(t, "GV-1.0")))
+    assert len(out) == 5 and (out.source_attribution == AP.attribution("GV-1.0")).all()
+    assert "ESA WorldCover" in out.source_attribution.iloc[0]
+
+
+def test_texas_no_number_reasons_file_explains_all_71_cells_with_the_unchanged_gate():
+    qc = pd.read_csv(ROOT / "results" / "map_points_v6_1_qc" / "texas_no_number_reasons.csv")
+    d = AP.load_points()
+    bad = set(d[(d.location_id == "texas") & ~d.inputs_valid.astype(bool)].point_id)
+    assert set(qc.point_id) == bad and len(qc) == 71
+    assert not (qc.reason == "UNEXPLAINED").any()
+    assert (qc.abs_disagreement > 0.40).all()          # the predeclared agreement gate (MAX_DISAGREEMENT = 0.4)
+
+
+def test_points_without_a_forecast_open_studio_as_a_plain_hypothetical():
+    from src.shoreline_remediation import ui_atlas as UA, ui_intl_cases as U, ui_scenario_quick as QV
+    d = AP.load_points()
+    non_marsh = d[(d.location_id == "GV-1.0") & ~d.marsh_edge.astype(bool)].iloc[0].to_dict()
+    failed_tx = d[(d.location_id == "texas") & ~d.inputs_valid.astype(bool)].iloc[0].to_dict()
+    assert not UA.has_forecast(non_marsh) and not UA.has_forecast(failed_tx)
+    assert UA.has_forecast(_point("GV-1.0"))
+    for p, habitat in ((non_marsh, None), (failed_tx, "marsh")):
+        at = AppTest.from_file(APP, default_timeout=300)
+        at.run()
+        at.session_state[UA.SEL] = p["point_id"]
+        at.session_state[UA.FOCUS] = "point"
+        at.run()
+        assert not at.exception, at.exception
+        b = at.button(key="atlas_to_studio")
+        assert "hypothetical only" in b.label
+        b.click().run()
+        assert not at.exception, at.exception
+        assert at.session_state[U.VIEW] == U.STUDIO
+        assert at.session_state[QV.MODEL_SRC] == QV.SRC_STARTER
+        assert not at.session_state[QV.MODEL_REF]
+        assert at.session_state[QV.HABITAT] == habitat
+
+
+def test_habitat_warning_reaches_the_summary_table_and_the_download_but_not_louisiana():
+    import io
+    from src.shoreline_remediation import ui_atlas as UA
+    s = UA.summary_with_warnings().set_index("Location")
+    assert s.at[AP.location("GV-1.0").label, "Habitat check"] == "Habitat unreliable here"
+    assert s.at[AP.location("louisiana:barataria").label, "Habitat check"] == ""
+    d = AP.load_points()
+    t = PF.forecast_table(d[d.location_id == "INTL-HEBEI-TAEAN"].head(3), lambda _k: None)
+    out = pd.read_csv(io.BytesIO(UA.download_csv(t, "INTL-HEBEI-TAEAN")))
+    assert out.habitat_warning.str.startswith("Habitat unreliable here").all()
+    tx = PF.forecast_table(d[d.location_id == "texas"].head(3), lambda _k: None)
+    assert "habitat_warning" not in pd.read_csv(io.BytesIO(UA.download_csv(tx, "texas"))).columns

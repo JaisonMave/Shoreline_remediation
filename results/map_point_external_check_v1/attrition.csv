@@ -1,0 +1,17 @@
+location_id,step,n,reason
+GB-1.0,transects with both window ends,141,
+GB-1.0,300 m units,15,
+GB-1.0,unit excluded,4,FEWER_THAN_3_TRANSECTS
+GB-1.0,identical set,11,
+GV-1.0,transects with both window ends,988,
+GV-1.0,300 m units,58,
+GV-1.0,unit excluded,52,CELL_VALID_LT_90PCT
+GV-1.0,unit excluded,6,FEWER_THAN_3_TRANSECTS
+GV-1.0,identical set,0,
+INTL-FLORIDA-WILDHARBOR,transects with both window ends,2,
+INTL-FLORIDA-WILDHARBOR,300 m units,1,
+INTL-FLORIDA-WILDHARBOR,unit excluded,1,FEWER_THAN_3_TRANSECTS
+INTL-FLORIDA-WILDHARBOR,identical set,0,
+INTL-B120-RAMISLAND,transects with both window ends,5,
+INTL-B120-RAMISLAND,300 m units,1,
+INTL-B120-RAMISLAND,identical set,1,

@@ -1333,3 +1333,33 @@ V6 Sessions 1–7 are complete, committed and published on `origin/model_v6`. Re
   - HT-1.0 is uncalibrated outside Louisiana and Texas.
   - No browser check was done; only headless AppTest.
 
+## V6.1 follow-up: map-point quality checks and MPX-1.0 (2026-12-08; branch `model_v6.1`)
+
+- Done:
+  - item 1: credits, Texas reasons, the hypothetical-only Studio hand-off and three UI fixes from a real browser check;
+  - item 2: C-CAP/JRC habitat check, blind visual check, NAIP second trend, and per-location habitat warnings;
+  - item 3: MPX-1.0 protocol committed before scoring; Grand Bay scored; three locations not assessed.
+  See the CHANGELOG entry for the numbers.
+- Files:
+  - code: `src/shoreline_remediation/{atlas_habitat,atlas_naip}.py`, `ui_atlas.py`, `atlas_points.py`;
+  - scripts and validation: `scripts/{check_map_point_habitat,build_map_points_naip,build_map_point_image_check}.py`,
+    `validation/map_point_external_check.py`, `validation/intl_independence_audit.py` (roles);
+  - data and results: `data/external/map_points_v6_1_{habitat,naip,imagecheck}/`,
+    `results/map_points_v6_1_{qc,imagecheck}/`, `results/map_point_external_check_v1/`;
+  - docs: `docs/MAP_POINT_EXTERNAL_CHECK_{PROTOCOL,RESULTS}.md`;
+  - tests: `tests/test_map_point_{habitat,image_check,external_check}.py`, `tests/test_map_points_naip.py`,
+    `tests/test_comprehensive_map.py`.
+- Not changed: registry states, `run_decision()`, frozen artifacts, the HT-1.0 stop decision, Texas Tier 2 data
+  (unopened).
+- Open:
+  - The habitat at Guadalete, Ile Grande and Taean is mostly not marsh edge. Replacing WorldCover there needs a
+    dedicated saltmarsh layer: the global tidal-marsh map on zenodo.org (host not allowed), or a national inventory.
+  - The trend input is uncertain by about ±1 m/yr, and no model interval includes this.
+  - The Grand Bay MPX-1.0 pass supports only a proposed scope note, which needs owner sign-off.
+  - No basemap in the sandbox browser check; the selected-point ring sits off-centre in headless Chromium.
+- Next precise task (owner choice):
+  - (a) decide whether to record a Grand Bay scope note;
+  - (b) allow zenodo.org to add the global tidal-marsh map for the non-US habitat check;
+  - (c) pre-register MPX-1.1 with a longer Landsat 5 window or a lower scene minimum for Guadalete (a new protocol
+    version, never a rerun of MPX-1.0).
+

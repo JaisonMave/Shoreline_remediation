@@ -1,5 +1,42 @@
 # Changelog
 
+## 2026-12-08: V6.1 follow-up: map-point quality checks, habitat warnings and the MPX-1.0 external check (branch `model_v6.1`)
+
+- **UI fixes** (`ui_atlas.py`, `atlas_points.py`):
+  - The WorldCover (CC BY 4.0), Landsat and NAIP credits are defined once (`atlas_points.attribution`). They appear
+    under the legend, in each point panel and in a `source_attribution` column of the CSV download.
+  - Points with no number open Scenario Studio as a plain hypothetical, with no model reference.
+  - Study labels no longer overlap, the forecast metrics fit the side panel, and the panel buttons are stacked.
+  - These issues were found in a real headless-Chromium check of the running app.
+- **Texas no-number cells** (`results/map_points_v6_1_qc/`): all 71 fail the predeclared NAIP-versus-Landsat
+  land-share agreement check (median disagreement 0.52). This is not a bug, and the check is unchanged.
+- **Habitat checks** (data-quality only; no point, input, forecast or grade changed):
+  - NOAA C-CAP 2016 and JRC surface water (`data/external/map_points_v6_1_habitat/`): C-CAP confirms 69 of 77
+    WorldCover marsh points at the US locations. No independent saltmarsh map was reachable for Spain, France or Korea.
+  - A blind visual check of 59 sampled points (`data/external/map_points_v6_1_imagecheck/`), labelled by AI visual
+    interpretation, not expert review:
+    - WorldCover marsh edge confirmed at 14 of 20 US sample points, but 1 of 18 outside the US.
+    - Overall agreement 31/55 (0.56; Wilson 95% 0.43–0.69).
+  - A second 1 m NAIP trend at the US locations (`data/external/map_points_v6_1_naip/`) disagrees with the Landsat trend.
+    Median absolute difference 0.99 m/yr; same sign at 48% of points. The trend input is therefore uncertain by about
+    ±1 m/yr.
+- **Habitat warnings** (`atlas_habitat.location_warning`). This is a declared display convention: below 50% visual
+  confirmation the location shows "Habitat unreliable here" (Guadalete, Ile Grande, Taean); below 80% it shows a caution
+  (Ram Island, Wild Harbor); otherwise "largely confirmed" (Grand Bay). Warnings appear in the point panel, the location
+  table and the CSV download. Forecasts are still computed, and every one outside Louisiana stays an extrapolation.
+- **MPX-1.0 external check:**
+  - Protocol `docs/MAP_POINT_EXTERNAL_CHECK_PROTOCOL.md` was committed in `5f0cf58` before scoring. Results are in
+    `docs/MAP_POINT_EXTERNAL_CHECK_RESULTS.md` and `results/map_point_external_check_v1/`.
+  - Grand Bay (11 units, inputs from pre-window Landsat 5 only): `edge_loss_v1` MAE 0.751 and HT-1.0 rev. 2 0.843
+    against no change 2.009 m/yr. Both pass the pre-registered rule, but both under-predict retreat, and the evidence is
+    weak: one reserve, one window, correlated units.
+  - Guadalete, Wild Harbor and Ram Island were not assessed: inputs failed the validity check, or there were too few
+    units.
+  - It is descriptive, not a promotion test. No registry, scope tier or decision path changed.
+- **Independence audit:** new roles `display_inputs` (all map-point folders) and `external_check_inputs` (the MPX-1.0
+  raw cache).
+- **Environment:** the Sentinel-2 host `sentinel2l2a01.blob.core.windows.net` was added for the visual check.
+
 ## 2026-12-08: V6.1 comprehensive map, both retreat models at every marsh point, HT-1.0 in Scenario Studio (branch `model_v6.1`)
 
 - **One comprehensive map** (`ui_atlas.py`, `ui_landing.render_comprehensive`). It merges the *Mapped Louisiana marsh*

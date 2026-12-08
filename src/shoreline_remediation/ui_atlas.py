@@ -16,13 +16,21 @@ import pandas as pd
 import pydeck as pdk
 import streamlit as st
 
-from src.shoreline_remediation import atlas_points as AP, point_forecasts as PF, ui_nav, ui_theme as T
+from src.shoreline_remediation import atlas_habitat as AH, atlas_naip as AN, atlas_points as AP, point_forecasts as PF, ui_nav, ui_theme as T
 
 SEL, SEEN, LOC, FOCUS = "atlas_point", "atlas_seen", "atlas_location", "atlas_focus"
 CASE_SEL = "intl_case"          # the study-location selection is ui_intl_cases.CASE (one selection, one key)
 STATE_KEYS = (SEL, SEEN, LOC, FOCUS, CASE_SEL)
 ALL = "all"
 MAP_HEIGHT = 540
+LABEL_SIZE_M = 3000             # study-location label height in metres (see _layers)
+# The forecast card sits in a narrow side panel: three default-size metrics there truncate to "ed..." / "0.***".
+# Scoped to the card's keyed container only, so other metrics keep the theme's size.
+FORECAST_CSS = ("<style>.st-key-atlas_fc_metrics [data-testid='stMetric']{padding:.5rem .6rem;}"
+                ".st-key-atlas_fc_metrics [data-testid='stMetricValue']{font-size:1.15rem;}"
+                ".st-key-atlas_fc_metrics [data-testid='stMetricValue'] *,"
+                ".st-key-atlas_fc_metrics [data-testid='stMetricLabel'] *{white-space:normal;overflow:visible;"
+                "text-overflow:clip;overflow-wrap:normal;word-break:keep-all;}</style>")
 FAINT_ALPHA, SOLID_ALPHA = 70, 225
 POINT_KIND = {"louisiana_basin": "Louisiana NAIP edge cell (training data of both models)",
               "texas": "Texas upper-coast cell (TXY-3.0 footprint)",
@@ -88,7 +96,10 @@ def _layers(selected: dict | None) -> list:
                       radius_min_pixels=7, radius_max_pixels=11, stroked=True, get_line_color=[8, 13, 23, 255],
                       line_width_min_pixels=2, pickable=True),
             pdk.Layer("TextLayer", m[["lat", "lon", "name"]], id="case_labels", get_position="[lon, lat]", get_text="name",
-                      get_size=12, get_color=[244, 247, 250, 255], get_pixel_offset=[0, -18], get_text_anchor="'middle'",
+                      # Sized in metres so labels fade out at world zoom, where neighbouring study locations
+                      # (Ram Island / Wild Harbor, Grand Bay / Bay Jimmy) would overlap, and read at 12-13 px when zoomed in.
+                      get_size=LABEL_SIZE_M, size_units="'meters'", size_min_pixels=0, size_max_pixels=13,
+                      get_color=[244, 247, 250, 255], get_pixel_offset=[0, -18], get_text_anchor="'middle'",
                       get_alignment_baseline="'bottom'", background=True, get_background_color=[8, 13, 23, 215],
                       background_padding=[5, 2], font_family="'sans-serif'", font_weight=600, character_set=U.LABEL_CHARS,
                       pickable=False)]
@@ -165,6 +176,7 @@ def render_map() -> tuple | None:
         st.info("The map could not be drawn. Every location is still listed in the table below.")
         return None
     st.markdown(legend_html(), unsafe_allow_html=True)
+    st.caption(f"Data: {AP.ATTRIBUTION}")
     return picked(event)
 
 
@@ -198,15 +210,30 @@ def _interval(f: dict | None) -> str:
     return "" if not f or f.get("rate") is None else f"90% interval {f['lo']:.2f} to {f['hi']:.2f} m/yr"
 
 
+def has_forecast(p: dict) -> bool:
+    """True when both models give a number at this point (salt-marsh edge with valid inputs)."""
+    return PF.why_no_number(p) is None
+
+
 def open_in_studio(point_id: str) -> None:
-    """Callback: open Scenario Studio at this point, salt marsh, with the HT-1.0 reference."""
+    """Callback: open Scenario Studio at this point.
+
+    A point with a forecast opens as salt marsh with the HT-1.0 reference rate. A point without one (habitat not salt
+    marsh, or inputs that failed their gate) opens as a plain hypothetical: no model reference, the starter value or the
+    user's own value. A non-marsh point leaves the shoreline type for the user to choose, because a land-cover class is
+    not a shoreline type."""
     from src.shoreline_remediation import ui_scenario_quick as QV
     p = AP.point_by_id(point_id)
     if p is None:
         return
     st.session_state[QV.POINT] = (round(float(p["lat"]), 6), round(float(p["lon"]), 6))
-    st.session_state[QV.HABITAT] = "marsh" if p.get("marsh_edge") else st.session_state.get(QV.HABITAT)
-    st.session_state[QV.MODEL_SRC] = QV.SRC_HT
+    if has_forecast(p):
+        st.session_state[QV.HABITAT] = "marsh"
+        st.session_state[QV.MODEL_SRC] = QV.SRC_HT
+    else:
+        st.session_state[QV.HABITAT] = "marsh" if p.get("marsh_edge") else None
+        st.session_state[QV.MODEL_SRC] = QV.SRC_STARTER
+        st.session_state[QV.MODEL_REF] = ()
     ui_nav.go("studio")
 
 
@@ -215,14 +242,17 @@ def forecast_card(p: dict) -> None:
     loc = AP.location(p["location_id"])
     f = PF.forecast_point(p, loc.calibration if loc else None)
     st.markdown("**Marsh-edge retreat forecast** (natural, no intervention; m/yr, positive = loss)")
+    habitat_box(p)
     if f["blocked"]:
         st.info(f["blocked"], icon=":material/block:")
     else:
         el, ht = f["edge_loss"], f["ht"]
-        c1, c2, c3 = st.columns(3)
-        c1.metric(PF.EL_NAME, _fmt(el), border=True, help=_interval(el))
-        c2.metric(PF.HT_NAME, _fmt(ht), border=True, help=_interval(ht))
-        c3.metric("No change", "0.00 m/yr", border=True, help=PF.NO_CHANGE_NOTE)
+        st.markdown(FORECAST_CSS, unsafe_allow_html=True)
+        with st.container(key="atlas_fc_metrics"):
+            c1, c2 = st.columns(2, gap="small")          # two per row: three per row truncates in the side panel
+            c1.metric(PF.EL_NAME, _fmt(el), border=True, help=_interval(el))
+            c2.metric(PF.HT_NAME, _fmt(ht), border=True, help=_interval(ht))
+            st.metric("No change", "0.00 m/yr", border=True, help=PF.NO_CHANGE_NOTE)
         st.markdown(f"{T.grade_html('validated' if el.get('grade') == PF.EL_VALIDATED else 'experimental', el.get('grade') or 'no number')} "
                     f"{T.grade_html('experimental', PF.HT_GRADE)}", unsafe_allow_html=True)
         st.caption(f"edge_loss_v1: {_interval(el)}. HT-1.0: {_interval(ht)}; {ht['calibration_text']}. "
@@ -241,6 +271,27 @@ def forecast_card(p: dict) -> None:
                                    for k1, k2 in zip(PF.INPUTS, PF.SE.FEATURES)]), hide_index=True, width="stretch")
 
 
+def habitat_box(p: dict) -> None:
+    """Habitat warning for the point's location, point-level habitat notes and the NAIP trend spread (display only)."""
+    w = AH.location_warning(p["location_id"])
+    if w:
+        body = f"**{w['title']}.** {w['text']}"
+        if w["level"] == "strong":
+            st.warning(body, icon=":material/warning:")
+        elif w["level"] == "caution":
+            st.info(body, icon=":material/info:")
+        else:
+            st.caption(body)
+    for note in AH.point_notes(p["point_id"]):
+        st.caption(note)
+    n = AN.naip_trend(p["point_id"])
+    if n and n.get("pre_rate_naip") is not None and n.get("pre_rate_landsat") is not None:
+        st.caption(f"Trend input: Landsat {n['pre_rate_landsat']:+.2f} m/yr against 1 m NAIP {n['pre_rate_naip']:+.2f} "
+                   f"m/yr ({n.get('naip_year_A')} to {n.get('naip_year_B')}). {AN.NOTE}")
+    if w:
+        st.caption(AH.WARNING_NOTE)
+
+
 def render_point_panel(p: dict) -> None:
     """Panel for a non-Louisiana map point: what it is, both forecasts, the location's evidence and the Studio hand-off."""
     loc = AP.location(p["location_id"])
@@ -251,11 +302,17 @@ def render_point_panel(p: dict) -> None:
         st.caption(f"{POINT_KIND.get(loc.kind if loc else '', 'Map point')}. Point {p['point_id']} at "
                    f"{float(p['lat']):.4f}, {float(p['lon']):.4f}; habitat {p['habitat']}.")
         forecast_card(p)
-        b1, b2 = st.columns(2)
-        b1.button("Open in Scenario Studio", key="atlas_to_studio", icon=":material/science:", on_click=open_in_studio,
-                  args=(p["point_id"],), help="A hypothetical scenario at this point, with HT-1.0 as the reference rate.")
+        st.caption(f"Data: {AP.attribution(p['location_id'])}")
+        if has_forecast(p):
+            st.button("Open in Scenario Studio", key="atlas_to_studio", icon=":material/science:", on_click=open_in_studio,
+                      args=(p["point_id"],), help="A hypothetical scenario at this point, with HT-1.0 as the reference rate.")
+        else:
+            st.button("Open in Scenario Studio (hypothetical only)", key="atlas_to_studio", icon=":material/science:",
+                      on_click=open_in_studio, args=(p["point_id"],),
+                      help="No model gives a number here, so the scenario uses the starter value or your own values "
+                           "(User assumption). Neither retreat model is used as the reference.")
         if loc and loc.case_id:
-            b2.button("Study location evidence", key="atlas_to_case", icon=":material/menu_book:", on_click=select_case,
+            st.button("Study location evidence", key="atlas_to_case", icon=":material/menu_book:", on_click=select_case,
                       args=(loc.case_id,))
 
 
@@ -267,17 +324,47 @@ def location_table(location_id: str) -> pd.DataFrame:
     return PF.forecast_table(d, lambda _k: loc.calibration if loc else None)
 
 
+def download_csv(table: pd.DataFrame, location_id: str) -> bytes:
+    """The per-location forecast table as CSV, with the data credit (source_attribution) and, for external locations,
+    the habitat warning (habitat_warning) on every row."""
+    w = AH.location_warning(location_id)
+    out = table.assign(source_attribution=AP.attribution(location_id))
+    if w:
+        out = out.assign(habitat_warning=f"{w['title']}: {w['text']}")
+    return out.to_csv(index=False).encode()
+
+
+def summary_with_warnings() -> pd.DataFrame:
+    """The location summary with the habitat check columns (blank for Louisiana and Texas)."""
+    s = AP.location_summary()
+    w = AH.warnings_table()
+    if w.empty or "Location" not in s.columns:
+        return s
+    w = w.assign(Location=[AP.location(i).label if AP.location(i) else i for i in w.location_id])
+    w = w.rename(columns={"habitat_warning": "Habitat check", "visual_confirmed": "Visual check (marsh edge)",
+                          "ccap_confirmed": "NOAA C-CAP (salt marsh)"})
+    cols = ["Habitat check", "Visual check (marsh edge)", "NOAA C-CAP (salt marsh)"]
+    return s.merge(w[["Location"] + cols], on="Location", how="left").fillna({c: "" for c in cols})
+
+
 def render_tables() -> None:
     """Location summary and the per-location forecast table (downloadable)."""
     with st.expander("All locations: points, inputs and forecasts", icon=":material/public:"):
-        st.dataframe(AP.location_summary(), hide_index=True, width="stretch",
-                     alt="Every map location with its number of points, marsh-edge points and input source")
+        st.dataframe(summary_with_warnings(), hide_index=True, width="stretch",
+                     alt="Every map location with its number of points, marsh-edge points, input source and habitat check")
         pick = st.selectbox("Forecast table for", [loc.location_id for loc in AP.LOCATIONS], key="atlas_table_loc",
                             format_func=_loc_label)
         t = location_table(pick)
         st.dataframe(t, hide_index=True, width="stretch", height=260)
-        st.download_button("Download this table (CSV)", t.to_csv(index=False).encode(), file_name=f"forecasts_{pick.replace(':', '_')}.csv",
-                           mime="text/csv", key="atlas_dl", icon=":material/download:")
+        st.download_button("Download this table (CSV)", download_csv(t, pick),
+                           file_name=f"forecasts_{pick.replace(':', '_')}.csv", mime="text/csv", key="atlas_dl",
+                           icon=":material/download:")
+        st.caption(f"Data: {AP.attribution(pick)}")
+        w = AH.location_warning(pick)
+        if w and w["level"] == "strong":
+            st.warning(f"**{w['title']}.** {w['text']}", icon=":material/warning:")
+        elif w:
+            st.caption(f"**{w['title']}.** {w['text']}")
         st.caption("edge_loss_v1 is validated only for Louisiana in-scope cells; everywhere else it is an extrapolation. "
                    "HT-1.0 rev. 2 is a development model that did not pass its readiness gate. Neither sets a "
                    "recommendation. Derived points carry no observation.")

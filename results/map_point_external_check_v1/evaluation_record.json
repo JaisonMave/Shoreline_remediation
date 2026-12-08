@@ -1,0 +1,243 @@
+{
+  "protocol_id": "MPX-1.0",
+  "protocol_path": "docs/MAP_POINT_EXTERNAL_CHECK_PROTOCOL.md",
+  "protocol_sha256": "008d64083728e4da94e08f466d7a79ee9bf8b5c500eb956dd8a4aa5783a329ef",
+  "protocol_commit": "5f0cf58",
+  "scorer_sha256": "18203ade3a60dfabc0b27b44c9aeae8d1182a1c75aa0e6b948371de286d63906",
+  "hier_transfer_card_sha256": "4fdbccdea39af102cac8c431f2193cd6b1ec203531b5545f1827e6cc3083f2eb",
+  "edge_loss_card_sha256": "f23e10310f93b9bfd408c7eb02221ad1e60778bb2e6cfa6db8fbd1363d2ead32",
+  "seed": 20261208,
+  "n_boot": 2000,
+  "block_m": 300.0,
+  "min_units": 8,
+  "improve_factor": 0.9,
+  "locations": {
+    "GB-1.0": {
+      "label": "Grand Bay, Mississippi",
+      "window": "origin survey -> last USED survey (<= 2020-11-13), >= 4.0 yr",
+      "epochs": {
+        "E1": [
+          "2002-04-01/2004-10-31",
+          2003.0
+        ],
+        "E2": [
+          "2009-04-01/2011-10-31",
+          2010.0
+        ]
+      }
+    },
+    "GV-1.0": {
+      "label": "Guadalete estuary, Spain",
+      "window": "2013 -> 2022 (year-only, 9.0 yr)",
+      "epochs": {
+        "E1": [
+          "2002-04-01/2004-10-31",
+          2003.0
+        ],
+        "E2": [
+          "2009-04-01/2011-10-31",
+          2010.0
+        ]
+      }
+    },
+    "INTL-FLORIDA-WILDHARBOR": {
+      "label": "Wild Harbor, Massachusetts",
+      "window": "1994 -> 2009 (year-only, 15.0 yr)",
+      "epochs": {
+        "E1": [
+          "1984-04-01/1986-10-31",
+          1985.0
+        ],
+        "E2": [
+          "1991-04-01/1993-10-31",
+          1992.0
+        ]
+      }
+    },
+    "INTL-B120-RAMISLAND": {
+      "label": "Ram Island, Massachusetts",
+      "window": "1994 -> 2009 (year-only, 15.0 yr)",
+      "epochs": {
+        "E1": [
+          "1984-04-01/1986-10-31",
+          1985.0
+        ],
+        "E2": [
+          "1991-04-01/1993-10-31",
+          1992.0
+        ]
+      }
+    }
+  },
+  "not_tested": {
+    "INTL-AMOCO-ILEGRANDE": "no observed edge-position series in the repository",
+    "INTL-HEBEI-TAEAN": "no observed edge-position series in the repository"
+  },
+  "per_location": {
+    "GB-1.0": {
+      "n_units": 11,
+      "no_change": {
+        "mae": 2.009107996523939,
+        "median_signed_error": -2.0429828644442845
+      },
+      "edge_loss_v1": {
+        "mae": 0.751402323145867,
+        "median_signed_error": -0.40343153588641534,
+        "coverage_90": 1.0,
+        "mae_diff_vs_no_change": -1.257705673378072,
+        "ci90_mae_diff": [
+          -1.506833875640484,
+          -0.9941369550824316
+        ],
+        "verdict": "beats no change"
+      },
+      "ht_rev2": {
+        "mae": 0.8426839017013692,
+        "median_signed_error": -0.591346359170196,
+        "coverage_90": 1.0,
+        "mae_diff_vs_no_change": -1.16642409482257,
+        "ci90_mae_diff": [
+          -1.3435087730959516,
+          -0.9894708116391178
+        ],
+        "verdict": "beats no change"
+      },
+      "model_no_number": {
+        "edge_loss_v1": 0,
+        "ht_rev2": 0
+      },
+      "assessed": true
+    },
+    "GV-1.0": {
+      "n_units": 0,
+      "no_change": {
+        "mae": null,
+        "median_signed_error": null
+      },
+      "edge_loss_v1": {
+        "mae": null,
+        "median_signed_error": null,
+        "coverage_90": null,
+        "mae_diff_vs_no_change": null,
+        "ci90_mae_diff": null,
+        "verdict": "not assessed (n < 8)"
+      },
+      "ht_rev2": {
+        "mae": null,
+        "median_signed_error": null,
+        "coverage_90": null,
+        "mae_diff_vs_no_change": null,
+        "ci90_mae_diff": null,
+        "verdict": "not assessed (n < 8)"
+      },
+      "model_no_number": {
+        "edge_loss_v1": 0,
+        "ht_rev2": 0
+      },
+      "assessed": false
+    },
+    "INTL-FLORIDA-WILDHARBOR": {
+      "n_units": 0,
+      "no_change": {
+        "mae": null,
+        "median_signed_error": null
+      },
+      "edge_loss_v1": {
+        "mae": null,
+        "median_signed_error": null,
+        "coverage_90": null,
+        "mae_diff_vs_no_change": null,
+        "ci90_mae_diff": null,
+        "verdict": "not assessed (n < 8)"
+      },
+      "ht_rev2": {
+        "mae": null,
+        "median_signed_error": null,
+        "coverage_90": null,
+        "mae_diff_vs_no_change": null,
+        "ci90_mae_diff": null,
+        "verdict": "not assessed (n < 8)"
+      },
+      "model_no_number": {
+        "edge_loss_v1": 0,
+        "ht_rev2": 0
+      },
+      "assessed": false
+    },
+    "INTL-B120-RAMISLAND": {
+      "n_units": 1,
+      "no_change": {
+        "mae": 0.0015572894721657782,
+        "median_signed_error": 0.0015572894721657782
+      },
+      "edge_loss_v1": {
+        "mae": 1.4585353279871252,
+        "median_signed_error": 1.4585353279871252,
+        "coverage_90": 1.0,
+        "mae_diff_vs_no_change": 1.4569780385149593,
+        "ci90_mae_diff": [
+          1.4569780385149593,
+          1.4569780385149593
+        ],
+        "verdict": "not assessed (n < 8)"
+      },
+      "ht_rev2": {
+        "mae": 1.1071266053957762,
+        "median_signed_error": 1.1071266053957762,
+        "coverage_90": 1.0,
+        "mae_diff_vs_no_change": 1.1055693159236104,
+        "ci90_mae_diff": [
+          1.1055693159236104,
+          1.1055693159236104
+        ],
+        "verdict": "not assessed (n < 8)"
+      },
+      "model_no_number": {
+        "edge_loss_v1": 0,
+        "ht_rev2": 0
+      },
+      "assessed": false
+    }
+  },
+  "pooled": {
+    "locations": [
+      "GB-1.0"
+    ],
+    "edge_loss_v1": {
+      "mae": 0.751402323145867,
+      "median_signed_error": -0.40343153588641534,
+      "coverage_90": 1.0,
+      "mae_diff_vs_no_change": -1.257705673378072,
+      "ci90_mae_diff": [
+        -1.506833875640484,
+        -0.9941369550824316
+      ],
+      "verdict_descriptive": "beats no change"
+    },
+    "ht_rev2": {
+      "mae": 0.8426839017013692,
+      "median_signed_error": -0.591346359170196,
+      "coverage_90": 1.0,
+      "mae_diff_vs_no_change": -1.16642409482257,
+      "ci90_mae_diff": [
+        -1.3435087730959516,
+        -0.9894708116391178
+      ],
+      "verdict_descriptive": "beats no change"
+    },
+    "no_change": {
+      "mae": 2.009107996523939,
+      "median_signed_error": -2.0429828644442845
+    }
+  },
+  "python": "3.13.18",
+  "packages": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "rasterio": "1.5.2",
+    "pystac-client": "0.9.1",
+    "planetary-computer": "1.0.0",
+    "scipy": "1.18.1"
+  },
+  "note": "Descriptive external check. Not a promotion test; no registry or decision-path change."
+}

@@ -34,6 +34,9 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | DER-CRMS-SCAT | derived | CRMS sites matched to SCAT oiling | EXT-CRMS + EXT-SCAT | as inputs | 2026-11-11 | 2 |
 | DER-LANDSAT-NDVI | derived | Landsat NDVI per SCAT segment, northern Barataria Bay, 2006-2016 | EXT-LANDSAT + EXT-SCAT | as inputs | 2026-11-11 | 7 |
 | DER-MAP-POINTS-V61 | derived | V6.1 comprehensive map: derived shoreline points and forecast inputs around six external study locations | ESA WorldCover 10 m 2021 v200 and Landsat 8 C2 L2 (Microsoft Planetary Computer) | WorldCover CC BY 4.0; Landsat public domain (USGS) | 2026-12-08 | 3 |
+| DER-MAP-POINTS-V61-HABITAT | derived | V6.1 map points: independent habitat (NOAA C-CAP) and land/water edge (JRC GSW) check | NOAA C-CAP CONUS 2016 land cover; JRC Global Surface Water v1.3 occurrence 1984-2020 (Pekel et al. 2016), via Microsoft Planetary Computer | C-CAP: US Government work (public domain); JRC GSW: free use with attribution | 2026-12-08 | 3 |
+| DER-MAP-POINTS-V61-NAIP | derived | V6.1 map points: second edge-retreat trend from 1 m NAIP at the US external locations | USDA FPAC-BC NAIP 4-band (MS 2014/2021, AL 2013/2021, MA 2014/2021) via Microsoft Planetary Computer | Public domain (USDA NAIP) | 2026-12-08 | 3 |
+| DER-MAP-POINTS-V61-IMAGECHECK | derived | V6.1 map points: blind visual image check of a stratified sample (AI visual interpretation, not expert review) | NAIP 1 m 2021 (USDA) and Sentinel-2 L2A 10 m 2021 (Copernicus), via Microsoft Planetary Computer | NAIP public domain; contains modified Copernicus Sentinel data 2021 | 2026-12-08 | 6 |
 | DER-HT-REV3 | derived | HT-1.0 revision-3 candidate covariates: wind-weighted fetch and within-site lidar elevation per edge cell | NAIP 2010/2012 (Planetary Computer); NOAA CO-OPS wind 8761724 (2005-2009), 8771013 (2006-2011); Louisiana Statewide Lidar 5 m DEM (LOSCO/LSU Atlas); USGS 3DEP TX_Galveston_2006 DTM | public domain (USDA, NOAA, USGS); LSU Atlas lidar: cite 'Atlas: The Louisiana Statewide GIS' | 2026-12-08 | 3 |
 | DER-NAIP-EDGE | derived | NAIP edge cells, Barataria Bay box, 2010-2017 | EXT-NAIP + EXT-SCAT | as inputs | 2026-11-11 | 4 |
 | DER-P1 | derived | P1 exposure and Landsat epochs for the Barataria box | EXT-NAIP + EXT-LANDSAT | as inputs | 2026-11-11 | 4 |
@@ -495,6 +498,60 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | `data/external/map_points_v6_1/SHA256SUMS.txt` |  | 588173817a1f |
 | `data/external/map_points_v6_1/landsat_scene_inventory.csv` | 316 | 6039540ad12e |
 | `data/external/map_points_v6_1/points_inputs.csv` | 288 | d8c0fbda747c |
+
+## DER-MAP-POINTS-V61-HABITAT: V6.1 map points: independent habitat (NOAA C-CAP) and land/water edge (JRC GSW) check
+
+- Role: derived
+- Source: NOAA C-CAP CONUS 2016 land cover; JRC Global Surface Water v1.3 occurrence 1984-2020 (Pekel et al. 2016), via Microsoft Planetary Computer
+- Licence: C-CAP: US Government work (public domain); JRC GSW: free use with attribution
+- Obtained: 2026-12-08
+- How obtained and read: scripts/check_map_point_habitat.py; raw cache data/raw/map_points_v6_1_habitat/ (Git-ignored)
+- Checksums: SHA256SUMS.txt and per-file below
+- Used by: atlas_habitat, ui_atlas
+- Notes: Data-quality check only (C-CAP class 18 for US locations; GSW edge for all); changes no point, input, forecast or grade
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/map_points_v6_1_habitat/SHA256SUMS.txt` |  | 4f94d8457afb |
+| `data/external/map_points_v6_1_habitat/habitat_crosscheck.csv` | 288 | 2e865a27fdc7 |
+| `data/external/map_points_v6_1_habitat/location_summary.csv` | 6 | d8e829fcb36a |
+
+## DER-MAP-POINTS-V61-NAIP: V6.1 map points: second edge-retreat trend from 1 m NAIP at the US external locations
+
+- Role: derived
+- Source: USDA FPAC-BC NAIP 4-band (MS 2014/2021, AL 2013/2021, MA 2014/2021) via Microsoft Planetary Computer
+- Licence: Public domain (USDA NAIP)
+- Obtained: 2026-12-08
+- How obtained and read: scripts/build_map_points_naip.py; classification from scripts/naip_edge_extract.py; raw cache data/raw/map_points_v6_1_naip/ (Git-ignored)
+- Checksums: SHA256SUMS.txt and per-file below
+- Used by: atlas_naip, ui_atlas
+- Notes: Input-uncertainty check on the Landsat pre_rate; shown beside it as a spread, feeds no forecast or model fit; no tide correction
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/map_points_v6_1_naip/SHA256SUMS.txt` |  | eca446541f8f |
+| `data/external/map_points_v6_1_naip/naip_tile_inventory.csv` | 32 | 347ca5e2c849 |
+| `data/external/map_points_v6_1_naip/naip_trend.csv` | 128 | 0eeb0d471da0 |
+
+## DER-MAP-POINTS-V61-IMAGECHECK: V6.1 map points: blind visual image check of a stratified sample (AI visual interpretation, not expert review)
+
+- Role: derived
+- Source: NAIP 1 m 2021 (USDA) and Sentinel-2 L2A 10 m 2021 (Copernicus), via Microsoft Planetary Computer
+- Licence: NAIP public domain; contains modified Copernicus Sentinel data 2021
+- Obtained: 2026-12-08
+- How obtained and read: scripts/build_map_point_image_check.py; contact sheets results/map_points_v6_1_imagecheck/sheets/; raw chips data/raw/map_points_v6_1_imagecheck/ (Git-ignored)
+- Checksums: SHA256SUMS.txt and per-file below
+- Used by: ui_atlas (location habitat note)
+- Notes: 59 points, seed 20261208; labels by a Claude subagent, blind to the WorldCover flag; data-quality check only, changes no forecast
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/map_points_v6_1_imagecheck/SHA256SUMS.txt` |  | bf56f1293cf5 |
+| `data/external/map_points_v6_1_imagecheck/agreement.json` |  | fd2fc22dab7b |
+| `data/external/map_points_v6_1_imagecheck/chips.csv` | 59 | d104a2684e0f |
+| `data/external/map_points_v6_1_imagecheck/labels.csv` | 59 | 0a08c06b1294 |
+| `data/external/map_points_v6_1_imagecheck/labels_input.csv` | 59 | a714160570e9 |
+| `data/external/map_points_v6_1_imagecheck/sample.csv` | 59 | 899db31eae54 |
 
 ## DER-HT-REV3: HT-1.0 revision-3 candidate covariates: wind-weighted fetch and within-site lidar elevation per edge cell
 

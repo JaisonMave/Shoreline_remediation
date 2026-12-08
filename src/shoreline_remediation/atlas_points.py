@@ -26,6 +26,15 @@ EXT_PATH = ROOT / "data" / "external" / "map_points_v6_1" / "points_inputs.csv"
 LAYER_CAP = 1500                     # Louisiana basins are sampled for drawing (as map_sites.LAYER_CAP)
 NEAREST_M = 200.0
 
+# Data credits shown on the map, in the point panels and in every downloaded table (one place, used everywhere).
+# ESA WorldCover is CC BY 4.0 and asks for exactly this attribution; Landsat and NAIP are US public domain.
+WORLDCOVER_CREDIT = ("\u00a9 ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by "
+                     "ESA WorldCover consortium (CC BY 4.0)")
+LANDSAT_CREDIT = "Landsat 5 and Landsat 8 Collection 2 Level-2 imagery courtesy of the U.S. Geological Survey"
+NAIP_CREDIT = "NAIP aerial imagery courtesy of the USDA Farm Production and Conservation Business Center"
+ACCESS_NOTE = "WorldCover and Landsat 8 accessed through the Microsoft Planetary Computer"
+ATTRIBUTION = f"{WORLDCOVER_CREDIT}. {LANDSAT_CREDIT}. {NAIP_CREDIT}. {ACCESS_NOTE}."
+
 
 @dataclass(frozen=True)
 class Location:
@@ -75,6 +84,16 @@ COLUMNS = ["point_id", "location_id", "lat", "lon", "habitat", "marsh_edge", "st
 
 def location(location_id: str | None) -> Location | None:
     return BY_ID.get(location_id) if location_id else None
+
+
+def attribution(location_id: str | None) -> str:
+    """The data credit for one location's inputs (WorldCover + Landsat outside Louisiana/Texas, NAIP + Landsat inside)."""
+    loc = location(location_id)
+    if loc is None:
+        return ATTRIBUTION
+    if loc.kind == "external":
+        return f"{WORLDCOVER_CREDIT}. {LANDSAT_CREDIT}. {ACCESS_NOTE}."
+    return f"{NAIP_CREDIT}. {LANDSAT_CREDIT}."
 
 
 def _louisiana() -> pd.DataFrame:
