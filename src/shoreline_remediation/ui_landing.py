@@ -2,9 +2,10 @@
 Presentation only: data comes from site_view, nothing is computed here, and no value on this page is a recommendation or a
 prediction.
 
-One map-led page, three spatial modes (ui_intl_cases.render_view_switch; st.session_state[ui_nav.MAP_VIEW_KEY]):
-- Mapped Louisiana marsh: the NAIP salt-marsh cells (ui_map, ui_site_panel) and the Run button to the Evidence Assessment.
-- Study & benchmark locations: the external spill cases and GB-1.0 / GV-1.0 evidence panels (ui_intl_cases).
+One map-led page, two spatial modes (ui_intl_cases.render_view_switch; st.session_state[ui_nav.MAP_VIEW_KEY]):
+- Comprehensive map (V6.1; merges the former "Mapped Louisiana marsh" and "Study & benchmark locations" modes): every
+  location (ui_atlas), the Louisiana place panel with the Run button to the Evidence Assessment (ui_site_panel), the
+  external spill-case and GB-1.0 / GV-1.0 evidence panels (ui_intl_cases) and the forecast tables.
 - Any shoreline point: Scenario Studio (ui_scenario_studio: the click-anywhere quick view, ui_scenario_quick).
 Each mode keeps its own point-designation line, so a clicked coordinate or a study-area marker is never shown as a station."""
 from __future__ import annotations
@@ -18,12 +19,13 @@ import streamlit as st
 from src.shoreline_remediation import ui_components as C, ui_intl_cases, ui_map, ui_site_panel, ui_theme as T
 from src.shoreline_remediation.site_view import habitat_coverage
 
-COVERAGE_LINE = "Mapped sites are historical Louisiana salt-marsh cells (Deepwater Horizon, 2010)."
+COVERAGE_LINE = ("Every location on one map: Louisiana basins, the Texas coast and shoreline points around each external study "
+                 "location. Forecasts are marsh-edge only; outside Louisiana they are extrapolations.")
 WORLD_LINE = ("Bay Jimmy, external spill cases and research benchmark locations. External points are approximate study areas; "
               "outcome eligibility is set per outcome, and benchmark locations are evidence only.")
 STUDIO_LINE = ("Any shoreline on Earth. A point you click or type is a hypothetical point, not a sampling station, and carries "
                "no observations; every trajectory is a hypothetical calculation from stated assumptions.")
-MODE_LINES = {ui_intl_cases.LOUISIANA: COVERAGE_LINE, ui_intl_cases.WORLD: WORLD_LINE, ui_intl_cases.STUDIO: STUDIO_LINE}
+MODE_LINES = {ui_intl_cases.LOUISIANA: COVERAGE_LINE, ui_intl_cases.STUDIO: STUDIO_LINE}
 COVERAGE_TITLE = "Geographic and habitat coverage"
 NO_DATA = "No site data could be read from the repository."
 
@@ -62,10 +64,10 @@ def coverage_rows() -> list:
 
 
 def render_landing(on_open_site: Callable, on_navigate: Callable) -> None:
-    """Map & Studio page: the spatial-mode switch, one designation line, then the selected mode. Mapped Louisiana marsh draws
-    the map, the place and scenario panel with the one Run button and one collapsed coverage section; Study & benchmark
-    locations draws the explorer; Any shoreline point draws Scenario Studio. `on_open_site` is kept for the caller's
-    signature; the panel's Run button is the only way into the assessment."""
+    """Map & Studio page: the spatial-mode switch, one designation line, then the selected mode. The comprehensive map
+    (V6.1) draws every location, the panel of the selected point (a Louisiana cell keeps the place and scenario panel with
+    the one Run button into the Evidence Assessment), the study-location evidence and the forecast tables; Any shoreline
+    point draws Scenario Studio. `on_open_site` is kept for the caller's signature."""
     line, legend_btn = st.columns([6, 1.4], vertical_alignment="center")
     with line:
         view = ui_intl_cases.render_view_switch()
@@ -74,26 +76,41 @@ def render_landing(on_open_site: Callable, on_navigate: Callable) -> None:
     if legend_btn.button("How evidence is graded", key="sr_act_hero_platform_evidence", type="tertiary", icon=":material/info:"):
         C.evidence_dialog()
 
-    if view == ui_intl_cases.WORLD:
-        ui_intl_cases.render_explorer()
-        return
     if view == ui_intl_cases.STUDIO:
         from src.shoreline_remediation.ui_scenario_studio import render_studio
         render_studio(on_navigate=on_navigate)
         return
+    render_comprehensive()
 
+
+def render_comprehensive() -> None:
+    """The merged map: every location on one map, the selected point's panel, study evidence, tables and coverage."""
+    from src.shoreline_remediation import atlas_points as AP, ui_atlas
     map_col, panel_col = st.columns([2, 1], gap="medium")
     with map_col:
-        picked = ui_map.render_map(ui_site_panel.selected_row())
-        ui_map.coordinate_check(ui_site_panel.select_cell)
-    if ui_site_panel.handle_map_pick(picked):
+        pick = ui_atlas.render_map()
+        ui_atlas.coordinate_check()
+    if ui_atlas.handle_pick(pick):
         st.rerun()
+    focus = st.session_state.get(ui_atlas.FOCUS)
+    sel = ui_atlas.selected_point() if focus == "point" else None
     with panel_col:
-        ui_site_panel.render_panel()
-
+        if sel is not None and not sel.get("cell"):
+            ui_atlas.render_point_panel(sel)
+        else:
+            ui_site_panel.render_panel()
+            row = ui_site_panel.selected_row()
+            p = AP.point_by_id(f"la:{row['cell']}") if row else None
+            if p is not None:
+                with st.container(border=True, key="atlas_la_forecast"):
+                    ui_atlas.forecast_card(p)
+    _study_evidence(focus)
+    ui_atlas.render_tables()
     with st.expander(COVERAGE_TITLE, icon=":material/public:"):
-        st.markdown(f"{ui_map.LEGEND_WHAT}: a sample of at most {ui_map.M.LAYER_CAP:,} cells per basin (Terrebonne, Barataria, Breton). "
-                    f"{ui_map.LEGEND_COVERAGE}")
+        st.markdown(f"{ui_map.LEGEND_WHAT}: a sample of at most {ui_map.M.LAYER_CAP:,} cells per basin (Terrebonne, Barataria, "
+                    "Breton). Texas: the 350 TXY-3.0 cells. Around each external study location: shoreline points derived "
+                    "from ESA WorldCover 2021, with Landsat 8 trends; only WorldCover herbaceous-wetland edges count as salt "
+                    "marsh, every other point is drawn faint with no forecast.")
         rows = coverage_rows()
         if rows:
             import pandas as pd
@@ -101,3 +118,33 @@ def render_landing(on_open_site: Callable, on_navigate: Callable) -> None:
         else:
             st.caption(NO_DATA)
         st.caption("One spill per dataset. Field comparisons are associations, not proven causes.")
+
+
+def _study_evidence(focus: str | None) -> None:
+    """Study-location evidence (the former Study & benchmark locations mode): chosen by a white marker click, a point
+    panel's button or the list (one selection: ui_intl_cases.CASE)."""
+    with st.expander("Study locations: outcomes and evidence", icon=":material/menu_book:", expanded=focus == "case"):
+        try:
+            ids = ui_intl_cases.location_ids()
+            rows = ui_intl_cases.summary_rows()
+        except Exception as exc:          # a broken case file must not take down the page
+            st.error(f"The study-location files could not be read ({exc}).")
+            return
+        if st.session_state.get(ui_intl_cases.CASE) not in ids:
+            st.session_state[ui_intl_cases.CASE] = None
+        st.selectbox("Study location", ids, index=None, key=ui_intl_cases.CASE, format_func=ui_intl_cases._label,
+                     placeholder="Choose a study location", help="The same choice as clicking a white study marker on the map.")
+        import pandas as pd
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch",
+                     alt="Spill-case study locations with the number of outcomes listed and scored")
+        st.caption("Scored: exploratory external comparisons with no agreed acceptance criterion. None is a validation.")
+        case = st.session_state.get(ui_intl_cases.CASE)
+        if case:
+            st.button("Back to the Louisiana cells", key="intl_back", icon=":material/arrow_back:",
+                      on_click=ui_intl_cases.return_to_louisiana, type="tertiary")
+        if case and ui_intl_cases.is_benchmark(case):
+            ui_intl_cases.render_benchmark_panel(case)
+        elif case:
+            ui_intl_cases.render_case_panel(case)
+        else:
+            st.caption("Choose a study location on the map or from the list to see its outcomes, evidence and sources.")

@@ -145,14 +145,39 @@ def test_result_files_match_the_current_code_and_inputs():
     assert "DEVELOPMENT RUN" in summary and "not a test" in summary
 
 
-def test_model_is_not_registered_or_wired_into_the_decision_path():
-    assert not (ROOT / "models" / "hier_transfer_v1.json").exists()
+def test_model_is_a_card_only_experimental_entry_and_stays_out_of_the_decision_path():
+    """Owner decision (8 Dec 2026, V6.1): HT-1.0 rev. 2 is shown next to edge_loss_v1 on the map and in Scenario Studio,
+    registered as card only (no adapter), experimental, with its readiness gate failed. It is never used by
+    run_decision(), and it is not frozen."""
+    from src.shoreline_remediation import registry
+    card = json.loads((ROOT / "models" / "hier_transfer_v1.json").read_text(encoding="utf-8"))
+    assert card["spec_revision"] == H.SPEC_REVISION == 2 and card["state"] == "experimental" and "NOT READY" in card["readiness"]
+    row = next(m for m in registry.governance_table() if m["model_id"] == H.MODEL_ID)
+    assert row["state"] == "experimental" and not row["has_adapter"]
+    assert all(not g["passed"] for g in row["gates"]) and any(g["gate_id"] == "HT-R6" for g in row["gates"])
     assert not (RESULTS / "protocol_freeze.txt").exists() or "HT-1.0" in (RESULTS / "protocol_freeze.txt").read_text()
     for rel in ("src/shoreline_remediation/decision_pipeline.py", "src/shoreline_remediation/model_registry.py",
                 "src/shoreline_remediation/site_view.py", "src/shoreline_remediation/ui_pipeline.py"):
         p = ROOT / rel
         if p.exists():
-            assert "hier_transfer" not in p.read_text(encoding="utf-8"), rel
+            text = p.read_text(encoding="utf-8")
+            assert "hier_transfer" not in text and "point_forecasts" not in text, rel
+
+
+def test_model_card_reproduces_the_library_fit():
+    """The card's numbers are the revision-2 fit: the runtime formula equals hier_transfer.predict on Louisiana cells."""
+    from src.shoreline_remediation import point_forecasts as PF
+    L = H.louisiana_frame()
+    S = H.fit_structure(L)
+    card = PF.ht_card()
+    assert card["mu_a"] == pytest.approx(S.mu_a, abs=1e-5)
+    sub = L[L.site == "breton"].head(50)
+    lib = S.site_terms["breton"] + S.core(sub)
+    off = card["fetch_offset_m"]
+    vals = [{"water_1km": r.water_1km, "water_250m": r.water_250m, "fetch_mean_m": np.exp(r.log_fetch) - off,
+             "pre_rate": r.trend} for r in sub.itertuples()]
+    got = [PF.ht_forecast(v, "louisiana:breton")["rate"] for v in vals]
+    assert np.allclose(got, lib, atol=1e-4)
 
 
 # ---------------------------------------------------------------------------------------------------------------

@@ -311,7 +311,7 @@ def test_v6_pah_loader_survives_a_missing_loso_file(monkeypatch, tmp_path):
 
 def test_registry_states_are_unchanged():
     # V6.1: the owner-approved pah_hgbr_l1_mono_v1 card adds one experimental entry; validated stays at 2
-    assert MV.state_counts() == {"validated": 2, "experimental": 8}
+    assert MV.state_counts() == {"validated": 2, "experimental": 9}    # V6.1 adds the HT-1.0 rev. 2 card
 
 
 # ---------------------------------------------------------------------------------------------------------------

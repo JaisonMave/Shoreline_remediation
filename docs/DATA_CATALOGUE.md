@@ -33,6 +33,7 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | REF-MOHAMMADIUN | reference (read from thesis) | Mohammadiun et al. 2022 Appendix C dataset (marine response method choice) | J. Hazard. Mater. 436:129282 and the UBC thesis holding Appendix C | see source | previous session | 1 |
 | DER-CRMS-SCAT | derived | CRMS sites matched to SCAT oiling | EXT-CRMS + EXT-SCAT | as inputs | 2026-11-11 | 2 |
 | DER-LANDSAT-NDVI | derived | Landsat NDVI per SCAT segment, northern Barataria Bay, 2006-2016 | EXT-LANDSAT + EXT-SCAT | as inputs | 2026-11-11 | 7 |
+| DER-MAP-POINTS-V61 | derived | V6.1 comprehensive map: derived shoreline points and forecast inputs around six external study locations | ESA WorldCover 10 m 2021 v200 and Landsat 8 C2 L2 (Microsoft Planetary Computer) | WorldCover CC BY 4.0; Landsat public domain (USGS) | 2026-12-08 | 3 |
 | DER-HT-REV3 | derived | HT-1.0 revision-3 candidate covariates: wind-weighted fetch and within-site lidar elevation per edge cell | NAIP 2010/2012 (Planetary Computer); NOAA CO-OPS wind 8761724 (2005-2009), 8771013 (2006-2011); Louisiana Statewide Lidar 5 m DEM (LOSCO/LSU Atlas); USGS 3DEP TX_Galveston_2006 DTM | public domain (USDA, NOAA, USGS); LSU Atlas lidar: cite 'Atlas: The Louisiana Statewide GIS' | 2026-12-08 | 3 |
 | DER-NAIP-EDGE | derived | NAIP edge cells, Barataria Bay box, 2010-2017 | EXT-NAIP + EXT-SCAT | as inputs | 2026-11-11 | 4 |
 | DER-P1 | derived | P1 exposure and Landsat epochs for the Barataria box | EXT-NAIP + EXT-LANDSAT | as inputs | 2026-11-11 | 4 |
@@ -477,6 +478,23 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | `data/external/landsat_barataria/ndvi_by_reference_LAPL01-056-10.csv` | 659 | c20fb1648518 |
 | `data/external/landsat_barataria/ndvi_by_reference_LAPL01-059-10.csv` | 524 | 31057c438b51 |
 | `data/external/landsat_barataria/ndvi_pooled.csv` | 773 | 25f58dadd0c3 |
+
+## DER-MAP-POINTS-V61: V6.1 comprehensive map: derived shoreline points and forecast inputs around six external study locations
+
+- Role: derived
+- Source: ESA WorldCover 10 m 2021 v200 and Landsat 8 C2 L2 (Microsoft Planetary Computer)
+- Licence: WorldCover CC BY 4.0; Landsat public domain (USGS)
+- Obtained: 2026-12-08
+- How obtained and read: scripts/build_map_points.py; raw cache data/raw/map_points_v6_1/ (Git-ignored)
+- Checksums: SHA256SUMS.txt and per-file below
+- Used by: atlas_points, point_forecasts, ui_atlas, Scenario Studio model reference
+- Notes: Derived points, no observation; only WorldCover herbaceous-wetland edges get forecasts; every forecast is an extrapolation (SOURCE.md)
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/map_points_v6_1/SHA256SUMS.txt` |  | 588173817a1f |
+| `data/external/map_points_v6_1/landsat_scene_inventory.csv` | 316 | 6039540ad12e |
+| `data/external/map_points_v6_1/points_inputs.csv` | 288 | d8c0fbda747c |
 
 ## DER-HT-REV3: HT-1.0 revision-3 candidate covariates: wind-weighted fetch and within-site lidar elevation per edge cell
 

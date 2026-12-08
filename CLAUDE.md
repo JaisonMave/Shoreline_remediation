@@ -5,7 +5,10 @@ Shoreline Remediation Decision Support Platform
 1. Project identity
 
 This repository is a scenario-first shoreline remediation exploration and evidence-based decision-support platform.
-Platform V5.5 (`1a4c2a1`..`5dc500e`) and Scenario Studio Stages S1–S8.2 (`de44ea1`..`f4a65dc`) are delivered software on `model_v5_5`: users can create, compare, analyse, export and CLI-replay hypothetical multi-point or click-anywhere single-point scenarios for shoreline retreat, vegetation cover and soil contaminant concentration, optionally adopting cited Grand Bay evidence while keeping hypothetical arithmetic separate from Evidence Assessment. Since `80e09ac` the dashboard offers only the click-anywhere quick view; the multi-point workspace editor UI was removed, while the `scenario_studio` package (workspace contract, editor operations, analysis, report) and CLI replay of multi-point workspaces are unchanged.
+Platform V5.5 (`1a4c2a1`..`5dc500e`) and Scenario Studio Stages S1–S8.2 (`de44ea1`..`f4a65dc`) are delivered software on `model_v5_5`: users can create, compare, analyse, export and CLI-replay hypothetical multi-point or click-anywhere single-point scenarios for shoreline retreat, vegetation cover and soil contaminant concentration, optionally adopting cited Grand Bay evidence while keeping hypothetical arithmetic separate from Evidence Assessment. Since V6.1 (8 December 2026, branch `model_v6.1`), the map page shows one **Comprehensive map** of every location:
+Louisiana basins, Texas TXY cells, and derived WorldCover/Landsat points around each external study location. Salt-marsh
+points show `edge_loss_v1` and the development model HT-1.0 rev. 2 (card only, not ready) side by side. Since `80e09ac`
+the dashboard offers only the click-anywhere quick view; the multi-point workspace editor UI was removed, while the `scenario_studio` package (workspace contract, editor operations, analysis, report) and CLI replay of multi-point workspaces are unchanged.
 
 The existing Evidence Assessment workflow (`site_view.py` -> `ui_pipeline.py` -> `decision_pipeline.py`) remains available and authoritative for evidence-led screening and scoped recommendations. Its scientific validation limits remain unchanged: only `edge_loss_v1` and `pah_decline_v1` are validated, within Deepwater Horizon scope only.
 

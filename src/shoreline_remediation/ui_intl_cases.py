@@ -39,12 +39,13 @@ from src.shoreline_remediation import benchmark_evidence as BE, intl_cases as I,
 
 VIEW = ui_nav.MAP_VIEW_KEY                   # "home_view": the spatial mode of the unified Map & Studio page (V6 Session 1)
 LOUISIANA, WORLD, STUDIO = "louisiana", "world", ui_nav.STUDIO_VIEW
-VIEW_LABELS = {LOUISIANA: "Mapped Louisiana marsh", WORLD: "Study & benchmark locations",
-               STUDIO: "Any shoreline point (Scenario Studio)"}
-VIEW_HELP = ("Mapped Louisiana marsh: the Deepwater Horizon 2010 salt-marsh cells, the Bay Jimmy worked example and the Evidence "
-             "Assessment. Study & benchmark locations: Bay Jimmy, the external spill cases and two research benchmark "
-             "locations (evidence only). Any shoreline point: Scenario Studio, a hypothetical scenario at any clicked or "
-             "typed point.")
+VIEW_LABELS = {LOUISIANA: "Comprehensive map (all locations)", STUDIO: "Any shoreline point (Scenario Studio)"}
+# V6.1: the former "Study & benchmark locations" mode (WORLD) is merged into the comprehensive map; a stored WORLD value
+# (an old session or link) opens the comprehensive map with the study location's evidence in focus.
+VIEW_HELP = ("Comprehensive map: the Louisiana basins, the Texas coast and shoreline points around every external study "
+             "location, each in its own colour, with edge_loss_v1 and HT-1.0 forecasts at every salt-marsh point that has "
+             "inputs, the study-location evidence and the Louisiana Evidence Assessment. Any shoreline point: Scenario "
+             "Studio, a hypothetical scenario at any clicked or typed point.")
 CASE = "intl_case"
 SEEN = "intl_map_seen"
 ZOOM = "intl_zoom"
@@ -81,8 +82,16 @@ NOT_DEFINED = "not defined"
 
 # ------------------------------------------------------------------ callbacks (run before widgets are drawn)
 
+def _focus_case(case_id: str | None) -> None:
+    from src.shoreline_remediation import ui_atlas
+    if case_id:
+        ui_atlas.select_case(case_id)
+
+
 def set_world_view() -> None:
-    st.session_state[VIEW] = WORLD
+    """Open the comprehensive map (the former study-location mode) with the current study location in focus."""
+    st.session_state[VIEW] = LOUISIANA
+    _focus_case(st.session_state.get(CASE))
 
 
 def is_benchmark(location_id: str | None) -> bool:
@@ -97,13 +106,16 @@ def location_ids() -> list:
 def open_case(case_id: str) -> None:
     if I.case(case_id) is not None or is_benchmark(case_id):
         st.session_state[CASE] = case_id
-        st.session_state[VIEW] = WORLD
+        st.session_state[VIEW] = LOUISIANA
+        _focus_case(case_id)
 
 
 def return_to_louisiana(select_bay_jimmy: bool = False) -> None:
     """Back to the Louisiana map. Keeps (or, for the Bay Jimmy button, sets) the cell selection and points the Assessment page's
     site picker at it again. A stored run built for an external case is dropped, so its results are not shown as Louisiana."""
+    from src.shoreline_remediation import ui_atlas
     st.session_state[VIEW] = LOUISIANA
+    st.session_state[ui_atlas.FOCUS] = None
     if select_bay_jimmy:
         ui_site_panel.select_cell(M.EXAMPLE_CELL)
     row = ui_site_panel.selected_row()
@@ -160,6 +172,9 @@ def handle_map_pick(picked: str | None) -> bool:
 
 def render_view_switch() -> str:
     st.session_state.setdefault(VIEW, LOUISIANA)
+    if st.session_state.get(VIEW) not in VIEW_LABELS:          # WORLD (merged in V6.1) or an unknown stored value
+        st.session_state[VIEW] = LOUISIANA
+        _focus_case(st.session_state.get(CASE))
     st.segmented_control("Map mode", list(VIEW_LABELS), key=VIEW, format_func=VIEW_LABELS.get, required=True,
                          label_visibility="collapsed", help=VIEW_HELP)
     return st.session_state.get(VIEW) or LOUISIANA
@@ -295,7 +310,7 @@ def render_list() -> str | None:
     st.session_state.setdefault(ZOOM, "world")      # default through state only: keep_alive re-assigns this key
     st.segmented_control("Map zoom", list(ZOOM_LABELS), key=ZOOM, format_func=ZOOM_LABELS.get, required=True,
                          help="Region centres the map on the selected location.")
-    st.button("Back to the Mapped Louisiana marsh view", key="intl_back", icon=":material/arrow_back:", on_click=return_to_louisiana,
+    st.button("Back to the Louisiana cells", key="intl_back", icon=":material/arrow_back:", on_click=return_to_louisiana,
               type="tertiary")
     return st.session_state.get(CASE)
 

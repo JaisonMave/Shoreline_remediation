@@ -26,27 +26,26 @@ def world_app() -> AppTest:
     at = AppTest.from_file(APP, default_timeout=300)
     at.run()
     assert not at.exception, at.exception
-    at.segmented_control(key=U.VIEW).set_value(U.WORLD).run()
     assert not at.exception, at.exception
     return at
 
 
-def test_home_defaults_to_the_unchanged_louisiana_view():
+def test_home_defaults_to_the_comprehensive_map_with_the_louisiana_panel():
     at = AppTest.from_file(APP, default_timeout=300)
     at.run()
     assert not at.exception, at.exception
     assert at.segmented_control(key=U.VIEW).value == U.LOUISIANA
-    assert at.selectbox(key="map_basin").value == "barataria" and any(b.key == "home_run" for b in at.button)
+    assert at.selectbox(key="atlas_location").value == "all" and any(b.key == "home_run" for b in at.button)
 
 
-def test_world_view_lists_all_five_locations_without_the_map():
+def test_comprehensive_map_lists_all_study_locations_next_to_the_map():
     at = world_app()
     # Spill cases, then the two research benchmark locations (evidence only; see tests/test_benchmark_evidence.py).
     assert at.selectbox(key=U.CASE).options == [U._label(c) for c in ALL + tuple(U.BE.location_ids())]
     assert at.selectbox(key=U.CASE).value is None
     assert at.get("deck_gl_json_chart")
-    assert not any(b.key == "home_run" for b in at.button)              # the Louisiana panel is not drawn in the world view
-    assert len(at.dataframe[0].value) == 5
+    assert any(b.key == "home_run" for b in at.button)                  # V6.1: one comprehensive map keeps the Louisiana panel
+    assert any(len(d.value) == 5 and "Location" in d.value.columns for d in at.dataframe)
 
 
 @pytest.mark.parametrize("case_id", ALL)
@@ -61,7 +60,8 @@ def test_every_location_and_every_outcome_renders(case_id):
         assert not at.exception, (ep, at.exception)
         text = " ".join(m.value for m in at.markdown)
         assert I.STATUSES[eps.set_index("endpoint_id").at[ep, "evidence_status"]] in text
-    assert [d.proto.label for d in at.get("download_button")] == ["Download case JSON", "Download case CSV"]
+    assert [d.proto.label for d in at.get("download_button") if d.proto.label.startswith("Download case")] == \
+        ["Download case JSON", "Download case CSV"]
 
 
 def test_unscored_outcome_says_exactly_what_is_missing():
@@ -95,7 +95,6 @@ def test_case_screening_runs_through_the_assessment_then_back_to_louisiana_keeps
     at.run()
     at.button(key="home_use_bay_jimmy").click().run()                     # a Louisiana selection to preserve
     assert at.session_state["home_cell"] == M.EXAMPLE_CELL
-    at.segmented_control(key=U.VIEW).set_value(U.WORLD).run()
     at.selectbox(key=U.CASE).set_value("INTL-B120-RAMISLAND").run()
     at.button(key="intl_screen_INTL-B120-RAMISLAND").click().run()
     assert not at.exception, at.exception

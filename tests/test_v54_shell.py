@@ -65,16 +65,15 @@ def _url_page(at: AppTest):
     return at.query_params.get("page")
 
 
-def test_map_page_offers_three_spatial_modes_and_each_renders():
+def test_map_page_offers_two_spatial_modes_and_each_renders():
+    """V6.1: "Mapped Louisiana marsh" and "Study & benchmark locations" are merged into one comprehensive map."""
     from src.shoreline_remediation import ui_intl_cases as U, ui_landing
     at = new_app()
     seg = at.segmented_control(key=U.VIEW)
-    assert seg.value == U.LOUISIANA and seg.options == ["Mapped Louisiana marsh", "Study & benchmark locations",
+    assert seg.value == U.LOUISIANA and seg.options == ["Comprehensive map (all locations)",
                                                          "Any shoreline point (Scenario Studio)"]
     md = lambda: " ".join(m.value for m in at.markdown)           # noqa: E731
-    assert ui_landing.COVERAGE_LINE in md() and at.button(key="home_run")
-    seg.set_value(U.WORLD).run()
-    assert not at.exception and ui_landing.WORLD_LINE in md() and at.selectbox(key=U.CASE)
+    assert ui_landing.COVERAGE_LINE in md() and at.button(key="home_run") and at.selectbox(key=U.CASE)
     at.segmented_control(key=U.VIEW).set_value(U.STUDIO).run()
     assert not at.exception, at.exception
     assert ui_landing.STUDIO_LINE in md() and any("Click a shoreline on the map" in i.value for i in at.info)
@@ -130,7 +129,7 @@ def test_home_renders_map_and_scenario_panel():
     run = at.button(key="home_run")
     assert run.disabled                                              # no place and no shoreline type: nothing to run
     assert "In-scope salt-marsh edge cells (ESI 10A), Louisiana, Deepwater Horizon 2010" in md
-    assert "Coverage outside these Louisiana basins is not in the repository" in md
+    assert "Texas: the 350 TXY-3.0 cells" in md                      # V6.1 comprehensive map coverage
 
 
 def test_exactly_one_primary_button_on_home():

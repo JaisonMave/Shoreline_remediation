@@ -1,5 +1,43 @@
 # Changelog
 
+## 2026-12-08: V6.1 comprehensive map, both retreat models at every marsh point, HT-1.0 in Scenario Studio (branch `model_v6.1`)
+
+- **One comprehensive map** (`ui_atlas.py`, `ui_landing.render_comprehensive`). It merges the *Mapped Louisiana marsh*
+  and *Study & benchmark locations* modes. The page now has two modes: *Comprehensive map* and *Any shoreline point
+  (Scenario Studio)*.
+  - Every location is drawn in its own colour, with a legend.
+  - Study markers open their evidence panels, which keep the `intl_case` key.
+  - A Louisiana cell keeps the place panel and the Run button into the Evidence Assessment.
+  - A stored `world` mode value opens the comprehensive map.
+  - `?page=studio` links are unchanged.
+- **Points** (`atlas_points.py`):
+  - Louisiana: 12,696 in-scope cells.
+  - Texas: 350 TXY cells; 71 failed their input gate and get no number.
+  - External: 288 derived points around Grand Bay, Guadalete, Ram Island, Wild Harbor, Ile Grande and Taean, built by
+    `scripts/build_map_points.py` from ESA WorldCover 2021 (CC BY 4.0) and Landsat 8 (2013-2022). Only the 177
+    herbaceous-wetland edge points count as salt marsh. Data and provenance: `data/external/map_points_v6_1/`, catalogue
+    `DER-MAP-POINTS-V61`.
+- **Forecasts** (`point_forecasts.py`): `edge_loss_v1` and HT-1.0 rev. 2 are shown side by side with no change (0 m/yr),
+  each with a 90% interval, grade and reasons. A downloadable forecast table is provided per location.
+  - Outside Louisiana, `edge_loss_v1` is graded as an extrapolation. New `STATUS_TEXT` keys: `texas_cell`,
+    `external_point`.
+  - HT-1.0 uses the Louisiana basin or Texas site term where one exists, else an uncalibrated prior.
+  - Non-marsh points and invalid inputs get no number.
+- **HT-1.0 model card** (`models/hier_transfer_v1.json`, `scripts/build_ht_card.py`). It is registered as **card only,
+  experimental**. Gates HT-R6 (readiness) and HT-T2 (blind test) are not passed. It is not used by `run_decision()`, and
+  the protocol is not frozen. The registry now has 2 validated and 9 experimental entries.
+- **Independence audit** (`validation/intl_independence_audit.py`): a new `display_inputs` role covers
+  `data/external/map_points_v6_1/` (and its Git-ignored raw cache). Those files tag satellite-derived points with a study
+  location id. They hold no case outcome and feed no model fit. The test now asserts that they never take a training
+  role.
+- **Scenario Studio:** a new "Reference retreat rate" choice: HT-1.0 (the default when inputs exist), `edge_loss_v1`, or
+  the starter/own value.
+  - Inputs come from the nearest map point within 200 m (*Derived*), or the user types them (*User assumption*).
+  - The chosen forecast becomes the reference input, with origin `derived` and a `citation` evidence reference
+    (`QuickRequest.model_reference`). A user value wins.
+- **Tests:** new `tests/test_comprehensive_map.py`. UI tests are updated for the two-mode page, and the HT-1.0
+  registration test is updated for the card-only entry.
+
 ## 2026-12-08: HT-1.0 development stopped at revision 2 (owner decision; branch `model_v6`)
 
 - HT-1.0 is recorded as **not ready**: revision 2 ties with no change on Texas Tier 1 (skill -0.007) and the readiness

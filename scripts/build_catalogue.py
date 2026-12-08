@@ -236,6 +236,15 @@ DATASETS = [
          name="Landsat NDVI per SCAT segment, northern Barataria Bay, 2006-2016", source="EXT-LANDSAT + EXT-SCAT",
          licence="as inputs", acquired="2026-11-11", method="scripts/select_barataria_sites.py, landsat_ndvi.py, pool_ndvi_for_runner.py",
          checksums="see catalogue.csv", notes="Null result; 4 reference segments only", used_by="validation/satellite_recovery.py"),
+    dict(id="DER-MAP-POINTS-V61", role="derived", patterns=["data/external/map_points_v6_1/*"],
+         name="V6.1 comprehensive map: derived shoreline points and forecast inputs around six external study locations",
+         source="ESA WorldCover 10 m 2021 v200 and Landsat 8 C2 L2 (Microsoft Planetary Computer)",
+         licence="WorldCover CC BY 4.0; Landsat public domain (USGS)", acquired="2026-12-08",
+         method="scripts/build_map_points.py; raw cache data/raw/map_points_v6_1/ (Git-ignored)",
+         checksums="SHA256SUMS.txt and per-file below",
+         notes="Derived points, no observation; only WorldCover herbaceous-wetland edges get forecasts; every forecast "
+               "is an extrapolation (SOURCE.md)",
+         used_by="atlas_points, point_forecasts, ui_atlas, Scenario Studio model reference"),
     dict(id="DER-HT-REV3", role="derived", patterns=["data/external/ht_rev3/*"],
          name="HT-1.0 revision-3 candidate covariates: wind-weighted fetch and within-site lidar elevation per edge cell",
          source="NAIP 2010/2012 (Planetary Computer); NOAA CO-OPS wind 8761724 (2005-2009), 8771013 (2006-2011); "

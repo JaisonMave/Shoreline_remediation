@@ -23,7 +23,7 @@ def test_inventory_is_the_registry_unchanged():
     for a, b in zip(inv, table):
         assert a["state"] == b["state"] and a["declared_state"] == b["declared_state"] and a["gates"] == b["gates"]
     assert set(m["state"] for m in inv) <= {"validated", "experimental"}
-    assert MV.state_counts() == {"validated": 2, "experimental": 8} and sum(MV.state_counts().values()) == len(inv)   # V6.1 card +1
+    assert MV.state_counts() == {"validated": 2, "experimental": 9} and sum(MV.state_counts().values()) == len(inv)   # V6.1 cards +2 (HGBR, HT-1.0)
 
 
 def test_only_the_two_narrow_models_are_validated_and_sorted_first():

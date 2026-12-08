@@ -247,8 +247,11 @@ now the **Any shoreline point (Scenario Studio)** mode of the **Map & Studio** p
 the map page in this mode, and the address bar keeps `?page=studio` while the mode is shown. The id `studio` was chosen
 because "scenario" already names the legacy research screening (`ui_scenario.py`) and the Bay Jimmy future-scenarios
 panel. Evidence Assessment (`site`) and every other page are unchanged; a button on the page opens Evidence Assessment.
-Each study or benchmark location panel in the *Study & benchmark locations* mode has an **Open in Scenario Studio
-workspace** button that starts an empty workspace at that study-area marker.
+Since V6.1 the *Mapped Louisiana marsh* and *Study & benchmark locations* modes are one **Comprehensive map**. Its
+point panels have an **Open in Scenario Studio** button that opens the quick view at the point. That view uses salt
+marsh, with HT-1.0 as the reference retreat rate. The removed workspace editor's study-location hand-off no longer exists.
+The quick request's `model_reference` field (V6.1) saves a model forecast as a *Derived* reference input with a `citation`
+evidence reference. A user value for the same input wins.
 
 **Layers.**
 - `scenario_studio/editor.py` holds every edit as a pure function on a draft workspace dict, with no Streamlit. It covers

@@ -1303,3 +1303,33 @@ V6 Sessions 1–7 are complete, committed and published on `origin/model_v6`. Re
 - Do not resume HT-1.0 work, request Texas imagery after 2018, or run `scripts/freeze_hier_transfer.py` without a new
   owner decision. The code, results and protocol stay in the repository as a development record.
 
+## V6.1 comprehensive map and model display (2026-12-08; branch `model_v6.1`)
+
+- Owner decisions, 8 Dec 2026:
+  - Merge the map modes and add Texas.
+  - Add points around each study location, with inputs from global land cover.
+  - Show `edge_loss_v1` and HT-1.0 side by side, with HT-1.0 registered as an experimental card only.
+  - Keep the no-number rule for habitats the models do not represent.
+  - Use HT-1.0 in Scenario Studio.
+  - Create branch `model_v6.1`, keeping `model_v6`.
+- New files:
+  - `src/shoreline_remediation/atlas_points.py`, `point_forecasts.py`, `ui_atlas.py`;
+  - `scripts/build_map_points.py`, `scripts/build_ht_card.py`;
+  - `models/hier_transfer_v1.json`;
+  - `data/external/map_points_v6_1/*`;
+  - `tests/test_comprehensive_map.py`.
+- Changed files:
+  - `ui_landing.py`, `ui_intl_cases.py` (view constants; WORLD is an alias), `ui_scenario_quick.py` (model reference block);
+  - `scenario_studio/quick.py` (`model_reference`);
+  - `site_evidence.py` (two `STATUS_TEXT` keys);
+  - `models/registry.json` (card entry);
+  - `scripts/build_catalogue.py`;
+  - UI tests.
+- The environment network allowlist gained `ai4edataeuwest.blob.core.windows.net` (WorldCover) and
+  `landsateuwest.blob.core.windows.net` (Landsat).
+- Limits:
+  - WorldCover herbaceous wetland is not ESI 10A.
+  - The external inputs come from another sensor, so every forecast there is an extrapolation.
+  - HT-1.0 is uncalibrated outside Louisiana and Texas.
+  - No browser check was done; only headless AppTest.
+

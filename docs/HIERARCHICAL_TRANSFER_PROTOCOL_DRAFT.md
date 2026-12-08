@@ -276,3 +276,11 @@ unlikely to clear the gate; see section 9.
 
 Development stops at revision 2, recorded as not ready. No override of the readiness gate, no freeze, Tier 2 unspent.
 
+### Owner decision on display (8 December 2026, V6.1)
+
+HT-1.0 revision 2 is shown next to `edge_loss_v1` on the comprehensive map and can set the Scenario Studio reference
+retreat rate. It is registered as card only (`models/hier_transfer_v1.json`, built by `scripts/build_ht_card.py`), and is
+labelled experimental and not ready. The readiness gate (HT-R6) and the blind test (HT-T2) are recorded as not passed.
+This does not freeze the protocol, spend the Tier 2 data, or change the specification. The model stays outside
+`run_decision()`.
+

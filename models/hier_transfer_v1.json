@@ -1,0 +1,108 @@
+{
+ "name": "hier_transfer_v1 (HT-1.0) revision 2",
+ "model_id": "hier_transfer_v1",
+ "spec_revision": 2,
+ "state": "experimental",
+ "readiness": "NOT READY: on Texas 2012-2018 (Tier 1) revision 2 does not beat no change (skill -0.007); not frozen; Tier 2 test data unspent. Development stopped at revision 2 (owner decision, 8 December 2026).",
+ "intended_use": "Display only, next to edge_loss_v1: natural marsh-edge loss rate (m/yr) at a salt-marsh edge point from four exposure inputs. Not used by run_decision(); not a treatment or oiling effect.",
+ "formula": "rate = a + gamma * (b_log_fetch * log(fetch_mean_m + fetch_offset_m) + b_water_1km * water_1km + b_water_250m * water_250m + lambda * trend)",
+ "fetch_offset_m": 16.0,
+ "slopes": {
+  "log_fetch": 0.41731,
+  "water_1km": 0.305418,
+  "water_250m": 0.079921,
+  "trend": 0.275245
+ },
+ "lambda_clipped": false,
+ "mu_a": -2.702868,
+ "tau_a": 0.163265,
+ "site_terms": {
+  "louisiana:barataria": {
+   "a": -2.674959,
+   "gamma": 1.0,
+   "n": 5386,
+   "how": "fitted with the shared structure (in sample for Louisiana)"
+  },
+  "louisiana:breton": {
+   "a": -2.878288,
+   "gamma": 1.0,
+   "n": 3206,
+   "how": "fitted with the shared structure (in sample for Louisiana)"
+  },
+  "louisiana:terrebonne": {
+   "a": -2.555356,
+   "gamma": 1.0,
+   "n": 4104,
+   "how": "fitted with the shared structure (in sample for Louisiana)"
+  },
+  "texas": {
+   "a": 0.0193,
+   "gamma": 0.0,
+   "weight": 0.8,
+   "n": 278,
+   "how": "calibrated on TXY-3.0 observed 2012-2018 rates (Tier 1, opened); inputs 2012"
+  }
+ },
+ "interval_level": 0.9,
+ "interval_offsets": {
+  "louisiana": {
+   "lower": -3.043135,
+   "upper": 2.83175,
+   "n_residuals": 12696,
+   "method": "pooled leave-one-basin-out, block cross-fitted calibrated residuals"
+  },
+  "texas": {
+   "lower": -7.846938,
+   "upper": 3.030321,
+   "n_residuals": 278,
+   "method": "block cross-fitted calibrated residuals, Texas 2012-2018"
+  },
+  "uncalibrated": {
+   "lower": -3.108286,
+   "upper": 2.856372,
+   "n_residuals": 12696,
+   "method": "pooled leave-one-basin-out residuals of the prior site term (no local calibration)"
+  }
+ },
+ "diagnostics": {
+  "louisiana_lobo": {
+   "barataria": {
+    "calibrated_mae": 1.2965,
+    "uncalibrated_mae": 1.2928,
+    "n": 5386
+   },
+   "breton": {
+    "calibrated_mae": 1.3094,
+    "uncalibrated_mae": 1.3405,
+    "n": 3206
+   },
+   "terrebonne": {
+    "calibrated_mae": 1.0984,
+    "uncalibrated_mae": 1.1241,
+    "n": 4104
+   }
+  },
+  "texas_tier1": {
+   "mae": 1.9598,
+   "median_bias": 0.03,
+   "no_change_mae": 1.9462,
+   "n": 278
+  }
+ },
+ "limitations": [
+  "Development model: not frozen, not validated, readiness gate not met; in Texas it ties with assuming no change.",
+  "Louisiana basin forecasts are in sample; a point outside Louisiana and Texas has no local calibration and uses the prior site term with the wider uncalibrated interval.",
+  "Salt-marsh edge only. Inputs from another sensor (WorldCover 2021, Landsat 8) make the forecast an extrapolation."
+ ],
+ "provenance": {
+  "code_sha256_portable_text_v1": {
+   "src/shoreline_remediation/hier_transfer.py": "8d6a0065f64d319cbc20fe9d1cdafeba77215249dd6b6469fd73af31e91263b6",
+   "scripts/build_ht_card.py": "105f391b0aa837961de4d04fdc52613be972f2dc364605721e85955723632d68"
+  },
+  "inputs_sha256_portable_text_v1": {
+   "data/demo/p5_sites.csv": "4f9efac3e4dd9852aa017afd1cfdce74aad7620a9bd76e8ad6e1b0c7f046c097",
+   "results/txy_edge_v3/cell_results.csv": "dbff3a699bc5ebc3af7d1dd967473e0971d439c479d506aa2e7068514d0606fa",
+   "models/p5_edge_loss_v1.json": "f23e10310f93b9bfd408c7eb02221ad1e60778bb2e6cfa6db8fbd1363d2ead32"
+  }
+ }
+}

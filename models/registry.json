@@ -356,6 +356,41 @@
           }
         ]
       }
+    },
+    {
+      "model_id": "hier_transfer_v1",
+      "title": "Marsh-edge loss, shared-physics locally calibrated (HT-1.0 rev. 2, development, not ready)",
+      "card": "models/hier_transfer_v1.json",
+      "declared_state": "experimental",
+      "evidence_grade": "experimental: development model, readiness gate not met (Texas Tier 1 skill against no change -0.007); shown next to edge_loss_v1 on the map and in Scenario Studio at the owner's request; outside the decision path",
+      "governance": {
+        "intended_use": "Display only: natural marsh-edge loss rate at a salt-marsh edge point, next to edge_loss_v1. Not used by run_decision().",
+        "habitat_scope": "Salt marsh edge (ESI 10A, or WorldCover herbaceous wetland edge) only",
+        "geographic_scope": "Fitted on three Louisiana basins; calibrated in Texas (TXY footprint); elsewhere uncalibrated extrapolation",
+        "training_data": "12,696 Louisiana in-scope NAIP edge cells (2010-2015 rate); Texas TXY-3.0 2012-2018 calibration cells",
+        "validation_data": "Tier 0 leave-one-basin-out (Louisiana); Tier 1 Texas 2012-2018 (opened, diagnostic). Tier 2 blind test not run.",
+        "validation_design": "docs/HIERARCHICAL_TRANSFER_PROTOCOL_DRAFT.md (draft, not frozen)",
+        "baseline": "No change: Texas Tier 1 MAE 1.960 against 1.946 (skill -0.007); Louisiana held-out basins beat edge_loss_v1 in 3 of 3",
+        "uncertainty_method": "90% split-conformal offsets (Louisiana pooled LOBO, Texas cross-fitted, uncalibrated prior)",
+        "interval_status": "Texas Tier 1 coverage 0.906; not independently validated; uncalibrated sites use LOBO prior residuals",
+        "limitations": "Development stopped at revision 2 (owner decision, 8 December 2026). Not frozen; Tier 2 data unspent.",
+        "gates": [
+          {
+            "gate_id": "HT-R6",
+            "description": "Freeze readiness: Tier 1 skill above 0 against no change and against the local trend",
+            "passed": false,
+            "blocks_promotion": true,
+            "source": "results/hier_transfer_v1/model_development.json"
+          },
+          {
+            "gate_id": "HT-T2",
+            "description": "Tier 2 blind test on Texas 2018-2022 under the frozen protocol",
+            "passed": false,
+            "blocks_promotion": true,
+            "source": "not run (owner decision: data kept unspent)"
+          }
+        ]
+      }
     }
   ]
 }

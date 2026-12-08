@@ -42,8 +42,18 @@ HABITAT, HORIZON, IV_NAME, REGION, LAT, LON, OVER_REV = ("qs_habitat", "qs_horiz
 TECHS, EFFECTS, TIMING, RANGE_ON, SPREAD, LINK_DONE = ("qs_techs", "qs_effects", "qs_timing", "qs_range_on", "qs_spread",
                                                        "qs_link_done")
 SHAPES = "qs_shapes"                                  # S8.2: {endpoint: equation}
+MODEL_SRC, MODEL_REF = "qs_model_src", "qs_model_ref"   # V6.1: reference retreat rate from a model forecast
+MODEL_IN = {k: f"qs_model_in_{k}" for k in ("water_1km", "water_250m", "fetch_mean_m", "pre_rate")}
 STATE_KEYS = (POINT, OVER, VIEW_REV, HABITAT, HORIZON, IV_NAME, REGION, OVER_REV, TECHS, EFFECTS, TIMING, RANGE_ON, SPREAD,
-              LINK_DONE, SHAPES)
+              LINK_DONE, SHAPES, MODEL_SRC, *MODEL_IN.values())
+SRC_HT, SRC_EL, SRC_STARTER = "ht", "edge_loss_v1", "starter"
+SRC_LABELS = {SRC_HT: "HT-1.0 rev. 2 (shared-physics model; development, not ready)",
+              SRC_EL: "edge_loss_v1 (validated in Louisiana only; extrapolation elsewhere)",
+              SRC_STARTER: "Starter value or your own value"}
+MODEL_INPUT_LABELS = {"water_1km": ("Open water within 1 km (share 0-1)", 0.0, 1.0, 0.01),
+                      "water_250m": ("Open water within 250 m (share 0-1)", 0.0, 1.0, 0.01),
+                      "fetch_mean_m": ("Mean fetch, 16 directions (m, up to 10,000)", 0.0, 10000.0, 10.0),
+                      "pre_rate": ("Recent edge-loss trend (m/yr; positive = loss)", -20.0, 20.0, 0.1)}
 REGIONS = {"gulf": ("Gulf of Mexico", (28.5, -90.0), 5), "atlantic_us": ("US Atlantic coast", (35.0, -76.0), 5),
            "europe": ("Western Europe and Iberia", (42.0, -5.0), 4), "med": ("Mediterranean", (39.0, 14.0), 4),
            "caribbean": ("Caribbean and Central America", (14.0, -78.0), 4), "asia": ("South-east Asia", (8.0, 110.0), 4),
@@ -194,7 +204,8 @@ def request(arms: tuple = ()) -> Q.QuickRequest | None:
     timing = tuple((e, f, y) for (e, f), y in sorted((st.session_state.get(TIMING) or {}).items()))
     shapes = tuple(sorted((st.session_state.get(SHAPES) or {}).items()))
     return Q.QuickRequest(pt[0], pt[1], habitat, int(st.session_state.get(HORIZON, Q.DEFAULT_HORIZON)),
-                          st.session_state.get(IV_NAME) or "Assumed intervention", over, arms, timing, shapes)
+                          st.session_state.get(IV_NAME) or "Assumed intervention", over, arms, timing, shapes,
+                          tuple(st.session_state.get(MODEL_REF) or ()))
 
 
 @st.cache_data(show_spinner="Calculating assumption ranges...", max_entries=64)
@@ -220,6 +231,8 @@ def render_quick(on_navigate=None) -> None:
     report = _recommendation(base, sv)
     rows_by_option = _option_rows(report)
     choices = _treatment_picker(base, rows_by_option)
+    with right:
+        _model_block(base)
     req = request(_arms(choices, rows_by_option))
     try:
         draft = Q.build(req)
@@ -291,6 +304,91 @@ def _panel():
         st.text_input("Name of the assumed intervention (when no technique is chosen)", key=IV_NAME, max_chars=80,
                       help=NOT_SCREENED)
     return sv
+
+
+def model_inputs(lat: float, lon: float) -> tuple:
+    """(values, calibration, provenance text, badge key) for the model reference at this point. Inputs come from the nearest
+    comprehensive-map point within 200 m with valid salt-marsh inputs ("derived"), else from the user's entries
+    ("user_assumption"), else (None, None, reason, "unavailable")."""
+    from src.shoreline_remediation import atlas_points as AP, point_forecasts as PF
+    near = AP.nearest_point(lat, lon)
+    if near is not None and near.get("marsh_edge") and near.get("inputs_valid") and not PF.input_problems(near):
+        loc = AP.location(near["location_id"])
+        text = (f"Inputs of map point {near['point_id']} ({loc.label if loc else near['location_id']}), "
+                f"{loc.input_source if loc else ''}, as of {loc.inputs_as_of if loc else 'unknown'}.")
+        return {k: float(near[k]) for k in PF.INPUTS}, (loc.calibration if loc else None), text, "derived"
+    typed = {k: st.session_state.get(w) for k, w in MODEL_IN.items()}
+    if all(v is not None for v in typed.values()) and not PF.input_problems(typed):
+        return ({k: float(v) for k, v in typed.items()}, None,
+                "Inputs entered by you below (user assumptions); no local calibration.", "user_assumption")
+    reason = ("No comprehensive-map point with salt-marsh inputs within 200 m. Enter the four inputs below to use a model "
+              "forecast as the reference.")
+    return None, None, reason, "unavailable"
+
+
+def model_reference(req: Q.QuickRequest, source: str, values: dict, calibration: str | None, provenance: str) -> tuple:
+    """The QuickRequest.model_reference tuple for the chosen model, or () for the starter/own value."""
+    from src.shoreline_remediation import point_forecasts as PF
+    from src.shoreline_remediation.scenario_studio import equations as EQ_
+    if source not in (SRC_HT, SRC_EL) or values is None:
+        return ()
+    if source == SRC_HT:
+        f = PF.ht_forecast(values, calibration)
+        cite = ("HT-1.0 revision 2 model card (hier_transfer_v1): development model, readiness gate not met, not "
+                "validated; " + f["calibration_text"])
+        ref_id = "model-ht-1-0-rev2"
+    else:
+        f = PF.edge_loss_forecast(values, "external_point", True)
+        if f["rate"] is None:
+            return ()
+        cite = "edge_loss_v1 model card (p5_edge_loss_v1): validated within Louisiana Deepwater Horizon scope only"
+        ref_id = "model-edge-loss-v1"
+    eq = Q.equation_for(req, EQ_.RETREAT_ENDPOINT)
+    param = "background_rate" if eq == EQ_.RETREAT_DECAY_EQUATION else "retreat_rate"
+    note = (f"Model estimate {f['rate']:.3f} m/yr (90% interval {f['lo']:.2f} to {f['hi']:.2f}) from {SRC_LABELS[source]}. "
+            f"{provenance} A forecast of natural edge loss, not an observation; it sets no recommendation.")
+    return ((EQ_.RETREAT_ENDPOINT, param, round(float(f["rate"]), 6), ref_id, cite, note),)
+
+
+def _model_block(base: Q.QuickRequest) -> None:
+    """V6.1: choose where the no-intervention retreat rate comes from. Stores QuickRequest.model_reference in session."""
+    from src.shoreline_remediation import point_forecasts as PF
+    st.session_state[MODEL_REF] = ()
+    with st.container(border=True, key="qs_model_box"):
+        st.markdown("**Reference retreat rate (no intervention)**")
+        if base.habitat_key != "marsh":
+            st.caption("Both retreat models represent salt-marsh edges only, so this shoreline type uses the starter value "
+                       "or your own value.")
+            return
+        values, calibration, provenance, badge = model_inputs(base.lat, base.lon)
+        options = [SRC_HT, SRC_EL, SRC_STARTER] if values is not None else [SRC_STARTER]
+        if st.session_state.get(MODEL_SRC) not in options:
+            st.session_state[MODEL_SRC] = options[0]
+        src = st.radio("Source", options, key=MODEL_SRC, format_func=SRC_LABELS.get, label_visibility="collapsed")
+        st.caption(f"{BG.label(badge)} inputs: {provenance}")
+        with st.expander("Model inputs at this point", icon=":material/tune:", expanded=values is None):
+            for k, (lab, lo, hi, step) in MODEL_INPUT_LABELS.items():
+                st.number_input(lab, lo, hi, value=None, step=step, key=MODEL_IN[k],
+                                help="Your assumption. Used only when no map point with inputs lies within 200 m.")
+            if values is not None:
+                st.dataframe(pd.DataFrame([{"Input": MODEL_INPUT_LABELS[k][0], "Value": values[k]} for k in PF.INPUTS]),
+                             hide_index=True, width="stretch")
+        if values is None:
+            return
+        ht = PF.ht_forecast(values, calibration)
+        el = PF.edge_loss_forecast(values, "external_point", True)
+        c1, c2, c3 = st.columns(3)
+        c1.metric("HT-1.0 rev. 2", f"{ht['rate']:.2f} m/yr", help=f"90% interval {ht['lo']:.2f} to {ht['hi']:.2f}; "
+                  f"{ht['calibration_text']}. Development model, not ready.", border=True)
+        c2.metric("edge_loss_v1", "no number" if el["rate"] is None else f"{el['rate']:.2f} m/yr",
+                  help=None if el["rate"] is None else f"90% interval {el['lo']:.2f} to {el['hi']:.2f}; {el['grade']}.",
+                  border=True)
+        c3.metric("No change", "0.00 m/yr", help=PF.NO_CHANGE_NOTE, border=True)
+        st.session_state[MODEL_REF] = model_reference(base, src, values, calibration, provenance)
+        if st.session_state[MODEL_REF]:
+            st.caption("The chosen forecast sets the reference line's background retreat rate, saved as **Derived** with "
+                       "a citation to its model card. Your own value for that input, if you enter one, wins. In Texas "
+                       "neither model beat assuming no change.")
 
 
 def _screening_request(req: Q.QuickRequest, sv) -> tuple:

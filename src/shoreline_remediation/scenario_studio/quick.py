@@ -138,6 +138,10 @@ class QuickRequest:
     timing: tuple = ()
     # S8.2: curve shape per process. ((endpoint, equation), ...); unlisted processes use DEFAULT_SHAPES.
     shapes: tuple = ()
+    # V6.1: reference values taken from a model forecast at the point (owner decision, 8 December 2026).
+    # ((endpoint, param, value, ref_id, citation, note), ...). Saved with origin "derived" and a citation evidence
+    # reference. A user override of the same input wins. Empty: starter values as before.
+    model_reference: tuple = ()
 
 
 def equation_for(req: "QuickRequest", endpoint: str) -> str:
@@ -294,6 +298,10 @@ def build(req: QuickRequest, *, today: dt.date | None = None) -> dict:
     draft[ED._NEXT] = 1                                      # IDs per prefix: the three scenarios are sc-1, sc-2 and sc-3
     draft["points"][0]["coordinate_provenance"]["note"] = "Placed by clicking the map (or typing coordinates) in the quick view."
     overrides = {(o[0], o[1], o[2]): o[3] for o in req.overrides if o[1] != "intervention"}
+    models = {}
+    for endpoint, param, value, ref_id, citation, note in req.model_reference:
+        ED._ensure_ref(draft, ref_id, "", citation, "model card", kind="citation")
+        models[(endpoint, "reference", param)] = (float(value), ref_id, note)
     timing = timing_for(req)
     arms = arms_of(req)
     for name, technique, effects in arms:
@@ -328,13 +336,18 @@ def build(req: QuickRequest, *, today: dt.date | None = None) -> dict:
                     over = dict(overrides)
                     if role == "intervention" and (endpoint, param) in effects:
                         over[(endpoint, role, param)] = effects[(endpoint, param)]
-                    _fill(draft, sid, role, pid, param, endpoint, req.habitat_key, over, s["equation"])
+                    _fill(draft, sid, role, pid, param, endpoint, req.habitat_key, over, s["equation"], models)
     return draft
 
 
-def _fill(draft, sid, role, pid, param, endpoint, habitat_key, overrides, equation=None) -> None:
+def _fill(draft, sid, role, pid, param, endpoint, habitat_key, overrides, equation=None, models=None) -> None:
     inp = ED.get_input(draft, sid, role, pid, param)
     k = (endpoint, role, param)
+    if k not in overrides and models and k in models:          # V6.1 model reference; a user override still wins
+        value, ref_id, note = models[k]
+        ED.set_input(draft, sid, role, pid, param, value=value, origin="derived", source_ref=ref_id)
+        inp["note"] = note
+        return
     if k in overrides:
         value = overrides[k]
         ED.set_input(draft, sid, role, pid, param, value=None if value is None else float(value), origin="user_assumption")

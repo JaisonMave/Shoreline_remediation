@@ -199,7 +199,6 @@ def world_app() -> AppTest:
     at = AppTest.from_file(APP, default_timeout=300)
     at.run()
     assert not at.exception, at.exception
-    at.segmented_control(key=U.VIEW).set_value(U.WORLD).run()
     assert not at.exception, at.exception
     return at
 
@@ -223,7 +222,8 @@ def test_grand_bay_panel_shows_finding_metrics_limits_and_downloads():
     keys = {b.key for b in at.button}
     assert not any(k and k.startswith("intl_screen_") for k in keys)                         # no screening run offered
     assert SV.BOARD_RUN_KEY not in at.session_state                                         # nothing was run
-    assert {e.proto.label for e in at.get("download_button")} == {"Download evidence summary JSON", "Download comparison CSV"}
+    assert {e.proto.label for e in at.get("download_button")} - {"Download this table (CSV)"} == \
+        {"Download evidence summary JSON", "Download comparison CSV"}            # V6.1: minus the map forecast table
 
 
 def test_guadalete_panel_and_return_to_louisiana_keeps_the_cell():

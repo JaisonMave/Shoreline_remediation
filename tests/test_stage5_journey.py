@@ -63,7 +63,6 @@ def test_benchmark_round_trip_keeps_the_bay_jimmy_assessment_unchanged():
     before = at.session_state[SV.BOARD_RUN_KEY]
     before_spec = repr(before.get("spec")) if isinstance(before, dict) else repr(before)
     at.segmented_control(key="page").set_value("landing").run()
-    at.segmented_control(key=U.VIEW).set_value(U.WORLD).run()
     for bid in B.location_ids():
         at.selectbox(key=U.CASE).set_value(bid).run()
         assert not at.exception, at.exception

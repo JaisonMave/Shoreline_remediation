@@ -30,6 +30,17 @@ Plan: [docs/CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](docs/CLAUDE_V6_UNIFIED_MAP_AND
     - It is not wired into `run_decision()` or Scenario Studio.
   - The shared wider-band process follow-up is deferred to the backlog.
   - Details: [docs/V6_1_REFINEMENT_RESULTS.md](docs/V6_1_REFINEMENT_RESULTS.md).
+- **V6.1 comprehensive map (8 Dec 2026, owner request, branch `model_v6.1`):** the former *Mapped Louisiana marsh* and
+  *Study & benchmark locations* modes are one **Comprehensive map**. It shows each location in its own colour:
+  - the three Louisiana basins;
+  - the 350 Texas TXY cells;
+  - 288 derived shoreline points around Grand Bay, Guadalete, Ram Island, Wild Harbor, Ile Grande and Taean, from ESA
+    WorldCover 2021 and Landsat 8.
+
+  Every salt-marsh edge point with valid inputs shows **`edge_loss_v1` and HT-1.0 rev. 2 side by side** with the no-change
+  reference. Outside Louisiana, `edge_loss_v1` is an extrapolation and HT-1.0 is a development model that is not ready.
+  Other habitats show no number. Scenario Studio can take the reference retreat rate from either model (badge
+  *Derived*, with a citation to the model card). Data: [data/external/map_points_v6_1/SOURCE.md](data/external/map_points_v6_1/SOURCE.md).
 
 ## Delivered workflow: Scenario Studio (Stages S1–S8.2 on `model_v5_5`)
 
