@@ -1,0 +1,21 @@
+HT-1.0 shared-physics model: DEVELOPMENT RUN (not a test; nothing scored on a test period)
+Specification revision 2 (local structure weight gamma); revision 1 is reported as a sensitivity.
+
+Shared structure (Louisiana in-scope cells, n = 12696, L1): log_fetch +0.4173, water_1km +0.3054, water_250m +0.0799, trend +0.2752; basin intercepts barataria -2.675, breton -2.878, terrebonne -2.555; mu_a -2.703, tau_a 0.163; lambda clipped: False
+
+Tier 0, development: leave-one-basin-out (cell MAE, m/yr; diagnostic):
+  barataria: HT revision 2 1.296 (gamma by fold 0.95 0.90 0.95 1.00 0.90), revision 1 1.295, uncalibrated 1.293, edge_loss_v1 held-out 1.307, no change 1.473
+  breton: HT revision 2 1.309 (gamma by fold 0.80 0.80 0.80 0.80 0.85), revision 1 1.315, uncalibrated 1.341, edge_loss_v1 held-out 1.369, no change 1.548
+  terrebonne: HT revision 2 1.098 (gamma by fold 1.00 1.00 1.00 1.00 1.00), revision 1 1.098, uncalibrated 1.124, edge_loss_v1 held-out 1.224, no change 1.464
+
+Tier 1, calibration: Texas period 2012-2018 (n = 278 cells, 53 blocks; block cross-fitted; these outcomes were opened before the model existed, so this is a calibration diagnostic, not a test):
+  HT revision 2 MAE 1.960, median bias +0.030 (mean +0.927), 90% coverage 0.906 (width 10.23); gamma by fold 0.20 0.00 0.00 0.00 0.10
+  skill vs no change -0.007 (-0.011 to -0.004); vs local trend +0.123; vs edge_loss_v1 +0.080; vs site median -0.002
+  HT revision 1 (sensitivity) MAE 2.039, median bias +0.099 (mean +0.746), skill vs no change -0.048
+  no change: median bias +0.000 (mean +0.937); the pass rule uses the median signed error (protocol section 5, owner decision 8 Dec 2026)
+  comparators MAE: no change 1.946, edge_loss_v1 2.129, local trend continued 2.234, DWH mean 2.197, site median (block cross-fitted) 1.956
+  Texas calibration on all 278 cells: gamma 0.00, site term +0.019 (unshrunk +0.000, weight 0.80); interval offsets -7.85 / +3.03 m/yr
+
+Freeze readiness (protocol section 6, rule 6): NOT READY - no-change (B0) skill -0.007 is not above 0. Owner decision (8 Dec 2026): keep the Tier 2 data unspent; no override.
+
+Tier 2 (blind test on 2018-2020/2022 imagery) has not been run and is not authorised. State: development: not scored on any test period, not registered, not used by run_decision() or the dashboard.

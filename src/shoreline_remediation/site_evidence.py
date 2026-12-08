@@ -35,7 +35,8 @@ FEATURE_LABELS = {
     "pre_rate": "Pre-spill edge-loss trend 1999-2008 (m/yr, Landsat)",
 }
 
-# Why a cell has no prediction. Keys are the `status` values written by scripts/build_p5_demo.py.
+# Why a cell is outside the validated scope. Keys are the `status` values written by scripts/build_p5_demo.py (plus
+# 'user_entered'). Since 8 December 2026 a cell with valid inputs still gets a forecast, labelled as an extrapolation.
 STATUS_TEXT = {
     "in_scope": "In scope: salt-marsh edge cell used to fit the model.",
     "not_salt_marsh": "Out of scope: shoreline is not ESI 10A salt marsh; the model and the treatment evidence cover salt marsh only.",
@@ -45,6 +46,9 @@ STATUS_TEXT = {
     "image_quality": "Out of scope: imagery failed the quality checks for this cell.",
     "no_pre_spill_trend": "Out of scope: too few clear Landsat scenes for the pre-spill trend.",
     "measurement_disagreement": "Out of scope: 2010 aerial and 2007-2009 Landsat land maps disagree by more than 0.4 here.",
+    # A typed place whose four inputs the user entered (never a row of the site table; owner decision 8 December 2026).
+    "user_entered": "Out of scope: a typed place with model inputs entered by the user, not a mapped Louisiana cell; the model "
+                    "was not fitted or tested on such a site.",
 }
 
 # Tool treatment -> evidence group (D13, approved by Jaison 2026-11-11). natural_attenuation is the baseline.
@@ -116,25 +120,75 @@ def predict_edge_loss(values: dict, model: dict | None = None, oiling: str | Non
 
 @dataclass
 class Flags:
+    """Scope of one site for the edge-loss model.
+
+    `in_scope` keeps its meaning: the site is a cell of the kind the model was fitted and tested on. It still decides the
+    scope tier and the recommendation category. `forecastable` (owner decision, 8 December 2026) says whether a number can be
+    computed at all: true whenever the site is salt marsh and all four inputs are present and physically valid, whatever its
+    status in the site table. A forecast for a site with `in_scope` False, or with any `extrapolation` reason, is an
+    extrapolation outside the validated scope and must be shown with those reasons, never as a validated prediction."""
     in_scope: bool
     out_of_scope: list[str] = field(default_factory=list)
     extrapolation: list[str] = field(default_factory=list)
     evidence_scope: list[str] = field(default_factory=list)
+    forecastable: bool = False
+
+    @property
+    def validated_scope(self) -> bool:
+        """True only inside the validated scope: an in-scope cell with no extrapolation reason."""
+        return self.in_scope and not self.extrapolation
+
+
+# Shown with every forecast made outside the validated scope (owner decision, 8 December 2026: forecast, do not decline).
+OUTSIDE_SCOPE_FORECAST_NOTE = (
+    "Forecast made outside the validated scope at the owner's request: it is an extrapolation of edge_loss_v1, not a "
+    "validated prediction. The 90% interval was calibrated on in-scope Louisiana cells and is likely too narrow here; in the "
+    "external Texas test (TXY-3.0) the model did worse than assuming no change.")
+
+
+def input_problems(values: dict) -> list[str]:
+    """Missing or physically impossible inputs. A forecast is never computed from these."""
+    out = []
+    for f in FEATURES:
+        v = values.get(f)
+        if v is None or (isinstance(v, float) and np.isnan(v)) or pd.isna(v):
+            out.append(f"{FEATURE_LABELS[f]} is missing")
+            continue
+        try:
+            x = float(v)
+        except (TypeError, ValueError):
+            out.append(f"{FEATURE_LABELS[f]} is not a number")
+            continue
+        if not np.isfinite(x):
+            out.append(f"{FEATURE_LABELS[f]} is not finite")
+        elif f in ("water_1km_2010", "water_250m_2010") and not 0.0 <= x <= 1.0:
+            out.append(f"{FEATURE_LABELS[f]} = {x:.3g} is not a share between 0 and 1")
+        elif f == "fetch_mean_m" and x < 0.0:
+            out.append(f"{FEATURE_LABELS[f]} = {x:.3g} is negative")
+    return out
 
 
 def site_flags(values: dict, status: str = "in_scope", habitat: str = "10A", oiling: str | None = None,
                lat: float | None = None, lon: float | None = None, model: dict | None = None) -> Flags:
-    """Scope and extrapolation flags for a site (plan section 4)."""
+    """Scope and extrapolation flags for a site (plan section 4).
+
+    `out_of_scope` lists why the site is not a validated-scope cell. Since the owner decision of 8 December 2026 these reasons
+    no longer stop a forecast by themselves: `forecastable` is true for any salt-marsh site whose four inputs are present and
+    valid, and the range and region checks run for every such site so that the extrapolation reasons are always reported."""
     model = model or load_model()
     out, extra, ev = [], [], []
+    salt_marsh = habitat == "10A" and status != "not_salt_marsh"
     if status != "in_scope":
         out.append(STATUS_TEXT.get(status, f"Out of scope: {status}."))
     elif habitat != "10A":
         out.append(STATUS_TEXT["not_salt_marsh"])
-    missing = [FEATURE_LABELS[f] for f in FEATURES if values.get(f) is None or pd.isna(values.get(f))]
-    if missing and not out:
-        out.append("Out of scope: missing input(s): " + "; ".join(missing) + ".")
-    if not out:
+    if status != "in_scope" and habitat != "10A" and status != "not_salt_marsh":
+        out.append(STATUS_TEXT["not_salt_marsh"])
+    problems = input_problems(values)
+    if problems and not out:
+        out.append("Out of scope: missing input(s) or invalid input(s): " + "; ".join(problems) + ".")
+    forecastable = salt_marsh and not problems
+    if forecastable:
         for f in FEATURES:
             lo, hi = model["training_range"][f]["p01"], model["training_range"][f]["p99"]
             v = float(values[f])
@@ -150,7 +204,7 @@ def site_flags(values: dict, status: str = "in_scope", habitat: str = "10A", oil
         ev.append("Treatment evidence (Zengel et al. 2015, 2022) covers heavily oiled salt marsh only; "
                   f"this site is {'not classed' if oiling is None else oiling.replace('_', ' ')}, so treatment "
                   "effects are shown for reference only.")
-    return Flags(in_scope=not out, out_of_scope=out, extrapolation=extra, evidence_scope=ev)
+    return Flags(in_scope=not out, out_of_scope=out, extrapolation=extra, evidence_scope=ev, forecastable=forecastable)
 
 
 def _fmt(effect: float, lo: float, hi: float, unit: str = "") -> str:

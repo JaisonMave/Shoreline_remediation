@@ -273,7 +273,13 @@ def reference_rows(report) -> list:
 
 
 def reference_grade(row) -> str:
-    return grade_from_text(field(row, "evidence_state")) or grade_from_text(field(row, "state")) or "rules_literature"
+    """Display grade of a reference row. A value computed outside its model's validated scope (scope other than 'in range') is
+    never shown as validated, whatever the model's registry state: it is capped at experimental."""
+    grade = grade_from_text(field(row, "evidence_state")) or grade_from_text(field(row, "state")) or "rules_literature"
+    scope = field(row, "scope")
+    if grade == "validated" and (field(row, "outside_validated_scope") or (scope and str(scope) != "in range")):
+        return "experimental"
+    return grade
 
 
 NO_ASSESSMENT_TIERS = ("out_of_scope", "unsupported_habitat")   # the pipeline made no assessment (refusal or abstention)

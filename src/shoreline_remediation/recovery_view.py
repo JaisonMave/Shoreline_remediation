@@ -107,12 +107,43 @@ class RecoveryView:
     panels: list
     notes: list = field(default_factory=list)
     statuses: dict = field(default_factory=dict)  # option code -> screening category label
+    outside_validated_scope: bool = False         # the cell's values are extrapolations (owner decision, 8 December 2026)
+    scope_reasons: list = field(default_factory=list)
 
     def panel(self, key: str) -> Panel:
         return next(p for p in self.panels if p.key == key)
 
     def all_series(self) -> list:
         return [s for p in self.panels for s in p.series]
+
+
+def forecast_flags(site_row: dict | None):
+    """site_evidence.site_flags for a site-table row (or a typed place with entered inputs); None without a row."""
+    if not site_row:
+        return None
+    from src.shoreline_remediation import site_evidence as se
+
+    def num(k):
+        v = site_row.get(k)
+        try:
+            return float(v) if v is not None and v == v else None
+        except (TypeError, ValueError):
+            return None
+    return se.site_flags({f: site_row.get(f) for f in se.FEATURES}, status=str(site_row.get("status") or "in_scope"),
+                         habitat=str(site_row.get("esi_main") or "10A"), oiling=site_row.get("max_oiling"),
+                         lat=num("lat"), lon=num("lon"))
+
+
+def outside_scope_text(flags) -> str:
+    """The warning shown with values computed outside the validated scope: the standard note plus the site's own reasons."""
+    from src.shoreline_remediation import site_evidence as se
+    reasons = list(flags.out_of_scope) + list(flags.extrapolation) if flags is not None else []
+    return se.OUTSIDE_SCOPE_FORECAST_NOTE + (" Reasons: " + " ".join(reasons) if reasons else "")
+
+
+DEPLOYED_EVIDENCE_IN = "Validated reference within three Louisiana basins; interval not independently validated"
+DEPLOYED_EVIDENCE_OUT = ("Experimental: extrapolation of edge_loss_v1 outside its validated scope (shown at the owner's request); "
+                         "not a validated prediction")
 
 
 def _finite(x) -> bool:
@@ -150,7 +181,8 @@ COMPARATORS = {UNTREATED: "untreated oiled recovery", MANUAL: "manual removal", 
                PLANTED: "mechanical removal followed by planting (a historical sequence)"}
 
 
-def erosion_panel(site: dict, heavy: bool, statuses: dict, deployed: dict | None, observed: float | None) -> Panel:
+def erosion_panel(site: dict, heavy: bool, statuses: dict, deployed: dict | None, observed: float | None,
+                  outside: bool = False) -> Panel:
     p = Panel("erosion", "Marsh-edge erosion rate", "m/yr",
               note="Positive = land lost. Steps cover the period the source reports (2010-2012, 2012-2018); nothing is drawn after 2018.")
     items = tuple(sorted((k, v) for k, v in site.items() if k in ("water_1km_2010", "water_250m_2010", "fetch_mean_m", "pre_rate", "max_oiling")))
@@ -190,7 +222,8 @@ def erosion_panel(site: dict, heavy: bool, statuses: dict, deployed: dict | None
         p.series.append(Series("erosion", DEPLOYED, LABELS[DEPLOYED], REFERENCE, "marsh-edge erosion rate", "m/yr",
                                (Point(2010.0, 2015.0, float(deployed["value"]), deployed.get("lo90"), deployed.get("hi90")),),
                                "2010-2015 (NAIP land change)", "natural (no oiling term); not the untreated oiled rate", "90% interval for one 100 m cell (pooled leave-one-basin-out residuals)",
-                               "edge_loss_v1 (deployed all-cell fit), value from the assessment report", "Validated reference within three Louisiana basins; interval not independently validated",
+                               "edge_loss_v1 (deployed all-cell fit), value from the assessment report",
+                               DEPLOYED_EVIDENCE_OUT if outside or deployed.get("outside_validated_scope") else DEPLOYED_EVIDENCE_IN,
                                "Model cell " + str(site.get("cell", ""))))
     if _finite(observed):
         p.series.append(Series("erosion", OBSERVED, LABELS[OBSERVED], OBSERVATION, "marsh-edge erosion rate", "m/yr",
@@ -293,16 +326,20 @@ def pah_decline_panel(oiling: str) -> Panel:
 
 
 def build(site_row: dict | None, report, statuses: dict | None = None, deployed: dict | None = None) -> RecoveryView | None:
-    """The recovery view for ONE in-scope mapped cell, or None (typed site, habitat-level run, out-of-scope cell). Treatment series and the
+    """The recovery view for ONE salt-marsh site with all four edge-loss inputs (a mapped cell, or a typed place whose inputs the user
+    entered), or None (no site row, missing or invalid inputs, not salt marsh). Since the owner decision of 8 December 2026 a site
+    outside the validated scope gets the view too, flagged `outside_validated_scope` with its reasons. Treatment series and the
     Bay Jimmy field summaries are used only for heavily oiled cells; any other class gets the untreated composer scenario only."""
-    if not site_row or site_row.get("status") != "in_scope":
+    flags = forecast_flags(site_row)
+    if flags is None or not flags.forecastable:
         return None
+    outside = not flags.validated_scope
     site = {k: v for k, v in site_row.items() if v == v and v is not None}
     oiling = str(site.get("max_oiling", ""))
     heavy = oiling == "Heavy"
     statuses = dict(statuses or {})
     observed = site.get("observed_rate")
-    panels = [erosion_panel(site, heavy, statuses, deployed, float(observed) if _finite(observed) else None)]
+    panels = [erosion_panel(site, heavy, statuses, deployed, float(observed) if _finite(observed) else None, outside)]
     if heavy:
         panels += [vegetation_panel(statuses), pah_field_panel(statuses)]
     else:
@@ -313,4 +350,6 @@ def build(site_row: dict | None, report, statuses: dict | None = None, deployed:
     if heavy and pah.series:
         pah.missing = [("Treatment-specific PAH decline curve", "PAH measured on treated and untreated plots at three or more times, or a PAH model with a treatment variable"),
                        ("Starting concentration for the decline reference", "an absolute PAH-sum concentration at the first campaign for this class in the same units as the sum")]
-    return RecoveryView(str(site.get("cell", "")), oiling, panels, [COMPOSER_GATE, SHARED_SOURCE], statuses)
+    notes = [COMPOSER_GATE, SHARED_SOURCE] + ([outside_scope_text(flags)] if outside else [])
+    return RecoveryView(str(site.get("cell", "")), oiling, panels, notes, statuses, outside_validated_scope=outside,
+                        scope_reasons=list(flags.out_of_scope) + list(flags.extrapolation) if outside else [])

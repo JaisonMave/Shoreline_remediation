@@ -26,10 +26,37 @@ def plots():
     return CC.load_plots()
 
 
+def _assert_close(new, old, path="$"):
+    """Same structure, keys, strings, integers and booleans; floats equal to 1e-9 relative (last-bit floating-point
+    drift between platforms and NumPy/pandas releases is allowed, a real change is not)."""
+    if isinstance(old, dict):
+        assert isinstance(new, dict) and set(new) == set(old), f"{path}: keys differ"
+        for k in old:
+            _assert_close(new[k], old[k], f"{path}/{k}")
+    elif isinstance(old, list):
+        assert isinstance(new, list) and len(new) == len(old), f"{path}: length differs"
+        for i, (a, b) in enumerate(zip(new, old)):
+            _assert_close(a, b, f"{path}[{i}]")
+    elif isinstance(old, float) and not isinstance(old, bool):
+        assert isinstance(new, (int, float)) and new == pytest.approx(old, rel=1e-9, abs=1e-12), f"{path}: {new} != {old}"
+    else:
+        assert new == old, f"{path}: {new!r} != {old!r}"
+
+
 def test_committed_results_match_a_fresh_run(report):
     saved = json.loads(CC.REPORT.read_text(encoding="utf-8"))
-    assert json.loads(json.dumps(report, sort_keys=True)) == saved
+    _assert_close(json.loads(json.dumps(report, sort_keys=True)), saved)
     assert CC.SUMMARY.read_text(encoding="utf-8") == CC.summary_text(report)
+
+
+def test_tied_plots_are_counted_separately_from_better_and_worse(report):
+    """Plots where the two models coincide in exact arithmetic are ties, not a noise-dependent win or loss."""
+    primary = report["a_cover_to_retreat"]["sets"]["primary"]
+    assert primary["M1g_vs_M0g"]["plots_tied"] > 0
+    for name, s in report["a_cover_to_retreat"]["sets"].items():
+        for key, cmp in s.items():
+            if isinstance(cmp, dict) and "plots_better" in cmp:
+                assert cmp["plots_better"] + cmp["plots_worse"] + cmp["plots_tied"] == s["n_plots"], (name, key)
 
 
 def test_primary_set_uses_only_cover_observed_before_the_retreat_period(plots):

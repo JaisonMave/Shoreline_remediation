@@ -5,14 +5,14 @@ Shoreline Remediation Decision Support Platform
 1. Project identity
 
 This repository is a scenario-first shoreline remediation exploration and evidence-based decision-support platform.
-Platform V5.5 (`1a4c2a1`..`5dc500e`) and Scenario Studio Stages S1–S8.2 (`de44ea1`..`f4a65dc`) are delivered software on `model_v5_5`: users can create, compare, analyse, export and CLI-replay hypothetical multi-point or click-anywhere single-point scenarios for shoreline retreat, vegetation cover and soil contaminant concentration, optionally adopting cited Grand Bay evidence while keeping hypothetical arithmetic separate from Evidence Assessment.
+Platform V5.5 (`1a4c2a1`..`5dc500e`) and Scenario Studio Stages S1–S8.2 (`de44ea1`..`f4a65dc`) are delivered software on `model_v5_5`: users can create, compare, analyse, export and CLI-replay hypothetical multi-point or click-anywhere single-point scenarios for shoreline retreat, vegetation cover and soil contaminant concentration, optionally adopting cited Grand Bay evidence while keeping hypothetical arithmetic separate from Evidence Assessment. Since `80e09ac` the dashboard offers only the click-anywhere quick view; the multi-point workspace editor UI was removed, while the `scenario_studio` package (workspace contract, editor operations, analysis, report) and CLI replay of multi-point workspaces are unchanged.
 
 The existing Evidence Assessment workflow (`site_view.py` -> `ui_pipeline.py` -> `decision_pipeline.py`) remains available and authoritative for evidence-led screening and scoped recommendations. Its scientific validation limits remain unchanged: only `edge_loss_v1` and `pah_decline_v1` are validated, within Deepwater Horizon scope only.
 
 The active next upgrade is Platform V6 (authorized plan, implementation tracked in `docs/CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md` and `docs/V6_IMPLEMENTATION_HANDOFF.md`):
 
 - Merge `Map` and `Scenario Studio` into one unified map-led workspace with backward-compatible `?page=studio` URL aliasing and unmistakable input/trajectory provenance badges.
-- Complete deferred safety and evidence capabilities: read-only Evidence Assessment exclusion/harm annotations in the multi-point workspace, workspace curve-shape selection, the Bay Jimmy (`Zengel 2015/2022`) observation adapter, and the paired treatment / `NOAA OR&R 42` crosswalk schema (`untreated` != `treatment_unknown`).
+- Complete deferred safety and evidence capabilities: read-only Evidence Assessment exclusion/harm annotations in the quick view and in `scenario_studio` workspace reports, curve-shape selection in the quick view and the workspace contract, the Bay Jimmy (`Zengel 2015/2022`) observation adapter, and the paired treatment / `NOAA OR&R 42` crosswalk schema (`untreated` != `treatment_unknown`).
 - Develop and benchmark `process_model_v3` (`adr_shoreline_transport_v1_2` opt-in erosion export, burial dilution, depth-aligned PAH observation operator, and per-fold empirical `k` refits) without touching frozen `results/f5_process/` artifacts.
 - Benchmark multi-model machine learning (loss-aligned L1/quantile regression, spline GAMs, physics-constrained monotone L1/pinball `HistGradientBoosting` and `XGBoost`, regularized `RandomForest`/`ExtraTrees`) and Gaussian-process hybrid residual models (`baseline/process + GP_residual`) with group-aware conformal intervals under strict zero-leakage spatial-basin and whole-station hold-outs.
 - Present shoreline retreat, vegetation cover and soil contamination side by side under shared scenario controls while keeping per-endpoint models and status independent (Phase A/B), gating mechanistic cross-endpoint coupling behind held-out empirical/process validation (Phase C).
@@ -99,6 +99,12 @@ Evidence Assessment exclusions remain authoritative there. Scenario Studio may e
 explicit counterfactual assumption while displaying any known exclusion or harm warning;
 that exploration does not override screening or grant operational permission.
 
+Owner decision (8 December 2026): do not decline a numerical forecast automatically because a site lies outside a model's
+training range or validated scope. Wherever a model's inputs are present and valid for the habitat it models, compute the
+forecast and show it as an extrapolation: say why it is outside the validated scope, never grade it validated, and keep
+the scope tier and recommendation category evidence-based (an out-of-scope site is never raised to "validated" or
+"recommended" by its forecast). Missing or invalid inputs and habitats a model does not represent still produce no number.
+
 4. Scientific integrity and validation
 
 Maintain strict separation between:
@@ -158,7 +164,7 @@ V6 process-model, machine-learning and Gaussian-process rules
 - Never train a residual GP or ML learner on in-sample residuals, and never reutilise synthetic rule-generated suitability labels (`make_synthetic_dataset`) as field outcome evidence.
 - Respect Gaussian-process scaling and transfer physics: do not fit dense O(N^3) GP matrices directly on all 12,696 NAIP cells (use `cell_2km` block-aggregated out-of-fold residuals or inducing/Nystrom approximations for cell-scale tests, and exact station-level GP on DIVER PAH stations). Use standardized physical/environmental features for cross-basin transfer; quarantine any `(lat, lon)` spatial-kernel test as within-basin interpolation only.
 - Align training losses with evaluation metrics and physical monotonicity: include L1/median quantile and pinball losses and monotonic physical constraints alongside L2 baselines so heavy-tailed single-cell outliers do not degrade MAE or extrapolate non-physically across basins.
-- Protect frozen artifacts and qualification gates: never overwrite `results/projection_baseline/`, `results/f5_process/`, `results/p2_basin_holdout/`, `results/pah_decline/`, `results/v5_p0/`, `results/v5_beach/`, `results/intl_validation*/`, `results/grand_bay_gps/`, `results/guadalete_gv/`, `models/process_model_v2.json`, or frozen protocol files. Write V6 outputs to new versioned paths (`results/f5_process_v3/`, `results/ml_benchmarks/`, `models/process_model_v3.json`). Keep `CWV-1.0` at NO-GO before custodian metadata Q1–Q7 answers and keep `EVTHD`/`Refugio` PAH tracks closed.
+- Protect frozen artifacts and qualification gates: never overwrite `results/projection_baseline/`, `results/f5_process/`, `results/p2_basin_holdout/`, `results/pah_decline/`, `results/v5_p0/`, `results/v5_beach/`, `results/intl_validation*/`, `results/grand_bay_gps/`, `results/guadalete_gv/`, `models/process_model_v2.json`, or frozen protocol files. Write V6 outputs to new versioned paths (`results/f5_process_v3/`, `results/ml_benchmarks/`, `models/process_model_v3.json`). Keep `CWV-1.0` at NO-GO before custodian metadata Q1–Q7 answers and keep `EVTHD`/`Refugio` PAH tracks closed for validation and fitting (the owner-requested single-station `CHEM-3.0` transfer check in `4c13d75` is descriptive and non-inferential and does not reopen `EVTHD`; see `reports/EXTERNAL_OPEN_DATA_VALIDATION_INDEX.md`).
 - Preserve `integrity.py` hashing policies (`raw-bytes` vs `portable-text-v1`) and avoid adding heavy mandatory runtime dependencies outside `requirements.txt` / `requirements-analysis.txt`.
 
 5. Scenario and assessment engine requirements
@@ -170,7 +176,7 @@ Scenario Studio and the unified map workspace must:
 - Distinguish hypothetical points from observed stations and study-area centroids.
 - Require initial conditions and equation parameters with units, dates and origins, and display unmistakable provenance badges (`Measured`, `Derived`, `Evidence adopted`, `Illustrative starter`, `User assumption`, `Unavailable`) next to inputs, trajectories and exports.
 - Warn explicitly whenever multiple selected techniques still share identical untouched starter assumptions so coinciding lines are never misread as equal measured efficacy.
-- Compare a user-defined no-intervention reference with assumed interventions, offering curve-shape selection in both quick view and the multi-point workspace editor.
+- Compare a user-defined no-intervention reference with assumed interventions, offering curve-shape selection in the quick view and in the `scenario_studio` workspace contract (the multi-point workspace editor UI was removed in `80e09ac`; multi-point workspaces remain available through the package and CLI replay).
 - Display read-only Evidence Assessment exclusion and harm warnings whenever a scenario intervention is explicitly mapped to a catalogued `technique_code` (never inferred from free text), recording annotations in reports/manifests outside canonical `input_sha256` and `calculation_id` digests.
 - Present shoreline retreat, vegetation cover and soil contamination side by side with independent per-endpoint status and provenance (Phase A/B); keep cross-endpoint mechanistic coupling gated behind held-out empirical/process validation (Phase C).
 - Present parameter sensitivity as scenario ranges, not prediction intervals.

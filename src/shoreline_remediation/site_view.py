@@ -19,8 +19,8 @@ import streamlit as st
 from src.shoreline_remediation import provenance
 from src.shoreline_remediation import ui_components as C
 from src.shoreline_remediation import ui_compare, ui_decision_board, ui_evidence as E, ui_pipeline as P, ui_report, ui_results, ui_theme as T
-from src.shoreline_remediation.site_evidence import (FEATURE_LABELS, FEATURES, STATUS_TEXT, load_model, load_sites,
-                                                     site_flags, site_scenario, site_scenario_inputs, treatment_evidence)
+from src.shoreline_remediation.site_evidence import (FEATURE_LABELS, FEATURES, OUTSIDE_SCOPE_FORECAST_NOTE, STATUS_TEXT, load_model,
+                                                     load_sites, site_flags, site_scenario, site_scenario_inputs, treatment_evidence)
 
 CLASSES = ["Heavy", "Moderate", "Light", "Very_Light", "NOO"]
 BASINS = ["barataria", "breton", "terrebonne", "birdfoot"]
@@ -28,6 +28,12 @@ EXAMPLE_CELL = "8018_32612"  # docs/P5_WORKED_EXAMPLE.md
 _KNOWLEDGE = Path(__file__).resolve().parents[2] / "data" / "knowledge"
 SITE_MODE_WORKED = "Worked example (Bay Jimmy, Barataria Bay)"
 NO_SITE_RECORD = "no_site_record"   # status of a typed site: it is never given the in_scope status of a model cell
+# A typed place whose four edge-loss inputs the user entered (owner decision, 8 December 2026): forecast as an extrapolation.
+USER_ENTERED, ENTERED_INPUTS, TYPED_PLACE_CELL = "user_entered", "entered inputs", "typed place"
+NEW_INPUT_BOUNDS = {"water_1km_2010": {"min_value": 0.0, "max_value": 1.0, "step": 0.01},
+                    "water_250m_2010": {"min_value": 0.0, "max_value": 1.0, "step": 0.01},
+                    "fetch_mean_m": {"min_value": 0.0, "max_value": 10000.0, "step": 10.0},
+                    "pre_rate": {"min_value": -20.0, "max_value": 20.0, "step": 0.1}}
 
 
 @st.cache_data
@@ -74,14 +80,28 @@ def _pick_site(sites: pd.DataFrame) -> dict | None:
         return {**cells[cells.cell == cell].iloc[0].to_dict(), "source": "edge cell"}
     st.caption("A typed site has no matched record in the site table, so no model scope status is assigned. Available: option "
                "screening for salt marsh, the literature evidence and, for heavy oiling, the Bay Jimmy field comparison (shown "
-               "unranked). Not available: the site edge-loss estimate, an observed rate and the held-out prediction. To get those, "
-               "pick a mapped cell.")
+               "unranked). An observed rate and the held-out prediction are never available. For an edge-loss forecast, either pick "
+               "a mapped cell or enter the four model inputs below: the forecast is then an extrapolation outside the validated "
+               "scope, labelled as such.")
     c5, c6, c8 = st.columns(3)
     lat = c5.number_input("Latitude", -90.0, 90.0, 29.40, 0.01, key="new_lat")
     lon = c6.number_input("Longitude", -180.0, 180.0, -89.90, 0.01, key="new_lon")
     oiling = c8.selectbox("Oiling class", CLASSES, format_func=lambda x: T.OILING_LABELS.get(x, x), key="new_oil")
-    return {"lat": lat, "lon": lon, "esi_main": "10A", "max_oiling": oiling, "status": NO_SITE_RECORD,
+    site = {"lat": lat, "lon": lon, "esi_main": "10A", "max_oiling": oiling, "status": NO_SITE_RECORD,
             "basin": "new site", "cell": "new site", "segment": "-", "source": "new site"}
+    if not st.toggle("Enter the four edge-loss model inputs for a forecast (outside the validated scope)", key="new_inputs_on"):
+        return site
+    st.caption("Your own values (user assumptions), not measurements. Nothing is filled in for you: every input must be entered. "
+               "The forecast uses the unchanged edge_loss_v1 and is shown as an extrapolation, never as a validated prediction.")
+    cols = st.columns(len(FEATURES))
+    values = {f: col.number_input(FEATURE_LABELS[f], key=f"new_in_{f}", value=None, **NEW_INPUT_BOUNDS[f])
+              for f, col in zip(FEATURES, cols)}
+    missing = [FEATURE_LABELS[f] for f, v in values.items() if v is None]
+    if missing:
+        st.info("No forecast yet: enter " + "; ".join(missing) + ".", icon=":material/edit:")
+        return site
+    return {**site, **{f: float(v) for f, v in values.items()}, "status": USER_ENTERED, "basin": "typed place",
+            "cell": TYPED_PLACE_CELL, "source": ENTERED_INPUTS}
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -131,15 +151,21 @@ def _named_oil(habitat: str) -> str | None:
 
 
 def scenario_form(habitat: str, *, oiling_from_record: str | None = None, ask_oiling: bool = True, ask_exposure: bool = False,
-                   default_oil: str = "light", default_oiling: str = "Moderate", stacked: bool = False) -> ScenarioValues:
+                   default_oil: str = "light", default_oiling: str = "Moderate", stacked: bool = False,
+                   oiling_from_place: bool = False) -> ScenarioValues:
     """Required: oil category and oiling class (read from the cell's record when it has one). Optional, collapsed: season and a
     named oil. Wave exposure is asked only for habitats whose screening reads it (beaches and rocky shores).
-    `stacked` puts the controls one under another (narrow panel on Home); the keys and values are the same either way."""
+    `stacked` puts the controls one under another (narrow panel on Home); the keys and values are the same either way.
+    `oiling_from_place`: `oiling_from_record` is the class the user entered for a typed place, not a SCAT record; it is shown,
+    not asked again, so a typed place has exactly one oiling control."""
     cols = [st] * (3 if ask_exposure else 2) if stacked else st.columns(3 if ask_exposure else 2)
     cat = cols[0].selectbox("Oil category (required)", OIL_CATEGORIES, index=OIL_CATEGORIES.index(default_oil), key=_skey(habitat, "oil"),
                             help="Deepwater Horizon oil was a light crude that arrived weathered and emulsified.")
     oiling = None
-    if oiling_from_record:
+    if oiling_from_record and oiling_from_place:
+        cols[1].markdown("**Oiling class (entered for this place)**")
+        cols[1].markdown(f"{T.OILING_LABELS.get(oiling_from_record, oiling_from_record)}: entered under Place above. Change it there.")
+    elif oiling_from_record:
         cols[1].markdown("**Oiling class (from the record)**")
         cols[1].markdown(f"{T.OILING_LABELS.get(oiling_from_record, oiling_from_record)}: SCAT record of this cell. Change the place "
                          "to change it.")
@@ -237,9 +263,8 @@ def _results_section(habitat: str, req: dict):
     if rec["spec"] != req["spec"]:
         st.warning("The place or the scenario changed since this run. The results below are the earlier run; press Run again to "
                    "update them.", icon=":material/warning:")
-    cell = (rec.get("crumb") or {}).get("cell")
     ui_results.render_results(report, rec, {"key": habitat, "habitat": rec.get("habitat_label") or habitat, "esi": rec.get("esi")},
-                              site_for_cell(cell) if cell else None)
+                              run_site_row(rec))
     return report
 
 
@@ -251,9 +276,8 @@ def _technical_area(habitat: str, habitat_label: str, scope_key: str, report, le
         st.caption("Citations, flags, assumptions and the technical trace. Nothing here changes the results above.")
         if report is not None and has_run(habitat):
             rec = st.session_state[BOARD_RUN_KEY]
-            cell = (rec.get("crumb") or {}).get("cell")
             ui_results.render_methods(report, rec, {"key": habitat, "habitat": rec.get("habitat_label") or habitat, "esi": rec.get("esi")},
-                                      site_for_cell(cell) if cell else None)
+                                      run_site_row(rec))
         with st.expander("Option evidence in detail (current inputs)"):
             st.caption("Detail views for the current place and scenario inputs. They update as you change the inputs; the results "
                        "above show only the scenario you ran.")
@@ -272,6 +296,15 @@ def _technical_area(habitat: str, habitat_label: str, scope_key: str, report, le
 # ---------------------------------------------------------------------------------------------------------------
 # Run requests. The Site page and the Home panel both build the run record here, so a Home run is the Site page's run.
 
+def run_site_row(rec: dict) -> dict | None:
+    """The site row of a run: the entered row of a typed place with model inputs, else the site-table row of its cell, else None."""
+    crumb = rec.get("crumb") or {}
+    if crumb.get("site_row"):
+        return dict(crumb["site_row"])
+    cell = crumb.get("cell")
+    return site_for_cell(cell) if cell else None
+
+
 def site_for_cell(cell_id: str) -> dict | None:
     """The site-table row of a known cell, shaped like _pick_site's result; None when the cell is not in the table."""
     sites = _sites()
@@ -283,10 +316,15 @@ def marsh_run_request(site: dict, sv: ScenarioValues, flags=None) -> dict:
     """Run record for the salt marsh. `site` is a known cell (source "edge cell") or a typed or habitat-level place (source
     "new site", which uses the generic salt-marsh scenario path and gets no scope status)."""
     is_new = site["source"] == "new site"
+    entered = site["source"] == ENTERED_INPUTS
+    if (is_new or entered) and sv.oiling in CLASSES and sv.oiling != site.get("max_oiling"):
+        # A typed place has no SCAT record: the scenario's oiling class is the one that runs, and the flags follow it.
+        site = {**site, "max_oiling": sv.oiling}
+        flags = None
     if flags is None and not is_new:
         flags = site_flags({f: site.get(f) for f in FEATURES}, site["status"], site["esi_main"], site["max_oiling"], site.get("lat"),
                            site.get("lon"), load_model())
-    place = site.get("place_label") or ("typed site" if is_new else "cell " + str(site["cell"]))
+    place = site.get("place_label") or ("typed site" if is_new else ("typed place, entered inputs" if entered else "cell " + str(site["cell"])))
     where = (f"{'Worked example: ' if site.get('cell') == EXAMPLE_CELL else ''}{place} | "
              f"Salt marsh | oiling: {T.OILING_LABELS.get(site['max_oiling'], site['max_oiling'])} | oil: {sv.oil_category}"
              + (f" (named oil {sv.oil})" if sv.oil != sv.oil_category else "") + (f" | season: {sv.season}" if sv.season else ""))
@@ -296,11 +334,13 @@ def marsh_run_request(site: dict, sv: ScenarioValues, flags=None) -> dict:
     else:
         spec = ("site", P.site_items(site), sv.oil, sv.season)
     oil_text = f"Oil: {sv.oil_category}" + (f" (named oil {sv.oil})" if sv.oil != sv.oil_category else "")
-    from_record = not is_new and site["max_oiling"] in CLASSES
+    from_record = not is_new and not entered and site["max_oiling"] in CLASSES
     place_name = "Bay Jimmy, Louisiana" if site.get("cell") == EXAMPLE_CELL else place
     crumb = {"place": place_name, "shoreline": f"Salt marsh (ESI {site['esi_main']})", "oil": oil_text,
              "oiling": f"Oiling: {T.OILING_LABELS.get(site['max_oiling'], site['max_oiling'])} ({'record' if from_record else 'entered'})",
-             "cell": None if is_new else str(site["cell"])}
+             "cell": None if is_new or entered else str(site["cell"])}
+    if entered:
+        crumb["site_row"] = {k: site.get(k) for k in (*P.SITE_KEYS, "source")}
     return run_request("marsh", spec, where, None if is_new else flags, esi=str(site["esi_main"]), habitat_label="salt marsh", crumb=crumb)
 
 
@@ -330,13 +370,14 @@ def mangrove_run_request() -> dict:
 def _map(sites: pd.DataFrame, site: dict) -> None:
     dark = C.is_dark()
     sel = T.SELECTED_SITE_COLOUR["dark" if dark else "light"]
-    if site["source"] == "new site":
+    typed = site["source"] in ("new site", ENTERED_INPUTS)
+    if typed:
         pts = pd.DataFrame([{"lat": site["lat"], "lon": site["lon"], "color": sel, "size": 120.0}])
     else:
         d = sites[(sites.basin == site["basin"]) & (sites.esi_main == "10A")][["lat", "lon", "max_oiling"]]
         pts = d.assign(color=d.max_oiling.map(lambda o: T.oiling_colour(o, dark)), size=40.0)[["lat", "lon", "color", "size"]]
         pts = pd.concat([pts, pd.DataFrame([{"lat": site["lat"], "lon": site["lon"], "color": sel, "size": 160.0}])])
-    st.map(pts, latitude="lat", longitude="lon", color="color", size="size", zoom=9 if site["source"] != "new site" else 7, width="stretch")
+    st.map(pts, latitude="lat", longitude="lon", color="color", size="size", zoom=7 if typed else 9, width="stretch")
     st.caption("Salt-marsh edge cells in this basin, shaded by SCAT maximum oiling: darkest orange-brown Heavy, then Moderate, Light, "
                "pale Very light; blue is no oil observed. A black dot (white in dark mode) is the selected site.")
 
@@ -408,25 +449,29 @@ def render_marsh() -> None:
         site = _pick_site(sites)
         if site is not None:
             is_new = site["source"] == "new site"
+            entered = site["source"] == ENTERED_INPUTS
+            typed = is_new or entered
             values = {f: site.get(f) for f in FEATURES}
             flags = None if is_new else site_flags(values, site["status"], site["esi_main"], site["max_oiling"], site.get("lat"),
                                                    site.get("lon"), m)
             obs0 = site.get("observed_rate")
-            rows = [("Cell", site["cell"], "entered" if is_new else "record"), ("Basin", str(site["basin"]).title(), "entered" if is_new else "record"),
-                    ("SCAT segment", site.get("segment", "-"), "record"), ("Shoreline (ESI)", site["esi_main"], "entered" if is_new else "record"),
-                    ("SCAT maximum oiling", T.OILING_LABELS.get(site["max_oiling"], site["max_oiling"]), "entered" if is_new else "record"),
-                    ("Latitude, longitude", f"{site['lat']:.5f}, {site['lon']:.5f}", "entered" if is_new else "record"),
+            prov = "entered" if typed else "record"
+            rows = [("Cell", site["cell"], prov), ("Basin", str(site["basin"]).title(), prov),
+                    ("SCAT segment", site.get("segment", "-"), "record"), ("Shoreline (ESI)", site["esi_main"], prov),
+                    ("SCAT maximum oiling", T.OILING_LABELS.get(site["max_oiling"], site["max_oiling"]), prov),
+                    ("Latitude, longitude", f"{site['lat']:.5f}, {site['lon']:.5f}", prov),
                     ("Edge loss 2010 to 2015 (aerial images)", "not available" if obs0 is None or pd.isna(obs0) else f"{obs0:.2f} m/yr",
-                     "not available" if is_new else "observed")]
+                     "not available" if typed else "observed")]
             if not is_new:
-                rows.append(("Model scope status in the site table", STATUS_TEXT.get(site["status"], site["status"]).split(":")[0], "record"))
+                rows.append(("Model scope status" + ("" if entered else " in the site table"),
+                             STATUS_TEXT.get(site["status"], site["status"]).split(":")[0], "derived" if entered else "record"))
             if not is_new:
                 rows += [(FEATURE_LABELS[f], "missing" if pd.isna(site.get(f)) else (f"{float(site[f]):,.0f}" if f == "fetch_mean_m" else f"{float(site[f]):.2f}"),
-                          "derived") for f in FEATURES]
+                          "entered" if entered else "derived") for f in FEATURES]
             _record_table(rows)
             st.markdown("**2. Scenario**")
-            sv = scenario_form("marsh", oiling_from_record=None if is_new or site["max_oiling"] not in CLASSES else site["max_oiling"],
-                               ask_oiling=is_new or site["max_oiling"] not in CLASSES,
+            sv = scenario_form("marsh", oiling_from_record=site["max_oiling"] if site["max_oiling"] in CLASSES else None,
+                               ask_oiling=site["max_oiling"] not in CLASSES, oiling_from_place=typed,
                                default_oiling=site["max_oiling"] if site["max_oiling"] in CLASSES else "Moderate")
             st.markdown("**3. Run**")
             req = marsh_run_request(site, sv, flags)
@@ -445,7 +490,7 @@ def render_marsh() -> None:
         rep_live, err = _run_spec(req["spec"])       # the same scope path as the results: a typed site is never a model cell
         view = E.report_view(rep_live) if rep_live is not None else None
         nrs = None
-        if flags is not None and flags.in_scope:
+        if flags is not None and flags.forecastable:
             from src.shoreline_remediation import scenario_composer as sc
             nrs = sc.natural_recovery_summary(site)
         obs = site.get("observed_rate")
@@ -476,8 +521,12 @@ def render_marsh() -> None:
                  "help": "Single 100 m cells are noisy, so the model beats the plain average only slightly."},
             ]
         with answer:
-            for x in (flags.out_of_scope if flags else []):
-                st.error(x, icon=":material/block:")
+            if flags is not None and flags.forecastable and flags.out_of_scope:
+                st.warning("Outside the validated scope: the numbers below are extrapolations. " + " ".join(flags.out_of_scope)
+                           + " " + OUTSIDE_SCOPE_FORECAST_NOTE, icon=":material/warning:")
+            else:
+                for x in (flags.out_of_scope if flags else []):
+                    st.error(x, icon=":material/block:")
             if flags is not None and flags.extrapolation:
                 st.warning("Extrapolation: " + " ".join(flags.extrapolation), icon=":material/warning:")
             if err:
@@ -524,7 +573,7 @@ def render_marsh() -> None:
         elif is_new:
             st.write("No site model is applied to a typed site.")
         else:
-            st.write("No prediction: the site is outside what the model was fitted and tested on (see the reason above).")
+            st.write("No prediction: the site lacks a valid value for one or more model inputs, or is not salt marsh (see the reason above).")
 
         st.subheader("Where the site is")
         left, right = st.columns([1.25, 1])

@@ -124,9 +124,29 @@ def test_other_oiling_class_gets_no_treatment_series_and_a_compact_note(row):
     assert ui_plots.recovery_panel_chart(v.panel("vegetation"), RV.COLOURS) is None          # no empty axes
 
 
-def test_no_view_for_typed_sites_out_of_scope_cells_or_missing_rows(row):
-    assert RV.build(None, None) is None and RV.build({**row, "status": "out_of_scope"}, None) is None
-    assert RV.build({**row, "status": "no_site_record"}, None) is None
+def test_no_view_without_a_row_or_valid_inputs(row):
+    assert RV.build(None, None) is None
+    assert RV.build({**row, "pre_rate": None}, None) is None                          # a missing input: nothing is computed
+    assert RV.build({**row, "water_1km_2010": 1.5}, None) is None                     # an impossible input: nothing is computed
+    assert RV.build({**row, "esi_main": "3A", "status": "not_salt_marsh"}, None) is None
+    typed = {k: row[k] for k in ("lat", "lon", "max_oiling")}                          # a typed site without inputs
+    assert RV.build({**typed, "status": "no_site_record", "esi_main": "10A"}, None) is None
+
+
+def test_outside_scope_cells_with_inputs_get_a_flagged_view(row):
+    """Owner decision, 8 December 2026: forecast outside the validated scope instead of declining, and say so."""
+    assert not RV.build(row, None).outside_validated_scope                              # the in-scope worked example
+    for status in ("not_edge_2010", "image_quality", "user_entered"):
+        v = RV.build({**row, "status": status}, None)
+        assert v is not None and v.outside_validated_scope and v.scope_reasons
+        assert "not a validated prediction" in v.notes[-1] and v.notes[:2] == [RV.COMPOSER_GATE, RV.SHARED_SOURCE]
+    deployed = {"value": 1.0, "lo90": -2.0, "hi90": 4.0, "outside_validated_scope": True}
+    s = next(s for s in RV.build({**row, "status": "not_edge_2010"}, None, deployed=deployed).panel("erosion").series
+             if s.key == RV.DEPLOYED)
+    assert s.evidence == RV.DEPLOYED_EVIDENCE_OUT and "Validated" not in s.evidence
+    far = RV.build({**row, "lat": 29.3, "lon": -94.9}, None, deployed={**deployed, "outside_validated_scope": False})
+    assert far.outside_validated_scope and any("outside the area" in r for r in far.scope_reasons)
+    assert next(s for s in far.panel("erosion").series if s.key == RV.DEPLOYED).evidence == RV.DEPLOYED_EVIDENCE_OUT
 
 
 def test_charts_serialise_and_use_no_dotted_lines(view):

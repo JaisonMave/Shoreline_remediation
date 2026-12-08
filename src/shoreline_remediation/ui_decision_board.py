@@ -203,6 +203,8 @@ def _reference_rows(rows: list) -> None:
                         + T.grade_html(E.reference_grade(r)), unsafe_allow_html=True)
             if E.field(r, "scope"):
                 st.caption(f"Scope: {r['scope']}. " + " ".join(map(str, E.field(r, "scope_reasons", []) or [])))
+            if E.field(r, "outside_validated_scope"):
+                st.warning(str(E.field(r, "extrapolation_note", "")), icon=":material/warning:")
         else:
             st.markdown(f"**{escape(quantity)}**: not available ({E.field(r, 'status', 'no value')}). "
                         f"{E.field(r, 'reason', '')}", unsafe_allow_html=True)

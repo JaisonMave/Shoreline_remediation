@@ -36,3 +36,7 @@ data/external/ma_shoreline_change/shoreline_dates.csv -text
 data/external/ma_shoreline_change/site_edition_coverage.csv -text
 data/external/ma_shoreline_change/site_intersects.csv -text
 data/external/ma_shoreline_change/site_transect_rates.csv -text
+# The TXY-3.0 frozen protocol, data/external/txy_marsh_v2/SHA256SUMS.txt and results/txy_edge_v3/protected_baseline_sha256.json
+# record SHA-256 digests of these derived files as checked out on Windows (CRLF). The Git blobs are LF; checking them
+# out with CRLF on every platform keeps those frozen digests valid on Linux and macOS too.
+data/external/txy_marsh_v2/** text eol=crlf

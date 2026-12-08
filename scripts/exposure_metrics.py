@@ -28,13 +28,13 @@ from naip_edge_extract import land_of, ndvi_of, otsu, read_on_grid  # noqa: E402
 RES, CELL, MARGIN, FETCH_CAP = 16.0, 100, 12000, 10000.0
 
 
-def build_land16(cells: pd.DataFrame):
+def build_land16(cells: pd.DataFrame, year: int = 2010):
     x0 = cells.ix.min() * CELL - MARGIN; x1 = (cells.ix.max() + 1) * CELL + MARGIN
     y0 = cells.iy.min() * CELL - MARGIN; y1 = (cells.iy.max() + 1) * CELL + MARGIN
     W, H = int((x1 - x0) / RES), int((y1 - y0) / RES); T = from_origin(x0, y1, RES, RES)
     ll = rasterio.warp.transform_bounds("EPSG:32615", "EPSG:4326", x0, y0, x1, y1)
     cat = pystac_client.Client.open("https://planetarycomputer.microsoft.com/api/stac/v1")
-    items = [i for i in cat.search(collections=["naip"], bbox=list(ll)).items() if int(i.properties["naip:year"]) == 2010]
+    items = [i for i in cat.search(collections=["naip"], bbox=list(ll)).items() if int(i.properties["naip:year"]) == year]
     land = np.full((H, W), np.nan, dtype="float32")
     for it in items:
         href = pc.sign(it.assets["image"].href)

@@ -4,6 +4,8 @@
 
 Stages S1–S8.2 are **committed and delivered** on `model_v5_5` (`aee7113` through `f4a65dc`).
 Session notes below that mention *"uncommitted"* working trees describe their historical pre-commit states at the time each stage was verified.
+The multi-point workspace editor UI was later removed from the dashboard (`80e09ac`, 4 December 2026); the quick view,
+`?page=studio` links, the `scenario_studio` package and CLI replay remain. Records below that describe the editor UI are historical.
 Active next-generation work (unified map & Scenario Studio shell, provenance badges & workspace exclusion/harm annotations, Bay Jimmy/`OR&R 42` observation-and-treatment infrastructure, `process_model_v3`, and multi-model ML + Gaussian-process residual benchmarks) continues in [CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](./CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md) and [V6_IMPLEMENTATION_HANDOFF.md](./V6_IMPLEMENTATION_HANDOFF.md).
 
 ## S8 quick view: click any point (28 Nov 2026, historical pre-commit record; committed through `f4a65dc`)

@@ -104,10 +104,17 @@ def test_nonconverged_vegetation_fit_has_explicit_error(monkeypatch):
         RT.vegetation_panel(np.random.default_rng(1))
 
 
-def test_other_classes_and_out_of_scope_cells_get_no_curves(row):
-    assert RT.build(None) is None and RT.build({**row, "status": "out_of_scope"}) is None
+def test_other_classes_and_sites_without_inputs_get_no_curves(row):
+    assert RT.build(None) is None and RT.build({**row, "fetch_mean_m": None}) is None
     other = RT.build({**row, "max_oiling": "Moderate"})
     assert other.panels == [] and "heavily oiled" in other.unavailable
+
+
+def test_outside_scope_cells_get_curves_with_an_extrapolation_note(row):
+    """Owner decision, 8 December 2026: an out-of-scope site with inputs is no longer refused; the note says it is outside."""
+    assert RT.build(row).notes == []
+    tr = RT.build({**row, "status": "not_edge_2010"})
+    assert tr.panels and len(tr.notes) == 1 and "not a validated prediction" in tr.notes[0] and "not a marsh edge" in tr.notes[0]
 
 
 def test_parameter_table_marks_how_every_value_was_obtained(tr):

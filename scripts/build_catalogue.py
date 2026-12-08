@@ -236,6 +236,16 @@ DATASETS = [
          name="Landsat NDVI per SCAT segment, northern Barataria Bay, 2006-2016", source="EXT-LANDSAT + EXT-SCAT",
          licence="as inputs", acquired="2026-11-11", method="scripts/select_barataria_sites.py, landsat_ndvi.py, pool_ndvi_for_runner.py",
          checksums="see catalogue.csv", notes="Null result; 4 reference segments only", used_by="validation/satellite_recovery.py"),
+    dict(id="DER-HT-REV3", role="derived", patterns=["data/external/ht_rev3/*"],
+         name="HT-1.0 revision-3 candidate covariates: wind-weighted fetch and within-site lidar elevation per edge cell",
+         source="NAIP 2010/2012 (Planetary Computer); NOAA CO-OPS wind 8761724 (2005-2009), 8771013 (2006-2011); "
+                "Louisiana Statewide Lidar 5 m DEM (LOSCO/LSU Atlas); USGS 3DEP TX_Galveston_2006 DTM",
+         licence="public domain (USDA, NOAA, USGS); LSU Atlas lidar: cite 'Atlas: The Louisiana Statewide GIS'",
+         acquired="2026-12-08", method="scripts/ht_rev3_covariates.py all; raw files in data/raw/ht_rev3/ (Git-ignored)",
+         checksums="SHA256SUMS.txt and per-file below",
+         notes="Development only; revision 3 not adopted. Elevation sparse in Breton/Terrebonne; only within-site "
+               "relative elevation is comparable (SOURCE.md)",
+         used_by="validation/hier_transfer_rev3.py"),
     dict(id="DER-NAIP-EDGE", role="derived", patterns=["data/external/naip_edge/*"],
          name="NAIP edge cells, Barataria Bay box, 2010-2017", source="EXT-NAIP + EXT-SCAT", licence="as inputs",
          acquired="2026-11-11", method="scripts/build_edge_cells.py, naip_edge_extract.py (docs/NAIP_EDGE_LOSS_PLAN.md)",
@@ -286,6 +296,16 @@ DATASETS = [
          method="scripts/download_scat_mobile.sh (raw, not committed) then scripts/build_beach_series.py",
          checksums="see catalogue.csv", notes="series unit is the SCAT segment; zone letters are re-assigned at every survey",
          used_by="validation/v5_beach_sand.py, beach_model.py (D39)"),
+    dict(id="QUAL-PHASE1-NOTES", role="metadata (qualification notes)",
+         patterns=["data/external/brazil_2019_beaches/PHASE1_source_metadata.md",
+                   "data/external/evos_lingering_oil/PHASE1_metadata.md"],
+         name="Phase 1 metadata-only qualification notes for external beach and mangrove candidates (IBAMA/PANGAEA Brazil 2019, "
+              "local EVOS lingering-oil records)",
+         source="written by the project during the external open-data run V1 (reports/EXTERNAL_OPEN_DATA_VALIDATION_INDEX.md)",
+         licence="project", acquired="2026-12-07",
+         method="landing-page and header-only metadata inspection; no data rows downloaded or read",
+         checksums="see catalogue.csv",
+         notes="notes, not data: they admit no record to any analysis", used_by="results/external_beach_mangrove_v1/"),
     dict(id="EXT-EVOS-LINGERING", role="external", patterns=["data/external/evos_lingering_oil/*", "data/external/evos_lingering_oil/*/*"],
          name="Exxon Valdez lingering-oil surveys: 2015 survey tables and 2015-2025 segment-status synthesis",
          source="DOI 10.24431/rw1k1h and DOI 10.24431/rw1kaio; see data/external/evos_lingering_oil/SOURCE.md",
@@ -349,6 +369,20 @@ DATASETS = [
          checksums="see catalogue.csv",
          notes="habitat check and landward-side lookup only; not a Grand Bay observation",
          used_by="validation/grand_bay_gps_benchmark.py"),
+    dict(id="DER-TXY-MARSH", role="derived",
+         patterns=["data/external/txy_marsh_v2/*", "data/external/txy_marsh_v2/superseded_first_attempt/*"],
+         name="Texas Upper Coast (Galveston Bay) ESI 10A marsh cells: 2012 NAIP land/water, exposure and pre-spill Landsat "
+              "trend prefeatures for the TXY-2.0/3.0 external transfer test of edge_loss_v1",
+         source="NOAA OR&R ESI Texas Upper Coast 2013 (ESIL lines), USDA NAIP 2012 and USGS/NASA Landsat 5 C2 L2 via Microsoft "
+                "Planetary Computer; see data/external/txy_marsh_v2/SOURCE.md",
+         licence="derived from public-domain US Government sources (owner ruling on the Planetary Computer wrapper label, SOURCE.md)",
+         acquired="2026-12-07",
+         method="scripts/run_txy_edge_v2.py (pre-outcome prefeatures; raw inputs in git-ignored data/raw/txy_v2/); scored by "
+                "scripts/run_txy_edge_v3.py under docs/EXTERNAL_RETREAT_PROTOCOL_V3.md",
+         checksums="see catalogue.csv; frozen CRLF digests in SHA256SUMS.txt (checked out with CRLF by .gitattributes)",
+         notes="279 of 350 cells eligible; superseded_first_attempt/ is kept for transparency and is not scored; "
+               "external comparison only, no model is fitted on these files",
+         used_by="results/txy_edge_v3/, reports/EXTERNAL_OPEN_DATA_VALIDATION_V2.md"),
     dict(id="KNOW-TABLES", role="reference", patterns=["data/knowledge/tables/*"],
          name="Knowledge tables: technologies, screening rules, habitat table (ESI), NOAA response ratings, literature notes",
          source="row-level source and status columns in each table", licence="project; NOAA tables are US Government works",
@@ -389,7 +423,7 @@ PORTABLE_TEXT_DATASETS = frozenset({
     "DER-P5", "DER-P5-CLEAN", "INS-EXPERT", "EXT-INTL-CASES", "DER-LANDSAT-NDVI", "DER-NAIP-EDGE", "DER-P1", "DER-P2",
     "DER-CRMS-SCAT", "EXT-SCAT-MOBILE", "DER-SOIL-LAYERS", "DER-ZENGEL2015", "REF-TREATMENT-EVIDENCE",
     "REF-LITERATURE-EFFECTS", "KNOW-TABLES", "SYN-SCENARIOS", "REF-NOAA-MARSH", "META", "SCHEMA", "REF-MOHAMMADIUN",
-    "EXT-ADIOS",
+    "EXT-ADIOS", "DER-TXY-MARSH", "QUAL-PHASE1-NOTES",
 })
 PORTABLE_TEXT_SUFFIXES = frozenset({".csv", ".json", ".geojson", ".md", ".txt"})
 # Files in designated datasets whose Git blob was committed with CRLF endings. Their recorded digests are of those

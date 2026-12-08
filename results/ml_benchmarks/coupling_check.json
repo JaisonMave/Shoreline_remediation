@@ -49,6 +49,7 @@
           "hi90": 0.03713595629135397,
           "lo90": -0.008260959718090394,
           "plots_better": 8,
+          "plots_tied": 0,
           "plots_worse": 20
         },
         "M1_vs_M0": {
@@ -56,14 +57,16 @@
           "hi90": 0.027563539656913005,
           "lo90": -0.009727102725697384,
           "plots_better": 14,
+          "plots_tied": 0,
           "plots_worse": 14
         },
         "M1g_vs_M0g": {
           "diff": 0.00674114893552627,
           "hi90": 0.01865573990463607,
           "lo90": -0.005793031125081704,
-          "plots_better": 14,
-          "plots_worse": 14
+          "plots_better": 8,
+          "plots_tied": 7,
+          "plots_worse": 13
         },
         "cover_groups": [
           "Manual Treatment",
@@ -107,22 +110,25 @@
           "diff": 0.02578087902082643,
           "hi90": 0.04993252994327884,
           "lo90": 0.004059045185121153,
-          "plots_better": 13,
-          "plots_worse": 15
+          "plots_better": 6,
+          "plots_tied": 14,
+          "plots_worse": 8
         },
         "M1_vs_M0": {
           "diff": 0.011340177978482417,
           "hi90": 0.06164700619394909,
           "lo90": -0.038328263969614224,
           "plots_better": 13,
+          "plots_tied": 0,
           "plots_worse": 15
         },
         "M1g_vs_M0g": {
           "diff": 0.012643625455365261,
           "hi90": 0.08000586882130328,
           "lo90": -0.05420516201344604,
-          "plots_better": 13,
-          "plots_worse": 15
+          "plots_better": 7,
+          "plots_tied": 10,
+          "plots_worse": 11
         },
         "cover_groups": [
           "Manual Treatment",
@@ -166,6 +172,7 @@
           "hi90": 0.03257161705105862,
           "lo90": -0.03876151254321996,
           "plots_better": 16,
+          "plots_tied": 0,
           "plots_worse": 12
         },
         "M1_vs_M0": {
@@ -173,6 +180,7 @@
           "hi90": 0.05637369509170899,
           "lo90": -0.04510092232370341,
           "plots_better": 17,
+          "plots_tied": 0,
           "plots_worse": 11
         },
         "M1g_vs_M0g": {
@@ -180,6 +188,7 @@
           "hi90": 0.07772342161793573,
           "lo90": -0.008710088961696488,
           "plots_better": 13,
+          "plots_tied": 0,
           "plots_worse": 15
         },
         "cover_groups": [

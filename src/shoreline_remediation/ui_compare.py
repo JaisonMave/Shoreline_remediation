@@ -137,10 +137,15 @@ def conditions_table(options: list[str]) -> pd.DataFrame:
 
 def render_detailed_comparison(site: dict, flags, sites: pd.DataFrame) -> None:
     """All the tables behind the option cards (inside one expander, so the landing page stays short)."""
-    if not flags.in_scope:
-        st.info("No prediction for this site: the option comparison needs the edge-loss model, and this site is outside what it was "
-                "fitted and tested on (see the reason above). No numbers are shown rather than a guess.", icon=":material/block:")
+    if not flags.forecastable:
+        st.info("No prediction for this site: the option comparison needs the edge-loss model, and this site lacks a valid value for "
+                "one or more of its inputs or is not salt marsh (see the reason above).", icon=":material/block:")
         return
+    if not flags.validated_scope:
+        from src.shoreline_remediation.site_evidence import OUTSIDE_SCOPE_FORECAST_NOTE
+        st.warning("Outside the validated scope: every number below is an extrapolation. "
+                   + " ".join(list(flags.out_of_scope) + list(flags.extrapolation)) + " " + OUTSIDE_SCOPE_FORECAST_NOTE,
+                   icon=":material/warning:")
     from src.shoreline_remediation import scenario_composer as sc
     nrs = sc.natural_recovery_summary(site)
     mr = nrs["mean_rate_y1_5"]

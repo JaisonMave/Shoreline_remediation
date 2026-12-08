@@ -1,5 +1,10 @@
 # Scenario Studio workspace contract: `shoreline-scenario-workspace/1`
 
+> **Update (4 December 2026, `80e09ac`):** the multi-point workspace editor UI described in the Stage S3 and later page
+> sections below was removed from the dashboard. Scenario Studio now shows only the click-anywhere quick view. This
+> contract, the `scenario_studio` package (including its editor operations, analysis and report) and the command-line
+> replay of multi-point workspaces are unchanged. The browser checks below describe the UI as it was then.
+
 Status (27 November 2026), all software, none of it scientific validation of any value:
 
 - **Stage S1:** the workspace contract is implemented and tested.

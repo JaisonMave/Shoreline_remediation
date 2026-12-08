@@ -284,4 +284,10 @@ python validation/coupling_check.py                # Session 7 Phase C, writes r
 python -m pytest tests/test_f5_process_v3.py tests/test_ml_benchmark.py tests/test_ml_pah_hybrid.py tests/test_coupling_check.py
 ```
 
+Fold assignment does not depend on the installed scikit-learn: `ml_benchmark.grouped_folds` implements the unshuffled
+`GroupKFold` rule that produced the committed results. scikit-learn 1.9 changed the order in which groups of equal size
+are placed, which moved stations between folds (for example `Quantile_L1` MAE 0.6942 instead of 0.7039). Model choices
+that tie to within 12 decimals are resolved by candidate order, not by floating-point noise. In the Phase C check,
+plots whose errors differ by less than `1e-9` m/yr are counted as tied (`plots_tied`).
+
 The Models page ("V6 process & ML benchmark" tab) reads these files read-only through `model_validation_data.process_v3_gate`, `ml_edge_loss`, `ml_pah` and `ml_beach`. If a file is missing, the page shows an "unavailable" notice instead of numbers.

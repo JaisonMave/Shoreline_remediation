@@ -55,13 +55,30 @@ ModelFactory = Callable[[], "Model"]
 # Splits
 
 def grouped_folds(groups, k: int) -> list[tuple[np.ndarray, np.ndarray]]:
-    """Deterministic GroupKFold (no shuffling) with min(k, number of groups) folds; positional indices."""
-    from sklearn.model_selection import GroupKFold
+    """Deterministic grouped k-fold (no shuffling) with min(k, number of groups) folds; positional indices.
+
+    Implements the unshuffled scikit-learn `GroupKFold` rule that produced every committed V6/V6.1 result: groups are
+    ordered by size with NumPy's default `argsort`, the order is reversed, and each group goes to the currently lightest
+    fold. scikit-learn 1.9 changed the tie order (`argsort(kind="stable")[::-1]`), which moves equal-sized groups between
+    inner folds and changes tuned penalties and conformal offsets. The rule is coded here so the fold assignment no
+    longer depends on the installed scikit-learn version."""
     g = np.asarray(groups)
-    n = len(np.unique(g))
+    unique, group_idx = np.unique(g, return_inverse=True)
+    n = len(unique)
     if n < 2:
         raise ValueError("grouped_folds needs at least two groups")
-    return [(tr, va) for tr, va in GroupKFold(n_splits=min(k, n)).split(np.zeros(len(g)), groups=g)]
+    k = min(k, n)
+    sizes = np.bincount(group_idx)
+    order = np.argsort(sizes)[::-1]
+    load = np.zeros(k)
+    group_to_fold = np.zeros(n, dtype=int)
+    for gi in order:
+        f = int(np.argmin(load))
+        load[f] += sizes[gi]
+        group_to_fold[gi] = f
+    fold_of_row = group_to_fold[group_idx]
+    rows = np.arange(len(g))
+    return [(rows[fold_of_row != f], rows[fold_of_row == f]) for f in range(k)]
 
 
 def leave_one_group_out(groups) -> list[tuple[np.ndarray, np.ndarray]]:
@@ -85,12 +102,22 @@ def oof_predictions(factory: ModelFactory, train: pd.DataFrame, spec: TaskSpec,
     return out
 
 
+TIE_DECIMALS = 12
+
+
+def _tie_key(score: float) -> float:
+    """Selection key for an inner-CV score. Scores equal to 12 decimals are ties, so the documented tie rule (smaller
+    weight, earlier candidate) decides them instead of last-bit floating-point noise that varies across platforms and
+    library versions. Real differences between candidates are many orders of magnitude larger."""
+    return round(float(score), TIE_DECIMALS)
+
+
 def select_by_inner_cv(candidates: Mapping, train: pd.DataFrame, spec: TaskSpec) -> tuple[object, dict]:
     """Pick the key of `candidates` (key -> factory) with the lowest inner grouped-CV MAE. Ties keep the first."""
     folds = grouped_folds(train[spec.block_col], spec.inner_splits)
     y = train[spec.target].to_numpy(float)
     scores = {k: float(np.mean(np.abs(oof_predictions(f, train, spec, folds) - y))) for k, f in candidates.items()}
-    best = min(scores, key=lambda k: (scores[k], list(candidates).index(k)))
+    best = min(scores, key=lambda k: (_tie_key(scores[k]), list(candidates).index(k)))
     return best, scores
 
 
@@ -627,7 +654,7 @@ class ConvexStack(Model):
         for ci, (k, p) in enumerate(self.oof_cand_.items()):
             for w in self.w_grid:
                 rows.append((float(np.mean(np.abs((1 - w) * self.oof_base_ + w * p - y))), w, ci, k))
-        rows.sort(key=lambda r: (r[0], r[1], r[2]))
+        rows.sort(key=lambda r: (_tie_key(r[0]), r[1], r[2]))
         self.inner_mae_, self.w_, ci, self.choice_ = rows[0]
         self.choice_index_ = ci
         self.inner_table_ = rows

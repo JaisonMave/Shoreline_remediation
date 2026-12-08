@@ -295,3 +295,19 @@ def test_benchmark_is_not_wired_into_decisions_or_registry():
     src = (ROOT / "src" / "shoreline_remediation" / "decision_pipeline.py").read_text(encoding="utf-8")
     assert "ml_benchmark" not in src
     assert "ml_benchmarks" not in (ROOT / "models" / "registry.json").read_text(encoding="utf-8")
+
+
+def test_grouped_folds_keep_the_committed_tie_order_whatever_the_scikit_learn_version():
+    """60 groups of 1-3 rows (many equal-sized groups). The expected assignment is the unshuffled GroupKFold rule that
+    produced the committed V6/V6.1 results (NumPy default argsort of group sizes, reversed, lightest fold first).
+    scikit-learn 1.9 orders ties differently; grouped_folds must not follow it."""
+    rng = np.random.default_rng(7)
+    sizes = rng.integers(1, 4, size=60)
+    g = np.repeat(np.arange(60), sizes)
+    folds = mb.grouped_folds(g, 4)
+    fold_of_group = np.empty(60, int)
+    for i, (tr, va) in enumerate(folds):
+        fold_of_group[np.unique(g[va])] = i
+        assert not set(g[tr]) & set(g[va])
+    assert "".join(map(str, fold_of_group)) == "311002323012123031020201312330211023120132012303103312230201"
+    assert sorted(np.concatenate([va for _, va in folds]).tolist()) == list(range(len(g)))

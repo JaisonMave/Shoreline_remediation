@@ -1,0 +1,35 @@
+{
+  "candidate": "C3",
+  "slopes": [
+    "log_fetch_wind",
+    "water_1km",
+    "water_250m",
+    "elev_rel_site"
+  ],
+  "adoption_rule": "C3 calibrated LOBO MAE below revision 2 on the same cells in at least 2 of 3 Louisiana basins",
+  "tier0_basin_wins": 1,
+  "adopted": false,
+  "tier0_cells": {
+    "barataria": 5347,
+    "breton": 1186,
+    "terrebonne": 466
+  },
+  "tier0_cells_without_covariates": {
+    "barataria": 39,
+    "breton": 2020,
+    "terrebonne": 3638
+  },
+  "tier1_cells": 265,
+  "tier1_cells_without_covariates": 13,
+  "readiness_if_adopted": null,
+  "inputs_sha256_portable_text_v1": {
+    "data/external/ht_rev3/cell_covariates.csv": "57bdcc50f2fb695509401f09938aff46ba01add314268c9c827fe3cfad54d783",
+    "data/demo/p5_sites.csv": "4f9efac3e4dd9852aa017afd1cfdce74aad7620a9bd76e8ad6e1b0c7f046c097",
+    "results/txy_edge_v3/cell_results.csv": "dbff3a699bc5ebc3af7d1dd967473e0971d439c479d506aa2e7068514d0606fa"
+  },
+  "code_sha256_portable_text_v1": {
+    "src/shoreline_remediation/hier_transfer.py": "8d6a0065f64d319cbc20fe9d1cdafeba77215249dd6b6469fd73af31e91263b6",
+    "validation/hier_transfer_rev3.py": "c5c17630a3d54ebcfbc9258e5eb23fbb9e25b0b9020a717c577d53f272dc73ee",
+    "scripts/ht_rev3_covariates.py": "8d3517d5bb872dcabbed3b0b9bfe06ca3a37c704f39423e59271e209736f70eb"
+  }
+}

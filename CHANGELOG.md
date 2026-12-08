@@ -1,5 +1,191 @@
 # Changelog
 
+## 2026-12-08: HT-1.0 development stopped at revision 2 (owner decision; branch `model_v6`)
+
+- HT-1.0 is recorded as **not ready**: revision 2 ties with no change on Texas Tier 1 (skill -0.007) and the readiness
+  gate is not met. Not frozen, not registered, not wired into `run_decision()` or the dashboard. The Tier 2 test data
+  (Texas NAIP after 2018) stay unspent. Recorded at the top of the protocol and in section 10.
+
+## 2026-12-08: HT-1.0 revision 3 (wind-weighted fetch and lidar elevation) tested and not adopted (branch `model_v6`)
+
+- **New source data (owner request).** `scripts/ht_rev3_covariates.py` downloads and derives, for every in-scope edge cell,
+  a wind-weighted 16-direction fetch and a within-site relative lidar elevation. All inputs predate each cutoff:
+  - NAIP land maps from 2010 (Louisiana) and 2012 (Texas).
+  - NOAA CO-OPS hourly wind, Grand Isle 2005-2009 and Eagle Point 2006-2011.
+  - Louisiana Statewide Lidar (about 2000, LSU Atlas).
+  - USGS 3DEP Galveston 2006 lidar.
+
+  Derived files are in `data/external/ht_rev3/` (`SOURCE.md`, catalogue `DER-HT-REV3`); raw files are in the Git-ignored
+  `data/raw/ht_rev3/`. The rebuilt land maps reproduce the stored mean fetch exactly. Elevation covers 77% of Barataria,
+  16% of Breton, 9% of Terrebonne and 95% of Texas cells.
+- **Pre-registered evaluation** (`validation/hier_transfer_rev3.py`; protocol section 10, written before fitting).
+  - Not adopted: candidate `C3` beat revision 2 in 1 of 3 Louisiana basins, where the rule needed 2. All differences
+    were under 0.01 m/yr.
+  - Tier 1 (diagnostic): `C3` MAE 1.907 vs no change 1.893 (skill -0.008).
+  - Revision 2 stays the specification. The readiness gate is still not met, and the Tier 2 data stay unspent.
+- **Tests.** 5 new tests in `tests/test_hier_transfer.py` (27): the compass convention of the fetch rays, the
+  hydro-flattening filter, the covariate merge, file checksums with fetch reproduction, and the recorded outcome against
+  the rule.
+
+## 2026-12-08: HT-1.0 owner decisions: median-bias pass rule, Tier 2 data kept unspent (branch `model_v6`)
+
+- **Pass rule.** Section 5 rule 3 of the protocol is now |median signed error| <= 0.25 m/yr; the mean signed error is
+  still reported. The outcome is skewed (Texas Tier 1: median 0, mean -0.94 m/yr), so under the mean-error rule even no
+  change failed (+0.94). `hier_transfer.metrics` gains `median_bias`. In Tier 1, revision 2 has a median bias of +0.03
+  and a mean bias of +0.93.
+- **Tier 2 data stay unspent.** The readiness gate is not met (skill against no change -0.007), and the owner gives no
+  override. No Texas imagery after 2018 is requested or opened. Recorded in protocol section 9.
+- **Next revision checked.** The only further pre-cutoff input present for both regions, the cell's starting land
+  share, was not adopted. Its rank correlation with the rate is -0.09 in Louisiana and +0.29 in Texas, so a slope shared
+  from Louisiana cannot carry it, and the Texas pattern is also what classification noise would produce. This is
+  recorded in protocol section 10. Elevation and directional wave exposure need new source data for both regions and an
+  owner rights ruling.
+- **Tests.** `tests/test_hier_transfer.py` now has 22 tests.
+
+## 2026-12-08: Typed-site oiling fix; HT-1.0 model revision 2 and a freeze readiness gate (branch `model_v6`)
+
+- **Fix: typed-site oiling.** A typed site on the Assessment page showed two oiling controls: the place form's and a
+  second one in the scenario form. The run used only the first, so changing the second did nothing.
+  - The scenario form now shows the class entered under Place, read-only, so there is one control.
+  - `site_view.scenario_form` gains `oiling_from_place`.
+  - `site_view.marsh_run_request` uses the scenario's oiling class for a typed place if a caller passes a different one,
+    and recomputes the flags.
+  - Two regression tests are in `tests/test_outside_scope_forecast.py`.
+- **HT-1.0 revision 2** (`hier_transfer.py`, development only):
+  - A local structure weight `gamma` in [0, 1] is chosen on the target site's own calibration cells, so a site where the
+    Louisiana physics has no skill falls back towards its own median rate.
+  - The shrinkage target is now prior-implied.
+  - `trend` is the Landsat pre-period rate in every tier; Tier 2 previously planned a NAIP trend, which would have changed
+    the feature between calibration and test.
+  - Tier 0 is unchanged in effect (gamma 0.8 to 1.0 in the Louisiana basins).
+  - Tier 1, Texas 2012-2018, block cross-fitted (diagnostic), against no change at 1.946:
+    - revision 1: MAE 2.039, skill -0.048;
+    - revision 2: MAE 1.960, skill -0.007 (90% block interval -0.011 to -0.004), with gamma 0 to 0.2 by fold.
+  - Still not better than no change.
+- **Freeze readiness gate** (protocol section 6, rule 6): the freeze requires Tier 1 point skill above 0 against no change
+  and against the local trend, or a recorded owner override.
+  - `scripts/freeze_hier_transfer.py` enforces it, together with the code and input digests and the owner decisions. It
+    refuses a second freeze and reads no test-period file.
+  - `hier_transfer.verify_freeze()` is the first call of any Tier 2 scorer.
+  - Revision 2 does **not** meet the gate, so HT-1.0 is not frozen and the Texas 2020/2022 test data stay unspent.
+- **Protocol:**
+  - section 3 updated for revision 2;
+  - section 9 gains a recommended bias-criterion change (the mean signed error fails even no change on this skewed
+    outcome) and the conditions for a further revision;
+  - new section 10 revision log of the Tier 1 results seen before each change.
+- **Tests.** `tests/test_hier_transfer.py` now has 21 tests:
+  - structure weight;
+  - shrinkage target;
+  - readiness;
+  - the freeze script refusing, freezing with an override, and detecting change.
+
+## 2026-12-08: HT-1.0 shared-physics model built for development; protocol test hierarchy tiered (branch `model_v6`)
+
+- **New model code, development only.** `src/shoreline_remediation/hier_transfer.py` (`hier_transfer_v1`):
+  `rate = a_site + b1*log(fetch + c) + b2*water_1km + b3*water_250m + lambda*trend`.
+  - Shared slopes and `lambda` (bounded to [0, 1]) are fitted once on the 12,696 Louisiana in-scope cells by median (L1)
+    regression with one intercept per basin.
+  - The site term is calibrated only from the target site's own past cells and shrunk towards the Louisiana mean.
+  - 90% split-conformal interval from block cross-fitted calibration residuals.
+  - `assert_no_test_outcomes` refuses any 2019-or-later outcome column.
+  - Not registered, not in `models/`, not used by `run_decision()`, Scenario Studio or the dashboard.
+- **Development run.** `python validation/hier_transfer_dev.py` writes `results/hier_transfer_v1/`
+  (`model_development.json`, `lobo_diagnostic.csv`, `texas_calibration_diagnostic.csv`, `summary.txt`), with code and
+  input digests. Diagnostics, not tests:
+  - Tier 0, Louisiana leave-one-basin-out, calibrated cell MAE (m/yr), against `edge_loss_v1` held-out:
+    - Barataria 1.295 against 1.307;
+    - Breton 1.315 against 1.369;
+    - Terrebonne 1.098 against 1.224.
+  - Tier 1, Texas 2012-2018 (already opened in TXY-3.0), block cross-fitted MAE (m/yr):
+    - HT-1.0: 2.039;
+    - `edge_loss_v1`: 2.129;
+    - no change: 1.946.
+    HT-1.0 is still **worse than no change** (skill -0.048, 90% block interval -0.088 to -0.016) and has a bias of
+    +0.75 m/yr. Interval coverage is 0.90.
+- **Protocol.** `docs/HIERARCHICAL_TRANSFER_PROTOCOL_DRAFT.md` now separates three tiers:
+  - Tier 0, development;
+  - Tier 1, calibration on opened data;
+  - Tier 2, a frozen blind test on 2018 to 2020/2022, still not authorised.
+  The freeze records the code digest. Tier 1 results may not choose the scored variant. Neither Tier 0 nor Tier 1 can
+  promote the model. The fit method is revised to match the code: L1 QuantReg with a shrunk site term, replacing REML
+  MixedLM. The Tier 2 data definitions (2018 inputs, 2012-2018 trend) are spelled out.
+- **Tests.** New `tests/test_hier_transfer.py` (12 tests). On synthetic data:
+  - slopes and `lambda` are recovered, and `lambda` is clipped to its bounds;
+  - the site term shrinks towards the Louisiana mean;
+  - the finite-sample conformal ranks are correct;
+  - intervals cover about 90%;
+  - the leakage guard works.
+  On the real data:
+  - the real frames are checked;
+  - the result files match the current code;
+  - the model is not wired into the decision path.
+- **Fix found by the tests.** The conformal rank used `floor((n+1)*0.05)`. In floating point, `(1-0.9)/2` is just under
+  0.05, which could pick one rank too low; a small tolerance now guards the floor and the ceiling.
+
+## 2026-12-08: Forecasts outside the training range are shown, labelled, instead of declined (owner decision; branch `model_v6`)
+
+- **Behaviour change.** The edge-loss forecast (`edge_loss_v1`), the composer natural-recovery reference, the recovery view
+  and the Bay Jimmy trajectories are now computed for every salt-marsh site whose four inputs are present and valid,
+  whatever its scope status:
+  - Previously they were declined for cells outside the training set. About 11,000 mapped cells are affected:
+    `not_edge_2010` (8,575), `image_quality` (about 2,070) and `measurement_disagreement` (406).
+  - Typed places get the same treatment when the user enters the four inputs.
+  - Cells without inputs (river delta, no pre-spill trend, not salt marsh) and habitats no model represents still get no
+    number.
+  - Missing or physically impossible inputs (shares outside 0 to 1, negative fetch, non-finite) block the calculation.
+- **Labelling.** Every such value carries `scope` (`outside training range` or `new region`), its reasons,
+  `outside_validated_scope`, `evidence_state: experimental (extrapolation outside the validated scope)` and
+  `site_evidence.OUTSIDE_SCOPE_FORECAST_NOTE`. The report lists them under the new abstention kind
+  `extrapolated_forecast`. The site view, comparison detail, recovery view and trajectories show a warning instead of a
+  refusal.
+- **Grade fix.** `ui_evidence.reference_grade` no longer shows a value from a validated model as "validated" when its
+  scope is not `in range`; it is capped at experimental. This was also wrong before for in-scope cells whose inputs fell
+  outside the training range or region.
+- **Unchanged:**
+  - scope tiers and recommendation categories (an out-of-scope site stays `experimental` and cannot reach
+    "recommended" through its forecast);
+  - the model arithmetic (`models/p5_edge_loss_v1.json`);
+  - `run_decision()` outputs for validated-scope cells;
+  - the registry and frozen artifacts.
+- **API.** `site_evidence.Flags` gains `forecastable` and `validated_scope`; `site_evidence.input_problems`;
+  `STATUS_TEXT["user_entered"]`; `recovery_view.forecast_flags`. The typed-site form has an optional "Enter the four
+  edge-loss model inputs" toggle; nothing is pre-filled.
+- **Tests.** New `tests/test_outside_scope_forecast.py`. `tests/test_recovery_view.py` and
+  `tests/test_recovery_trajectories.py` were updated deliberately: they asserted the refusal the owner removed.
+- **Draft protocol.** [`docs/HIERARCHICAL_TRANSFER_PROTOCOL_DRAFT.md`](docs/HIERARCHICAL_TRANSFER_PROTOCOL_DRAFT.md)
+  (HT-1.0) is a draft, not frozen, for a shared-physics model calibrated on each site's past and tested on its future.
+
+## 2026-12-08: Reproducibility fixes, external-run tests and documentation reconciliation (branch `model_v6`)
+
+No model status, gate, registry entry or frozen artifact changed. Validated set still `edge_loss_v1` and `pah_decline_v1`
+(DWH scope); 2 validated and 8 experimental registry entries.
+
+- **Fold assignment pinned (`ml_benchmark.grouped_folds`).** scikit-learn 1.9 changed the tie order of unshuffled
+  `GroupKFold` (groups of equal size are now taken in a different order), which moved stations between folds and changed
+  ML-T2 scores (`Quantile_L1` MAE 0.6942 against the committed 0.7039; `B_emp_fold` cross-conformal coverage 0.892 against
+  0.908). `grouped_folds` now implements the earlier greedy rule itself, and reproduces every committed V6/V6.1 number
+  under any scikit-learn version. Inner-CV and `ConvexStack` selection compare scores rounded to 12 decimals so that
+  floating-point noise cannot flip a tie (`TIE_DECIMALS`). New test pins the fold assignment.
+- **Phase C coupling check (`validation/coupling_check.py`).** Plots whose held-out errors differ by less than `1e-9`
+  m/yr are now counted as tied (`plots_tied`) instead of better or worse. In `results/ml_benchmarks/coupling_check.json`
+  only these counts changed (primary `M1g` vs `M0g`: 7 better, 11 worse, 10 tied; no MAE, bias or verdict changed);
+  the test compares floats at relative tolerance `1e-9`. The gate is still **FAIL**.
+- **Data catalogue.** `scripts/build_catalogue.py` now covers the files added in `4c13d75` (`DER-TXY-MARSH`,
+  `QUAL-PHASE1-NOTES`); 226 files catalogued, none uncatalogued.
+- **Line endings.** `.gitattributes` checks out `data/external/txy_marsh_v2/` with CRLF on every platform, because its
+  `SHA256SUMS.txt` and the TXY-3.0 cohort digest were taken from CRLF bytes; all 11 checksums and the cohort digest now
+  verify on Linux.
+- **External open-data runs V1-V3 (`4c13d75`).** New `tests/test_external_open_data.py` checks every freeze record and
+  independently recomputes the TXY-3.0 scores. New index
+  [`reports/EXTERNAL_OPEN_DATA_VALIDATION_INDEX.md`](reports/EXTERNAL_OPEN_DATA_VALIDATION_INDEX.md) maps runs to report
+  files (the file names are one behind the run numbers), states the results and lists the disclosed process incidents.
+  TXY-3.0: `edge_loss_v1` is worse than no change on Texas marsh (2012-2018 MAE 2.129 against 1.946 m/yr; skill -0.094,
+  90% interval -0.149 to -0.057); scope stays DWH. CHEM-3.0: one scoreable EVTHD station, not evidence of transfer;
+  EVTHD stays closed for validation and fitting.
+- **Docs.** `CLAUDE.md`/`AGENTS.md`, `docs/ROADMAP_STATUS.md`, `docs/V6_IMPLEMENTATION_HANDOFF.md`,
+  `docs/V6_ML_AND_PROCESS_FINDINGS.md` and the Scenario Studio docs now record that the multi-point editor UI was removed
+  in `80e09ac` (the package and CLI replay remain) and the external-run results.
+
 ## 2026-12-04: Scenario Studio workspace editor UI removed (branch `model_v6`)
 
 - The multi-point "Workspace editor (multi-point, advanced)" view is removed from the dashboard. Scenario Studio now

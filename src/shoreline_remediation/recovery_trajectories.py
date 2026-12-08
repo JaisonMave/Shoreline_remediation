@@ -112,6 +112,7 @@ class Trajectories:
     oiling: str
     panels: list = field(default_factory=list)
     unavailable: str = ""
+    notes: list = field(default_factory=list)     # extrapolation warning for a site outside the validated scope
 
     def panel(self, key: str) -> TrajectoryPanel:
         return next(p for p in self.panels if p.key == key)
@@ -489,12 +490,17 @@ def _heavy_panels() -> tuple:
 
 
 def build(site_row: dict | None) -> Trajectories | None:
-    """Trajectories for ONE in-scope mapped marsh cell, or None. Fitted to the heavily oiled Bay Jimmy plots only: other oiling classes
-    get an explicit unavailable note rather than a borrowed curve."""
-    if not site_row or site_row.get("status") != "in_scope":
+    """Trajectories for ONE salt-marsh site with all four edge-loss inputs, or None, under the same gate as the recovery view
+    (recovery_view.forecast_flags). A site outside the validated scope gets them with an extrapolation note (owner decision,
+    8 December 2026). Fitted to the heavily oiled Bay Jimmy plots only: other oiling classes get an explicit unavailable note
+    rather than a borrowed curve."""
+    flags = RV.forecast_flags(site_row)
+    if flags is None or not flags.forecastable:
         return None
     oiling = str(site_row.get("max_oiling", ""))
     out = Trajectories(str(site_row.get("cell", "")), oiling)
+    if not flags.validated_scope:
+        out.notes = [RV.outside_scope_text(flags)]
     if oiling != "Heavy":
         out.unavailable = (f"Continuous trajectories are fitted to heavily oiled Bay Jimmy plots only; none is shown for {oiling or 'unknown'} oiling, "
                            "because the plots' recovery is not evidence for other oiling classes.")

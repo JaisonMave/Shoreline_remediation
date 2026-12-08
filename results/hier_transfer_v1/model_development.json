@@ -1,0 +1,96 @@
+{
+  "model_id": "hier_transfer_v1",
+  "spec_revision": 2,
+  "state": "development: not scored on any test period, not registered, not used by run_decision() or the dashboard",
+  "protocol": "docs/HIERARCHICAL_TRANSFER_PROTOCOL_DRAFT.md (HT-1.0, draft, not frozen)",
+  "equation": "rate = a_site + gamma_site * [b1*log(fetch_m + c) + b2*water_1km + b3*water_250m + lambda*trend] (m/yr, positive = land lost)",
+  "fetch_offset_c_m": 16.0,
+  "trend_definition": "Landsat pre-period rate (pre_rate) in every tier",
+  "shared_structure": {
+    "slopes": {
+      "log_fetch": 0.417309552605146,
+      "water_1km": 0.30541779362301114,
+      "water_250m": 0.07992134356318559,
+      "trend": 0.27524528350481514
+    },
+    "site_terms": {
+      "barataria": -2.6749592256741295,
+      "breton": -2.878287993157805,
+      "terrebonne": -2.555355807119078
+    },
+    "mu_a": -2.702867675317004,
+    "tau_a": 0.16326500043193412,
+    "lambda_clipped": false,
+    "n_by_site": {
+      "barataria": 5386,
+      "terrebonne": 4104,
+      "breton": 3206
+    },
+    "loss": "L1 (median regression)"
+  },
+  "sensitivity_structure_l2": {
+    "slopes": {
+      "log_fetch": 0.6819175939110598,
+      "water_1km": -0.036635116121817156,
+      "water_250m": -0.07984726565400146,
+      "trend": 0.2231688171105459
+    },
+    "site_terms": {
+      "barataria": -4.105386313906499,
+      "breton": -4.54051420981357,
+      "terrebonne": -3.871309183858525
+    },
+    "mu_a": -4.172403235859531,
+    "tau_a": 0.3395987228508335,
+    "lambda_clipped": false,
+    "n_by_site": {
+      "barataria": 5386,
+      "terrebonne": 4104,
+      "breton": 3206
+    },
+    "loss": "L2 (least squares)"
+  },
+  "sites": {
+    "texas_upper_coast": {
+      "structure_weight_gamma": 0.0,
+      "site_term": 0.019299817862351337,
+      "site_term_unshrunk": 0.0,
+      "shrinkage_target": 0.09648929211777979,
+      "shrinkage_weight": 0.7999796926814119,
+      "robust_residual_scale": 1.36117215259424,
+      "n_calibration_cells": 278,
+      "revision_1_site_term": -2.994921493388203,
+      "calibration_period": "2012-2018 (TXY-3.0 primary rate; opened before this model existed)",
+      "inputs_for_test": "water_1km, water_250m and fetch recomputed at 2018 with the TXY-3.0 operations; trend unchanged",
+      "interval": {
+        "method": "split-conformal, block cross-fitted calibration residuals",
+        "level": 0.9,
+        "offset_lo": -7.8469382269327514,
+        "offset_hi": 3.030321223196657,
+        "status": "calibration-period coverage only; validity for the test period is hypothesis H3"
+      }
+    }
+  },
+  "freeze_readiness": {
+    "ready": false,
+    "rule": "Tier 1 (block cross-fitted, calibration period) point skill of the primary specification above 0 against no change (B0) and against the local trend (B1). A model that cannot beat them on its own calibration period is not frozen, so the one blind test is not spent on it.",
+    "skill_vs_no_change": -0.006976175581001609,
+    "skill_vs_local_trend": 0.12283599596660721,
+    "reasons": [
+      "no-change (B0) skill -0.007 is not above 0"
+    ]
+  },
+  "code_sha256_portable_text_v1": {
+    "src/shoreline_remediation/hier_transfer.py": "8d6a0065f64d319cbc20fe9d1cdafeba77215249dd6b6469fd73af31e91263b6",
+    "src/shoreline_remediation/ml_benchmark.py": "84f313b5377f7aafa902981e38618bc7f9cdb494fb42f17c4c30d86eafaca1d9",
+    "validation/hier_transfer_dev.py": "35d7bb3ede7f0271617d5ccfe4e775bfea40bd2851718f9f14d27c933740f695"
+  },
+  "input_sha256_portable_text_v1": {
+    "data/demo/p5_sites.csv": "4f9efac3e4dd9852aa017afd1cfdce74aad7620a9bd76e8ad6e1b0c7f046c097",
+    "results/txy_edge_v3/cell_results.csv": "dbff3a699bc5ebc3af7d1dd967473e0971d439c479d506aa2e7068514d0606fa",
+    "models/p5_edge_loss_v1.json": "f23e10310f93b9bfd408c7eb02221ad1e60778bb2e6cfa6db8fbd1363d2ead32"
+  },
+  "n_boot": 2000,
+  "folds": 5,
+  "not_read": "no NAIP 2019-or-later file, outcome or metadata"
+}

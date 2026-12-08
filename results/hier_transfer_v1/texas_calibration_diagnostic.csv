@@ -1,0 +1,10 @@
+model,n,mae,median_bias,bias,spearman,coverage90,width90,gamma_folds,skill_vs_no_change,skill_vs_no_change_lo90,skill_vs_no_change_hi90,skill_vs_edge_loss_v1,skill_vs_edge_loss_v1_lo90,skill_vs_edge_loss_v1_hi90,skill_vs_local_trend_continued,skill_vs_local_trend_continued_lo90,skill_vs_local_trend_continued_hi90,skill_vs_DWH_mean,skill_vs_DWH_mean_lo90,skill_vs_DWH_mean_hi90,skill_vs_site_median,skill_vs_site_median_lo90,skill_vs_site_median_hi90
+"HT primary (revision 2: local structure weight, L1, shrunk site term)",278,1.959761,0.030006,0.927183,-0.062304,0.906475,10.227161,0.20 0.00 0.00 0.00 0.10,-0.006976,-0.011409,-0.003999,0.079663,0.045977,0.123579,0.122836,0.061163,0.187421,0.107999,0.077799,0.146734,-0.002158,-0.006351,0.002196
+HT revision 1 (structure weight fixed at 1),278,2.038967,0.098846,0.745619,0.055816,0.902878,10.158133,1.00 1.00 1.00 1.00 1.00,-0.047674,-0.088252,-0.015886,0.042467,0.025457,0.063903,0.087384,0.030444,0.143454,0.071948,0.031401,0.112530,-0.042661,-0.081671,-0.011904
+"HT sensitivity: revision 2, unshrunk site term",278,1.956601,0.000000,0.900359,-0.038363,0.902878,10.224760,0.20 0.00 0.00 0.00 0.10,-0.005352,-0.010695,-0.001605,0.081148,0.047495,0.125219,0.124251,0.063330,0.189189,0.109437,0.078013,0.149115,-0.000542,-0.003753,0.002666
+"HT sensitivity: revision 2, L2 structure and mean site term",278,2.049680,-0.550503,0.263942,-0.002398,0.902878,10.281865,0.15 0.40 0.10 0.20 0.15,-0.053179,-0.120932,-0.005913,0.037436,-0.014081,0.089669,0.082590,0.019221,0.139608,0.067072,-0.002157,0.126562,-0.048139,-0.112899,-0.002757
+no change,278,1.946184,0.000000,0.937265,,,,,,,,,,,,,,,,,,,
+edge_loss_v1,278,2.129396,0.462966,0.972925,0.051817,,,,,,,,,,,,,,,,,,
+local trend continued,278,2.234202,0.539201,1.137121,0.174988,,,,,,,,,,,,,,,,,,
+DWH mean,278,2.197039,0.571287,1.508551,,,,,,,,,,,,,,,,,,,
+site median (block cross-fitted),278,1.955541,0.000000,0.906991,-0.091213,,,,,,,,,,,,,,,,,,

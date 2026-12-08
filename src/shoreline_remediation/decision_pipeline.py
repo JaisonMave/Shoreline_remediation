@@ -630,6 +630,21 @@ def _no_model(quantity: str, reason: str) -> dict:
     return {"quantity": quantity, "status": "no model", "value": None, "lo90": None, "hi90": None, "reason": reason}
 
 
+def _forecastable(ctx: dict) -> bool:
+    """True when an edge-loss forecast can be computed for the site: a salt-marsh site whose four inputs are present and valid.
+    Being outside the validated scope (out-of-scope status, inputs outside the training range, a new region) no longer stops
+    it (owner decision, 8 December 2026); such a forecast is labelled by `_outside_fields`."""
+    flags = ctx["flags"]
+    return ctx["site"] is not None and flags is not None and bool(flags.forecastable)
+
+
+def _outside_fields(scope: str) -> dict:
+    """Extra keys of a reference row computed outside the validated scope. `evidence_state` caps the displayed grade at
+    experimental whatever the model's registry state, so the number is never shown as a validated prediction."""
+    return {"evidence_state": "experimental (extrapolation outside the validated scope)", "outside_validated_scope": True,
+            "extrapolation_note": se.OUTSIDE_SCOPE_FORECAST_NOTE, "scope": scope}
+
+
 def _reference_rows(ctx: dict, natural_tidy, anchor: int) -> list:
     rows = []
     hc, oiling = ctx["habitat_class"], ctx["oiling"]
@@ -681,11 +696,13 @@ def _reference_rows(ctx: dict, natural_tidy, anchor: int) -> list:
     rows.append({"quantity": "vegetation time to 80% of reference cover", "value": t80, "lo90": t80_lo, "hi90": t80_hi, "unit": "years",
                  "model_id": veg.model_id, "state": veg.state, "scope": "in range", "scope_reasons": [],
                  "evidence_grade": veg.card.get("verdict"), "note": note})
-    cell_ok = site is not None and flags is not None and flags.in_scope
+    cell_ok = _forecastable(ctx)
     if not cell_ok:
         rows.append(_no_model("natural edge loss to year 5 and 8",
-                              "needs a marsh edge cell in scope of the edge-loss model" if site is None else "; ".join(flags.out_of_scope)))
+                              "needs a salt-marsh site with all four edge-loss model inputs" if site is None or flags is None
+                              else "; ".join(flags.out_of_scope)))
         return rows
+    outside = not flags.validated_scope
     el = registry.get("edge_loss_v1")
     p = el.predict(SiteRecord(site_id=str(site.get("cell", "site")), habitat=str(site.get("esi_main") or "10A"),
                               lat=_num(site.get("lat")), lon=_num(site.get("lon")), oiling=oiling,
@@ -693,14 +710,16 @@ def _reference_rows(ctx: dict, natural_tidy, anchor: int) -> list:
                    ScenarioRequest())
     rows.append({"quantity": "edge-loss rate 2010-2015 (deployed model, all-cell fit)", "value": p.value, "lo90": p.interval_lo,
                  "hi90": p.interval_hi, "unit": p.unit, "model_id": el.model_id, "state": p.state, "scope": p.scope,
-                 "scope_reasons": p.scope_reasons, "note": "held out by basin; the interval is for one cell"})
+                 "scope_reasons": p.scope_reasons, "note": "held out by basin; the interval is for one cell",
+                 **(_outside_fields(p.scope) if outside else {})})
     comp = registry.get("composer_natural_recovery_v1")
     for y in sorted({5, anchor}):
         t = natural_tidy[(natural_tidy.outcome == "cumulative_edge_loss_m") & (natural_tidy.year == y)].iloc[0]
         rows.append({"quantity": f"natural recovery cumulative edge loss to year {y}", "value": float(t["median"]),
                      "lo90": float(t.lo90), "hi90": float(t.hi90), "unit": "m", "model_id": comp.model_id, "state": comp.state,
-                     "scope": "in range", "scope_reasons": [],
-                     "note": (sc.NATURAL_RECOVERY_BIAS_NOTE if oiling == "Heavy" else "clean-edge baseline, no oil excess applied")})
+                     "scope": p.scope if outside else "in range", "scope_reasons": list(p.scope_reasons) if outside else [],
+                     "note": (sc.NATURAL_RECOVERY_BIAS_NOTE if oiling == "Heavy" else "clean-edge baseline, no oil excess applied"),
+                     **(_outside_fields(p.scope) if outside else {})})
     return rows
 
 
@@ -820,7 +839,7 @@ def run_decision(inputs, habitat: str | None = None, oiling_class: str | None = 
 
     # Step 4
     heavy_marsh = ctx["salt_marsh"] and ctx["oiling"] == "Heavy"
-    cell_ok = ctx["site"] is not None and ctx["flags"] is not None and ctx["flags"].in_scope
+    cell_ok = _forecastable(ctx)
     composer_opts = [o for o in options if o in sc.GROUPS and o != NATURAL and not excluded(o)] if heavy_marsh else []
     composer = {}
     tidy = summ = None
@@ -873,6 +892,8 @@ def run_decision(inputs, habitat: str | None = None, oiling_class: str | None = 
 
     # Step 8
     plots = _plots(rows, composer, tidy, summ, cell_ok, hclass, options, verdict_info, ctx["esi"])
+    if cell_ok and not ctx["flags"].validated_scope:
+        plots["cumulative_edge_loss"].update({"outside_validated_scope": True, "extrapolation_note": se.OUTSIDE_SCOPE_FORECAST_NOTE})
     noaa_nat = screen[NATURAL].get("noaa")
     natural = {"option": NATURAL, "recommendation_class": "C", "label": CLASS_LABELS["C"], "reference": reference,
                "habitat_rating": ({"rating": noaa_nat["rating"], "text": noaa_nat["reason"], "source": noaa_nat["source"]}
@@ -1040,6 +1061,10 @@ def _abstentions(ctx: dict, tier: str, tier_reasons: list, reference: list, rows
     for ref in reference:
         if ref.get("value") is None and ref.get("reason"):
             out.append({"kind": "no_model", "text": f"{ref.get('quantity', 'quantity')}: {ref['reason']}"})
+    extrapolated = [str(ref.get("quantity", "quantity")) for ref in reference if ref.get("outside_validated_scope")]
+    if extrapolated:
+        out.append({"kind": "extrapolated_forecast", "text": "Shown as extrapolations, not validated predictions: "
+                    + "; ".join(extrapolated) + ". " + se.OUTSIDE_SCOPE_FORECAST_NOTE})
     n_insufficient = sum(r["recommendation_category"] == CAT_INSUFFICIENT for r in rows)
     if n_insufficient:
         out.append({"kind": "insufficient_evidence", "text": f"{n_insufficient} allowed option(s) cannot be compared with natural "
@@ -1197,7 +1222,7 @@ def _plots(rows, composer, tidy, summ, cell_ok, hclass, options, verdict_info, e
                                if x["direction"] != "no clear difference" else x["direction"], "source": "scenario_composer",
                                "basis": f"paired difference at year {x['year']}: {x['median']:.2f} ({x['lo90']:.2f} to {x['hi90']:.2f})"})
     return {"paired_differences": paired,
-            "cumulative_edge_loss": {"series": traj, "unit": "m", "note": "natural recovery vs top options; empty without an in-scope marsh edge cell"},
+            "cumulative_edge_loss": {"series": traj, "unit": "m", "note": "natural recovery vs top options; empty without a salt-marsh site with all four edge-loss inputs"},
             "evidence_matrix": matrix}
 
 

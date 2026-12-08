@@ -375,8 +375,9 @@ def option_statuses(report) -> dict:
 
 
 def recovery_view_for(report, rec: dict, site_row: dict | None):
-    """The recovery view of the run, or None. Only a run of an in-scope mapped marsh cell gets one: a typed site, a habitat-level run and
-    every other habitat have no site record, and the Bay Jimmy series are not shown as if they applied to them."""
+    """The recovery view of the run, or None. A run of a salt-marsh site with all four edge-loss inputs gets one (outside the validated
+    scope it is flagged as an extrapolation); a typed site without inputs, a habitat-level run and every other habitat do not, and
+    the Bay Jimmy series are not shown as if they applied to them."""
     from src.shoreline_remediation import recovery_view as RV
     if rec.get("habitat") != "marsh" or report is None or not site_row:
         return None
@@ -421,6 +422,8 @@ def _recovery_section(report, rec: dict, site_row: dict | None, key: str) -> Non
         return
     from src.shoreline_remediation import recovery_view as RV
     with st.expander(RECOVERY_TITLE, expanded=False, icon=":material/show_chart:"):
+        if view.outside_validated_scope:
+            st.warning(view.notes[-1], icon=":material/warning:")
         st.caption(RECOVERY_INTRO)
         common = st.toggle("Use common year axis (2010 to 2018)", key=f"{key}_recovery_common_axis",
                            help="Align all recovery charts in time. Off: zoom to each chart's supported dates. This changes axes only.")
@@ -450,7 +453,7 @@ def _recovery_section(report, rec: dict, site_row: dict | None, key: str) -> Non
                 _draw_recovery_panel(panel, common)
             if panel.series:
                 st.caption(panel.note)
-        for n in view.notes[1:]:
+        for n in view.notes[1:len(view.notes) - (1 if view.outside_validated_scope else 0)]:
             st.caption(n)
         with st.expander("Series sources, scope and evidence status"):
             if view.statuses:
@@ -516,6 +519,8 @@ def _trajectory_section(report, rec: dict, site_row: dict | None, key: str) -> N
     from src.shoreline_remediation import recovery_trajectories as RT
     with st.expander(TRAJECTORY_TITLE, expanded=False, icon=":material/timeline:"):
         st.warning(RT.STATUS_NOTE, icon=":material/science:")
+        for note in tr.notes:
+            st.warning(note, icon=":material/warning:")
         if not tr.panels:
             st.caption(tr.unavailable)
             return
@@ -577,9 +582,13 @@ def _reference_frame(rows: list) -> pd.DataFrame:
         unit = str(E.field(r, "unit", ""))
         est = (f"{v:.2f} {unit}" + (f" (90% interval {lo:.2f} to {hi:.2f})" if E.finite(lo) and E.finite(hi) else "")) if E.finite(v) \
             else f"Not available: {E.field(r, 'reason', E.field(r, 'status', 'no value'))}"
+        note = str(E.field(r, "note", "") or "")
+        if E.field(r, "outside_validated_scope"):
+            note = (note + " " if note else "") + str(E.field(r, "extrapolation_note", ""))
         out.append({"Quantity": str(E.field(r, "quantity", "")), "Estimate": est, "Model": str(E.field(r, "model_id", "") or "none"),
                     "Registry state": str(E.field(r, "state", "") or "none"), "Scope": str(E.field(r, "scope", "") or "not stated"),
-                    "Note": str(E.field(r, "note", "") or "")})
+                    "Evidence for this value": T.grade_info(E.reference_grade(r))["label"] if E.finite(v) else "none",
+                    "Note": note})
     return pd.DataFrame(out)
 
 

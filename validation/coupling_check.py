@@ -154,6 +154,12 @@ def lopo(frame: pd.DataFrame) -> pd.DataFrame:
     return frame.assign(**{f"pred_{m}": v for m, v in pred.items()})
 
 
+# Per-plot MAE differences within this tolerance (m/yr) are ties: they arise where the compared models coincide in
+# exact arithmetic (for example M1g and M0g when cover is collinear with the group-by-year indicators), and their sign
+# is floating-point noise that differs between platforms and library versions.
+TIE_TOL = 1e-9
+
+
 def plot_table(frame: pd.DataFrame, model: str) -> pd.DataFrame:
     err = frame[f"pred_{model}"] - frame.erosion_rate
     return (frame[["plot_id"]].assign(ae=err.abs(), err=err).groupby("plot_id", as_index=True)
@@ -164,8 +170,10 @@ def paired(frame: pd.DataFrame, model: str, ref: str, rng: np.random.Generator) 
     a, b = plot_table(frame, model), plot_table(frame, ref)
     diff = (a.mae - b.mae.loc[a.index]).to_numpy()
     boots = np.array([diff[rng.integers(0, len(diff), len(diff))].mean() for _ in range(N_BOOT)])
+    tied = np.abs(diff) <= TIE_TOL
     return {"diff": float(diff.mean()), "lo90": float(np.quantile(boots, 0.05)), "hi90": float(np.quantile(boots, 0.95)),
-            "plots_better": int((diff < 0).sum()), "plots_worse": int((diff > 0).sum())}
+            "plots_better": int(((diff < 0) & ~tied).sum()), "plots_worse": int(((diff > 0) & ~tied).sum()),
+            "plots_tied": int(tied.sum())}
 
 
 def score_set(frame: pd.DataFrame) -> dict:

@@ -1202,3 +1202,104 @@ V6 Sessions 1–7 are complete, committed and published on `origin/model_v6`. Re
 - Backlog:
   - the shared wider-band process test (above);
   - an independent-spill or prospective DWH hold-out for `pah_hgbr_l1_mono_v1`, which is the only route past its blocking gate.
+
+## Post-V6.1 maintenance (2026-12-08; uncommitted at the time of writing)
+
+- Commits reviewed: `80e09ac` (multi-point workspace editor UI removed; quick view, `?page=studio`, the
+  `scenario_studio` package and CLI replay kept) and `4c13d75` (external open-data runs V1–V3; index in
+  `reports/EXTERNAL_OPEN_DATA_VALIDATION_INDEX.md`).
+- Fixes:
+  - `src/shoreline_remediation/ml_benchmark.py`: `grouped_folds` implements the pre-1.9 scikit-learn `GroupKFold` tie
+    order itself (scikit-learn 1.9 changed it and moved stations between folds); `_tie_key` (12 decimals) in
+    `select_by_inner_cv` and `ConvexStack`. Committed V6/V6.1 numbers reproduce again.
+  - `validation/coupling_check.py`: `plots_tied` (|difference| < `TIE_TOL` = 1e-9); `results/ml_benchmarks/coupling_check.json`
+    tie counts updated, all other values unchanged; gate still FAIL.
+  - `scripts/build_catalogue.py` (+ regenerated `data/meta/catalogue.csv`, `docs/DATA_CATALOGUE.md`): `DER-TXY-MARSH`,
+    `QUAL-PHASE1-NOTES`.
+  - `.gitattributes`: `data/external/txy_marsh_v2/** text eol=crlf` so the CRLF-byte checksums verify on Linux/macOS.
+  - Tests: `tests/test_external_open_data.py` (new), `tests/test_ml_benchmark.py`, `tests/test_coupling_check.py`.
+  - Docs: `CLAUDE.md`, `AGENTS.md`, `CHANGELOG.md`, `docs/ROADMAP_STATUS.md`, `docs/V6_ML_AND_PROCESS_FINDINGS.md`,
+    `docs/SCENARIO_STUDIO_WORKSPACE.md`, `docs/SCENARIO_STUDIO_HANDOFF.md`, this ledger.
+- Not changeable in code (owner or data actions): `NOAA OR&R 42` acquisition; `CWV-1.0` custodian Q1–Q7 (stays NO-GO);
+  an independent-spill or prospective hold-out for `pah_hgbr_l1_mono_v1`; any edge-cell-only Texas test (needs its own
+  frozen protocol); GRIIDC stays held because its blinding lapsed.
+
+## Owner decision: forecast outside the training range (2026-12-08; uncommitted at the time of writing)
+
+- Decision: do not decline a forecast automatically because a site is outside the training range or validated scope. Compute
+  it whenever the model's inputs are present and valid for its habitat, and label it as an extrapolation. Recorded in
+  `CLAUDE.md`/`AGENTS.md` ("Scientific abstention").
+- Code:
+  - `site_evidence.py`: `Flags.forecastable` and `validated_scope`, `input_problems`, `OUTSIDE_SCOPE_FORECAST_NOTE`,
+    `STATUS_TEXT["user_entered"]`. Range and region checks now run for out-of-scope sites with inputs too.
+  - `decision_pipeline.py`: `_forecastable`, `_outside_fields`, the `extrapolated_forecast` abstention, labelled
+    `plots["cumulative_edge_loss"]`.
+  - `ui_evidence.reference_grade`: grade capped outside `in range`.
+  - `recovery_view.py`, `recovery_trajectories.py`, `ui_results.py`, `ui_compare.py`, `ui_decision_board.py`.
+  - `site_view.py`: typed-place input toggle, `run_site_row`.
+- Tests: `tests/test_outside_scope_forecast.py` (new); `tests/test_recovery_view.py` and
+  `tests/test_recovery_trajectories.py` updated intentionally.
+- Not changed: `in_scope` meaning, scope tiers, recommendation categories, model files, registry, frozen artifacts.
+- Next: owner review of the draft protocol `docs/HIERARCHICAL_TRANSFER_PROTOCOL_DRAFT.md` (section 9 decisions). Check NAIP
+  2020/2022 metadata coverage of the TXY footprint, then freeze it before any test imagery is requested.
+
+## HT-1.0 shared-physics model: development build (2026-12-08; uncommitted at the time of writing)
+
+- Owner request: build the shared-physics model now, then restructure the protocol's test hierarchy so the build does not
+  compromise the later test.
+- Code: `src/shoreline_remediation/hier_transfer.py` (new), `validation/hier_transfer_dev.py` (new runner),
+  `results/hier_transfer_v1/` (new development outputs), `tests/test_hier_transfer.py` (new, 12 tests).
+- Protocol: `docs/HIERARCHICAL_TRANSFER_PROTOCOL_DRAFT.md`, section 6 "Test hierarchy" (Tier 0 development, Tier 1
+  calibration, Tier 2 frozen blind test), section 3 revised to the as-built L1 fit, period-role table in section 2.
+- Findings (diagnostic only): Tier 0 beats `edge_loss_v1` held-out in each Louisiana basin; Tier 1 Texas 2012-2018 MAE
+  2.039 against no change 1.946 and `edge_loss_v1` 2.129 (bias +0.75 m/yr, coverage 0.90).
+- Not changed: registry, `models/`, `run_decision()`, dashboard, frozen artifacts.
+- Next: owner decisions in protocol section 9, in particular whether to freeze the model as built (Tier 1 suggests the pass
+  rule is unlikely to be met) or revise it first; then NAIP 2020/2022 metadata check and freeze. Do not open test imagery
+  before the freeze.
+
+## Typed-site oiling fix and HT-1.0 revision 2 with a readiness gate (2026-12-08; uncommitted at the time of writing)
+
+- Typed-site oiling: one control (the place form's `new_oil`); the scenario form shows it read-only
+  (`scenario_form(oiling_from_place=True)`), and `marsh_run_request` follows the scenario's class for typed places.
+  Files: `src/shoreline_remediation/site_view.py`, `tests/test_outside_scope_forecast.py`.
+- HT-1.0 revision 2: local structure weight `gamma`, prior-implied shrinkage target, Landsat trend in every tier.
+  Tier 1 MAE 1.960 against no change 1.946 (skill -0.007). Files: `src/shoreline_remediation/hier_transfer.py`,
+  `validation/hier_transfer_dev.py`, `results/hier_transfer_v1/`, `tests/test_hier_transfer.py` (21 tests).
+- Freeze: readiness gate (protocol section 6, rule 6) and `scripts/freeze_hier_transfer.py` (new); `verify_freeze()` for
+  the future Tier 2 scorer. The gate is not met, so no freeze record was written.
+- Next: owner decisions in protocol section 9 (items 5 to 7). The recommended route is to keep the Tier 2 data unspent
+  until a model with Texas-relevant covariates meets the gate. Do not run the freeze script without them.
+
+## HT-1.0 owner decisions (2026-12-08; uncommitted at the time of writing)
+
+- Decided: Tier 2 test data stay unspent (no readiness override); pass-rule bias is the median signed error.
+- Checked and not adopted: the starting land share as a revision 3 covariate (sign differs between Louisiana and Texas).
+- Next precise task, if the owner wants to continue the model: a pre-cutoff elevation source (lidar before 2010 in the
+  Louisiana basins and before 2012 on the TXY footprint), or a wind-weighted directional fetch for both regions. Either
+  needs a source and rights ruling first, and its own Tier 0/1 diagnostic and section 10 record. Do not open Texas
+  imagery after 2018.
+
+## HT-1.0 revision 3: new source data, pre-registered test, not adopted (2026-12-08; uncommitted at the time of writing)
+
+- Downloaded (owner request): CO-OPS wind for 8761724 (2005-2009) and 8771013 (2006-2011); 170 Louisiana Statewide
+  Lidar DEM quarter-quads (LSU Atlas); 15 USGS 3DEP TX_Galveston_2006 DTM items; NAIP 2010/2012 land maps. Raw files are
+  in `data/raw/ht_rev3/` (Git-ignored); derived files in `data/external/ht_rev3/`. The environment network allowlist
+  was extended for these hosts.
+- Result: `C3` (wind-weighted fetch plus relative elevation) beat revision 2 in 1 of 3 basins, so it was not adopted.
+  Tier 1: MAE 1.907 vs no change 1.893. Revision 2 remains; the readiness gate is not met; Tier 2 data stay unspent.
+- Files: `scripts/ht_rev3_covariates.py`, `validation/hier_transfer_rev3.py`, `src/shoreline_remediation/hier_transfer.py`
+  (`with_rev3_covariates`, `REV3_SLOPES`), `data/external/ht_rev3/*`, `results/hier_transfer_v1/rev3_*`,
+  `scripts/build_catalogue.py` (`DER-HT-REV3`), protocol section 10, `tests/test_hier_transfer.py` (27 tests).
+- Next precise task: no further covariate is queued. Both checked candidates moved Tier 0 by under 0.01 m/yr, so the
+  shared structure adds almost nothing on top of the local terms. Owner options:
+  - stop HT-1.0 development at revision 2 and record it as not ready;
+  - authorise a different calibration design (more than one calibration period at the target site);
+  - override the readiness gate and spend the Tier 2 data.
+
+## HT-1.0 stopped at revision 2 (owner decision, 2026-12-08)
+
+- Owner chose to stop HT-1.0 at revision 2 and record it as not ready. No freeze, no gate override, Tier 2 data unspent.
+- Do not resume HT-1.0 work, request Texas imagery after 2018, or run `scripts/freeze_hier_transfer.py` without a new
+  owner decision. The code, results and protocol stay in the repository as a development record.
+
