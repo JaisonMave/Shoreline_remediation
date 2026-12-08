@@ -1396,3 +1396,26 @@ V6 Sessions 1–7 are complete, committed and published on `origin/model_v6`. Re
     warnings.
   - (c) Get a second, independent labeller (expert or field) for the non-US sample before drawing firmer conclusions.
 
+## V6.1 Models page: "Models at a glance" (2026-12-08; branch `model_v6.1`, owner request)
+
+- **Done:** a new first tab on the Models page explains every model worked on so far in plain words: what it
+  predicts, the data used to train it, how it was tested, its held-out error against its simplest baseline, the gain
+  as % lower error with a 90% interval, 90% range coverage, a verdict and the source file. It includes a headline
+  row, an improvement chart grouped by registry state, a wrapped models table (plus a sortable table and a CSV), one
+  card per model with a breakdown chart, and the V6 ML/GP leaderboards as improvement charts.
+- **Data layer:** `model_scorecard.py` reads only frozen results and model cards. There is one reader per model, and
+  a missing source becomes a warning. Status comes from `models/registry.json` only; `process_model_v3` is shown
+  as "Research model (not registered)" and MPX-1.0 as "External check (not a validation)".
+- **Checked:**
+  - An independent subagent checked every number and sentence against the sources. Its 16 corrections were applied
+    (see the CHANGELOG).
+  - Headless Chromium screenshots of the page and all 17 cards were inspected; no exceptions or console errors.
+- **Files:**
+  - New: `src/shoreline_remediation/{model_scorecard,ui_model_overview}.py` and `tests/test_model_scorecard.py`.
+  - Changed: `src/shoreline_remediation/ui_models.py` and `tests/test_ui_stage3.py`.
+- **Tests:** `python -m pytest -q -p no:cacheprovider` gave 2000 passed, 3 skipped and 0 failed (20 min).
+- **Not changed:** registry, statuses, scope tiers, `run_decision()`, frozen artifacts and the map points.
+- **Open:** `models/registry.json` still words the HT-1.0 habitat scope as "WorldCover herbaceous wetland edge". The
+  map points now use the tidal-marsh map. Rewording the registry entry is left to the owner, because the registry is
+  hash- and test-pinned.
+

@@ -1,5 +1,35 @@
 # Changelog
 
+## 2026-12-08: Models page: "Models at a glance" tab (branch `model_v6.1`, owner request)
+
+- **New first tab on the Models page** (`?page=models`). It is built from the frozen result files and model cards; no
+  metric is recomputed except the improvement percentage and its interval.
+  - Reading guide: held-out test, baseline, error, improvement and 90% range coverage, each in plain words.
+  - Headline: 12 models; 2 validated within scope (registry state); 7 of 14 held-out results beat their own baseline;
+    the gain is proven (90% interval wholly above zero) for 5 of the 11 results that report an interval.
+  - Improvement chart: each model's held-out error against its simplest baseline, as % lower error, with the 90%
+    interval where one exists. Grouped by registry state; `process_model_v3` (not registered) and the MPX-1.0 Grand
+    Bay check (external, not a validation) are kept in their own groups.
+  - Models table: what each model predicts and how, the data used to train it, how it was tested, the held-out result
+    (error, gain, interval, coverage), the verdict and the source file. A sortable full table and a CSV download are
+    included.
+  - Model by model: one card per model or outcome, with the error metrics and a breakdown chart by held-out basin,
+    station set, outcome, horizon or oiling class.
+  - The V6 ML/GP benchmark leaderboards as one improvement chart per task: 33 candidate models and 3 reference
+    rows, against the existing model's form refitted inside each training fold.
+- **Wording checked against the sources by an independent review.** Corrections applied before release:
+  - `edge_loss_v1`: its deployed 0.90 coverage is in-sample by construction, so it is not shown as a held-out score.
+    The gain interval (+6.5% to +10.4%) comes from the paired interval in `results/ml_benchmarks/edge_loss_leaderboard.csv`.
+  - MPX-1.0 coverage of 1.00 reflects wide ranges, not good calibration, and "no change" is a weak baseline at Grand Bay.
+  - `edge_loss_v2` pooled coverage is not a validation; its per-class range is 0.76–0.99.
+  - Vegetation recovery is worse than its baseline under heavy oiling.
+  - Mangrove leaves per shoot cover years 3–5 only, and root oil cover is rated "not usable" in its card.
+- **Files:**
+  - New: `src/shoreline_remediation/model_scorecard.py` (data layer), `src/shoreline_remediation/ui_model_overview.py`
+    (view), `tests/test_model_scorecard.py` (18 tests).
+  - Changed: `src/shoreline_remediation/ui_models.py` (new tab), `tests/test_ui_stage3.py` (5 Models tabs).
+- **Not changed:** the registry, every model status and scope, `run_decision()`, frozen artifacts, the map points.
+
 ## 2026-12-08: V6.1 map points rebuilt from the global tidal-marsh map (branch `model_v6.1`, owner request)
 
 - **Rebuilt inventory** (`data/external/map_points_v6_1_tm/`; `scripts/build_map_points.py --habitat tidal_marsh`):

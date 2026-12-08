@@ -14,9 +14,10 @@ import streamlit as st
 
 from . import model_validation_data as MV
 from . import ui_components as C
+from . import ui_model_overview as OV
 from . import ui_theme as T
 
-STATE_KEYS = ("mv_model",)
+STATE_KEYS = ("mv_model",) + OV.STATE_KEYS
 
 INTRO = ("What each model has actually demonstrated, taken from the model registry and from result files in this repository. "
          "This is not a performance showcase: failed promotion gates are shown as failed, and 'validated' always means validated within the "
@@ -289,6 +290,7 @@ def _uncertainty_tab() -> None:
 # V6 process v3 and ML / GP benchmark (Sessions 4 to 6). Read-only; nothing here changes a registry state.
 
 V6_TAB = "V6 process & ML benchmark"
+GLANCE_TAB = "Models at a glance"
 _VERDICT_TEXT = {"reference": "reference", "candidate_for_owner_promotion_review": "candidate for owner review",
                  "point_gain_fails_gates": "point gain, gates failed", "not_better_than_B_emp_fold": "not better than baseline",
                  "not_better_than_OLS_M1": "not better than baseline",
@@ -489,7 +491,10 @@ def render_models() -> None:
     except Exception as exc:   # noqa: BLE001 - report an unreadable registry instead of an empty page
         st.error(f"The model registry could not be read ({type(exc).__name__}: {exc}). No validation information is shown.")
         return
-    t1, t2, t3, t4 = st.tabs(["Model inventory", "Held-out results", "Uncertainty and appropriate use", V6_TAB])
+    t0, t1, t2, t3, t4 = st.tabs([GLANCE_TAB, "Model inventory", "Held-out results", "Uncertainty and appropriate use",
+                                  V6_TAB])
+    with t0:
+        OV.render_overview()
     with t1:
         _inventory_tab()
     with t2:

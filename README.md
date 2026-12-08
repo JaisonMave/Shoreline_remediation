@@ -54,6 +54,16 @@ Plan: [docs/CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](docs/CLAUDE_V6_UNIFIED_MAP_AND
   - **External check:** MPX-1.0 was pre-registered before scoring. At Grand Bay both models beat no change (weak
     evidence, 11 units); the other locations were not assessed. No model's status changed.
   - Details: [docs/MAP_POINT_EXTERNAL_CHECK_RESULTS.md](docs/MAP_POINT_EXTERNAL_CHECK_RESULTS.md).
+- **Models page, "Models at a glance" (8 Dec 2026):** one place for every model worked on so far. For each model it
+  shows:
+  - what the model predicts and its method;
+  - the data used to train it and how it was tested;
+  - its held-out error against its simplest baseline, and the gain as % lower error with a 90% interval;
+  - its 90% range coverage, its verdict and its source file.
+
+  The tab also has charts, a sortable table and a CSV download. It is built from the frozen results and model cards
+  only, and changes no status: 2 models are validated within scope, and the gain is proven for 5 of 11 results that
+  report an interval.
 
 ## Delivered workflow: Scenario Studio (Stages S1–S8.2 on `model_v5_5`)
 
