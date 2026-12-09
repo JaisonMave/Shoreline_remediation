@@ -105,6 +105,7 @@ def test_mangrove_rows_are_outside_scope_with_values_unchanged():
                         habitat="mangrove", oiling_class="heavy", n_draws=N)
     rows = [x for x in r.natural_recovery["reference"] if x.get("model_id") == "mangrove_damage_v1"]
     assert rows and all(x["outside_validated_scope"] and x["scope"] == SCOPE_OUTSIDE for x in rows)
+    assert all("extrapolation" in x["extrapolation_note"] for x in rows)     # the board shows this note as its warning
     model = dp.registry.get("mangrove_damage_v1")
     first = model.card["outcomes"]["root_documented_dead_share"]["effect_by_year"]
     assert rows[0]["value"] == next(e["effect"] for e in first if e["year_since_spill"] == 1)
@@ -125,4 +126,4 @@ def test_beach_reference_scope_follows_scat_area_with_values_unchanged():
     assert alabama[0]["scope"] == SCOPE_IN_RANGE and not alabama[0].get("outside_validated_scope")
     for rows in (texas, generic):
         assert rows[0]["scope"] == SCOPE_OUTSIDE and rows[0]["outside_validated_scope"] is True
-        assert rows[0]["value"] == alabama[0]["value"]
+        assert rows[0]["value"] == alabama[0]["value"] and "extrapolation" in rows[0]["extrapolation_note"]

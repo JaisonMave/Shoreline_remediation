@@ -479,7 +479,7 @@ def _beach_persistence_reference(ctx: dict):
                      "treatment comparison. Model did not beat its baseline (gates B-1 and B-2 failed); results differed strongly "
                      "between states. " + "; ".join(card.get("caveats_short", [])))}
     if not in_box:
-        row.update({"scope": SCOPE_OUTSIDE, "outside_validated_scope": True,
+        row.update({"scope": SCOPE_OUTSIDE, "outside_validated_scope": True, "extrapolation_note": BEACH_OUTSIDE_NOTE,
                     "evidence_state": "experimental (extrapolation outside the DWH SCAT beaches the curves describe)",
                     "scope_reasons": list(row["scope_reasons"]) + beach_reasons})
     return row
@@ -696,6 +696,10 @@ def _pah_outside_fields(reasons: list) -> dict:
 
 
 
+MANGROVE_OUTSIDE_NOTE = ("Mangrove damage values are an extrapolation of mangrove_damage_v1, an experimental model of one spill "
+                        "(Bahia Las Minas, Panama, 1986); not a forecast for this site and not a validated prediction.")
+BEACH_OUTSIDE_NOTE = ("Persistence reference outside the DWH SCAT sand beaches (Mississippi, Alabama, Florida) the curves describe: "
+                      "an extrapolation of an experimental baseline, not a forecast for this site.")
 MANGROVE_OUTSIDE_REASON = ("mangrove_damage_v1 describes one spill (Bahia Las Minas, Panama, 1986); at any other site it is an "
                            "extrapolation, not a forecast for this site")
 
@@ -715,7 +719,7 @@ def _reference_rows(ctx: dict, natural_tidy, anchor: int) -> list:
                          # V6.3 similar-defect audit (F1c): the model describes one spill (Bahia Las Minas, Panama, 1986);
                          # the platform has no site at that spill, so every mangrove run is outside it. Values unchanged.
                          "scope": SCOPE_OUTSIDE, "scope_reasons": list(p.scope_reasons) + [MANGROVE_OUTSIDE_REASON],
-                         "outside_validated_scope": True,
+                         "outside_validated_scope": True, "extrapolation_note": MANGROVE_OUTSIDE_NOTE,
                          "evidence_state": "experimental (extrapolation outside the one spill the model describes)",
                          "note": "oiled minus unoiled; damage was still rising in year 4-5, so no recovery time can be given"})
         rows.append(_no_model("PAH-sum half-life", "marsh soil model; not used for mangrove"))
