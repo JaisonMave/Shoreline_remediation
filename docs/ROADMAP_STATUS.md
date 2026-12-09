@@ -1,5 +1,12 @@
 # Roadmap status (current: V8 research release, conditional; V6.2, V6, V5.5 and historical V5 below)
 
+## Platform V8.1 (branch `model_v8.1`, 9–10 December 2026)
+
+Release: [V8_1_RELEASE_REPORT.md](./V8_1_RELEASE_REPORT.md). Register: [autonomous_v8_1/TASK_REGISTER.csv](./autonomous_v8_1/TASK_REGISTER.csv).
+All ten work packages are VERIFIED. Next steps need people or data: HQ-1.1 reviewers, a treatment-row reviewer, the
+CWV custodian answers, new treated-vs-untreated data, an external PAH dataset, and an owner decision on the Texas
+hold-out (blockers B-01 to B-07).
+
 ## Platform V8 (branch `model_v6.3`, autonomous V6.3–V8 programme, 9 December 2026)
 
 Plan: [MASTER_PLAN_V6_3_TO_V8.md](./MASTER_PLAN_V6_3_TO_V8.md). Release: [V8_FINAL_RELEASE_REPORT.md](./V8_FINAL_RELEASE_REPORT.md).

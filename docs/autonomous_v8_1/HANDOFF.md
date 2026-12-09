@@ -28,3 +28,9 @@ also fails if the V6.3–V8 completion record differs from `31ce711`.
   is set for 2026-12-11 04:11 IST (trig_01BJnhJAcWPsmcKHwAGhwkdD). The recurring trigger trig_01H26qY84fdfPqdJQRLGoAqH
   is still enabled.
 - Remaining: final release report, README/ROADMAP/CHANGELOG, STATE COMPLETE, disable both triggers.
+
+## Completion (2026-12-10)
+
+- `docs/V8_1_RELEASE_REPORT.md` written; README, ROADMAP_STATUS and CHANGELOG updated.
+- STATE COMPLETE; lock released; both scheduled tasks disabled.
+- Remaining items are human or owner actions only (BLOCKERS.md).

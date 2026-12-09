@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-10: V8.1 scientific validation and research deployment (branch `model_v8.1`)
+
+- Release report: `docs/V8_1_RELEASE_REPORT.md`. Research use only; no model promoted.
+- Scope labels, with values unchanged:
+  - The PAH validated scope now needs the station box of the site's own SCAT class (7,452 cells moved to
+    extrapolation).
+  - Grand Bay PAH is now an extrapolation.
+  - Assumed oiling is outside the PAH scope.
+  - Edge-loss validated scope needs a confirmed mapped cell.
+- New:
+  - HQ-1.1 frozen sample and blind annotation app.
+  - Treatment-evidence review app.
+  - *Research layers* dashboard tab, including a tide-stage check of the Landsat indicators.
+- Reports: Texas hold-out and PAH validation readiness, treatment data search, collaboration drafts (not sent),
+  deployment audit, manuscript outline.
+
 ## 2026-12-09: V6.3 to V8 autonomous programme (branch `model_v6.3`)
 
 - **Verdict:** see `docs/V8_FINAL_RELEASE_REPORT.md`. This is a research release; no operational approval.

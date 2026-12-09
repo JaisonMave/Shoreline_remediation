@@ -1,5 +1,16 @@
 # Shoreline Remediation Decision Support
 
+## Platform V8.1: validation readiness and research deployment (branch `model_v8.1`, 10 December 2026, not operational)
+
+Start here: [docs/V8_1_RELEASE_REPORT.md](docs/V8_1_RELEASE_REPORT.md).
+
+- Stricter scope labels: the PAH class box, and Grand Bay corrected.
+- Human-review apps: `apps/hq11_annotation_app.py` and `apps/treatment_review_app.py`.
+- A *Research layers* tab under Evidence & Confidence.
+- Readiness reports and deployment notes.
+
+The validated models are unchanged (`edge_loss_v1`, `pah_decline_v1`, DWH scope only).
+
 ## Platform V8: research release, conditional (branch `model_v6.3`, 9 December 2026, not operational)
 
 Start here: [docs/V8_FINAL_RELEASE_REPORT.md](docs/V8_FINAL_RELEASE_REPORT.md) (verdict, capability classes, V6.2 → V8
