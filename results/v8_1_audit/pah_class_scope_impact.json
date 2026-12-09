@@ -1,0 +1,64 @@
+{
+  "rule": "class-specific PAH half-life in scope only inside the bounding box of the stations of its own SCAT class",
+  "cells": 45404,
+  "pah_decline_v1_status_v8": {
+    "validated_in_scope": 38953,
+    "abstain": 6084,
+    "extrapolation": 367
+  },
+  "pah_decline_v1_status_v8_1": {
+    "abstain": 6084,
+    "extrapolation": 7819,
+    "validated_in_scope": 31501
+  },
+  "moved_to_extrapolation_by_class_rule": 7452,
+  "moved_by_basin": {
+    "birdfoot": 1549,
+    "breton": 3683,
+    "terrebonne": 2220
+  },
+  "moved_by_oiling_reason_class": {
+    "heavy": 103,
+    "light": 41,
+    "moderate": 373,
+    "none": 6711,
+    "very_light": 224
+  },
+  "nearest_same_class_station_km_for_validated_cells": {
+    "heavy": {
+      "cells": 1339,
+      "median": 1.47,
+      "p95": 10.94,
+      "max": 20.08
+    },
+    "light": {
+      "cells": 2414,
+      "median": 9.39,
+      "p95": 31.63,
+      "max": 38.63
+    },
+    "moderate": {
+      "cells": 1699,
+      "median": 3.33,
+      "p95": 45.11,
+      "max": 51.46
+    },
+    "none": {
+      "cells": 24161,
+      "median": 7.73,
+      "p95": 22.31,
+      "max": 33.32
+    },
+    "very_light": {
+      "cells": 1888,
+      "median": 8.86,
+      "p95": 51.67,
+      "max": 54.73
+    }
+  },
+  "edge_loss_v1_status_v8_1": {
+    "abstain": 21657,
+    "extrapolation": 11051,
+    "validated_in_scope": 12696
+  }
+}

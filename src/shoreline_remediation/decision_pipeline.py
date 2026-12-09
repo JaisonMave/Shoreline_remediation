@@ -27,6 +27,7 @@ import pandas as pd
 from . import habitat as hab
 from . import knowledge, provenance, registry
 from .applicability import BEACH_SCAT_BOX, PAH_DWH_STATION_BOX  # noqa: F401  (re-exported for callers and tests)
+from .applicability import pah_class_scope_reasons
 from . import scenario_composer as sc
 from . import site_evidence as se
 from .data_model import Scenario, TREATMENT_LIBRARY
@@ -682,8 +683,9 @@ PAH_OUTSIDE_SCOPE_NOTE = (
     "stations only (one spill, northern Gulf of Mexico, 2011-2013). Here it is an extrapolation, not a validated prediction.")
 
 
-def _pah_scope(ctx: dict) -> tuple[bool, list]:
-    """(in DWH context, reasons). In context only for a located salt-marsh site inside the DWH PAH station box."""
+def _pah_scope(ctx: dict, by_class: bool = True) -> tuple[bool, list]:
+    """(in DWH context, reasons). In context only for a located salt-marsh site inside the DWH PAH station box and, with
+    `by_class`, inside the stations of its own oiling class (the class half-life). The vegetation curve uses by_class=False."""
     site = ctx["site"]
     if site is None:
         return False, ["no location given: generic marsh scenario, outside the Deepwater Horizon stations the PAH model was "
@@ -695,7 +697,15 @@ def _pah_scope(ctx: dict) -> tuple[bool, list]:
     if not (b["lat_min"] <= lat <= b["lat_max"] and b["lon_min"] <= lon <= b["lon_max"]):
         return False, ["site lies outside the area of the Deepwater Horizon PAH stations (northern Gulf of Mexico, "
                        "Louisiana to Alabama)"]
+    # V8.1 audit (W81-1): a class-specific half-life also needs the site inside the stations of its own oiling class.
+    cls_reasons = pah_class_scope_reasons(_PAH_KEY.get(ctx.get("oiling")), lat, lon) if by_class else []
+    if cls_reasons:
+        return False, cls_reasons
     return True, []
+
+
+PAH_OILING_ASSUMED_REASON = ("no SCAT oiling class was given for this site, so the oiling class of this half-life is an "
+                             "assumption, not an observation; the class half-life is not a validated prediction here")
 
 
 def _pah_outside_fields(reasons: list) -> dict:
@@ -752,6 +762,10 @@ def _reference_rows(ctx: dict, natural_tidy, anchor: int) -> list:
     pred = pah.predict(SiteRecord(site_id="pah", habitat=ctx["habitat"], oiling=key), ScenarioRequest())
     cls = pah.card["half_life_years_by_class"][key]
     pah_in_context, pah_reasons = _pah_scope(ctx)
+    if ctx.get("oiling_basis") == OILING_NOT_GIVEN:
+        # V8.1 audit (W81-1): the class half-life needs an observed SCAT oiling class; an assumed class is not one.
+        pah_in_context = False
+        pah_reasons = list(pah_reasons) + [PAH_OILING_ASSUMED_REASON]
     pah_extra = {} if pah_in_context else _pah_outside_fields(pah_reasons)
     if cls["half_life"] is None:
         rows.append({"quantity": f"PAH-sum half-life ({key})", "value": None, "lo90": cls["lo90"], "hi90": None, "unit": "years",
@@ -771,11 +785,12 @@ def _reference_rows(ctx: dict, natural_tidy, anchor: int) -> list:
         note += "; " + sc.VEG_CURVE_SCOPE_HEAVY
     # V6.3 similar-defect audit (F1b): the curve comes from one spill (Deepwater Horizon), so outside DWH context its scope is
     # labelled outside the fitted range with the same reasons as the PAH row. State (experimental) and value are unchanged.
+    veg_in_context, veg_reasons = _pah_scope(ctx, by_class=False)
     rows.append({"quantity": "vegetation time to 80% of reference cover", "value": t80, "lo90": t80_lo, "hi90": t80_hi, "unit": "years",
-                 "model_id": veg.model_id, "state": veg.state, "scope": "in range" if pah_in_context else SCOPE_OUTSIDE,
-                 "scope_reasons": [] if pah_in_context else list(pah_reasons),
+                 "model_id": veg.model_id, "state": veg.state, "scope": "in range" if veg_in_context else SCOPE_OUTSIDE,
+                 "scope_reasons": [] if veg_in_context else list(veg_reasons),
                  "evidence_grade": veg.card.get("verdict"), "note": note,
-                 **({} if pah_in_context else {"outside_validated_scope": True})})
+                 **({} if veg_in_context else {"outside_validated_scope": True})})
     cell_ok = _forecastable(ctx)
     if not cell_ok:
         rows.append(_no_model("natural edge loss to year 5 and 8",

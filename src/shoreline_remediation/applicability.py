@@ -45,6 +45,35 @@ STATUS_LABELS = {
 EDGE_LOSS_BOX = (29.04757, 30.32032, -91.14198, -89.37836)
 # pah_decline_v1: the 200 DWH soil-PAH stations, results/pah_decline/station_campaign.csv (LA to AL).
 PAH_DWH_STATION_BOX = {"lat_min": 28.99776, "lat_max": 30.387585, "lon_min": -91.1118, "lon_max": -87.45789}
+# V8.1 audit (W81-1): each class-specific PAH half-life was fitted only on the stations of that SCAT oiling class, and
+# every classed station lies at or west of -88.82 (Louisiana plus one Mississippi station). The 31 stations east of it
+# (MS, AL, FL) have no SCAT class within 100 m ("unknown") and inform only the pooled fit. So the all-station box above is
+# necessary for a class-specific half-life but not sufficient: the site must also lie in the box of its own class.
+# Source: results/pah_decline/station_campaign.csv (oil_class per station); checked by tests/test_v8_1_pah_class_scope.py.
+PAH_CLASS_STATION_BOX = {
+    "heavy": (29.00473, 29.891505, -90.65747, -88.827775),        # 38 stations
+    "moderate": (29.06454, 29.95502, -91.10447, -88.82439),       # 26 stations
+    "light": (28.99776, 30.14276, -91.1118, -88.82361),           # 24 stations
+    "very_light": (29.00787, 29.98057, -91.04939, -88.83343),     # 10 stations
+    "none": (29.09355, 29.95869, -90.88777, -88.830245),          # 46 stations
+}
+# SCAT max_oiling names and model class keys -> class key (anything else uses the pooled fit and the all-station box).
+PAH_CLASS_KEY = {"heavy": "heavy", "moderate": "moderate", "light": "light", "very_light": "very_light",
+                 "very light": "very_light", "none": "none", "noo": "none"}
+
+
+def pah_class_scope_reasons(oiling_class, lat, lon) -> list:
+    """Out-of-scope reasons for a class-specific PAH half-life at (lat, lon): empty if the class is pooled/unknown or
+    the site lies inside the box of the stations of that class."""
+    key = PAH_CLASS_KEY.get(str(oiling_class).strip().lower()) if oiling_class is not None else None
+    if key is None or lat is None or lon is None or _missing(lat) or _missing(lon):
+        return []
+    box = PAH_CLASS_STATION_BOX[key]
+    if _in_box(box, float(lat), float(lon)):
+        return []
+    return [f"the '{key}' PAH half-life was fitted only on '{key}' SCAT-class stations (lat {box[0]:.2f} to {box[1]:.2f}, "
+            f"lon {box[2]:.2f} to {box[3]:.2f}); no station of that class lies at this site's position, so the class "
+            "half-life is an extrapolation here"]
 # beach_sand_persistence_v1: 3,007 DWH SCAT segments, data/external/scat_dwh_mobile/beach_series.csv (MS, AL, FL).
 BEACH_SCAT_BOX = (29.5874, 30.5217, -89.5287, -84.179)
 
@@ -183,6 +212,8 @@ def assess(model_id: str, *, habitat_class: str | None, lat: float | None = None
                 outside.append(f"no coordinates: cannot confirm the site is within {sc.geography_text}")
             elif not _in_box(sc.box, float(lat), float(lon)) and region_tag not in sc.region_tags:
                 outside.append(f"site lies outside {sc.geography_text}")
+            elif model_id == "pah_decline_v1":
+                outside.extend(pah_class_scope_reasons(inputs.get("oiling_class"), lat, lon))
         elif region_tag not in sc.region_tags:
             outside.append(f"the model covers {sc.geography_text}; any other site is an extrapolation")
         if horizon_years is not None and sc.horizon_years is not None:

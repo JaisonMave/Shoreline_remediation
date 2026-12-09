@@ -26,7 +26,8 @@ BJ = SITES[SITES.cell == EXAMPLE_CELL].iloc[0]
 CASES = {
     "bay_jimmy_cell": ("salt_marsh", BJ.lat, BJ.lon, {"edge_loss_v1", "pah_decline_v1"}, False),
     "texas_galveston": ("salt_marsh", 29.2958, -94.9597, set(), False),
-    "grand_bay": ("salt_marsh", 30.38, -88.41, {"pah_decline_v1"}, False),   # inside the DWH PAH station box only
+    # V8.1 W81-1: inside the all-station DWH PAH box, but no heavy-class station lies east of -88.82: extrapolation
+    "grand_bay": ("salt_marsh", 30.38, -88.41, set(), False),
     "guadalete_spain": ("salt_marsh", 36.53, -6.21, set(), False),
     "rocky_shore": ("rocky", 44.0, -68.0, set(), True),
     "sand_beach_alabama": ("sand_beach", 30.25, -87.70, set(), False),

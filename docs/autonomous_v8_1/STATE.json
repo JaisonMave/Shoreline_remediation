@@ -18,12 +18,14 @@
   "last_verified_remote_sha": "31ce711174d622660c4d3d2a41d47490b54cef5a",
   "lock": {
     "holder_session": "session_01MX3A3Szd5zYxfyHf3Ucofi",
-    "heartbeat_utc": "2026-12-09T19:00:00Z",
+    "heartbeat_utc": "2026-12-09T19:02:42Z",
     "stale_after_hours": 3
   },
-  "updated_utc": "2026-12-09T19:00:00Z",
+  "updated_utc": "2026-12-09T19:02:42Z",
   "continuation": {
     "mechanism": "Claude Code scheduled task (create_new_session_on_fire)",
-    "trigger_id": null
+    "trigger_id": "trig_01H26qY84fdfPqdJQRLGoAqH",
+    "cron_utc": "23 1,7,13,19 * * *",
+    "note": "Stores no connectors; a fired session may be unable to disable itself. The owner can disable it in the scheduled tasks list."
   }
 }
