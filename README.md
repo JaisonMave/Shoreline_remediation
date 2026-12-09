@@ -1,5 +1,22 @@
 # Shoreline Remediation Decision Support
 
+## Platform V8: research release, conditional (branch `model_v6.3`, 9 December 2026, not operational)
+
+Start here: [docs/V8_FINAL_RELEASE_REPORT.md](docs/V8_FINAL_RELEASE_REPORT.md) (verdict, capability classes, V6.2 → V8
+comparison), [docs/V8_STAKEHOLDER_SUMMARY.md](docs/V8_STAKEHOLDER_SUMMARY.md),
+[docs/V8_SCIENTIFIC_LIMITATIONS.md](docs/V8_SCIENTIFIC_LIMITATIONS.md) and the programme state in
+[docs/autonomous/HANDOFF.md](docs/autonomous/HANDOFF.md).
+
+- **Validated scope is unchanged:** `edge_loss_v1` (three Louisiana basins) and `pah_decline_v1` (Deepwater Horizon
+  marsh soil). No model was promoted; the registry is still 2 validated and 9 experimental.
+- **Stricter labels, same numbers:** PAH, vegetation, mangrove and beach rows that claimed to be in range outside
+  their models' places are now labelled extrapolations. Every model answers "does it apply here?" with a reason
+  (`applicability.py`).
+- **Negative results kept:** hierarchical/oiling retreat models, vegetation curve families, a two-pool PAH model and
+  endpoint coupling all failed preregistered gates. No treatment-effect estimate is supported.
+- **Regional view:** applicability and data-gap priorities for all 45,404 mapped Louisiana cells. A descriptive
+  Landsat 2014–2024 monitoring pilot is included; it is not validation of any model.
+
 ## Platform V6.2: research release candidate (branch `model_v6.2`, 9 December 2026, uncommitted, not operational)
 
 Start here: [docs/V6_2_RELEASE_REPORT.md](docs/V6_2_RELEASE_REPORT.md) (verdict and V6.1 → V6.2 comparison),

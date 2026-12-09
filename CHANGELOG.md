@@ -1,5 +1,33 @@
 # Changelog
 
+## 2026-12-09: V6.3 to V8 autonomous programme (branch `model_v6.3`)
+
+- **Verdict:** see `docs/V8_FINAL_RELEASE_REPORT.md`. This is a research release; no operational approval.
+- **Scope labels (values unchanged):**
+  - The PAH half-life (F1), vegetation curve (F1b), mangrove damage (F1c) and sand-beach persistence (F1d) rows are
+    labelled extrapolations outside the places their models describe.
+  - Those rows now carry extrapolation notes for the decision-board warning.
+  - Missing SCAT oiling is stated as an assumption.
+- **New pure modules:**
+  - `applicability.py`: four statuses, with `site_profile()`.
+  - `trajectory_categories.py`.
+  - `multi_endpoint.py` (Pareto set and user-weighted score; not wired).
+  - `assimilation.py` (same-quantity updating; not wired).
+- **Research:**
+  - Three preregistered experiments, all NO-GO: hierarchical/oiling retreat, vegetation curve families, two-pool PAH.
+  - Treatment-evidence independence audit.
+  - HQ-1.1 protocol frozen; it awaits human labels.
+  - Batch applicability over 45,404 Louisiana cells, with data-gap priorities.
+  - Descriptive Landsat 2014–2024 monitoring pilot.
+  - Model consolidation: no replacement. Coupling NO-GO.
+- **Registry unchanged:** 2 validated, 9 experimental. No protected asset changed.
+- **Tests:** the single-process full suite passes; the V6.2 exit 137 did not reproduce (peak 850 MB).
+- **Docs:**
+  - Milestone reports: `docs/V6_3_*`, `docs/V6_4_*`, `docs/V6_5_TREATMENT_RESPONSE_REPORT.md`, `docs/V7_0_*` and
+    `docs/V7_5_*`.
+  - Final reports: `docs/V8_*.md`.
+  - Programme state: `docs/autonomous/`.
+
 ## 2026-12-09: V6.2 release review, research release candidate (branch `model_v6.2`, uncommitted)
 
 - **Verdict:** GO for a research release candidate, not operational. Conditions: the full suite runs green before

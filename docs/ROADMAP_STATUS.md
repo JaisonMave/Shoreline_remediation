@@ -1,4 +1,22 @@
-# Roadmap status (current: V6.2 research release candidate; V6, V5.5 and historical V5 below)
+# Roadmap status (current: V8 research release, conditional; V6.2, V6, V5.5 and historical V5 below)
+
+## Platform V8 (branch `model_v6.3`, autonomous V6.3–V8 programme, 9 December 2026)
+
+Plan: [MASTER_PLAN_V6_3_TO_V8.md](./MASTER_PLAN_V6_3_TO_V8.md). Release: [V8_FINAL_RELEASE_REPORT.md](./V8_FINAL_RELEASE_REPORT.md).
+Limits: [V8_SCIENTIFIC_LIMITATIONS.md](./V8_SCIENTIFIC_LIMITATIONS.md). Next: [V8_FUTURE_WORK.md](./V8_FUTURE_WORK.md).
+Register: [autonomous/TASK_REGISTER.csv](./autonomous/TASK_REGISTER.csv).
+
+| Milestone | Result |
+| --- | --- |
+| V6.3 foundation, habitat, features, evidence | Delivered; F1 and similar scope-label defects fixed (values unchanged); HQ-1.1 frozen, blocked on human labels |
+| V6.4 endpoint benchmarks | Three preregistered experiments, all NO-GO; transfer and contaminant evaluation blocked on data/owner decision |
+| V6.5 treatment response | Frozen gates re-applied: no treatment-effect estimate supported |
+| V7.0 decision intelligence | Single engine verified; case tests; evidence filters; guarded multi-endpoint helpers (not wired) |
+| V7.5 spatial and temporal | Batch applicability over 45,404 cells; priorities; descriptive Landsat pilot; same-quantity updating (not wired) |
+| V8.0 integration | Consolidation without replacement; coupling NO-GO; end-to-end label consistency; final reports |
+
+Registry: 2 validated and 9 experimental, unchanged. `run_decision()` values unchanged; labels stricter.
+
 
 ## Platform V6.2 (branch `model_v6.2`, Sessions 1–5 complete and release review done, 9 December 2026; uncommitted)
 

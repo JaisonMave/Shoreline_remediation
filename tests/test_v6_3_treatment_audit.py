@@ -18,7 +18,7 @@ def test_audit_regenerates_identically(tmp_path):
 
 
 def test_count_and_provenance():
-    c = json.loads((OUT / "count_check.json").read_text())
+    c = json.loads((OUT / "count_check.json").read_text(encoding="utf-8"))
     assert c["rows"] == 1824 and c["matches_report"]
     assert sum(c["rows_by_provenance"].values()) == 1824
     prov = pd.read_csv(OUT / "row_provenance.csv")

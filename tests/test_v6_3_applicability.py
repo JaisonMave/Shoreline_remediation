@@ -19,7 +19,7 @@ GALVESTON = (29.2958, -94.9597)
 # --- boxes come from the models' own data ------------------------------------------------------------------------
 
 def test_edge_loss_box_matches_card():
-    box = json.loads((ROOT / "models/p5_edge_loss_v1.json").read_text())["training_box"]
+    box = json.loads((ROOT / "models/p5_edge_loss_v1.json").read_text(encoding="utf-8"))["training_box"]
     assert A.EDGE_LOSS_BOX == (box["lat_min"], box["lat_max"], box["lon_min"], box["lon_max"])
 
 
