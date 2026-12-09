@@ -97,3 +97,32 @@ def test_vegetation_row_scope_follows_dwh_context():
     assert outside["scope"] == SCOPE_OUTSIDE and outside["outside_validated_scope"] is True
     assert inside["state"] == outside["state"] == "experimental"
     assert inside["value"] == outside["value"]
+
+
+def test_mangrove_rows_are_outside_scope_with_values_unchanged():
+    """F1c: the one-spill mangrove model is never 'in range' at a platform site."""
+    r = dp.run_decision(Scenario(shoreline_type="mangrove", wave_exposure="moderate", oil_category="medium"),
+                        habitat="mangrove", oiling_class="heavy", n_draws=N)
+    rows = [x for x in r.natural_recovery["reference"] if x.get("model_id") == "mangrove_damage_v1"]
+    assert rows and all(x["outside_validated_scope"] and x["scope"] == SCOPE_OUTSIDE for x in rows)
+    model = dp.registry.get("mangrove_damage_v1")
+    first = model.card["outcomes"]["root_documented_dead_share"]["effect_by_year"]
+    assert rows[0]["value"] == next(e["effect"] for e in first if e["year_since_spill"] == 1)
+
+
+def beach_rows(report) -> list:
+    return [x for x in report.natural_recovery["reference"] if x.get("model_id") == "beach_sand_persistence_v1"]
+
+
+def test_beach_reference_scope_follows_scat_area_with_values_unchanged():
+    """F1d: the SCAT persistence curves describe MS/AL/FL sand beaches only."""
+    def run(inputs):
+        return beach_rows(dp.run_decision(inputs, habitat="3A", oiling_class="light", n_draws=N))
+    alabama = run({"lat": 30.25, "lon": -87.70, "esi_main": "3A"})
+    texas = run({"lat": 29.30, "lon": -94.80, "esi_main": "3A"})
+    generic = run(Scenario(shoreline_type="sandy_beach", wave_exposure="moderate", oil_category="medium"))
+    assert alabama and texas and generic
+    assert alabama[0]["scope"] == SCOPE_IN_RANGE and not alabama[0].get("outside_validated_scope")
+    for rows in (texas, generic):
+        assert rows[0]["scope"] == SCOPE_OUTSIDE and rows[0]["outside_validated_scope"] is True
+        assert rows[0]["value"] == alabama[0]["value"]

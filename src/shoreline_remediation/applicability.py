@@ -251,3 +251,21 @@ def treatment_effect_availability(technique: str, habitat_keyword: str = "marsh"
                      "Natural recovery remains the reference.")
     return {"estimate_supported": supported, "best_method": best, "cells": int(len(sel)),
             "max_independent_studies": nmax, "statement": statement}
+
+
+def site_profile(*, habitat_class: str | None, lat: float | None = None, lon: float | None = None,
+                 inputs: dict | None = None, region_tag: str | None = None, horizon_years: float | None = None,
+                 input_grade: str | None = None, registry_states: dict | None = None) -> dict:
+    """Applicability of every scoped model at one site: {model_id: Applicability}. Models that do not represent the
+    habitat appear with status ABSTAIN, so a caller can show "no number, and why" for each endpoint."""
+    states = registry_states or {}
+    return {mid: assess(mid, habitat_class=habitat_class, lat=lat, lon=lon, inputs=inputs, region_tag=region_tag,
+                        horizon_years=horizon_years, input_grade=input_grade, registry_state=states.get(mid))
+            for mid in SCOPES}
+
+
+def profile_summary(profile: dict) -> dict:
+    """Counts by status plus the models that may be called validated here (usually none)."""
+    out = {s: sorted(m for m, a in profile.items() if a.status == s) for s in STATUSES}
+    out["any_number"] = any(a.shows_number for a in profile.values())
+    return out

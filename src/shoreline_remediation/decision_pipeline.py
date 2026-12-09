@@ -26,7 +26,7 @@ import pandas as pd
 
 from . import habitat as hab
 from . import knowledge, provenance, registry
-from .applicability import PAH_DWH_STATION_BOX  # noqa: F401  (re-exported for callers and tests)
+from .applicability import BEACH_SCAT_BOX, PAH_DWH_STATION_BOX  # noqa: F401  (re-exported for callers and tests)
 from . import scenario_composer as sc
 from . import site_evidence as se
 from .data_model import Scenario, TREATMENT_LIBRARY
@@ -468,7 +468,8 @@ def _beach_persistence_reference(ctx: dict):
     i365 = horizons.index(365)
     by_group = {g: {"n_segments": c["n"], "median": c["median"], "lo90": c["lo90"], "hi90": c["hi90"]} for g, c in curves.items()}
     c = by_group[group]
-    return {"quantity": "visible oil still recorded 365 days after the first oiled survey (sand beach, baseline by first oiling category)",
+    in_box, beach_reasons = _beach_scope(ctx)
+    row = {"quantity": "visible oil still recorded 365 days after the first oiled survey (sand beach, baseline by first oiling category)",
             "value": c["median"][i365], "lo90": c["lo90"][i365], "hi90": c["hi90"][i365], "unit": "probability",
             "model_id": model.model_id, "state": "experimental", "state_label": "experimental (gate failed)",
             "evidence_state": "experimental", "scope": "in range", "scope_reasons": list(card.get("caveats_short", [])),
@@ -477,6 +478,25 @@ def _beach_persistence_reference(ctx: dict):
             "note": ("Persistence of visible oil under the 2010-2013 cleanup as it was carried out. Not natural recovery, not a "
                      "treatment comparison. Model did not beat its baseline (gates B-1 and B-2 failed); results differed strongly "
                      "between states. " + "; ".join(card.get("caveats_short", [])))}
+    if not in_box:
+        row.update({"scope": SCOPE_OUTSIDE, "outside_validated_scope": True,
+                    "evidence_state": "experimental (extrapolation outside the DWH SCAT beaches the curves describe)",
+                    "scope_reasons": list(row["scope_reasons"]) + beach_reasons})
+    return row
+
+
+def _beach_scope(ctx: dict) -> tuple[bool, list]:
+    """(inside the DWH SCAT beach area, reasons). F1d: the curves come from MS/AL/FL SCAT segments only."""
+    site = ctx.get("site")
+    if site is None:
+        return False, ["no location given: the persistence curves describe DWH SCAT sand beaches (MS, AL, FL) only"]
+    lat, lon = _num(site.get("lat")), _num(site.get("lon"))
+    if lat is None or lon is None:
+        return False, ["site has no coordinates, so DWH SCAT beach context cannot be confirmed"]
+    la0, la1, lo0, lo1 = BEACH_SCAT_BOX
+    if not (la0 <= lat <= la1 and lo0 <= lon <= lo1):
+        return False, ["site lies outside the DWH SCAT sand beaches (Mississippi, Alabama, Florida) the curves describe"]
+    return True, []
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -676,6 +696,10 @@ def _pah_outside_fields(reasons: list) -> dict:
 
 
 
+MANGROVE_OUTSIDE_REASON = ("mangrove_damage_v1 describes one spill (Bahia Las Minas, Panama, 1986); at any other site it is an "
+                           "extrapolation, not a forecast for this site")
+
+
 def _reference_rows(ctx: dict, natural_tidy, anchor: int) -> list:
     rows = []
     hc, oiling = ctx["habitat_class"], ctx["oiling"]
@@ -687,7 +711,12 @@ def _reference_rows(ctx: dict, natural_tidy, anchor: int) -> list:
                                          fields={"year_since_spill": ys}), ScenarioRequest(horizon_years=ys))
             rows.append({"quantity": f"oiling effect on share of prop roots recorded dead, year {ys} after the spill",
                          "value": p.value, "lo90": p.interval_lo, "hi90": p.interval_hi, "unit": p.unit,
-                         "model_id": model.model_id, "state": p.state, "scope": p.scope, "scope_reasons": p.scope_reasons,
+                         "model_id": model.model_id, "state": p.state,
+                         # V6.3 similar-defect audit (F1c): the model describes one spill (Bahia Las Minas, Panama, 1986);
+                         # the platform has no site at that spill, so every mangrove run is outside it. Values unchanged.
+                         "scope": SCOPE_OUTSIDE, "scope_reasons": list(p.scope_reasons) + [MANGROVE_OUTSIDE_REASON],
+                         "outside_validated_scope": True,
+                         "evidence_state": "experimental (extrapolation outside the one spill the model describes)",
                          "note": "oiled minus unoiled; damage was still rising in year 4-5, so no recovery time can be given"})
         rows.append(_no_model("PAH-sum half-life", "marsh soil model; not used for mangrove"))
         rows.append(_no_model("vegetation time to 80% of reference", "marsh curve; not used for mangrove"))
