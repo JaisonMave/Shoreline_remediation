@@ -47,3 +47,5 @@ data/external/txy_marsh_v2/** text eol=crlf
 results/v6_2_regional/applicability_matrix.csv -text whitespace=cr-at-eol
 results/v6_2_treatment/acquisition_candidates.csv -text whitespace=cr-at-eol
 results/v6_2_treatment/duplicate_overlap.csv -text whitespace=cr-at-eol
+docs/V6_3_HQ_1_1_PROTOCOL.md -text
+docs/V6_3_HQ_1_1_ANNOTATION_GUIDE.md -text

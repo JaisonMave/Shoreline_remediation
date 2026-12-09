@@ -1,0 +1,4 @@
+frozen_utc 2026-12-09T17:42Z
+60f61bbe620c4e3f90609f4953b5d15fa82a36aa247d3c855d3df9ac4e80d1f9  docs/V6_3_HQ_1_1_PROTOCOL.md
+2278164c54fb6ad6d5be7688a501a5370f7fc049ff66b13676b1f1fb1d796f99  docs/V6_3_HQ_1_1_ANNOTATION_GUIDE.md
+labels_existing_at_freeze none

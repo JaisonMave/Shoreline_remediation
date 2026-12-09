@@ -64,6 +64,19 @@ def check_protected() -> int:
     print(f"protected paths checked: {len(present)} present of {len(PROTECTED)}; baseline {BASELINE_SHA[:7]}")
     for p in bad:
         print(f"  CHANGED: {p}")
+    # Freezes made during the programme: every results/v6_3*/**/protocol_freeze.txt lists "sha256  path" lines.
+    import hashlib
+    for fz in sorted(ROOT.glob("results/v*_*/**/protocol_freeze.txt")):
+        if not any(part.startswith(("v6_3", "v6_4", "v6_5", "v7_", "v8_")) for part in fz.relative_to(ROOT).parts):
+            continue
+        for line in fz.read_text(encoding="utf-8").splitlines():
+            parts = line.split()
+            if len(parts) == 2 and len(parts[0]) == 64:
+                f = ROOT / parts[1]
+                ok = f.exists() and hashlib.sha256(f.read_bytes()).hexdigest() == parts[0]
+                print(f"  freeze {'ok ' if ok else 'BAD'} {parts[1]}")
+                if not ok:
+                    bad.append(parts[1])
     print("PASS" if not bad else f"FAIL ({len(bad)} changed)")
     return 0 if not bad else 1
 
