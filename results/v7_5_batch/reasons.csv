@@ -1,0 +1,9 @@
+model_id,reason,n_cells
+edge_loss_v1,missing or invalid essential input(s): pre_rate,10982
+edge_loss_v1,Out of scope: not a marsh edge in 2010 (almost all land or all water in the cell).,8575
+edge_loss_v1,habitat not established; the model needs a confirmed habitat,6084
+edge_loss_v1,"missing or invalid essential input(s): water_1km_2010, water_250m_2010, fetch_mean_m, pre_rate",4591
+edge_loss_v1,Out of scope: imagery failed the quality checks for this cell.,2070
+edge_loss_v1,Out of scope: 2010 aerial and 2007-2009 Landsat land maps disagree by more than 0.4 here.,406
+pah_decline_v1,habitat not established; the model needs a confirmed habitat,6084
+pah_decline_v1,site lies outside Deepwater Horizon soil-PAH station area (LA to AL),367
