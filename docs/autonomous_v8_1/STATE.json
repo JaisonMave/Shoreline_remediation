@@ -6,22 +6,25 @@
   "branch": "model_v8.1",
   "expected_packages": 10,
   "milestone": "V8.1",
-  "current_task": "W81-4",
-  "next_action": "W81-4 targeted treated-vs-untreated data search; then W81-5..7 docs; W81-8 dashboard + browser checks",
+  "current_task": "W81-8",
+  "next_action": "W81-8 dashboard integration + real desktop/mobile browser checks; then W81-9, W81-10, final report",
   "pending_tests": [],
   "blockers": [
     "B-01",
     "B-02",
     "B-03",
-    "B-04"
+    "B-04",
+    "B-05",
+    "B-06",
+    "B-07"
   ],
   "last_verified_remote_sha": "31ce711174d622660c4d3d2a41d47490b54cef5a",
   "lock": {
     "holder_session": "session_01MX3A3Szd5zYxfyHf3Ucofi",
-    "heartbeat_utc": "2026-12-09T19:14:46Z",
+    "heartbeat_utc": "2026-12-09T19:20:35Z",
     "stale_after_hours": 3
   },
-  "updated_utc": "2026-12-09T19:14:46Z",
+  "updated_utc": "2026-12-09T19:20:35Z",
   "continuation": {
     "mechanism": "Claude Code scheduled task (create_new_session_on_fire)",
     "trigger_id": "trig_01H26qY84fdfPqdJQRLGoAqH",

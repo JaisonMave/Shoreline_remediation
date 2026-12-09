@@ -10,3 +10,11 @@ DECISION_LOG). `scripts/autonomous_guard.py` takes `AUTONOMOUS_DIR` and `expecte
 also fails if the V6.3–V8 completion record differs from `31ce711`.
 
 **Next action:** see STATE.json.
+
+## Session 1 (continued) — W81-4..W81-7
+
+- W81-4 `docs/V8_1_TREATMENT_DATA_SEARCH.md`, `results/v8_1_treatment_search/candidates.csv`: no gate cell reaches M3/M4.
+- W81-5 `docs/V8_1_COLLABORATION_DRAFTS.md`: R1 CWV Q1–Q7, R2–R5 data requests. Not sent.
+- W81-6 `docs/V8_1_TEXAS_HOLDOUT_READINESS.md`: recommend keeping the hold-out unspent.
+- W81-7 `docs/V8_1_PAH_INDEPENDENT_VALIDATION_READINESS.md`: independent validation not feasible now; transfer-test template.
+- New blockers B-06, B-07. Next: W81-8 dashboard integration with real browser checks.
