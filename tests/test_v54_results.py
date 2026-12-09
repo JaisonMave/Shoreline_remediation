@@ -437,7 +437,10 @@ def test_results_module_never_calls_the_decision_engine():
 
 def test_models_page_caption_separates_overall_metrics_from_one_site_error():
     at = new_app()
-    at.segmented_control(key="page").set_value("models").run()
+    # V6.3: V6.2 made "models" a sub-page of Evidence & Confidence (as in test_v54_shell.py); navigation only.
+    at.segmented_control(key="page").set_value("evidence").run()
+    at.session_state["sr_subpage"] = "models"
+    at.run()
     assert any("error at one site" in c.value and "nothing about the overall accuracy" in c.value for c in at.caption)
 
 
