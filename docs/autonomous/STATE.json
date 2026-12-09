@@ -3,9 +3,9 @@
   "baseline_sha": "07dd524885fa78f5248b93e040a6e5bab569148d",
   "plan_commit_on_model_v6_2": "678b2646f23828ef6be0795f882b24c412e9e37d",
   "branch": "model_v6.3",
-  "milestone": "V6.3",
-  "current_task": "V63-1",
-  "next_action": "V63-4 (feature audit: Haiku agent writing results/v6_3/feature_audit.csv; orchestrator to verify and write docs/V6_3_FEATURE_DICTIONARY.md), then V63-1 close-out from suite results, then V63-8 milestone report.",
+  "milestone": "V6.3/V6.4",
+  "current_task": "V63-4",
+  "next_action": "Verify Haiku feature audit (results/v6_3/feature_audit.csv) and write docs/V6_3_FEATURE_DICTIONARY.md; close V63-1 with suite results; V63-8 milestone report; then V64-1 metric extension, V64-3 transfer of E-V64-2a candidates (post-hoc), V64-4 PAH, V64-5 vegetation.",
   "pending_tests": [
     "full suite per-file run (scripts in docs/autonomous/RESOURCE_POLICY.md)"
   ],
@@ -13,10 +13,10 @@
   "last_verified_remote_sha": "678b2646f23828ef6be0795f882b24c412e9e37d",
   "lock": {
     "holder_session": "session_01MX3A3Szd5zYxfyHf3Ucofi",
-    "heartbeat_utc": "2026-12-09T17:42:34Z",
+    "heartbeat_utc": "2026-12-09T17:45:48Z",
     "stale_after_hours": 3
   },
-  "updated_utc": "2026-12-09T17:42:34Z",
+  "updated_utc": "2026-12-09T17:45:48Z",
   "continuation": {
     "mechanism": "Claude Code scheduled task (create_new_session_on_fire)",
     "trigger_id": "trig_01F6L8dmENryBehVvRVEFqJ9",
