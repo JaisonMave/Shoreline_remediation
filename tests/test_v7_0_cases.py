@@ -73,3 +73,12 @@ def test_engine_tiers_for_generic_cases(habitat, tier):
 def test_missing_essential_inputs_abstain_not_fill():
     a = A.assess("edge_loss_v1", habitat_class="salt_marsh", lat=BJ.lat, lon=BJ.lon, inputs={"pre_rate": 1.0})
     assert a.status == A.ABSTAIN and "fetch_mean_m" in a.abstain_reasons[0]
+
+
+def test_site_without_oiling_states_the_assumption_instead_of_citing_scat():
+    """V7.0-2: a site record with no SCAT oiling is not silently treated as observed 'no oil'."""
+    r = dp.run_decision({"lat": 29.45, "lon": -89.90}, n_draws=200)
+    assert r.characterisation["oiling_basis"] == dp.OILING_NOT_GIVEN
+    assert dp.OILING_NOT_GIVEN in r.characterisation["assumptions"]
+    real = dp.run_decision({"lat": 29.45, "lon": -89.90, "max_oiling": "Heavy"}, n_draws=200)
+    assert real.characterisation["oiling_basis"] == "site max_oiling (SCAT)"

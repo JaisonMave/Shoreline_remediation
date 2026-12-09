@@ -364,6 +364,10 @@ def _refusal(contaminant: str, objective: str, response_zone: str) -> str | None
     return "Out of scope: " + "; ".join(reasons) + ". " + OUT_OF_SCOPE_TEXT[0].upper() + OUT_OF_SCOPE_TEXT[1:] + "."
 
 
+OILING_NOT_GIVEN = ("oiling NOT GIVEN: the site record has no SCAT max_oiling and no oiling class was entered; ASSUMED no oil "
+                    "observed (NOO). Enter the observed oiling class to assess an oiled site")
+
+
 def _characterise(inputs, habitat, oiling_class, oil, season, assumptions) -> dict:
     site = None
     if isinstance(inputs, Scenario):
@@ -380,6 +384,10 @@ def _characterise(inputs, habitat, oiling_class, oil, season, assumptions) -> di
             site["max_oiling"] = oiling_class
         oiling = site.get("max_oiling") or "NOO"
         oiling_basis = "input" if oiling_class else "site max_oiling (SCAT)"
+        if not oiling_class and not site.get("max_oiling"):
+            # V7.0-2: the site record has no SCAT oiling; say that NOO is an assumption instead of citing SCAT for it.
+            oiling_basis = OILING_NOT_GIVEN
+            assumptions = list(assumptions or []) + [OILING_NOT_GIVEN]
         oil_default = "light"
         scenario = se.site_scenario(site, oil_category=oil_default)
     else:
