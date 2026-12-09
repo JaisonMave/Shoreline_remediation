@@ -64,8 +64,8 @@ No metric moved because of a model change. The differences are in labelling, evi
 
 ## Tests
 
-Final suite at `74a53ea`, one process (`python -m pytest -q -p no:cacheprovider tests/`): **RESULT_PLACEHOLDER**.
-Files edited after collection (documentation and test-encoding fixes) were re-run separately: **RERUN_PLACEHOLDER**.
+Final suite at `74a53ea`, one process (`python -m pytest -q -p no:cacheprovider tests/`): **2,285 passed, 0 failed, 3 skipped** (the skips are the gitignored raw Grand Bay, Guadalete and Refugio archives); 1,104 s; peak RSS 834 MB; exit 0.
+Files edited after collection (documentation and test-encoding fixes) were re-run separately: **64 passed, 0 failed**.
 
 ## Failures and blockers preserved
 

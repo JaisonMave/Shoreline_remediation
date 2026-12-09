@@ -34,7 +34,7 @@ Branch `model_v6.3`, 9 December 2026.
 | --- | --- | --- |
 | Per file, V6.3 | `bash scripts/run_suite_per_file.sh` | 114 files: 2,182 passed, 2 failed (pre-existing navigation breaks F17/F18, fixed afterwards), 3 skipped |
 | Single process, V6.3 | `python -m pytest -q -p no:cacheprovider tests/` | 2,232 passed, 0 failed, 3 skipped; peak 850 MB; 1,120 s |
-| Final, V8 | same command at `74a53ea` | see `docs/V8_FINAL_RELEASE_REPORT.md` §Tests |
+| Final, V8 | same command at `74a53ea` | 2,285 passed, 0 failed, 3 skipped; 1,104 s; peak 834 MB; exit 0 |
 
 The 3 skips need gitignored raw archives (Grand Bay, Guadalete, Refugio).
 

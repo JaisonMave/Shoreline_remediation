@@ -1,22 +1,20 @@
 {
-  "programme_status": "IN_PROGRESS",
+  "programme_status": "COMPLETE",
   "baseline_sha": "07dd524885fa78f5248b93e040a6e5bab569148d",
   "plan_commit_on_model_v6_2": "678b2646f23828ef6be0795f882b24c412e9e37d",
   "branch": "model_v6.3",
-  "milestone": "V6.3/V6.4",
-  "current_task": "V63-1",
-  "next_action": "Write docs/V6_3_FOUNDATION_AUDIT.md (suite + exit-137), close V63-1, V6.3/V6.4 milestone reports, then V70-2..V70-7",
-  "pending_tests": [
-    "full suite per-file run (scripts in docs/autonomous/RESOURCE_POLICY.md)"
-  ],
+  "milestone": "V8.0",
+  "current_task": "none",
+  "next_action": "None for agents; human items B-01..B-04 in BLOCKERS.md",
+  "pending_tests": [],
   "blockers": [],
   "last_verified_remote_sha": "678b2646f23828ef6be0795f882b24c412e9e37d",
   "lock": {
-    "holder_session": "session_01MX3A3Szd5zYxfyHf3Ucofi",
-    "heartbeat_utc": "2026-12-09T17:59:36Z",
+    "holder_session": null,
+    "heartbeat_utc": "2026-12-09T20:00:00Z",
     "stale_after_hours": 3
   },
-  "updated_utc": "2026-12-09T17:59:36Z",
+  "updated_utc": "2026-12-09T18:41:26Z",
   "continuation": {
     "mechanism": "Claude Code scheduled task (create_new_session_on_fire)",
     "trigger_id": "trig_01F6L8dmENryBehVvRVEFqJ9",
