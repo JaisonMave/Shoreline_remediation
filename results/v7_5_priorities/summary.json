@@ -1,0 +1,95 @@
+{
+  "n_cells": 45404,
+  "action_counts": {
+    "outside_model_domain": 16419,
+    "none": 12696,
+    "acquire_inputs": 7729,
+    "verify_habitat": 6084,
+    "recheck_imagery": 2476
+  },
+  "top_blocks": {
+    "acquire_inputs": [
+      {
+        "cell_2km": "390_1617",
+        "basin": "barataria",
+        "n_cells": 99
+      },
+      {
+        "cell_2km": "378_1622",
+        "basin": "barataria",
+        "n_cells": 97
+      },
+      {
+        "cell_2km": "389_1617",
+        "basin": "barataria",
+        "n_cells": 92
+      },
+      {
+        "cell_2km": "392_1622",
+        "basin": "barataria",
+        "n_cells": 90
+      },
+      {
+        "cell_2km": "427_1654",
+        "basin": "breton",
+        "n_cells": 87
+      }
+    ],
+    "recheck_imagery": [
+      {
+        "cell_2km": "358_1611",
+        "basin": "terrebonne",
+        "n_cells": 107
+      },
+      {
+        "cell_2km": "357_1610",
+        "basin": "terrebonne",
+        "n_cells": 83
+      },
+      {
+        "cell_2km": "396_1625",
+        "basin": "barataria",
+        "n_cells": 78
+      },
+      {
+        "cell_2km": "351_1613",
+        "basin": "terrebonne",
+        "n_cells": 70
+      },
+      {
+        "cell_2km": "352_1614",
+        "basin": "terrebonne",
+        "n_cells": 70
+      }
+    ],
+    "verify_habitat": [
+      {
+        "cell_2km": "371_1609",
+        "basin": "terrebonne",
+        "n_cells": 86
+      },
+      {
+        "cell_2km": "396_1619",
+        "basin": "barataria",
+        "n_cells": 80
+      },
+      {
+        "cell_2km": "361_1608",
+        "basin": "terrebonne",
+        "n_cells": 76
+      },
+      {
+        "cell_2km": "397_1619",
+        "basin": "barataria",
+        "n_cells": 75
+      },
+      {
+        "cell_2km": "414_1621",
+        "basin": "barataria",
+        "n_cells": 71
+      }
+    ]
+  },
+  "order_note": "Order within an action = number of affected cells (display convention); not a value-of-information ranking and not an operational prescription.",
+  "value_of_information": "not computed: no validated loss function or decision cost exists"
+}

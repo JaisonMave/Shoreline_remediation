@@ -36,3 +36,12 @@ def test_missing_inputs_abstain_and_out_of_scope_is_extrapolation():
 def test_summary_stores_no_prediction():
     text = (ROOT / "results/v7_5_batch/by_block.csv").read_text(encoding="utf-8").splitlines()[0]
     assert "pred" not in text and "rate" not in text
+
+
+def test_priorities_cover_every_cell_without_value_of_information_claims():
+    import v7_5_priorities as P
+    s = json.loads((ROOT / "results/v7_5_priorities/summary.json").read_text(encoding="utf-8"))
+    assert sum(s["action_counts"].values()) == SUMMARY["n_cells"] and "other" not in s["action_counts"]
+    assert s["action_counts"]["none"] == SUMMARY["applicability_counts"]["edge_loss_v1"]["validated_in_scope"]
+    assert "not computed" in s["value_of_information"] and "display convention" in s["order_note"]
+    assert P.action_of("river_delta", A.ABSTAIN, "missing or invalid essential input(s): pre_rate") == "outside_model_domain"

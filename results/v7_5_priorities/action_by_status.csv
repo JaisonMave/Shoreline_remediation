@@ -1,0 +1,9 @@
+action,status,n_cells
+acquire_inputs,image_quality,2023
+acquire_inputs,no_pre_spill_trend,5706
+none,in_scope,12696
+outside_model_domain,not_edge_2010,11828
+outside_model_domain,river_delta,4591
+recheck_imagery,image_quality,2070
+recheck_imagery,measurement_disagreement,406
+verify_habitat,not_salt_marsh,6084
