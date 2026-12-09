@@ -18,3 +18,28 @@ fixes the details §3 leaves open. It changes no gate, metric or candidate. The 
 
 After drawing, `results/v8_1_hq11/protocol_freeze.txt` records the SHA-256 of the sample file, the chip manifest and
 every chip. The guard checks these hashes at every commit, so the sample cannot change silently.
+
+## Amendment A1 (2026-12-09, before any label, before freezing)
+
+The first draw under the rules above used the map-point radius of each location (3–10 km). Excluding the HQ-1.0
+blocks left only 68 drawable cells. Eligible cells per location were: Grand Bay 2, Guadalete 6, Ile Grande 0, Ram Island
+3, Wild Harbor 0, Taean 0, and Bay Jimmy 418. HQ-1.0 had sampled points across the whole map-point disc, so its 2 km
+blocks cover almost every candidate there. That draw was discarded without being committed or frozen. It holds no
+labels and no feature or model output was computed for it. Only the counts above were read.
+
+**Applied instead:** cells within **location radius + 5 km** of the location centre, with all other rules unchanged.
+This is inside the WorldCover and tidal-marsh grids already cached for the map points (radius + 11 km). The counts
+seen before choosing were:
+
+| Extension | GB | GV | Ile Grande | Ram Island | Wild Harbor | Taean | Bay Jimmy | Drawable of 400 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| + 0 km | 2 | 6 | 0 | 3 | 0 | 0 | 418 | 68 |
+| + 5 km | 719 | 607 | 60 | 153 | 393 | 69 | 2,080 | 399–400 |
+| + 10 km | 488 | 796 | 56 | 263 | 295 | 64 | 2,781 | 398 |
+
+The smallest extension that makes every location drawable was chosen. The + 10 km counts are lower at some locations
+because cells near the grid border have incomplete land-fraction support.
+
+The change is a feasibility parameter (sampling area). It does not change any gate, metric, candidate, label definition
+or split rule. Cells drawn in the wider area lie up to 5 km beyond the map-point discs, so HQ-1.1 precision describes
+tidal-marsh edge cells in the wider surroundings of each location.
