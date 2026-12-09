@@ -26,6 +26,7 @@ import pandas as pd
 
 from . import habitat as hab
 from . import knowledge, provenance, registry
+from .applicability import PAH_DWH_STATION_BOX  # noqa: F401  (re-exported for callers and tests)
 from . import scenario_composer as sc
 from . import site_evidence as se
 from .data_model import Scenario, TREATMENT_LIBRARY
@@ -645,10 +646,9 @@ def _outside_fields(scope: str) -> dict:
             "extrapolation_note": se.OUTSIDE_SCOPE_FORECAST_NOTE, "scope": scope}
 
 
-# Bounding box of the 200 Deepwater Horizon soil-PAH stations behind pah_decline_v1, read from the frozen station table
-# results/pah_decline/station_campaign.csv (lat 28.998-30.388, lon -91.112 to -87.458; LA to AL). V6.3 fix of defect F1
-# (docs/V6_2_BASELINE_AUDIT.md): outside this box, or with no location, the PAH half-life is an extrapolation.
-PAH_DWH_STATION_BOX = {"lat_min": 28.99776, "lat_max": 30.387585, "lon_min": -91.1118, "lon_max": -87.45789}
+# V6.3 fix of defect F1 (docs/V6_2_BASELINE_AUDIT.md): outside the area of the 200 Deepwater Horizon soil-PAH stations
+# (applicability.PAH_DWH_STATION_BOX, from results/pah_decline/station_campaign.csv), or with no location, the PAH
+# half-life is an extrapolation.
 PAH_OUTSIDE_SCOPE_NOTE = (
     "PAH half-life computed outside the validated scope: pah_decline_v1 was fitted and tested on Deepwater Horizon salt-marsh "
     "stations only (one spill, northern Gulf of Mexico, 2011-2013). Here it is an extrapolation, not a validated prediction.")

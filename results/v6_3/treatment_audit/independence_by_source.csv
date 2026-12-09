@@ -1,0 +1,21 @@
+independence_group,source_id,rows,sites,spills,units,arms,habitat_class,provenance
+bay_jimmy_plots,zengel2015_S1_table,83,1,1,6,treated;unoiled_reference;untreated_control,salt_marsh,study_summary
+bay_jimmy_plots,zengel2021_griidc_planting,420,1,1,20,treated;unoiled_reference;untreated_control,salt_marsh,original_measurement
+bay_jimmy_plots,zengel2022_griidc_erosion,945,1,1,87,treated;unoiled_reference;untreated_control,salt_marsh,derived_from_original;original_measurement
+bay_jimmy_plots,zengel2022_meta_veg_ZengelB,276,1,1,28,treated;unoiled_reference;untreated_control,salt_marsh,original_measurement
+lit:10.1016/0143-1471(84)90003-5,doi:10.1016/0143-1471(84)90003-5,4,1,2,4,treated;untreated_control,salt_marsh,ai_extracted
+lit:10.1016/s0269-7491(00)00133-0,doi:10.1016/s0269-7491(00)00133-0,2,1,1,2,treated;untreated_control,salt_marsh,ai_extracted
+lit:10.1021/es950754r,doi:10.1021/es950754r,10,1,1,10,treated;untreated_control,sand_beach,ai_extracted
+lit:10.1038/s41598-022-18102-1,doi:10.1038/s41598-022-18102-1,4,1,1,4,unoiled_reference;untreated_control,salt_marsh,ai_extracted
+lit:10.7289/V5/TM-NOS-NCCOS-232,doi:10.7289/V5/TM-NOS-NCCOS-232,18,1,2,18,treated;untreated_control,artificial;salt_marsh,ai_extracted
+lit:10.7901/2169-3358-1987-1-439,doi:10.7901/2169-3358-1987-1-439,4,1,1,4,treated;untreated_control,sand_beach,ai_extracted
+lit:Houghton JP et al. (1993a) NOAA Tech. Memo. NOS ORCA 67.,cite:Houghton JP et al. (1993a) NOAA Tech. Memo. NOS ORCA 67.,2,1,1,2,treated;untreated_control,rocky_or_gravel,ai_extracted
+lit:Houghton JP et al. (1993b) NOAA Tech. Memo. NOS ORCA 73.,cite:Houghton JP et al. (1993b) NOAA Tech. Memo. NOS ORCA 73.,18,6,4,18,treated;treatment_unknown;untreated_control,rocky_or_gravel,ai_extracted
+lit:Houghton JP et al. (1993b) NOAA Tech. Memo. NOS ORCA 73_ Fuk,cite:Houghton JP et al. (1993b) NOAA Tech. Memo. NOS ORCA 73_ Fuk,2,1,1,2,treated;treatment_unknown,rocky_or_gravel,ai_extracted
+lit:Houghton JP et al. (1996) NOAA Tech. Memo. NOS ORCA 91_ Vol.,cite:Houghton JP et al. (1996) NOAA Tech. Memo. NOS ORCA 91_ Vol.,12,2,2,12,treated;untreated_control,rocky_or_gravel,ai_extracted
+lit:Houghton JP_ Fukuyama AK_ Lees DC_ Hague PJ_ Cumberland HL_ ,cite:Houghton JP_ Fukuyama AK_ Lees DC_ Hague PJ_ Cumberland HL_ ,8,1,1,8,treated;untreated_control,rocky_or_gravel,ai_extracted
+lit:Houghton JP_ Fukuyama AK_ Lees DC_ Teas H III_ Cumberland HL,cite:Houghton JP_ Fukuyama AK_ Lees DC_ Teas H III_ Cumberland HL,2,1,1,2,treated;untreated_control,rocky_or_gravel,ai_extracted
+lit:Houghton JP_ Gilmour RH_ Lees DC_ Hague PJ_ Cumberland HL_ H,cite:Houghton JP_ Gilmour RH_ Lees DC_ Hague PJ_ Cumberland HL_ H,2,1,1,2,treated;untreated_control,rocky_or_gravel,ai_extracted
+lit:Houghton JP_ Gilmour RH_ Lees DC_ Hague PJ_ Driskell WB_ Lin,cite:Houghton JP_ Gilmour RH_ Lees DC_ Hague PJ_ Driskell WB_ Lin,2,1,1,2,treated;untreated_control,rocky_or_gravel,ai_extracted
+lit:Michel J_ Lehmann SM_ Henry CB Jr (1998) Oiling and Cleanup ,cite:Michel J_ Lehmann SM_ Henry CB Jr (1998) Oiling and Cleanup ,4,1,2,4,treated;untreated_control,salt_marsh,ai_extracted
+lit:Zhu X_ Venosa AD_ Suidan MT_ Lee K (2001) Guidelines for the,cite:Zhu X_ Venosa AD_ Suidan MT_ Lee K (2001) Guidelines for the,6,1,1,6,treated;untreated_control,sand_beach,ai_extracted

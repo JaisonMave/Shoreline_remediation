@@ -21,3 +21,7 @@ Gates are fixed here before results are seen. They may be tightened, never loose
 - Intervals: empirical coverage on held-out groups within ±0.10 of nominal to be described as calibrated for that scope.
 
 A failed gate is a completed research task (NO_GO_SCIENTIFIC), never a validated capability.
+
+## Tightenings recorded after V6.2 (never loosenings)
+- 2026-12-09 (V63-5): for any treatment-effect analysis, independence is counted per **spill × research programme**,
+  with sites as sub-units; several citations reporting one programme count once. The frozen V6.2 protocol is unchanged.

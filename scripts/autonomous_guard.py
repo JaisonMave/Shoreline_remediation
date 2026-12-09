@@ -4,6 +4,7 @@ Subcommands
   protected   Verify that no protected path differs from the V6.2 baseline commit (Gate A).
   state       Validate docs/autonomous/STATE.json and TASK_REGISTER.csv (schema, statuses, 43 packages).
   write-state KEY=VALUE ...  Atomically update top-level STATE.json fields (write temp file, then os.replace).
+  set-task TASK_ID FIELD=VALUE ...  Update fields of one TASK_REGISTER.csv row (atomic replace).
 
 Exit code 0 = pass, 1 = fail. Uses only the standard library and git.
 """
@@ -113,12 +114,42 @@ def write_state(pairs: list[str]) -> int:
     return 0
 
 
+def set_task(task_id: str, pairs: list[str]) -> int:
+    path = AUTO / "TASK_REGISTER.csv"
+    with open(path, newline="", encoding="utf-8") as fh:
+        reader = csv.DictReader(fh)
+        cols, rows = reader.fieldnames, list(reader)
+    hit = [r for r in rows if r["task_id"] == task_id]
+    if len(hit) != 1:
+        print(f"task {task_id} not found")
+        return 1
+    for p in pairs:
+        k, v = p.split("=", 1)
+        if k not in cols:
+            print(f"unknown field {k}")
+            return 1
+        if k == "status" and v not in STATUSES:
+            print(f"bad status {v}")
+            return 1
+        hit[0][k] = v
+    fd, tmp = tempfile.mkstemp(dir=AUTO, suffix=".tmp")
+    with os.fdopen(fd, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    os.replace(tmp, path)
+    print(f"{task_id}: " + ", ".join(p.split("=")[0] for p in pairs))
+    return 0
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "protected":
         sys.exit(check_protected())
     if cmd == "state":
         sys.exit(check_state())
+    if cmd == "set-task":
+        sys.exit(set_task(sys.argv[2], sys.argv[3:]))
     if cmd == "write-state":
         sys.exit(write_state(sys.argv[2:]))
     print(__doc__)

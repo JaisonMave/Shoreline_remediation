@@ -151,7 +151,11 @@ def test_dashboard_out_of_scope_cell_has_no_prediction(app):
 
 def test_dashboard_scenario_view_still_runs():
     at = _fresh_app()
-    at.segmented_control(key="page").set_value("legacy").run()
+    # V6.3: the V6.2 navigation made "legacy" a sub-page of Evidence & Confidence (as in test_dashboard_v5.py); only the
+    # navigation is updated, the assertions are unchanged.
+    at.segmented_control(key="page").set_value("evidence").run()
+    at.session_state["sr_subpage"] = "legacy"
+    at.run()
     at.sidebar.button[0].click().run()
     assert not at.exception, at.exception
     at.segmented_control(key="scenario_section").set_value("Method test (synthetic data)").run()
