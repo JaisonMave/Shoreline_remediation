@@ -50,7 +50,8 @@ def assess_cell(row, states: dict) -> dict:
            "habitat_class": hab or "not_established"}
     for m in MODELS:
         a = A.assess(m, habitat_class=hab, lat=row["lat"], lon=row["lon"], inputs=inputs,
-                     extra_reasons=extra if m == "edge_loss_v1" else [], registry_state=states[m])
+                     extra_reasons=extra if m == "edge_loss_v1" else [], registry_state=states[m],
+                     site_confirmed=row["status"] == "in_scope")   # V8.1: mapped in-scope cell (status from the cell table)
         out[m] = a.status
         out[m + "_reason"] = (a.abstain_reasons or a.reasons or [""])[0]
     return out

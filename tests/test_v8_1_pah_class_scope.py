@@ -83,3 +83,13 @@ def test_observed_oiling_class_in_scope_stays_validated():
     r = dp.run_decision({"lat": BAY_JIMMY[0], "lon": BAY_JIMMY[1], "max_oiling": "Heavy"}, n_draws=200)
     rows = [x for x in r.natural_recovery.get("reference", []) if x["quantity"] == "PAH-sum half-life (heavy)"]
     assert rows and not rows[0].get("outside_validated_scope")
+
+
+def test_edge_loss_box_alone_is_not_validated():
+    """V8.1 W81-1: a point inside the Louisiana training box is validated only if confirmed as a mapped in-scope cell."""
+    inp = {"water_1km_2010": 0.4, "water_250m_2010": 0.5, "fetch_mean_m": 800.0, "pre_rate": 1.2}
+    a = A.assess("edge_loss_v1", habitat_class="salt_marsh", lat=BAY_JIMMY[0], lon=BAY_JIMMY[1], inputs=inp)
+    assert a.status == A.EXTRAPOLATION and "not confirmed" in a.reasons[0]
+    b = A.assess("edge_loss_v1", habitat_class="salt_marsh", lat=BAY_JIMMY[0], lon=BAY_JIMMY[1], inputs=inp,
+                 site_confirmed=True)
+    assert b.status == A.VALIDATED

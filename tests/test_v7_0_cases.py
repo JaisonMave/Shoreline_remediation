@@ -40,7 +40,9 @@ CASES = {
 @pytest.mark.parametrize("name", list(CASES))
 def test_case_profile(name):
     hab, lat, lon, validated, abstain_all = CASES[name]
-    prof = A.site_profile(habitat_class=hab, lat=lat, lon=lon, inputs=EDGE, horizon_years=2)
+    # V8.1: only the Bay Jimmy case is one of the mapped in-scope cells; elsewhere the box alone is not enough
+    prof = A.site_profile(habitat_class=hab, lat=lat, lon=lon, inputs=EDGE, horizon_years=2,
+                          site_confirmed=(name == "bay_jimmy_cell"))
     s = A.profile_summary(prof)
     assert set(s[A.VALIDATED]) == validated, (name, s)
     assert s["any_number"] is (not abstain_all), (name, s)

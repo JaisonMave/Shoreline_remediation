@@ -25,7 +25,8 @@ def test_engine_rows_profile_and_display_grade_agree(name):
     site = {**BJ, **CASES[name]}
     report = dp.run_decision(site, n_draws=200)
     profile = A.site_profile(habitat_class="salt_marsh", lat=site["lat"], lon=site["lon"],
-                             inputs={**{k: site[k] for k in INPUTS}, "oiling_class": site["max_oiling"]})
+                             inputs={**{k: site[k] for k in INPUTS}, "oiling_class": site["max_oiling"]},
+                             site_confirmed=site.get("status") == "in_scope")   # V8.1: mapped in-scope cell
     rows = [r for r in report.natural_recovery["reference"] if r.get("model_id") in ("edge_loss_v1", "pah_decline_v1")]
     assert {r["model_id"] for r in rows} == {"edge_loss_v1", "pah_decline_v1"}
     for r in rows:

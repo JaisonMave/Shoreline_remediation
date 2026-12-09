@@ -56,7 +56,8 @@ def test_every_scope_is_a_registered_model():
 # --- statuses ------------------------------------------------------------------------------------------------------
 
 def test_validated_in_scope_only_for_validated_model_inside_every_dimension():
-    a = A.assess("edge_loss_v1", habitat_class="salt_marsh", lat=BAY_JIMMY[0], lon=BAY_JIMMY[1], inputs=EDGE_INPUTS)
+    a = A.assess("edge_loss_v1", habitat_class="salt_marsh", lat=BAY_JIMMY[0], lon=BAY_JIMMY[1], inputs=EDGE_INPUTS,
+                 site_confirmed=True)   # V8.1: the box alone is not enough; the site must be a mapped in-scope cell
     assert a.status == A.VALIDATED and a.may_be_called_validated and a.reasons == []
 
 

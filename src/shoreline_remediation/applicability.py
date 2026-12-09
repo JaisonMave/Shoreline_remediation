@@ -99,12 +99,17 @@ class ModelScope:
     depth_cm: tuple | None = None   # (top, bottom) of the depth interval the model represents
     basis: str | None = None        # e.g. "dry weight"
     region_tags: tuple = ()         # explicit site tags accepted as in-geography where no box exists
+    # V8.1 audit (W81-1): validated scope is a set of mapped units, not the box around them. When set, a site inside the
+    # box is in scope only if the caller confirms it is one of those units (`site_confirmed=True`); otherwise the box is
+    # treated as necessary but not sufficient and the status is capped at extrapolation.
+    confirmation_text: str | None = None
 
 
 SCOPES = {
     "edge_loss_v1": ModelScope("edge_loss_v1", ("salt_marsh",),
                                ("water_1km_2010", "water_250m_2010", "fetch_mean_m", "pre_rate"), EDGE_LOSS_BOX,
-                               "Louisiana basins Terrebonne, Barataria and Breton (training box)", None),
+                               "Louisiana basins Terrebonne, Barataria and Breton (training box)", None,
+                               confirmation_text="one of the 12,696 in-scope mapped NAIP cells with its own 2010 inputs"),
     "pah_decline_v1": ModelScope("pah_decline_v1", ("salt_marsh",), ("oiling_class",), _pah_box(),
                                  "Deepwater Horizon soil-PAH station area (LA to AL)", (0.969, 3.644),
                                  analyte="PAH sum", matrix="soil", depth_cm=(0, 2)),
@@ -113,7 +118,9 @@ SCOPES = {
                                   "area)", (0.5, 7.5)),
     "composer_natural_recovery_v1": ModelScope("composer_natural_recovery_v1", ("salt_marsh",),
                                                ("water_1km_2010", "water_250m_2010", "fetch_mean_m", "pre_rate"),
-                                               EDGE_LOSS_BOX, "Louisiana basins (training box)", (2, 8)),
+                                               EDGE_LOSS_BOX, "Louisiana basins (training box)", (2, 8),
+                                               confirmation_text="one of the in-scope mapped NAIP cells with its own "
+                                                                 "2010 inputs"),
     "mangrove_damage_v1": ModelScope("mangrove_damage_v1", ("mangrove",), ("year_since_spill",), None,
                                      "Bahia Las Minas, Panama (1986 spill) only", (1, 5),
                                      region_tags=("bahia_las_minas",)),
@@ -175,10 +182,11 @@ def assess(model_id: str, *, habitat_class: str | None, lat: float | None = None
            horizon_years: float | None = None, inputs: dict | None = None, input_grade: str | None = None,
            analyte: str | None = None, matrix: str | None = None, depth_cm: tuple | None = None,
            basis: str | None = None, region_tag: str | None = None, extra_reasons: list | None = None,
-           registry_state: str | None = None) -> Applicability:
+           registry_state: str | None = None, site_confirmed: bool = False) -> Applicability:
     """Applicability of `model_id` to one query. Pure apart from reading the registry state (pass `registry_state` to
     avoid that). `extra_reasons` are caller-known out-of-scope reasons (e.g. site status); they cap the status at
-    extrapolation but never cause abstention."""
+    extrapolation but never cause abstention. `site_confirmed` says the site is one of the model's own mapped in-scope
+    units (needed where the scope sets `confirmation_text`)."""
     if model_id not in SCOPES:
         raise KeyError(f"no applicability scope for {model_id}; known: {sorted(SCOPES)}")
     sc = SCOPES[model_id]
@@ -214,6 +222,9 @@ def assess(model_id: str, *, habitat_class: str | None, lat: float | None = None
                 outside.append(f"site lies outside {sc.geography_text}")
             elif model_id == "pah_decline_v1":
                 outside.extend(pah_class_scope_reasons(inputs.get("oiling_class"), lat, lon))
+            elif sc.confirmation_text and not site_confirmed:
+                outside.append(f"inside the {sc.geography_text}, but not confirmed as {sc.confirmation_text}; the box "
+                               "alone does not establish the validated scope")
         elif region_tag not in sc.region_tags:
             outside.append(f"the model covers {sc.geography_text}; any other site is an extrapolation")
         if horizon_years is not None and sc.horizon_years is not None:
@@ -286,12 +297,14 @@ def treatment_effect_availability(technique: str, habitat_keyword: str = "marsh"
 
 def site_profile(*, habitat_class: str | None, lat: float | None = None, lon: float | None = None,
                  inputs: dict | None = None, region_tag: str | None = None, horizon_years: float | None = None,
-                 input_grade: str | None = None, registry_states: dict | None = None) -> dict:
+                 input_grade: str | None = None, registry_states: dict | None = None,
+                 site_confirmed: bool = False) -> dict:
     """Applicability of every scoped model at one site: {model_id: Applicability}. Models that do not represent the
     habitat appear with status ABSTAIN, so a caller can show "no number, and why" for each endpoint."""
     states = registry_states or {}
     return {mid: assess(mid, habitat_class=habitat_class, lat=lat, lon=lon, inputs=inputs, region_tag=region_tag,
-                        horizon_years=horizon_years, input_grade=input_grade, registry_state=states.get(mid))
+                        horizon_years=horizon_years, input_grade=input_grade, registry_state=states.get(mid),
+                        site_confirmed=site_confirmed)
             for mid in SCOPES}
 
 
