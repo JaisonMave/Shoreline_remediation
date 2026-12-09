@@ -20,3 +20,11 @@ also fails if the V6.3–V8 completion record differs from `31ce711`.
 - New blockers B-06, B-07. Next: W81-8 dashboard integration with real browser checks.
 
 - W81-8 done: Research layers tab, tide-stage investigation, real-browser checks (docs/V8_1_DASHBOARD_INTEGRATION.md). W81-2/3 now VERIFIED after the browser check.
+- W81-9 `docs/V8_1_RESEARCH_DEPLOYMENT.md` and W81-10 `docs/V8_1_MANUSCRIPT_OUTLINE.md` done.
+- Full suite: 2323 passed, 2 failed, 3 skipped. Both failures came from new V8.1 data files and were fixed: a catalogue
+  entry `DER-HQ11-SAMPLE`, the CO-OPS cache excluded from the catalogue, and an independence-audit role for
+  `hq11_sample`. The two files now pass.
+- The owner asked for a one-shot continuation at 04:11 IST. Today's time had passed when the request was handled, so it
+  is set for 2026-12-11 04:11 IST (trig_01BJnhJAcWPsmcKHwAGhwkdD). The recurring trigger trig_01H26qY84fdfPqdJQRLGoAqH
+  is still enabled.
+- Remaining: final release report, README/ROADMAP/CHANGELOG, STATE COMPLETE, disable both triggers.

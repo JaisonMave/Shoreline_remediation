@@ -337,6 +337,18 @@ DATASETS = [
          notes="Evaluation reference only, never a rule input; deviations DV-1 (NWI state downloads) and DV-2 (Overpass "
                "mirror) in docs/V6_2_HABITAT_QUALITY_REPORT.md",
          used_by="validation/v6_2_habitat_evaluation.py"),
+    dict(id="DER-HQ11-SAMPLE", role="derived",
+         patterns=["data/external/hq11_sample/*", "data/external/hq11_sample/chips/*"],
+         name="HQ-1.1 frozen sample (335 cells) and 92 evaluation chips for blind human habitat annotation (no labels)",
+         source="ESA WorldCover 2021 v200 and Global tidal marshes 2020 v2.6 (candidate cells); NAIP 1 m (US sites) and "
+                "Sentinel-2 L2A (Guadalete, Taean) chips via Microsoft Planetary Computer",
+         licence="WorldCover CC BY 4.0; tidal-marsh map CC BY 4.0; NAIP public domain; Copernicus Sentinel data free "
+                 "and open", acquired="2026-12-09",
+         method="scripts/draw_hq11_sample.py sample|chips|freeze (docs/V8_1_HQ_1_1_SAMPLE_CLARIFICATION.md)",
+         checksums="results/v8_1_hq11/protocol_freeze.txt (frozen; checked by scripts/autonomous_guard.py protected)",
+         notes="Annotation inputs only: no label exists and agents may not add any; candidate attributes are not shown "
+               "to reviewers",
+         used_by="apps/hq11_annotation_app.py; src/shoreline_remediation/human_review/hq11.py"),
     dict(id="DER-HT-REV3", role="derived", patterns=["data/external/ht_rev3/*"],
          name="HT-1.0 revision-3 candidate covariates: wind-weighted fetch and within-site lidar elevation per edge cell",
          source="NAIP 2010/2012 (Planetary Computer); NOAA CO-OPS wind 8761724 (2005-2009), 8771013 (2006-2011); "
@@ -503,7 +515,8 @@ def data_files() -> list[str]:
     out = []
     for p in sorted((ROOT / "data").rglob("*")):
         rel = p.relative_to(ROOT).as_posix()
-        if p.is_file() and p.name not in SKIP and not rel.startswith(("data/raw/", "data/external/diver_dwh/")) \
+        if p.is_file() and p.name not in SKIP and not rel.startswith(("data/raw/", "data/external/diver_dwh/",
+                                                                                   "data/external/coops_tides/")) \
                 and "__pycache__" not in rel \
                 and rel != "data/meta/catalogue.csv":
             out.append(rel)

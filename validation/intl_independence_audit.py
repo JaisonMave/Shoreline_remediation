@@ -50,6 +50,8 @@ ROLES = [
     (r"^data/(external|raw)/(map_points_v6_2(_[a-z]+)*|v6_2_habitat_reference|v6_2_input_quality)/", "quality_check_inputs",
      "V6.2 habitat-qualification evidence, qualified inventory and HQ-1.0 reference labels and input-quality logs (satellite, NWI, OSM, "
      "visual) at the map points; location tag only, no case outcome, no model fit"),
+    (r"^data/external/hq11_sample/", "quality_check_inputs",
+     "V8.1 HQ-1.1 annotation sample and chips (location tag only; no label, no case outcome, no model fit)"),
     (r"^data/raw/map_point_external_check_v1/", "external_check_inputs",
      "MPX-1.0 scorer inputs (pre-window Landsat and observation-unit structure); scored against, never fitted"),
     (r"^data/", "training_data", "other data file"),

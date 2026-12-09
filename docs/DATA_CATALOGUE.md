@@ -44,6 +44,7 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | DER-MAP-POINTS-V61-TM-IMAGECHECK | derived | Rebuilt map points: blind visual image check (AI visual interpretation, not expert review) | NAIP 1 m 2021 (USDA) and Sentinel-2 L2A 10 m 2021 (Copernicus), via Microsoft Planetary Computer | NAIP public domain; contains modified Copernicus Sentinel data 2021 | 2026-12-08 | 6 |
 | DER-MAP-POINTS-V62-HABITAT | derived | V6.2 habitat evidence per map point and the qualified inventory (categories, reason codes, input grade) | ESA WorldCover 2021 v200, Global tidal marshes 2020 v2.6 (Zenodo 8420753), JRC Global Surface Water v1.3, Sentinel-2 L2A 2020-2022 (Copernicus, via Microsoft Planetary Computer) | WorldCover CC BY 4.0; tidal-marsh map CC BY 4.0; JRC GSW and Copernicus Sentinel terms named only, verify (docs/V6_2_DATASET_PROVENANCE.md) | 2026-12-09 | 5 |
 | DER-MAP-POINTS-V62-REFERENCE | derived | HQ-1.0 independent reference labels: NWI (R1), OpenStreetMap saltmarsh (R2), blind NAIP visual check (R4, AI interpretation) | USFWS National Wetlands Inventory state geodatabases MS, AL, MA, LA (downloaded 2026-12-09); OpenStreetMap via Overpass mirrors; NAIP 1 m 2021 (Planetary Computer) | NWI US Government work (verify); OSM ODbL 1.0; NAIP public domain | 2026-12-09 | 7 |
+| DER-HQ11-SAMPLE | derived | HQ-1.1 frozen sample (335 cells) and 92 evaluation chips for blind human habitat annotation (no labels) | ESA WorldCover 2021 v200 and Global tidal marshes 2020 v2.6 (candidate cells); NAIP 1 m (US sites) and Sentinel-2 L2A (Guadalete, Taean) chips via Microsoft Planetary Computer | WorldCover CC BY 4.0; tidal-marsh map CC BY 4.0; NAIP public domain; Copernicus Sentinel data free and open | 2026-12-09 | 94 |
 | DER-HT-REV3 | derived | HT-1.0 revision-3 candidate covariates: wind-weighted fetch and within-site lidar elevation per edge cell | NAIP 2010/2012 (Planetary Computer); NOAA CO-OPS wind 8761724 (2005-2009), 8771013 (2006-2011); Louisiana Statewide Lidar 5 m DEM (LOSCO/LSU Atlas); USGS 3DEP TX_Galveston_2006 DTM | public domain (USDA, NOAA, USGS); LSU Atlas lidar: cite 'Atlas: The Louisiana Statewide GIS' | 2026-12-08 | 3 |
 | DER-NAIP-EDGE | derived | NAIP edge cells, Barataria Bay box, 2010-2017 | EXT-NAIP + EXT-SCAT | as inputs | 2026-11-11 | 4 |
 | DER-P1 | derived | P1 exposure and Landsat epochs for the Barataria box | EXT-NAIP + EXT-LANDSAT | as inputs | 2026-11-11 | 4 |
@@ -686,6 +687,114 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | `data/external/map_points_v6_2_reference/reference_dev.csv` | 100 | 0b63979da62c |
 | `data/external/map_points_v6_2_reference/reference_eval.csv` | 141 | e9fe8cd6d7cd |
 | `data/external/map_points_v6_2_reference/visual_check_r4.csv` | 46 | 98b5953b219e |
+
+## DER-HQ11-SAMPLE: HQ-1.1 frozen sample (335 cells) and 92 evaluation chips for blind human habitat annotation (no labels)
+
+- Role: derived
+- Source: ESA WorldCover 2021 v200 and Global tidal marshes 2020 v2.6 (candidate cells); NAIP 1 m (US sites) and Sentinel-2 L2A (Guadalete, Taean) chips via Microsoft Planetary Computer
+- Licence: WorldCover CC BY 4.0; tidal-marsh map CC BY 4.0; NAIP public domain; Copernicus Sentinel data free and open
+- Obtained: 2026-12-09
+- How obtained and read: scripts/draw_hq11_sample.py sample|chips|freeze (docs/V8_1_HQ_1_1_SAMPLE_CLARIFICATION.md)
+- Checksums: results/v8_1_hq11/protocol_freeze.txt (frozen; checked by scripts/autonomous_guard.py protected)
+- Used by: apps/hq11_annotation_app.py; src/shoreline_remediation/human_review/hq11.py
+- Notes: Annotation inputs only: no label exists and agents may not add any; candidate attributes are not shown to reviewers
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/hq11_sample/chips/H-001.png` |  | fa1626a98fe5 |
+| `data/external/hq11_sample/chips/H-002.png` |  | 8d03231d3b14 |
+| `data/external/hq11_sample/chips/H-003.png` |  | f93c9bcd7b3a |
+| `data/external/hq11_sample/chips/H-004.png` |  | b2bb248590af |
+| `data/external/hq11_sample/chips/H-005.png` |  | d2d1c816d241 |
+| `data/external/hq11_sample/chips/H-006.png` |  | b891956be672 |
+| `data/external/hq11_sample/chips/H-007.png` |  | 25aea6545f57 |
+| `data/external/hq11_sample/chips/H-008.png` |  | 503e5e08d66e |
+| `data/external/hq11_sample/chips/H-009.png` |  | 21604672e825 |
+| `data/external/hq11_sample/chips/H-010.png` |  | 22485a948736 |
+| `data/external/hq11_sample/chips/H-011.png` |  | 79af5849d75b |
+| `data/external/hq11_sample/chips/H-012.png` |  | b63a504e0914 |
+| `data/external/hq11_sample/chips/H-013.png` |  | 8e91954d2041 |
+| `data/external/hq11_sample/chips/H-014.png` |  | 40255cb5331d |
+| `data/external/hq11_sample/chips/H-015.png` |  | c61e4e29da4d |
+| `data/external/hq11_sample/chips/H-016.png` |  | 6e0802f0fc99 |
+| `data/external/hq11_sample/chips/H-017.png` |  | 646aa56a592f |
+| `data/external/hq11_sample/chips/H-018.png` |  | 7c97d3f217cc |
+| `data/external/hq11_sample/chips/H-019.png` |  | 97f7cfd418f7 |
+| `data/external/hq11_sample/chips/H-020.png` |  | e7b57aa9718d |
+| `data/external/hq11_sample/chips/H-021.png` |  | 6cdd80dcb0dc |
+| `data/external/hq11_sample/chips/H-022.png` |  | 8eeeed989f81 |
+| `data/external/hq11_sample/chips/H-023.png` |  | a09ede05555c |
+| `data/external/hq11_sample/chips/H-024.png` |  | c52ca06cba39 |
+| `data/external/hq11_sample/chips/H-025.png` |  | 7e3002e8ddbf |
+| `data/external/hq11_sample/chips/H-026.png` |  | d860e44a2f41 |
+| `data/external/hq11_sample/chips/H-027.png` |  | 68ede7f3fc22 |
+| `data/external/hq11_sample/chips/H-028.png` |  | 8875735b5929 |
+| `data/external/hq11_sample/chips/H-029.png` |  | c32c65108b8a |
+| `data/external/hq11_sample/chips/H-030.png` |  | 26a238f27830 |
+| `data/external/hq11_sample/chips/H-031.png` |  | b2eceb67ae9c |
+| `data/external/hq11_sample/chips/H-032.png` |  | 14f398bb60fa |
+| `data/external/hq11_sample/chips/H-033.png` |  | fc69e560e875 |
+| `data/external/hq11_sample/chips/H-034.png` |  | d83fe1bbb8cf |
+| `data/external/hq11_sample/chips/H-035.png` |  | b4698bf2d397 |
+| `data/external/hq11_sample/chips/H-036.png` |  | 35e688615b0b |
+| `data/external/hq11_sample/chips/H-037.png` |  | d74f0455f765 |
+| `data/external/hq11_sample/chips/H-038.png` |  | 61d50dec9504 |
+| `data/external/hq11_sample/chips/H-039.png` |  | 550275bb70c0 |
+| `data/external/hq11_sample/chips/H-040.png` |  | 746890d998c7 |
+| `data/external/hq11_sample/chips/H-041.png` |  | f3996f54f6f9 |
+| `data/external/hq11_sample/chips/H-042.png` |  | 40a79af95ffe |
+| `data/external/hq11_sample/chips/H-043.png` |  | 5d471df826df |
+| `data/external/hq11_sample/chips/H-044.png` |  | 34268b1e3aea |
+| `data/external/hq11_sample/chips/H-045.png` |  | 29a0e8f7b3d0 |
+| `data/external/hq11_sample/chips/H-046.png` |  | a0912fd265f3 |
+| `data/external/hq11_sample/chips/H-047.png` |  | 5a80622cadb4 |
+| `data/external/hq11_sample/chips/H-048.png` |  | 1c72cbec4547 |
+| `data/external/hq11_sample/chips/H-049.png` |  | 39092b31d53a |
+| `data/external/hq11_sample/chips/H-050.png` |  | 090c41c381e7 |
+| `data/external/hq11_sample/chips/H-051.png` |  | 3b27935dc332 |
+| `data/external/hq11_sample/chips/H-052.png` |  | b48eb20aeeb9 |
+| `data/external/hq11_sample/chips/H-053.png` |  | c8d5e64251fe |
+| `data/external/hq11_sample/chips/H-054.png` |  | 50a826970f4e |
+| `data/external/hq11_sample/chips/H-055.png` |  | 1a7449576aac |
+| `data/external/hq11_sample/chips/H-056.png` |  | 05c0b2d0f6b6 |
+| `data/external/hq11_sample/chips/H-057.png` |  | 384319adf2db |
+| `data/external/hq11_sample/chips/H-058.png` |  | 76811e3f895c |
+| `data/external/hq11_sample/chips/H-059.png` |  | 6917c392e68d |
+| `data/external/hq11_sample/chips/H-060.png` |  | f94058820f08 |
+| `data/external/hq11_sample/chips/H-061.png` |  | 38074e5c0ded |
+| `data/external/hq11_sample/chips/H-062.png` |  | 8a8382ef623c |
+| `data/external/hq11_sample/chips/H-063.png` |  | 850d5a3c8b40 |
+| `data/external/hq11_sample/chips/H-064.png` |  | d361722ad36d |
+| `data/external/hq11_sample/chips/H-065.png` |  | 7b8d18bd442a |
+| `data/external/hq11_sample/chips/H-066.png` |  | d80c57ba3100 |
+| `data/external/hq11_sample/chips/H-067.png` |  | 67f6bbea8c94 |
+| `data/external/hq11_sample/chips/H-068.png` |  | 1fc39230d109 |
+| `data/external/hq11_sample/chips/H-069.png` |  | f92c6e3edf4d |
+| `data/external/hq11_sample/chips/H-070.png` |  | 6132c49d46e9 |
+| `data/external/hq11_sample/chips/H-071.png` |  | c355dfb6bab5 |
+| `data/external/hq11_sample/chips/H-072.png` |  | 9979d537e1e6 |
+| `data/external/hq11_sample/chips/H-073.png` |  | 06050c1d5fcb |
+| `data/external/hq11_sample/chips/H-074.png` |  | 59b55bc01901 |
+| `data/external/hq11_sample/chips/H-075.png` |  | 0b5be45c9256 |
+| `data/external/hq11_sample/chips/H-076.png` |  | 77a2646f3586 |
+| `data/external/hq11_sample/chips/H-077.png` |  | e281ed913c04 |
+| `data/external/hq11_sample/chips/H-078.png` |  | 70c605c12751 |
+| `data/external/hq11_sample/chips/H-079.png` |  | d2502caba2df |
+| `data/external/hq11_sample/chips/H-080.png` |  | dcce18ce3bbc |
+| `data/external/hq11_sample/chips/H-081.png` |  | cbd188862bdc |
+| `data/external/hq11_sample/chips/H-082.png` |  | 9af97339a098 |
+| `data/external/hq11_sample/chips/H-083.png` |  | 661d6dbee19f |
+| `data/external/hq11_sample/chips/H-084.png` |  | 1f5e8ebc7ea8 |
+| `data/external/hq11_sample/chips/H-085.png` |  | 4fae772324b4 |
+| `data/external/hq11_sample/chips/H-086.png` |  | cadf75d8f3d4 |
+| `data/external/hq11_sample/chips/H-087.png` |  | 152aee460b66 |
+| `data/external/hq11_sample/chips/H-088.png` |  | 76d414c66795 |
+| `data/external/hq11_sample/chips/H-089.png` |  | bce2a5437f34 |
+| `data/external/hq11_sample/chips/H-090.png` |  | e22b70aba7bd |
+| `data/external/hq11_sample/chips/H-091.png` |  | 41b62d3e5298 |
+| `data/external/hq11_sample/chips/H-092.png` |  | 5468e029fde9 |
+| `data/external/hq11_sample/chips_manifest.csv` | 92 | 5e5bd187d6ed |
+| `data/external/hq11_sample/sample.csv` | 335 | d9cfd6591fd4 |
 
 ## DER-HT-REV3: HT-1.0 revision-3 candidate covariates: wind-weighted fetch and within-site lidar elevation per edge cell
 

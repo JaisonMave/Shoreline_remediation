@@ -6,8 +6,8 @@
   "branch": "model_v8.1",
   "expected_packages": 10,
   "milestone": "V8.1",
-  "current_task": "W81-9",
-  "next_action": "W81-9 research deployment doc; W81-10 manuscript outline; full suite; release report",
+  "current_task": "FINAL",
+  "next_action": "Final: docs/V8_1_RELEASE_REPORT.md; README, ROADMAP_STATUS, CHANGELOG V8.1 sections; STATE COMPLETE/BLOCKED; release lock; disable triggers trig_01H26qY84fdfPqdJQRLGoAqH and trig_01BJnhJAcWPsmcKHwAGhwkdD",
   "pending_tests": [],
   "blockers": [
     "B-01",
@@ -21,14 +21,19 @@
   "last_verified_remote_sha": "31ce711174d622660c4d3d2a41d47490b54cef5a",
   "lock": {
     "holder_session": "session_01MX3A3Szd5zYxfyHf3Ucofi",
-    "heartbeat_utc": "2026-12-09T19:32:17Z",
+    "heartbeat_utc": "2026-12-09T23:11:27Z",
     "stale_after_hours": 3
   },
-  "updated_utc": "2026-12-09T19:32:17Z",
+  "updated_utc": "2026-12-09T23:11:27Z",
   "continuation": {
     "mechanism": "Claude Code scheduled task (create_new_session_on_fire)",
     "trigger_id": "trig_01H26qY84fdfPqdJQRLGoAqH",
     "cron_utc": "23 1,7,13,19 * * *",
-    "note": "Stores no connectors; a fired session may be unable to disable itself. The owner can disable it in the scheduled tasks list."
+    "note": "Stores no connectors; a fired session may be unable to disable itself. The owner can disable it in the scheduled tasks list.",
+    "one_shot_trigger_id": "trig_01BJnhJAcWPsmcKHwAGhwkdD (2026-12-11 04:11 IST, owner request)"
+  },
+  "last_full_suite": {
+    "command": "python -m pytest -q -p no:cacheprovider tests/",
+    "result": "2323 passed, 2 failed, 3 skipped (2026-12-09); both failures caused by new V8.1 data files, fixed (catalogue entry DER-HQ11-SAMPLE, coops cache excluded, audit role for hq11_sample); the two files then passed (89)"
   }
 }
