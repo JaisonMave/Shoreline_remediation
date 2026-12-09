@@ -7,7 +7,7 @@
   "expected_packages": 10,
   "milestone": "V8.1",
   "current_task": "W81-1",
-  "next_action": "W81-1 release audit: scope bounding boxes and Grand Bay PAH claim",
+  "next_action": "Write docs/V8_1_RELEASE_AUDIT.md (PAH class scope, assumed oiling, subagent doc findings), then W81-4 data search",
   "pending_tests": [],
   "blockers": [
     "B-01",
@@ -18,10 +18,10 @@
   "last_verified_remote_sha": "31ce711174d622660c4d3d2a41d47490b54cef5a",
   "lock": {
     "holder_session": "session_01MX3A3Szd5zYxfyHf3Ucofi",
-    "heartbeat_utc": "2026-12-09T19:02:42Z",
+    "heartbeat_utc": "2026-12-09T19:12:45Z",
     "stale_after_hours": 3
   },
-  "updated_utc": "2026-12-09T19:02:42Z",
+  "updated_utc": "2026-12-09T19:12:46Z",
   "continuation": {
     "mechanism": "Claude Code scheduled task (create_new_session_on_fire)",
     "trigger_id": "trig_01H26qY84fdfPqdJQRLGoAqH",

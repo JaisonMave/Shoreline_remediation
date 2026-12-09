@@ -9,3 +9,6 @@ __pycache__/
 docs/reference/restricted/
 data/schema_local/
 data/external/bahia_las_minas/
+
+# V8.1 human-review label stores (labels come only from people using the apps)
+data/labels/

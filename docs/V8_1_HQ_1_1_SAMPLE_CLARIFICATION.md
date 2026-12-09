@@ -43,3 +43,28 @@ because cells near the grid border have incomplete land-fraction support.
 The change is a feasibility parameter (sampling area). It does not change any gate, metric, candidate, label definition
 or split rule. Cells drawn in the wider area lie up to 5 km beyond the map-point discs, so HQ-1.1 precision describes
 tidal-marsh edge cells in the wider surroundings of each location.
+
+## Amendment A2 (2026-12-09, before any label, before freezing): correction of the A1 count table
+
+The + 5 km and + 10 km counts in the A1 table are **wrong**. The pre-check widened the location radius, which also
+changes the raster grid, but reused WorldCover rasters cached for the original grid, so the two were misaligned. The draw
+script widens only the cell search radius and keeps the cached grid (radius + 11 km), which is correct. Recomputed with
+the draw script's own code, as eligible cells after excluding HQ-1.0 blocks (all candidates in brackets):
+
+| Extension | GB | GV | Ile Grande | Ram Island | Wild Harbor | Taean | Bay Jimmy |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| + 0 km | 2 (710) | 6 (187) | 0 (52) | 3 (58) | 0 (46) | 0 (35) | 418 (418) |
+| + 5 km | 265 (1,096) | 156 (340) | 0 (52) | 250 (328) | 147 (227) | 49 (84) | 3,290 (3,290) |
+| + 10 km | 720 (1,551) | 515 (699) | 8 (60) | 376 (454) | 693 (773) | 128 (163) | 8,276 (8,276) |
+
+The A1 statement that "+ 5 km makes every location drawable" is therefore false. Ile Grande has almost no Global Tidal
+Marshes 2020 edge cells outside the HQ-1.0 blocks at any extension tested. **Decision:** keep + 5 km, the rule committed
+before the draw, rather than choose again after seeing counts. Shortfalls are reported, not filled from other locations.
+
+**Drawn sample (frozen below):** 335 cells, not 400. Ile Grande 0 and Taean 49; the other five locations 57–58 each.
+Sets: development 170, calibration 73, evaluation 92. No cell is drawn twice and none lies in any HQ-1.0 block.
+
+**Consequence for the evaluation.** With 92 evaluation cells, gate G1's Wilson lower bound (≥ 0.70, or ≥ 0.80 for
+"demonstrated") can only be met with high precision on a reasonable number of positive calls. Imprecise results are
+reported as such; the gates are not changed. Ile Grande (France) contributes no cell, so non-US precision rests on
+Guadalete (Spain) and Taean (Korea). A later top-up draw would need its own pre-registered note.
