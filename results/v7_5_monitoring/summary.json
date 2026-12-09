@@ -1,0 +1,16 @@
+{
+  "experiment_id": "E-V75-3a",
+  "status": "DESCRIPTIVE",
+  "n_cells_in_blocks": 534,
+  "n_cell_years": 5725,
+  "n_cells_with_trend": 534,
+  "n_clear_scene_block_years": 1154,
+  "median_pixels_per_cell": 12.0,
+  "median_clear_scenes_per_pixel_year": 12.0,
+  "spearman_water_trend_vs_observed_rate_2010s": {
+    "rho": 0.269,
+    "p": 2.686082513132462e-10,
+    "n": 534
+  },
+  "interpretation": "Descriptive only. observed_rate is the 2010-era NAIP/Landsat edge-loss rate; a positive rho means cells that lost more edge then also gained water fraction in 2014-2024. Tide stage is not controlled. No forecast is updated and nothing is inferred about oil or PAH."
+}

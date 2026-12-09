@@ -6,8 +6,8 @@ annual medians), with the clear-scene count and the pixel support. QA_PIXEL clea
 and shadow bits unset. A pixel-year needs >= 3 clear scenes. Cell ids are UTM 15N 100 m indices "ix_iy"; a 30 m pixel
 belongs to the cell containing its centre.
 
-Indicators only: no forecast, no oil or PAH inference. Tide stage is not controlled (no tide data; Landsat overpass is
-about 16:45 UTC every 16 days per sensor), so water fraction mixes tide and land change.
+Indicators only: no forecast, no oil or PAH inference. Tide stage is not controlled (no tide data; the scenes used were acquired
+16:25-16:32 UTC, every 16 days per sensor), so water fraction mixes tide and land change.
 
 Run: python validation/v7_5_monitoring_pilot.py   (public data, Microsoft Planetary Computer; no key needed)
 """
