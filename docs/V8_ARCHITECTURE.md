@@ -10,7 +10,7 @@ research, not new engines.
 ```
 dashboard.py → site_view.py → ui_pipeline.py → decision_pipeline.run_decision()   (single decision engine)
                                    │                     │
-                                   │                     ├── registry.py (models/registry.json; 2 validated, 4 experimental)
+                                   │                     ├── registry.py (models/registry.json; 2 validated, 9 experimental: 4 with adapters, 5 card-only)
                                    │                     └── evidence_catalog.py (389 traceable records)
                                    └── scenario_studio/ (hypothetical arithmetic; replayable exports)
 ```

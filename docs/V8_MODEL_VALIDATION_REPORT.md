@@ -15,6 +15,9 @@ between V6.2 and V8.
 | `mangrove_damage_v1` | experimental | One spill (Bahia Las Minas 1986) | none (one spill) | — |
 | `beach_sand_persistence_v1` | experimental | DWH SCAT beaches MS/AL/FL | Leave-one-state-out | Gates B-1 and B-2 failed |
 | `hier_transfer_v1` (card only) | experimental | Fitted on Louisiana, calibrated in Texas | TXY-3.0 | Worse than no change in Texas |
+| `edge_loss_v2`, `oil_excess_oos_v1`, `process_model_v2`, `pah_hgbr_l1_mono_v1` (card only) | experimental | — | see cards | Each failed its gate (`docs/V8_MODEL_CONSOLIDATION.md`) |
+
+Total: 2 validated, 9 experimental (4 with runtime adapters, 5 card-only), as at V6.2.
 
 ## Experiments in this programme (all preregistered before results)
 
