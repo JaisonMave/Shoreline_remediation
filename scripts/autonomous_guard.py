@@ -1,0 +1,125 @@
+"""Programme guard for the autonomous V6.3-V8 programme (docs/autonomous/).
+
+Subcommands
+  protected   Verify that no protected path differs from the V6.2 baseline commit (Gate A).
+  state       Validate docs/autonomous/STATE.json and TASK_REGISTER.csv (schema, statuses, 43 packages).
+  write-state KEY=VALUE ...  Atomically update top-level STATE.json fields (write temp file, then os.replace).
+
+Exit code 0 = pass, 1 = fail. Uses only the standard library and git.
+"""
+from __future__ import annotations
+
+import csv
+import datetime as dt
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+AUTO = ROOT / "docs" / "autonomous"
+BASELINE_SHA = "07dd524885fa78f5248b93e040a6e5bab569148d"   # model_v6.2 release candidate (verified 2026-12-09)
+
+PROTECTED = [
+    "results/projection_baseline", "results/f5_process", "results/p2_basin_holdout", "results/pah_decline",
+    "results/v5_p0", "results/v5_beach", "results/intl_validation", "results/intl_validation_iv2",
+    "results/intl_validation_iv2_1", "results/grand_bay_gps", "results/guadalete_gv", "results/evthd_qualification",
+    "results/refugio_qualification", "results/txy_edge_v1", "results/txy_edge_v2", "results/txy_edge_v3",
+    "results/external_beach_mangrove_v1", "results/external_beach_v2_exploratory", "results/external_chem_v1",
+    "results/external_chem_v2", "results/external_chem_v3", "results/f5_process_v3", "results/ml_benchmarks",
+    "results/v6_1_refinements", "results/hier_transfer_v1", "results/map_point_external_check_v1",
+    "results/v6_2_habitat_eval", "results/v6_2_regional", "results/v6_2_treatment", "results/v6_2_input_quality",
+    "models", "docs/CWV_FIELD_TRANSECT_PROTOCOL.md", "docs/CWV_FIELD_TRANSECT_PROTOCOL.sha256",
+    "docs/V6_2_HABITAT_EVALUATION_PROTOCOL.md", "docs/V6_2_TREATMENT_FEASIBILITY_PROTOCOL.md",
+    "docs/PAH_DECLINE_PLAN.md", "docs/P2_BASIN_HOLDOUT_PLAN.md", "docs/GUADALETE_GV_1_0_PROTOCOL.md",
+    "docs/GRAND_BAY_GPS_PROTOCOL.md", "docs/GALVESTON_TXY_EDGE_PROTOCOL.md", "docs/INTERNATIONAL_VALIDATION_PROTOCOL.md",
+    "docs/EXTERNAL_RETREAT_PROTOCOL.md", "docs/EXTERNAL_RETREAT_PROTOCOL_V2.md", "docs/EXTERNAL_RETREAT_PROTOCOL_V3.md",
+    "docs/EXTERNAL_CHEMISTRY_BENCHMARK_PROTOCOL.md", "docs/EXTERNAL_CHEMISTRY_BENCHMARK_PROTOCOL_V2.md",
+    "docs/EXTERNAL_CHEMISTRY_BENCHMARK_PROTOCOL_V3.md", "docs/EXTERNAL_BEACH_MANGROVE_PROTOCOL.md",
+    "docs/EXTERNAL_BEACH_MANGROVE_PROTOCOL_V2.md", "docs/MAP_POINT_EXTERNAL_CHECK_PROTOCOL.md",
+]
+# Explicitly authorised exceptions (path -> reason). Empty unless a committed decision records one.
+AUTHORISED_CHANGES: dict[str, str] = {}
+
+STATUSES = {"NOT_STARTED", "READY", "IN_PROGRESS", "IMPLEMENTED", "UNDER_REVIEW", "VERIFIED", "COMPLETE",
+            "BLOCKED_EXTERNAL", "NO_GO_SCIENTIFIC", "FAILED_RETRYABLE", "SUPERSEDED", "NOT_APPLICABLE"}
+TERMINAL = {"VERIFIED", "COMPLETE", "BLOCKED_EXTERNAL", "NO_GO_SCIENTIFIC", "SUPERSEDED", "NOT_APPLICABLE"}
+PROGRAMME = {"IN_PROGRESS", "COMPLETE", "BLOCKED"}
+STATE_KEYS = ["programme_status", "baseline_sha", "branch", "milestone", "current_task", "next_action", "pending_tests",
+              "blockers", "last_verified_remote_sha", "updated_utc"]
+
+
+def _git(*args: str) -> str:
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+
+
+def check_protected() -> int:
+    present = [p for p in PROTECTED if (ROOT / p).exists()]
+    changed = [l for l in _git("diff", "--name-only", BASELINE_SHA, "--", *present).splitlines() if l]
+    untracked = [l for l in _git("ls-files", "--others", "--exclude-standard", "--", *present).splitlines() if l]
+    bad = [p for p in changed + untracked if p not in AUTHORISED_CHANGES]
+    print(f"protected paths checked: {len(present)} present of {len(PROTECTED)}; baseline {BASELINE_SHA[:7]}")
+    for p in bad:
+        print(f"  CHANGED: {p}")
+    print("PASS" if not bad else f"FAIL ({len(bad)} changed)")
+    return 0 if not bad else 1
+
+
+def check_state() -> int:
+    errors = []
+    state = json.loads((AUTO / "STATE.json").read_text(encoding="utf-8"))
+    for k in STATE_KEYS:
+        if k not in state:
+            errors.append(f"STATE.json missing {k}")
+    if state.get("programme_status") not in PROGRAMME:
+        errors.append(f"bad programme_status {state.get('programme_status')}")
+    with open(AUTO / "TASK_REGISTER.csv", newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    pkgs = [r for r in rows if r["level"] == "package"]
+    if len(pkgs) != 43:
+        errors.append(f"expected 43 packages, found {len(pkgs)}")
+    for r in rows:
+        if r["status"] not in STATUSES:
+            errors.append(f"{r['task_id']}: bad status {r['status']}")
+    if state.get("programme_status") == "COMPLETE":
+        open_ = [r["task_id"] for r in pkgs if r["status"] not in TERMINAL]
+        if open_:
+            errors.append(f"COMPLETE but non-terminal packages: {open_}")
+    for e in errors:
+        print("  " + e)
+    n_term = sum(r["status"] in TERMINAL for r in pkgs)
+    print(f"packages: {len(pkgs)}; terminal: {n_term}; " + ("PASS" if not errors else f"FAIL ({len(errors)})"))
+    return 0 if not errors else 1
+
+
+def write_state(pairs: list[str]) -> int:
+    path = AUTO / "STATE.json"
+    state = json.loads(path.read_text(encoding="utf-8"))
+    for p in pairs:
+        k, v = p.split("=", 1)
+        try:
+            state[k] = json.loads(v)
+        except json.JSONDecodeError:
+            state[k] = v
+    state["updated_utc"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    fd, tmp = tempfile.mkstemp(dir=AUTO, suffix=".tmp")
+    with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(state, fh, indent=2)
+        fh.write("\n")
+    os.replace(tmp, path)
+    print(f"STATE.json updated: {', '.join(p.split('=')[0] for p in pairs)}")
+    return 0
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "protected":
+        sys.exit(check_protected())
+    if cmd == "state":
+        sys.exit(check_state())
+    if cmd == "write-state":
+        sys.exit(write_state(sys.argv[2:]))
+    print(__doc__)
+    sys.exit(2)

@@ -1,0 +1,3 @@
+data_id,task_id,name,url_or_doi,licence,coverage,resolution,variables,units,size,purpose,independence,leakage_risk,redistribution,status,checksum,notes
+D-V62-ZENGEL2021,V63-5,Zengel 2021 planting data (GRIIDC),see data/external/zengel2021/SOURCE.md,CC0,Bay Jimmy LA,plot,planting outcomes,see SOURCE.md,small,treatment evidence,one site,shared site with Zengel 2015,yes (CC0),ACQUIRED_V6_2,data/external/zengel2021/SHA256SUMS.txt,inherited from V6.2
+D-V62-ORR42,V63-5,NOAA OR&R 42 PDF,see data/external/dwh_treatment/SOURCE.md,CC0,DWH,report,treatment summaries,n/a,17.7 MB,treatment evidence,secondary report,overlaps primary studies,yes (CC0),ACQUIRED_V6_2_NOT_INGESTED,see catalogue,figures not georeferenced

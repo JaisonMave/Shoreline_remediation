@@ -29,7 +29,7 @@ from . import knowledge, provenance, registry
 from . import scenario_composer as sc
 from . import site_evidence as se
 from .data_model import Scenario, TREATMENT_LIBRARY
-from .model_interface import ScenarioRequest, SiteRecord
+from .model_interface import SCOPE_OUTSIDE, ScenarioRequest, SiteRecord
 
 ROOT = Path(__file__).resolve().parents[2]
 KNOW = ROOT / "data" / "knowledge"
@@ -645,6 +645,37 @@ def _outside_fields(scope: str) -> dict:
             "extrapolation_note": se.OUTSIDE_SCOPE_FORECAST_NOTE, "scope": scope}
 
 
+# Bounding box of the 200 Deepwater Horizon soil-PAH stations behind pah_decline_v1, read from the frozen station table
+# results/pah_decline/station_campaign.csv (lat 28.998-30.388, lon -91.112 to -87.458; LA to AL). V6.3 fix of defect F1
+# (docs/V6_2_BASELINE_AUDIT.md): outside this box, or with no location, the PAH half-life is an extrapolation.
+PAH_DWH_STATION_BOX = {"lat_min": 28.99776, "lat_max": 30.387585, "lon_min": -91.1118, "lon_max": -87.45789}
+PAH_OUTSIDE_SCOPE_NOTE = (
+    "PAH half-life computed outside the validated scope: pah_decline_v1 was fitted and tested on Deepwater Horizon salt-marsh "
+    "stations only (one spill, northern Gulf of Mexico, 2011-2013). Here it is an extrapolation, not a validated prediction.")
+
+
+def _pah_scope(ctx: dict) -> tuple[bool, list]:
+    """(in DWH context, reasons). In context only for a located salt-marsh site inside the DWH PAH station box."""
+    site = ctx["site"]
+    if site is None:
+        return False, ["no location given: generic marsh scenario, outside the Deepwater Horizon stations the PAH model was "
+                       "validated on"]
+    lat, lon = _num(site.get("lat")), _num(site.get("lon"))
+    if lat is None or lon is None:
+        return False, ["site has no coordinates, so Deepwater Horizon context cannot be confirmed"]
+    b = PAH_DWH_STATION_BOX
+    if not (b["lat_min"] <= lat <= b["lat_max"] and b["lon_min"] <= lon <= b["lon_max"]):
+        return False, ["site lies outside the area of the Deepwater Horizon PAH stations (northern Gulf of Mexico, "
+                       "Louisiana to Alabama)"]
+    return True, []
+
+
+def _pah_outside_fields(reasons: list) -> dict:
+    return {"evidence_state": "experimental (extrapolation outside the validated scope)", "outside_validated_scope": True,
+            "extrapolation_note": PAH_OUTSIDE_SCOPE_NOTE, "scope": SCOPE_OUTSIDE, "pah_scope_reasons": list(reasons)}
+
+
+
 def _reference_rows(ctx: dict, natural_tidy, anchor: int) -> list:
     rows = []
     hc, oiling = ctx["habitat_class"], ctx["oiling"]
@@ -679,23 +710,31 @@ def _reference_rows(ctx: dict, natural_tidy, anchor: int) -> list:
     key = _PAH_KEY.get(oiling, "pooled")
     pred = pah.predict(SiteRecord(site_id="pah", habitat=ctx["habitat"], oiling=key), ScenarioRequest())
     cls = pah.card["half_life_years_by_class"][key]
+    pah_in_context, pah_reasons = _pah_scope(ctx)
+    pah_extra = {} if pah_in_context else _pah_outside_fields(pah_reasons)
     if cls["half_life"] is None:
         rows.append({"quantity": f"PAH-sum half-life ({key})", "value": None, "lo90": cls["lo90"], "hi90": None, "unit": "years",
                      "status": "no decline detected", "model_id": pah.model_id, "state": pred.state, "scope": pred.scope,
-                     "scope_reasons": pred.scope_reasons, "note": "lower 90% bound only; PAH sum did not decline"})
+                     "scope_reasons": pred.scope_reasons + pah_reasons, "note": "lower 90% bound only; PAH sum did not decline",
+                     **pah_extra})
     else:
         rows.append({"quantity": f"PAH-sum half-life ({key})", "value": cls["half_life"], "lo90": cls["lo90"], "hi90": cls["hi90"],
                      "unit": "years", "model_id": pah.model_id, "state": pred.state, "scope": pred.scope,
-                     "scope_reasons": pred.scope_reasons,
-                     "note": "sum of PAH in soil (physical loss plus degradation); validated within Deepwater Horizon only"})
+                     "scope_reasons": pred.scope_reasons + pah_reasons,
+                     "note": "sum of PAH in soil (physical loss plus degradation); validated within Deepwater Horizon only",
+                     **pah_extra})
     veg = registry.get("veg_recovery_v1")
     t80, (t80_lo, t80_hi) = veg.card["years_to_80_of_reference"], veg.card["intervals_90"]["years_to_80"]
     note = veg.card["limits"]
     if oiling == "Heavy":
         note += "; " + sc.VEG_CURVE_SCOPE_HEAVY
+    # V6.3 similar-defect audit (F1b): the curve comes from one spill (Deepwater Horizon), so outside DWH context its scope is
+    # labelled outside the fitted range with the same reasons as the PAH row. State (experimental) and value are unchanged.
     rows.append({"quantity": "vegetation time to 80% of reference cover", "value": t80, "lo90": t80_lo, "hi90": t80_hi, "unit": "years",
-                 "model_id": veg.model_id, "state": veg.state, "scope": "in range", "scope_reasons": [],
-                 "evidence_grade": veg.card.get("verdict"), "note": note})
+                 "model_id": veg.model_id, "state": veg.state, "scope": "in range" if pah_in_context else SCOPE_OUTSIDE,
+                 "scope_reasons": [] if pah_in_context else list(pah_reasons),
+                 "evidence_grade": veg.card.get("verdict"), "note": note,
+                 **({} if pah_in_context else {"outside_validated_scope": True})})
     cell_ok = _forecastable(ctx)
     if not cell_ok:
         rows.append(_no_model("natural edge loss to year 5 and 8",

@@ -415,3 +415,19 @@ Success means a user can create and replay detailed multi-point hypothetical sce
 understand which assumptions drive their differences, and inspect available evidence.
 The retained assessment explains recommendations, uncertainty and abstention separately.
 Software correctness, hypothetical exploration and scientific validation are distinct.
+
+14. Autonomous V6.3–V8 programme (added 9 December 2026; sections 1–13 remain in force)
+
+The owner authorised an autonomous programme (`docs/MASTER_PLAN_V6_3_TO_V8.md`, copy in `docs/autonomous/`) on branch
+`model_v6.3`, created from `model_v6.2` (`07dd524`, plan commit `678b264`). For this programme only, the owner has
+authorised routine commits and pushes to `origin/model_v6.3`; no other branch, no force push, no merge.
+
+- Start every session with `docs/autonomous/RESUME.md`, then `STATE.json`, `HANDOFF.md` and `TASK_REGISTER.csv`.
+  GitHub is the persistent state; chat memory is not.
+- Run `python scripts/autonomous_guard.py protected` and `... state` before every commit.
+- Run the test suite per file (`scripts/run_suite_per_file.sh`), never in one process (V6.2 exit 137).
+- Protected assets, closed tracks and gates: `docs/autonomous/PROTECTED_ASSETS.md`,
+  `docs/autonomous/SCIENTIFIC_ACCEPTANCE_GATES.md`. Gates are never lowered after results.
+- Defect F1 (owner decision D3) was fixed in V6.3: the `pah_decline_v1` and vegetation-curve rows of `run_decision()`
+  are labelled outside the validated scope unless the site lies within the area of the 200 DWH PAH stations.
+- Agent review is not independent human scientific review, and agents cannot promote a model.

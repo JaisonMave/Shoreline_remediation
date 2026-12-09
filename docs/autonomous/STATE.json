@@ -1,0 +1,20 @@
+{
+  "programme_status": "IN_PROGRESS",
+  "baseline_sha": "07dd524885fa78f5248b93e040a6e5bab569148d",
+  "plan_commit_on_model_v6_2": "678b2646f23828ef6be0795f882b24c412e9e37d",
+  "branch": "model_v6.3",
+  "milestone": "V6.3",
+  "current_task": "V63-1",
+  "next_action": "Finish V63-1: record per-file full-suite results and exit-137 diagnosis in docs/V6_3_FOUNDATION_AUDIT.md, then start V63-7 (applicability interface) and V63-5 (treatment audit).",
+  "pending_tests": [
+    "full suite per-file run (scripts in docs/autonomous/RESOURCE_POLICY.md)"
+  ],
+  "blockers": [],
+  "last_verified_remote_sha": "678b2646f23828ef6be0795f882b24c412e9e37d",
+  "lock": {
+    "holder_session": "session_01MX3A3Szd5zYxfyHf3Ucofi",
+    "heartbeat_utc": "2026-12-09T17:35:31Z",
+    "stale_after_hours": 3
+  },
+  "updated_utc": "2026-12-09T17:35:31Z"
+}
