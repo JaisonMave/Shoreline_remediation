@@ -431,3 +431,13 @@ authorised routine commits and pushes to `origin/model_v6.3`; no other branch, n
 - Defect F1 (owner decision D3) was fixed in V6.3: the `pah_decline_v1` and vegetation-curve rows of `run_decision()`
   are labelled outside the validated scope unless the site lies within the area of the 200 DWH PAH stations.
 - Agent review is not independent human scientific review, and agents cannot promote a model.
+
+15. V8.1 scientific validation and research deployment (added 9 December 2026; sections 1–14 remain in force)
+
+The V6.3–V8 programme is complete (`model_v6.3`, `31ce711`; record in `docs/autonomous/`, now historical and guarded).
+The owner authorised V8.1 on branch `model_v8.1` (created from `31ce711`), with routine commits and pushes to
+`origin/model_v8.1` only. Start every V8.1 session with `docs/autonomous_v8_1/RESUME.md` and run the guard with
+`AUTONOMOUS_DIR=docs/autonomous_v8_1`. V8.1 resolves evidence bottlenecks, independent validation readiness and research
+deployment; it is not a new model-development programme. Never generate artificial human labels, never call automated
+checks human verification, never spend the Texas post-2018 hold-out without explicit owner authorisation, and never
+send external correspondence.

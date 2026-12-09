@@ -2,7 +2,9 @@
 
 Subcommands
   protected   Verify that no protected path differs from the V6.2 baseline commit (Gate A).
-  state       Validate docs/autonomous/STATE.json and TASK_REGISTER.csv (schema, statuses, 43 packages).
+  state       Validate STATE.json and TASK_REGISTER.csv (schema, statuses, expected package count).
+
+Set AUTONOMOUS_DIR=docs/autonomous_v8_1 for the V8.1 programme; the default is docs/autonomous (V6.3-V8).
   write-state KEY=VALUE ...  Atomically update top-level STATE.json fields (write temp file, then os.replace).
   set-task TASK_ID FIELD=VALUE ...  Update fields of one TASK_REGISTER.csv row (atomic replace).
 
@@ -20,7 +22,9 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-AUTO = ROOT / "docs" / "autonomous"
+# AUTONOMOUS_DIR selects the programme directory (default: the historical V6.3-V8 record).
+# V8.1 uses AUTONOMOUS_DIR=docs/autonomous_v8_1. STATE.json may set "expected_packages".
+AUTO = ROOT / os.environ.get("AUTONOMOUS_DIR", "docs/autonomous")
 BASELINE_SHA = "07dd524885fa78f5248b93e040a6e5bab569148d"   # model_v6.2 release candidate (verified 2026-12-09)
 
 PROTECTED = [
@@ -41,6 +45,14 @@ PROTECTED = [
     "docs/EXTERNAL_CHEMISTRY_BENCHMARK_PROTOCOL_V3.md", "docs/EXTERNAL_BEACH_MANGROVE_PROTOCOL.md",
     "docs/EXTERNAL_BEACH_MANGROVE_PROTOCOL_V2.md", "docs/MAP_POINT_EXTERNAL_CHECK_PROTOCOL.md",
 ]
+# Historical V6.3-V8 completion record (final verified commit on model_v6.3). Corrections go to V8.1 errata.
+V8_RECORD_SHA = "31ce711174d622660c4d3d2a41d47490b54cef5a"
+V8_RECORD = ["docs/autonomous", "docs/MASTER_PLAN_V6_3_TO_V8.md", "docs/V8_FINAL_RELEASE_REPORT.md",
+             "docs/V8_SCIENTIFIC_FINDINGS.md", "docs/V8_MODEL_VALIDATION_REPORT.md", "docs/V8_FUTURE_WORK.md",
+             "docs/V8_SCIENTIFIC_LIMITATIONS.md", "docs/V8_REPRODUCIBILITY_REPORT.md", "docs/V8_ARCHITECTURE.md",
+             "docs/V8_DATA_AND_PROVENANCE_REPORT.md", "docs/V8_STAKEHOLDER_SUMMARY.md",
+             "docs/V8_RESEARCH_PUBLICATION_READINESS.md", "docs/V8_MODEL_CONSOLIDATION.md",
+             "docs/V8_PROCESS_MODEL_CONCEPT.md"]
 # Explicitly authorised exceptions (path -> reason). Empty unless a committed decision records one.
 AUTHORISED_CHANGES: dict[str, str] = {}
 
@@ -77,6 +89,12 @@ def check_protected() -> int:
                 print(f"  freeze {'ok ' if ok else 'BAD'} {parts[1]}")
                 if not ok:
                     bad.append(parts[1])
+    # The V6.3-V8 completion record is historical from V8.1 on: it may not change after its final commit.
+    rec = [l for l in _git("diff", "--name-only", V8_RECORD_SHA, "--", *V8_RECORD).splitlines() if l]
+    print(f"V8 completion record checked against {V8_RECORD_SHA[:7]}: {len(rec)} changed")
+    for p in rec:
+        print(f"  CHANGED (V8 record): {p}")
+    bad += rec
     print("PASS" if not bad else f"FAIL ({len(bad)} changed)")
     return 0 if not bad else 1
 
@@ -92,8 +110,9 @@ def check_state() -> int:
     with open(AUTO / "TASK_REGISTER.csv", newline="", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
     pkgs = [r for r in rows if r["level"] == "package"]
-    if len(pkgs) != 43:
-        errors.append(f"expected 43 packages, found {len(pkgs)}")
+    expected = int(state.get("expected_packages", 43))
+    if len(pkgs) != expected:
+        errors.append(f"expected {expected} packages, found {len(pkgs)}")
     for r in rows:
         if r["status"] not in STATUSES:
             errors.append(f"{r['task_id']}: bad status {r['status']}")
