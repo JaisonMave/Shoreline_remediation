@@ -75,14 +75,15 @@ def test_scatter_caption_states_required_scope():
 def test_open_model_sets_exactly_mv_model_and_page():
     st.session_state.clear()
     B.open_model("edge_loss_v1")
-    assert st.session_state["mv_model"] == "edge_loss_v1" and st.session_state["page"] == "models"
-    assert set(st.session_state.keys()) == {"mv_model", "page"}
+    # V6.2 Session 5: "models" is a sub-page of the Evidence & Confidence nav item (page == "evidence", sr_subpage == "models").
+    assert st.session_state["mv_model"] == "edge_loss_v1" and st.session_state["page"] == "evidence" and st.session_state["sr_subpage"] == "models"
+    assert set(st.session_state.keys()) == {"mv_model", "page", "sr_subpage"}
 
 
 def test_open_evidence_sets_class_esi_option_and_page():
     st.session_state.clear()
     B.open_evidence("salt marsh", "10A", ("in_situ_burning",))
-    assert set(st.session_state.keys()) == {"ev_classes", "ev_esi", "ev_options", "page"}
+    assert set(st.session_state.keys()) == {"ev_classes", "ev_esi", "ev_options", "page"}      # evidence: no sub-page
     assert st.session_state["page"] == "evidence"
     assert st.session_state["ev_classes"] == ["marsh"] and st.session_state["ev_esi"] == ["10A"]
     assert st.session_state["ev_options"] == ["In-situ burning"]               # code resolved to the catalogue display name
@@ -134,7 +135,7 @@ def test_marsh_board_links_work_in_the_app():
     how = [b for b in at.button if b.key == "how_marsh"]
     if how:
         how[0].click().run()
-        assert at.session_state["page"] == "models" and at.session_state["mv_model"] in B.LINKABLE_MODELS
+        assert at.session_state["page"] == "evidence" and at.session_state["sr_subpage"] == "models" and at.session_state["mv_model"] in B.LINKABLE_MODELS
         assert not at.exception, at.exception
     at = _open("marsh")
     at.button(key="run_marsh").click().run()

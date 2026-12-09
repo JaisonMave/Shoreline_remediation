@@ -13,12 +13,20 @@ from __future__ import annotations
 
 import streamlit as st
 
-# Visible labels are short so the navigation fits beside the brand; the page ids (and ?page= routing) are unchanged.
+# V6.2 Session 5: four stakeholder areas (NAV_ITEMS). Every older page id stays routable: "evidence" and "models" are ONE area
+# ("Evidence & Confidence", the nav highlights it for either id) and "legacy" is reached from inside that area.
 # "site" stays the Evidence Assessment; Scenario Studio is a mode of "landing" (V6 Session 1).
-PAGES = {"landing": "Map & Studio", "site": "Assessment", "evidence": "Evidence", "models": "Models", "legacy": "Research"}
+NAV_ITEMS = {"overview": "Overview", "landing": "Explore Shorelines", "site": "Remediation Advisor", "evidence": "Evidence & Confidence"}
+# Every routable page id -> its label (areas share the label of the nav item that contains them).
+PAGES = {"overview": "Overview", "landing": "Explore Shorelines", "site": "Remediation Advisor", "evidence": "Evidence & Confidence",
+         "models": "Evidence & Confidence", "legacy": "Research and historical comparisons"}
+# Pages that are shown under another nav item.
+NAV_GROUP = {"models": "evidence", "legacy": "evidence"}
 # Full page names, shown in the navigation tooltip (the page headers use them too).
-PAGE_TITLES = {"landing": "Map and Scenario Studio (mapped Louisiana marsh, study and benchmark locations, any shoreline point)",
-               "site": "Site assessment", "evidence": "Evidence explorer", "models": "Model validation",
+PAGE_TITLES = {"overview": "What this platform does, what is validated and where to start",
+               "landing": "Explore shorelines: one map of mapped Louisiana marsh, study and benchmark locations, and any shoreline point (Scenario Studio)",
+               "site": "Remediation Advisor: evidence-based site assessment",
+               "evidence": "Evidence explorer", "models": "Model validation",
                "legacy": "Legacy and research"}
 # Spatial mode of the unified map page (the widget lives in ui_intl_cases.render_view_switch, which uses this key).
 MAP_VIEW_KEY = "home_view"
@@ -33,29 +41,55 @@ BRAND_HTML = ('<div class="sr-brand"><svg class="sr-brand-mark" viewBox="0 0 48 
               '<path d="M3 37c5-7 10-7 15 0s10 7 15 0 8-5 12-2" fill="none" stroke="#B6D9CF" stroke-width="3.2" stroke-linecap="round"/>'
               f'</svg><div><div class="sr-brand-name">{BRAND_NAME}</div><div class="sr-brand-tag">{BRAND_TAGLINE}</div></div></div>')
 DEFAULT_PAGE = "landing"
-PAGE_KEY = "page"
+PAGE_KEY = "page"          # the navigation widget: always one of NAV_ITEMS (so models and legacy are shown as "evidence")
+SUBPAGE_KEY = "sr_subpage"  # "models" or "legacy" while Evidence & Confidence shows that sub-page, else absent
+
+
+def _open(page: str) -> None:
+    """Set the navigation widget and sub-page state for any routable id (no alias handling)."""
+    if page in NAV_GROUP:
+        st.session_state[PAGE_KEY] = NAV_GROUP[page]
+        st.session_state[SUBPAGE_KEY] = page
+    else:
+        st.session_state[PAGE_KEY] = page
+        st.session_state.pop(SUBPAGE_KEY, None)
 
 
 def go(page: str) -> None:
     """Button callback: switch page. An alias ("studio") opens its target page in its map view. Unknown ids are ignored."""
     if page in PAGE_ALIASES:
         target, view = PAGE_ALIASES[page]
-        st.session_state[PAGE_KEY] = target
+        _open(target)
         st.session_state[MAP_VIEW_KEY] = view
     elif page in PAGES:
-        st.session_state[PAGE_KEY] = page
+        _open(page)
+
+
+def nav_item(page: str) -> str:
+    """The navigation item that is highlighted for `page` (models and legacy belong to Evidence & Confidence)."""
+    return NAV_GROUP.get(page, page)
+
+
+def _nav_changed() -> None:
+    """The nav widget changed: leave any Evidence & Confidence sub-page."""
+    st.session_state.pop(SUBPAGE_KEY, None)
 
 
 def current_page() -> str:
-    """The current page id; an alias is resolved and an invalid or missing value is replaced by the default."""
+    """The current page id ("models" and "legacy" are sub-pages of the "evidence" nav item). An alias is resolved and an
+    invalid or missing value is replaced by the default."""
     page = st.session_state.get(PAGE_KEY)
-    if isinstance(page, str) and page in PAGE_ALIASES:
+    if isinstance(page, str) and (page in PAGE_ALIASES or page in NAV_GROUP):
         go(page)
         page = st.session_state[PAGE_KEY]
-    if page not in PAGES:
+    if page not in NAV_ITEMS:
         page = DEFAULT_PAGE
-        st.session_state[PAGE_KEY] = page
-    return page
+        _open(page)
+    sub = st.session_state.get(SUBPAGE_KEY)
+    if sub is not None and NAV_GROUP.get(sub) != page:
+        st.session_state.pop(SUBPAGE_KEY, None)
+        sub = None
+    return sub or page
 
 
 def url_page(page: str) -> str:
@@ -73,6 +107,20 @@ def keep_alive(keys) -> None:
             st.session_state[k] = st.session_state[k]
 
 
+NAV_CSS = """<style>
+.st-key-page{margin-left:auto;width:100%;}
+.st-key-page [data-testid="stButtonGroup"]{flex-wrap:wrap;justify-content:flex-end;}
+.st-key-page button{min-height:44px;}
+.st-key-page button[aria-checked="true"],.st-key-page button[aria-pressed="true"]{background:color-mix(in srgb,var(--sr-teal) 22%,transparent);
+  border-color:var(--sr-teal);color:var(--sr-highlight);font-weight:700;}
+@media (max-width:640px){
+  .st-key-page [data-testid="stButtonGroup"]{display:block;}
+  .st-key-page [data-testid="stButtonGroup"]>div:has(>button){display:grid;grid-template-columns:1fr 1fr;gap:.3rem;width:100%;}
+  .st-key-page button{width:100%;min-height:44px;padding:.25rem .4rem;font-size:.86rem;line-height:1.2;white-space:normal;}
+}
+</style>"""
+
+
 def render_nav() -> str:
     """Draw the navigation and return the current page id. The first run of a session starts at ?page= when it is valid."""
     if PAGE_KEY not in st.session_state:
@@ -80,17 +128,15 @@ def render_nav() -> str:
             wanted = st.query_params.get(PAGE_KEY)
         except Exception:
             wanted = None
-        if wanted in PAGE_ALIASES:
-            go(wanted)
-        else:
-            st.session_state[PAGE_KEY] = wanted if wanted in PAGES else DEFAULT_PAGE
+        go(wanted if wanted in PAGES or wanted in PAGE_ALIASES else DEFAULT_PAGE)
     current_page()
+    st.markdown(NAV_CSS, unsafe_allow_html=True)
     with st.container(key="sr_shell"):
-        brand, nav = st.columns([5, 6], vertical_alignment="center", gap="small")
+        brand, nav = st.columns([4, 7], vertical_alignment="center", gap="small")
         brand.markdown(BRAND_HTML, unsafe_allow_html=True)
-        nav.segmented_control("Navigate", list(PAGES), key=PAGE_KEY, format_func=PAGES.get, required=True,
-                              label_visibility="collapsed", wrap=True,
-                              help="; ".join(f"{PAGES[k]}: {PAGE_TITLES[k]}" for k in PAGES))
+        nav.segmented_control("Navigate", list(NAV_ITEMS), key=PAGE_KEY, format_func=NAV_ITEMS.get, required=True,
+                              label_visibility="collapsed", on_change=_nav_changed, width="stretch",
+                              help="; ".join(f"{NAV_ITEMS[k]}: {PAGE_TITLES[k]}" for k in NAV_ITEMS))
     page = current_page()
     try:
         want = url_page(page)

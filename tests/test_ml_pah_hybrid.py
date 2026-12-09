@@ -329,7 +329,9 @@ def _models_page():
     from streamlit.testing.v1 import AppTest
     at = AppTest.from_file(APP, default_timeout=300)
     at.run()
-    at.segmented_control(key="page").set_value("models").run()
+    at.segmented_control(key="page").set_value("evidence").run()   # V6.2: models is a sub-page of Evidence & Confidence
+    at.session_state["sr_subpage"] = "models"
+    at.run()
     assert not at.exception, at.exception
     return at
 

@@ -1,0 +1,2 @@
+db8508f340684eb343e7f2a87e05d82ff168d4835c428edd8a54150eaee79bf6  zengel2021_planting_analysis.xlsx
+db01055e2b964f25bbb2efe4dacf86efbe25e7d86e307d94dc74b2b145e373aa  SOURCE.md

@@ -220,3 +220,79 @@ def warnings_table() -> pd.DataFrame:
                          "tidal_marsh_confirmed": (f"{w['tidal_marsh'][0]}/{w['tidal_marsh'][1]}"
                                                    if w["tidal_marsh"][1] else "")})
     return pd.DataFrame(rows)
+
+
+# ------------------------------------------------------------------ V6.2 Session 5: habitat qualification per point
+# Reads the Session 2 qualified inventory (data/external/map_points_v6_2/qualified_inventory.csv, HQ-1.0 gate). It covers
+# the 259 derived external points only. Louisiana NAIP cells and Texas TXY cells are not rescored by the gate; they carry
+# their own source record (SCAT ESI 10A shoreline; the TXY-3.0 cohort of NAIP marsh-edge cells), stated as such.
+# This is an INPUT check. It is never forecast confidence, and the gate's 80% independently confirmed precision target was
+# not demonstrated (docs/V6_2_HABITAT_QUALITY_REPORT.md), so it is a screening aid.
+QUALIFIED_PATH = ROOT / "data" / "external" / "map_points_v6_2" / "qualified_inventory.csv"
+GATE_NOTE = ("Habitat check: an input check of where this point sits (Session 2 habitat gate), not a measure of forecast "
+             "accuracy. The gate's 80% precision target was not demonstrated, so treat it as a screening aid.")
+RECORD_SOURCES = {
+    "louisiana_basin": "SCAT shoreline record (ESI 10A salt marsh) and NAIP edge-cell build; not rescored by the Session 2 gate.",
+    "texas": "TXY-3.0 cohort of NAIP marsh-edge cells (ESI 10A); not rescored by the Session 2 gate.",
+}
+
+
+@lru_cache(maxsize=1)
+def _qualified() -> pd.DataFrame:
+    if not QUALIFIED_PATH.exists():
+        return pd.DataFrame()
+    return pd.read_csv(QUALIFIED_PATH, dtype=str, keep_default_na=False).set_index("point_id", drop=False)
+
+
+def _codes(s: str) -> list:
+    return [c for c in str(s or "").split(";") if c]
+
+
+def qualification(point_id: str) -> dict | None:
+    """Session 2 qualification of one derived external point, or None (Louisiana/Texas points and unknown ids).
+
+    Keys: category, habitat_key (ui_status.HABITAT key), label, reasons (plain text), input_grade, input_reasons (plain
+    text), forecast_allowed, caution, source. Unknown categories map to 'missing', never 'qualified'."""
+    from . import habitat_qualification as HQ, ui_status as S
+    d = _qualified()
+    if d.empty or str(point_id) not in d.index:
+        return None
+    r = d.loc[str(point_id)]
+    return {"point_id": str(point_id), "category": r["habitat_category"], "habitat_key": S.habitat_key(r["habitat_category"]),
+            "label": r["habitat_label"],
+            "reasons": [HQ.REASONS.get(c, c).lstrip("+-?! ").strip() for c in _codes(r["reason_codes"])],
+            "reason_codes": _codes(r["reason_codes"]), "input_grade": r["input_grade"],
+            "input_reasons": [HQ.INPUT_REASONS.get(c, c) for c in _codes(r["input_reasons"])],
+            "forecast_allowed": str(r["forecast_allowed"]).lower() == "true",
+            "caution": str(r["caution"]).lower() == "true", "source": "Session 2 habitat gate (HQ-1.0)"}
+
+
+def point_habitat(point: dict, location_kind: str | None = None) -> dict:
+    """Habitat-quality record for any map point (a row of atlas_points). Louisiana basin and Texas cells are 'qualified' by
+    their own record, an external point by the gate; an external point missing from the inventory is 'missing'."""
+    q = qualification(point.get("point_id"))
+    if q is not None:
+        return q
+    if location_kind in RECORD_SOURCES:
+        return {"point_id": point.get("point_id"), "category": "record", "habitat_key": "qualified",
+                "label": "Salt-marsh edge cell (record)", "reasons": [], "reason_codes": [], "input_grade": "",
+                "input_reasons": [],
+                "forecast_allowed": True, "caution": False, "source": RECORD_SOURCES[location_kind]}
+    return {"point_id": point.get("point_id"), "category": "insufficient_data", "habitat_key": "missing",
+            "label": "Insufficient data", "reasons": [], "reason_codes": [], "input_grade": "missing", "input_reasons": [],
+            "forecast_allowed": False, "caution": True, "source": "No qualification record for this point."}
+
+
+def habitat_keys(point_ids, location_ids, kinds) -> list:
+    """ui_status habitat keys for many points at once (map colouring). Louisiana/Texas cells: 'qualified' by their record;
+    external points: the Session 2 category; an external point absent from the inventory: 'missing'."""
+    from . import ui_status as S
+    d = _qualified()
+    cat = d["habitat_category"].to_dict() if not d.empty else {}
+    out = []
+    for pid, kind in zip(point_ids, kinds):
+        if pid in cat:
+            out.append(S.habitat_key(cat[pid]))
+        else:
+            out.append("qualified" if kind in RECORD_SOURCES else "missing")
+    return out

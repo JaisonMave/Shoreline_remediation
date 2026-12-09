@@ -1,0 +1,30 @@
+{
+  "generated_by": "scripts/build_treatment_evidence_matrix_v6_2.py",
+  "table_version": "v2",
+  "supersedes": "evidence_matrix_v1.csv (built from treatment_response_v1.csv)",
+  "inputs_sha256": {
+    "src/shoreline_remediation/scenario_studio/technique_screening.json": "e13bd9443dcd8ab27ce789449a5b76016eb0b7a7d0a181d43d279a9ec6e05c0b",
+    "results/v6_2_treatment/feasibility_matrix_v2.csv": "1080ba927cbaf7c55cbb08d401ffc3ae4f9f0bea16a20bd5c5fcca44856e8cf7",
+    "results/v6_2_treatment/treatment_response_v2.csv": "1600ea88be31efd2d185538db89ae9f8696083df3a20ff7ba359790ec1a4df36"
+  },
+  "rows": 127,
+  "habitat_map": {
+    "salt marsh (Spartina alterniflora edge), 10A": "10A",
+    "salt marsh (Spartina alterniflora)": "10A",
+    "salt marsh": "10A",
+    "salt marsh tidal mesocosm (Spartina alterniflora, mudflat sediment, and ceramic seawall tiles)": "not_in_catalogue:salt marsh mesocosm (experimental, not field)",
+    "brackish marsh (Spartina patens) and freshwater marsh (Sagittaria lancifolia)": "not_in_catalogue:brackish and freshwater marsh",
+    "sheltered rocky intertidal (middle zone)": "8A",
+    "sheltered mixed sand/gravel/cobble beach (lower intertidal)": "5",
+    "moderately exposed boulder/cobble beach (middle zone)": "6A",
+    "sheltered fine-grained intertidal sand beach with lugworm (Arenicola marina) burrows": "3A",
+    "sheltered fine-grained intertidal sand beach": "3A",
+    "fine sand beach with buried oil": "3A",
+    "sand beach": "not_in_catalogue:sand beach, grain size not stated",
+    "rocky/boulder intertidal (middle zone)": "not_in_catalogue:rocky/boulder intertidal, exposure not stated",
+    "artificial hard substrate (glazed ceramic tile representing concrete bulkhead/seawall)": "not_in_catalogue:artificial hard substrate (laboratory tile)"
+  },
+  "rows_with_counted_evidence": 12,
+  "max_counted_independent_studies": 2,
+  "statement": "Descriptive decision-support matrix. No ranking, no effect estimate, not used by run_decision()."
+}

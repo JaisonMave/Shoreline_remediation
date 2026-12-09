@@ -1,0 +1,74 @@
+{
+ "task": "V6.2 Session 3 Task B: benchmark comparison, marsh-edge retreat",
+ "seed": 20261209,
+ "n_boot": 2000,
+ "bootstrap": "resample whole groups with replacement; 95% percentile interval; paired across predictors",
+ "sign_convention": "m/yr, retreat > 0; error = predicted - observed",
+ "statement": "All datasets are post-hoc re-analyses of outcomes already opened under their own protocols; none is a new test. No model was fitted, refitted or promoted. Software tests are not validation.",
+ "datasets": {
+  "LA_P2_heldout_basins": {
+   "estimand": "NAIP 2010-2015 land-loss rate per 100 m edge cell (m/yr, retreat>0), 5 yr; unit = edge cell; held-out basins Barataria and Breton; blocks = cell_2km",
+   "protocol": "P2 (validation/p2_basin_holdout.py; results/p2_basin_holdout/)",
+   "post_hoc_reanalysis_of_opened_data": true,
+   "notes": "Outcomes opened in P2. B2/B2m for Barataria use Breton only and vice versa (Terrebonne is not in the evaluation set); P2's own M0 (training-basin mean incl. Terrebonne) is kept as predictor P2_M0.",
+   "n_input_units": 8592,
+   "n_units_scored": 8592,
+   "n_groups": 412
+  },
+  "TX_TXY3_2018": {
+   "estimand": "NAIP land-fraction rate, baseline ~2012-06 -> 2018 (median horizon 6.54 yr), m/yr retreat>0; unit = 100 m edge cell; blocks = 2 km cells (53 in 2018 set)",
+   "protocol": "TXY-3.0 (results/txy_edge_v3/; scored under that protocol)",
+   "post_hoc_reanalysis_of_opened_data": true,
+   "notes": "Texas outcomes already opened and stored; this is a post-hoc diagnostic, not a new test. No post-2018 outcome is used or requested (HT-1.0 Tier 2 is unspent).",
+   "n_input_units": 279,
+   "n_units_scored": 278,
+   "n_groups": 53
+  },
+  "TX_TXY3_2016": {
+   "estimand": "NAIP land-fraction rate, baseline ~2012-06 -> 2016 (median horizon 4.35 yr), m/yr retreat>0; unit = 100 m edge cell; blocks = 2 km cells (53 in 2018 set)",
+   "protocol": "TXY-3.0 (results/txy_edge_v3/; scored under that protocol)",
+   "post_hoc_reanalysis_of_opened_data": true,
+   "notes": "Texas outcomes already opened and stored; this is a post-hoc diagnostic, not a new test. No post-2018 outcome is used or requested (HT-1.0 Tier 2 is unspent).",
+   "n_input_units": 279,
+   "n_units_scored": 279,
+   "n_groups": 53
+  },
+  "GB1_MPX_units": {
+   "estimand": "USGS RTK-GPS vegetation-water boundary retreat rate, origin survey (2013-15) -> last used survey (<= 2020-11-13), >= 4 yr (median horizon 5.99 yr); unit = 300 m unit (median of >= 3 transects), m/yr retreat>0; groups = GB-1.0 sites",
+   "protocol": "GB-1.0 observations (results/grand_bay_gps/); forecasts from MPX-1.0 (results/map_point_external_check_v1/)",
+   "post_hoc_reanalysis_of_opened_data": true,
+   "notes": "GB-1.0 observations were opened before; MPX-1.0 forecasts and the unit set are stored. B1 = the MPX-1.0 Landsat pre-period trend (pre_rate) of each unit. The GB-1.0 pair-level rules A/B/C use a different estimand (displacement per cutoff/target pair, Bay Jimmy B1 transfer) and are not mixed in.",
+   "n_input_units": 15,
+   "n_units_scored": 11,
+   "n_groups": 10
+  }
+ },
+ "not_built": [
+  {
+   "dataset": "MA_IV2_pairs",
+   "reason": "results/intl_validation_iv2/pairs.csv holds 4 Massachusetts sites with rule outputs A (no change), B (Bay Jimmy B1 transfer, a field-plot rate, not edge_loss_v1) and C (local calibration) in metres over 12-14 yr leads, with 1 interval per site-period. edge_loss_v1 and HT-1.0 inputs are not stored for these units, so the common predictor set cannot be evaluated; B2 would be a 4-site pool of mixed shorelines."
+  },
+  {
+   "dataset": "MA_MPX_units",
+   "reason": "MPX-1.0 stores 1 Ram Island unit with forecasts and 0 Wild Harbor units (n < 8 in results/map_point_external_check_v1/location_metrics.csv); no group-level comparison is possible."
+  },
+  {
+   "dataset": "GV1_Guadalete",
+   "reason": "MPX-1.0 identical set has 0 Guadalete units (52 units failed the cell-validity gate, 6 had < 3 transects)."
+  },
+  {
+   "dataset": "GB1_pair_level_ABC",
+   "reason": "GB-1.0 pairs (results/grand_bay_gps/pairs.csv) are overlapping cutoff/target displacement pairs scored in metres; rule B is the Bay Jimmy B1 transfer rate and edge_loss_v1/HT-1.0 are not stored for them. Different estimand from the unit-rate dataset built above; not approximated."
+  }
+ ],
+ "input_files_sha256": {
+  "results/p2_basin_holdout/predictions.csv": "c88432ad6cd4a506793b24d0de24fffb1198328762db64412ca1664ba5271d09",
+  "data/demo/p5_sites.csv": "4f9efac3e4dd9852aa017afd1cfdce74aad7620a9bd76e8ad6e1b0c7f046c097",
+  "results/txy_edge_v3/cell_results.csv": "dbff3a699bc5ebc3af7d1dd967473e0971d439c479d506aa2e7068514d0606fa",
+  "results/map_point_external_check_v1/unit_forecasts.csv": "08f034e82c45ae1a54f85ddfad6855fbae6d45af09778c94f3d41ad05fa043e3",
+  "results/map_point_external_check_v1/transect_rates_GB-1.0.csv": "0409bf19e744f5fffbf39c828b6f46410778621417e1143e27aae77ccf91cd75",
+  "results/map_point_external_check_v1/attrition.csv": "6146291548db95a76cdbbb57af18f659aff02ca3859c28345958eaaa3c395ce8",
+  "models/p5_edge_loss_v1.json": "f23e10310f93b9bfd408c7eb02221ad1e60778bb2e6cfa6db8fbd1363d2ead32",
+  "models/hier_transfer_v1.json": "ee0ccb9c7f8bc80a8f13e4dfaa416e6a0dcda6a5ceeb720b9fee5b2c43064ad6"
+ }
+}

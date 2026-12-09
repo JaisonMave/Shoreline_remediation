@@ -469,9 +469,10 @@ def _recovery_section(report, rec: dict, site_row: dict | None, key: str) -> Non
 
 
 TRAJECTORY_TITLE = "Continuous trajectories: experimental fits and conditional scenarios"
-TRAJECTORY_MARKS = ("Circles and whiskers: observed group means with 90% t intervals at the survey dates. Solid line: a model fitted to the "
-                    "group's own plots, drawn only across their survey dates. Dashed line: a conditional scenario using a borrowed rate. "
-                    "Shaded band: 90% interval of the curve from its stated resampling, not a prediction interval for a single plot.")
+TRAJECTORY_MARKS = ("Observed: circles and whiskers are group means with 90% t intervals at the survey dates. Experimental model estimate: "
+                    "solid line, a model fitted to the group's own plots, drawn only across their survey dates. Hypothetical: dashed line, "
+                    "a conditional scenario using a borrowed rate. Uncertainty band: 90% interval of the curve from its stated resampling "
+                    "(method shown in the parameters table), a scenario range for the fit, not a prediction interval for a single plot.")
 TRAJECTORY_TABS = (("retreat", "Shoreline retreat"), ("cover", "Vegetation cover"), ("tpah", "Soil tPAH"))
 
 
@@ -489,7 +490,8 @@ def _trajectory_legend(panel) -> str:
     role = {c.key: c.role for c in panel.curves}
     items = []
     for key in dict.fromkeys([o.key for o in panel.observed] + list(role)):
-        parts = (["observed"] if key in shown else []) + ({"fit": ["fit"], "conditional": ["dashed conditional scenario"]}.get(role.get(key), []))
+        parts = (["Observed (markers)"] if key in shown else []) + ({"fit": ["Experimental model estimate (solid line)"],
+                                                                      "conditional": ["Hypothetical (dashed line, borrowed rate)"]}.get(role.get(key), []))
         items.append((key, f"{RV.LABELS[key]}: {' and '.join(parts)}"))
     chips = "".join(f'<span class="sr-leg-item"><i style="background:{RV.COLOURS[k]}"></i>{escape(t)}</span>' for k, t in items)
     return f'<div class="sr-map-legend"><div class="sr-leg-row">{chips}</div></div>'
@@ -536,19 +538,99 @@ def _trajectory_section(report, rec: dict, site_row: dict | None, key: str) -> N
             st.dataframe(RT.diagnostics_frame(tr), hide_index=True, width="stretch")
 
 
-def render_results(report, rec: dict, ctx: dict, site_row: dict | None = None) -> None:
-    """Draw the results view for `report` (a DecisionReport) of the run record `rec`. `ctx` = {"key", "habitat", "esi"}.
-    `site_row` is the run's site-table row for a known marsh cell (None for typed, habitat-level and non-marsh runs)."""
+# ---------------------------------------------------------------------------------------------------------------
+# Remediation Advisor sections (V6.2 Session 5): plain language first, technical tables behind "Technical details".
+# Read-only over the DecisionReport; no category, order or exclusion is computed here and nothing is ranked.
+
+def _sec(title: str, lead: str = "") -> None:
+    st.markdown(f'<div class="sr-sec">{escape(title)}</div>', unsafe_allow_html=True)
+    if lead:
+        st.caption(lead)
+
+
+def _options_html(items: list, rows_by_name: dict, group_label: str, category: str) -> str:
+    body = []
+    for name, rec in items:
+        body.append(f'<tr><td data-label="Option"><b>{escape(rec["method"])}</b></td>'
+                    f'<td data-label="Assessment category">{C.status_label(category, group_label)}</td>'
+                    f'<td data-label="Basis">{escape(rec["basis"])}</td>'
+                    f'<td data-label="Main condition or reason">{escape(rec["reason"])}</td></tr>')
+    return ('<table class="sr-advtable"><thead><tr><th>Option</th><th>Assessment category</th><th>Evidence basis</th>'
+            f'<th>Main condition or reason</th></tr></thead><tbody>{"".join(body)}</tbody></table>')
+
+
+def _evidence_table_html(rows: list) -> str:
+    body = "".join(f'<tr><td data-label="Option"><b>{escape(r["technique_label"])}</b></td>'
+                   f'<td data-label="Observed effect evidence">{escape(r["observed_effect_evidence"])}</td>'
+                   f'<td data-label="Outcome-specific uncertainty">{escape(r["outcome_specific_uncertainty"])}</td>'
+                   f'<td data-label="Missing information">{escape(r["missing_information"])}</td></tr>' for r in rows)
+    return ('<table class="sr-advtable"><thead><tr><th>Option</th><th>Observed effect evidence</th><th>Outcome-specific uncertainty</th>'
+            f'<th>Missing information</th></tr></thead><tbody>{body}</tbody></table>')
+
+
+def _advisor_sections(report, m: B.BoardModel, comps: dict, rec: dict, ctx: dict, site_row: dict | None) -> None:
+    from src.shoreline_remediation import advisor_view as AV
     key = ctx["key"]
-    comps = comparisons_for(report, rec) if report is not None else {}
-    _scenario_row(report, rec, key, comps)
-    if report is None:
-        st.warning("The decision pipeline did not return a report, so there are no results to show.")
-        return
-    m = B.board_model(report, rec.get("flags"))
-    _finding_block(report, m, comps, rec, key)
+    _sec("1. Site conditions", "Each value carries its status: observed in a record, satellite-derived, or assumed by you.")
+    st.markdown(AV.conditions_html(AV.site_conditions(report, rec, site_row)), unsafe_allow_html=True)
     if m.refused:
         return
+    by_name = {r["option"]: r for r in option_rows(report)}
+    natural, eligible, excluded = AV.option_groups(report)
+    esi = AV.esi_code(report, rec, key)
+    codes = [n for _, _, items in eligible for n, _ in items] + [n for n, _ in (excluded[2] if excluded else [])]
+    _sec("2. Eligible response options")
+    st.info(AV.ELIGIBLE_BANNER, icon=":material/info:")
+    st.caption(AV.CATEGORY_NOTE + " " + AV.ORDER_CONVENTION)
+    if natural is not None:
+        with st.container(border=True):
+            st.markdown("**Reference option: natural recovery with monitoring.** Every response is compared with it; it stays "
+                        "available whatever the screening finds.")
+    for category, label, items in eligible:
+        st.markdown(f"**{escape(label)}** ({len(items)})")
+        st.markdown(_options_html([(n, by_name[n]) for n, _ in items if n in by_name], by_name, label, category), unsafe_allow_html=True)
+    if not eligible:
+        st.caption("No response option is eligible for this input.")
+    _sec("3. Options excluded because of harm or infeasibility",
+         "The pipeline's own reasons. An exclusion is a valid assessment outcome, not an error.")
+    if excluded and excluded[2]:
+        st.markdown(_options_html([(n, by_name[n]) for n, _ in excluded[2] if n in by_name], by_name, excluded[1], "excluded"),
+                    unsafe_allow_html=True)
+    else:
+        st.caption("No option is excluded for this input.")
+    _sec("4. Available treatment-effect evidence",
+         "Read-only from the Session 4 evidence matrix for this habitat. 'No effect estimate' means the observations are not enough "
+         "to estimate a treatment effect; it is not a finding of no effect.")
+    ev = AV.evidence_for(codes, esi)
+    with_obs = [r for r in ev if not str(r["observed_effect_evidence"]).startswith("no observations")]
+    if with_obs:
+        st.markdown(_evidence_table_html(with_obs), unsafe_allow_html=True)
+    if ev and len(with_obs) < len(ev):
+        none = ", ".join(r["technique_label"] for r in ev if r not in with_obs)
+        st.caption(f"No treatment-response observations in the evidence table for: {none}.")
+    if not ev:
+        st.caption("No treatment-evidence matrix rows exist for this habitat; no treatment effect can be described.")
+    if esi == "10A":
+        bj = AV.bay_jimmy_descriptive()
+        with st.expander(f"Bay Jimmy field plots ({AV.BAY_JIMMY_LABEL})", expanded=False, icon=":material/table_chart:"):
+            st.caption(f"{AV.BAY_JIMMY_LABEL.capitalize()}. Plot means of cumulative shoreline retreat; assignment was non-random and "
+                       "there is no dispersion, effect size or p-value.")
+            st.dataframe(bj[["technique", "arm", "survey_date", "days_since_origin", "n_units", "arm_mean", "unit", "note"]],
+                         hide_index=True, width="stretch")
+    _sec("5. Important missing information")
+    for x in AV.missing_information(report, codes, esi):
+        st.markdown(f"- {x}")
+    _sec("6. Monitoring considerations")
+    for x in AV.monitoring_items(natural, report, codes, esi) or ["No monitoring advice is stated by the pipeline for this input."]:
+        st.markdown(f"- {x}")
+    with st.expander("Technical details: comparison plot, scores and screening table", expanded=False, icon=":material/biotech:"):
+        st.caption("Detail for specialists. Any order or rank here is the comparison module's display convention, not a ranking of "
+                   "effectiveness. Nothing here changes the assessment above.")
+        _technical_visuals(report, comps, rec, ctx, site_row)
+
+
+def _technical_visuals(report, comps: dict, rec: dict, ctx: dict, site_row: dict | None) -> None:
+    key = ctx["key"]
     comp, ref = None, beach_reference(report)
     ts = this_site(report, site_row, key)
     if comps or ref or ts:
@@ -565,6 +647,22 @@ def render_results(report, rec: dict, ctx: dict, site_row: dict | None = None) -
     st.caption("Screening status is the decision pipeline's category. It is separate from any performance order: a large estimate "
                "does not change a status."
                + (" Treatment options have no comparable effect estimate for this shoreline type." if primary or comp is None else ""))
+
+
+def render_results(report, rec: dict, ctx: dict, site_row: dict | None = None) -> None:
+    """Draw the results view for `report` (a DecisionReport) of the run record `rec`. `ctx` = {"key", "habitat", "esi"}.
+    `site_row` is the run's site-table row for a known marsh cell (None for typed, habitat-level and non-marsh runs)."""
+    key = ctx["key"]
+    comps = comparisons_for(report, rec) if report is not None else {}
+    _scenario_row(report, rec, key, comps)
+    if report is None:
+        st.warning("The decision pipeline did not return a report, so there are no results to show.")
+        return
+    m = B.board_model(report, rec.get("flags"))
+    _finding_block(report, m, comps, rec, key)
+    _advisor_sections(report, m, comps, rec, ctx, site_row)
+    if m.refused:
+        return
     _trajectory_section(report, rec, site_row, key)
     if (key == "marsh" and site_row and site_row.get("cell") == BAY_JIMMY_CELL
             and site_row.get("status") == "in_scope" and site_row.get("max_oiling") == "Heavy"):

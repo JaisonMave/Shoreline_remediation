@@ -1,0 +1,4 @@
+habitat_category,n,obs_mean,mean_err,mae,no_change_mae
+no point within 300 m,6,2.0688,-0.6386,0.8571,2.0688
+probable_marsh_edge,4,1.7246,-0.2742,0.5534,1.7246
+qualified_marsh_edge,1,2.7891,-0.9089,0.9089,2.7891

@@ -1,0 +1,33 @@
+source,region,n,nominal,empirical,mean_width
+edge_loss_v1 card offsets applied to LOBO prediction (calibrated on these residuals: in-sample by construction pooled),LA barataria,5386,0.9000,0.8966,6.0404
+edge_loss_v1 card offsets applied to LOBO prediction (calibrated on these residuals: in-sample by construction pooled),LA breton,3206,0.9000,0.8915,6.0404
+edge_loss_v1 card offsets applied to LOBO prediction (calibrated on these residuals: in-sample by construction pooled),LA terrebonne,4104,0.9000,0.9111,6.0404
+edge_loss_v1 card offsets applied to LOBO prediction (calibrated on these residuals: in-sample by construction pooled),LA pooled_3basin,12696,0.9000,0.9000,6.0404
+"edge_loss_v1 card offsets, basin x oiling class (n>=100)",LA barataria / Heavy,501,0.9000,0.9242,6.0404
+"edge_loss_v1 card offsets, basin x oiling class (n>=100)",LA barataria / Light,427,0.9000,0.9204,6.0404
+"edge_loss_v1 card offsets, basin x oiling class (n>=100)",LA barataria / Moderate,509,0.9000,0.9057,6.0404
+"edge_loss_v1 card offsets, basin x oiling class (n>=100)",LA barataria / NOO,3610,0.9000,0.8867,6.0404
+"edge_loss_v1 card offsets, basin x oiling class (n>=100)",LA barataria / Very_Light,339,0.9000,0.9174,6.0404
+"edge_loss_v1 card offsets, basin x oiling class (n>=100)",LA breton / Light,125,0.9000,0.8320,6.0404
+"edge_loss_v1 card offsets, basin x oiling class (n>=100)",LA breton / NOO,2892,0.9000,0.8921,6.0404
+"edge_loss_v1 card offsets, basin x oiling class (n>=100)",LA breton / Very_Light,103,0.9000,0.9903,6.0404
+"edge_loss_v1 card offsets, basin x oiling class (n>=100)",LA terrebonne / Light,132,0.9000,0.8258,6.0404
+"edge_loss_v1 card offsets, basin x oiling class (n>=100)",LA terrebonne / Moderate,124,0.9000,0.7581,6.0404
+"edge_loss_v1 card offsets, basin x oiling class (n>=100)",LA terrebonne / NOO,3660,0.9000,0.9235,6.0404
+"edge_loss_v1 card offsets, basin x oiling class (n>=100)",LA terrebonne / Very_Light,168,0.9000,0.8155,6.0404
+edge_loss_v1 card offsets applied to stored TXY M1,TX 2012-2018 all,278,0.9000,0.7662,6.0404
+"same, by 2012 land-fraction band",TX 2012-2018 in_band_0.1_0.9,167,0.9000,0.7246,6.0404
+"same, by 2012 land-fraction band",TX 2012-2018 land_only_gt_0.9,44,0.9000,0.9091,6.0404
+"same, by 2012 land-fraction band",TX 2012-2018 water_only_lt_0.1,67,0.9000,0.7761,6.0404
+edge_loss_v1 card offsets applied to stored TXY M1,TX 2012-2016 all,279,0.9000,0.7599,6.0404
+"same, by 2012 land-fraction band",TX 2012-2016 in_band_0.1_0.9,168,0.9000,0.6905,6.0404
+"same, by 2012 land-fraction band",TX 2012-2016 land_only_gt_0.9,44,0.9000,0.8636,6.0404
+"same, by 2012 land-fraction band",TX 2012-2016 water_only_lt_0.1,67,0.9000,0.8657,6.0404
+MPX-1.0 stored edge_loss_v1_lo/hi (unit_forecasts.csv),GB-1.0 units,11,0.9000,1.0000,6.0404
+"ml_benchmarks OLS_M1 cross-conformal (per-class offsets, stored)",LA pooled_3basin,12696,0.9000,0.9005,6.3294
+"ml_benchmarks OLS_M1 cross-conformal (per-class offsets, stored)",LA gated_pooled,8592,0.9000,0.8919,6.1559
+"ml_benchmarks OLS_M1 cross-conformal (per-class offsets, stored)",LA terrebonne,4104,0.9000,0.9186,6.6926
+"ml_benchmarks OLS_M1 cross-conformal (per-class offsets, stored)",LA barataria,5386,0.9000,0.9016,6.4835
+"ml_benchmarks OLS_M1 cross-conformal (per-class offsets, stored)",LA breton,3206,0.9000,0.8755,5.6055
+p2_basin_holdout stored M2 interval (not the deployed card interval),LA barataria,5386,0.9000,0.9010,
+p2_basin_holdout stored M2 interval (not the deployed card interval),LA breton,3206,0.9000,0.8770,

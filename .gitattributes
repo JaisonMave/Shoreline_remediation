@@ -36,7 +36,14 @@ data/external/ma_shoreline_change/shoreline_dates.csv -text
 data/external/ma_shoreline_change/site_edition_coverage.csv -text
 data/external/ma_shoreline_change/site_intersects.csv -text
 data/external/ma_shoreline_change/site_transect_rates.csv -text
+data/external/zengel2021/SHA256SUMS.txt -text
+# HQ-1.0 rules freeze (results/v6_2_habitat_eval/rules_freeze.txt) hashes this file as raw bytes.
+data/external/map_points_v6_2/habitat_evidence.csv -text
 # The TXY-3.0 frozen protocol, data/external/txy_marsh_v2/SHA256SUMS.txt and results/txy_edge_v3/protected_baseline_sha256.json
 # record SHA-256 digests of these derived files as checked out on Windows (CRLF). The Git blobs are LF; checking them
 # out with CRLF on every platform keeps those frozen digests valid on Linux and macOS too.
 data/external/txy_marsh_v2/** text eol=crlf
+# V6.2 CSVs written with the csv module's RFC 4180 CRLF line ends; keep their bytes and do not flag CR as whitespace.
+results/v6_2_regional/applicability_matrix.csv -text whitespace=cr-at-eol
+results/v6_2_treatment/acquisition_candidates.csv -text whitespace=cr-at-eol
+results/v6_2_treatment/duplicate_overlap.csv -text whitespace=cr-at-eol

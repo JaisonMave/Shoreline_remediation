@@ -1,0 +1,47 @@
+point_id,chip_id,location_id,image_source,image_date,label,confidence,reason
+GB-1.0:3619_33595,R4-001,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,medium,Creek along cell's left side and channels in marsh
+INTL-B120-RAMISLAND:3494_46097,R4-002,INTL-B120-RAMISLAND,NAIP 1 m,2021-09-04,open_water,medium,Shallow water with algae; beach only at cell corner
+GB-1.0:3614_33592,R4-003,GB-1.0,NAIP 1 m,2021-11-14,open_water,medium,Glinting water fills cell; marsh edge only at corner
+INTL-B120-RAMISLAND:3479_46070,R4-004,INTL-B120-RAMISLAND,NAIP 1 m,2021-09-04,flat_or_beach,medium,Narrow sand strip separates water from vegetation
+GB-1.0:3595_33590,R4-005,GB-1.0,NAIP 1 m,2021-11-14,marsh_edge,high,Dark tidal pond and creeks cut into marsh
+GB-1.0:3649_33607,R4-006,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,high,Tidal channel runs through cell bordered by marsh
+GB-1.0:3622_33596,R4-007,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,high,Marsh island fragment surrounded by open water
+GB-1.0:3649_33598,R4-008,GB-1.0,NAIP 1 m,2021-11-13,open_water,medium,Mostly open water; marsh only at cell's left margin
+GB-1.0:3612_33607,R4-009,GB-1.0,NAIP 1 m,2021-11-14,marsh_edge,high,Marsh peninsula meets wide channel
+INTL-B120-RAMISLAND:3479_46067,R4-010,INTL-B120-RAMISLAND,NAIP 1 m,2021-09-04,upland_or_built,medium,Grassy bank and path above dark water
+GB-1.0:3657_33599,R4-011,GB-1.0,NAIP 1 m,2021-11-13,open_water,medium,Rippled water; thin shore sliver at left margin
+GB-1.0:3627_33599,R4-012,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,high,Tidal channel cuts through vegetated marsh
+GB-1.0:3615_33615,R4-013,GB-1.0,NAIP 1 m,2021-11-14,upland_or_built,medium,Pine stand on bank above channel; thin fringe
+GB-1.0:3656_33582,R4-014,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,medium,Marsh tip with sand strip meets open water
+GB-1.0:3618_33623,R4-015,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,medium,Small marsh/forest point by water; boat ramp nearby
+GB-1.0:3601_33609,R4-016,GB-1.0,NAIP 1 m,2021-11-14,marsh_edge,high,Creek branch bounded by marsh vegetation
+INTL-B120-RAMISLAND:3473_46074,R4-017,INTL-B120-RAMISLAND,NAIP 1 m,2021-09-04,open_water,medium,Water with narrow sand spit at right edge
+INTL-B120-RAMISLAND:3495_46098,R4-018,INTL-B120-RAMISLAND,NAIP 1 m,2021-09-04,flat_or_beach,medium,Sand/cobble beach with lawn and houses behind
+GB-1.0:3603_33598,R4-019,GB-1.0,NAIP 1 m,2021-11-14,marsh_edge,high,Marsh creek mouth meets open water
+INTL-FLORIDA-WILDHARBOR:3630_46076,R4-020,INTL-FLORIDA-WILDHARBOR,NAIP 1 m,2021-09-04,upland_or_built,high,Dense trees reach shore; docks and houses nearby
+GB-1.0:3651_33579,R4-021,GB-1.0,NAIP 1 m,2021-11-13,open_water,high,Open turbid water; marsh beyond cell's top-left
+INTL-B120-RAMISLAND:3490_46097,R4-022,INTL-B120-RAMISLAND,NAIP 1 m,2021-09-04,open_water,medium,Water with dark submerged patches; bank at corner
+GB-1.0:3598_33598,R4-023,GB-1.0,NAIP 1 m,2021-11-14,open_water,medium,Mostly water; marsh only at lower-left corner
+INTL-B120-RAMISLAND:3476_46072,R4-024,INTL-B120-RAMISLAND,NAIP 1 m,2021-09-04,flat_or_beach,medium,Sand strip between water and upland vegetation
+GB-1.0:3598_33607,R4-025,GB-1.0,NAIP 1 m,2021-11-14,marsh_edge,high,Marsh peninsula bounded by tidal channels
+GB-1.0:3657_33589,R4-026,GB-1.0,NAIP 1 m,2021-11-13,flat_or_beach,low,Narrow shell/sand ridge with sparse trees beside water
+GB-1.0:3592_33597,R4-027,GB-1.0,NAIP 1 m,2021-11-14,marsh_edge,high,Marsh peninsula with water on its west side
+GB-1.0:3617_33600,R4-028,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,high,Marsh island edge meets open water
+GB-1.0:3653_33583,R4-029,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,high,Marsh intersected by meandering tidal creeks
+INTL-B120-RAMISLAND:3472_46097,R4-030,INTL-B120-RAMISLAND,NAIP 1 m,2021-09-04,upland_or_built,medium,"House, lawn and cobble shore dominate cell"
+GB-1.0:3645_33605,R4-031,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,high,Narrow marsh island within wide channel
+INTL-B120-RAMISLAND:3473_46097,R4-032,INTL-B120-RAMISLAND,NAIP 1 m,2021-09-04,upland_or_built,high,"Lawn, house, road and sand beach with groin"
+GB-1.0:3643_33612,R4-033,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,medium,Marsh fringe along left margin of open water
+GB-1.0:3606_33600,R4-034,GB-1.0,NAIP 1 m,2021-11-14,marsh_edge,high,Tidal creek terminus within marsh
+GB-1.0:3591_33599,R4-035,GB-1.0,NAIP 1 m,2021-11-14,marsh_edge,high,Marsh tip projecting into open water
+GB-1.0:3650_33587,R4-036,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,high,Marsh point at junction of tidal channels
+GB-1.0:3653_33588,R4-037,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,high,Marsh point with pond bordered by open water
+GB-1.0:3649_33585,R4-038,GB-1.0,NAIP 1 m,2021-11-13,open_water,medium,Mostly open water; marsh only at lower-right corner
+GB-1.0:3636_33595,R4-039,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,medium,Marsh behind narrow sand/shell bank at water
+INTL-FLORIDA-WILDHARBOR:3637_46077,R4-040,INTL-FLORIDA-WILDHARBOR,NAIP 1 m,2021-09-04,marsh_edge,high,Tidal creek with marsh island and fringing marsh
+GB-1.0:3646_33592,R4-041,GB-1.0,NAIP 1 m,2021-11-13,open_water,medium,Glinting water with marsh only along top edge
+GB-1.0:3597_33601,R4-042,GB-1.0,NAIP 1 m,2021-11-14,marsh_edge,high,Marsh peninsula tip meets open water
+GB-1.0:3632_33591,R4-043,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,medium,Marsh island on shallow flat meets water
+GB-1.0:3590_33608,R4-044,GB-1.0,NAIP 1 m,2021-11-14,marsh_edge,high,Marsh with tidal pond and channel branches
+GB-1.0:3640_33593,R4-045,GB-1.0,NAIP 1 m,2021-11-13,marsh_edge,high,Marsh with sandy fringe meets open water
+GB-1.0:3590_33604,R4-046,GB-1.0,NAIP 1 m,2021-11-14,marsh_edge,high,Marsh headland and embayment meet inside cell

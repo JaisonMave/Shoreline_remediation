@@ -32,7 +32,9 @@ def all_text(at) -> str:
 
 
 def run_scenario(at: AppTest) -> AppTest:
-    at.segmented_control(key="page").set_value("legacy").run()
+    at.segmented_control(key="page").set_value("evidence").run()   # V6.2: legacy is a sub-page of Evidence & Confidence
+    at.session_state["sr_subpage"] = "legacy"
+    at.run()
     assert not at.exception, at.exception
     at.sidebar.button[0].click().run()
     assert not at.exception, at.exception

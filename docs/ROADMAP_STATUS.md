@@ -1,4 +1,21 @@
-# Roadmap status (current V5.5 summary; historical V5 snapshot of 14 November 2026 below)
+# Roadmap status (current: V6.2 research release candidate; V6, V5.5 and historical V5 below)
+
+## Platform V6.2 (branch `model_v6.2`, Sessions 1–5 complete and release review done, 9 December 2026; uncommitted)
+
+Ledger: [V6_2_HANDOFF.md](./V6_2_HANDOFF.md). Release: [V6_2_RELEASE_REPORT.md](./V6_2_RELEASE_REPORT.md). Limits:
+[V6_2_SCIENTIFIC_LIMITATIONS.md](./V6_2_SCIENTIFIC_LIMITATIONS.md). Next: [V6_2_FUTURE_WORK.md](./V6_2_FUTURE_WORK.md).
+
+| Session | Deliverable | Result |
+| --- | --- | --- |
+| 1 | Baseline audit (2000 passed, 3 skipped; 16 findings F1–F16) | Delivered |
+| 2 | HQ-1.0 habitat qualification of external map points (frozen protocol) | Delivered; **80% precision target not met**; screening aid only |
+| 3 | Regional retreat diagnostics and benchmark interface | Delivered; post-hoc; `edge_loss_v1` worse than no change in Texas; no model fitted |
+| 4 | Treatment-response table, frozen feasibility protocol, evidence matrix | Delivered; **no treatment-effect estimate supported** |
+| 5 | Four-area stakeholder dashboard | Delivered; presentation only; browser-checked at 1440 and 390 px |
+| 6 | Release review | Verdict: GO for a research release candidate, subject to the full suite and acknowledgement of F1/D3; not operational |
+
+Registry: 2 validated and 9 experimental, unchanged. `run_decision()` unchanged.
+
 
 ## Platform V6 (delivered on branch `model_v6`, Sessions 1–7 complete)
 

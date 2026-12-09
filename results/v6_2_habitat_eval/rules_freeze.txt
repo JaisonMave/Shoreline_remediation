@@ -1,0 +1,9 @@
+# HQ-1.0 rule freeze (protocol section 6 step 3). Set from development-block labels only.
+frozen_utc: 2026-12-09T04:01:00Z
+protocol_sha256: b29288eac5441d25149dc1b43887631db85a31996a1771bca099b5fbc57a1cc5
+rules_digest: fd133efb13dd2cff9ac5caf4c920a88527af42f2e6fb380e55b77b1c538874fc
+note: self-attested; not committed (no commit authorised in Session 2). csv = raw-bytes, others = portable-text-v1.
+file src/shoreline_remediation/habitat_qualification.py 84ca60d3caf382984869794e0aed162c5c3cc18db974f1a5d46da594039e0282
+file data/external/map_points_v6_2/habitat_evidence.csv 26ed7d9f103f26fb6eb2904ba2ab15dcabfb18157c9c653371f84861e0ac5bca
+file validation/v6_2_habitat_evaluation.py 14044c3d25d3c65f8c81af3a30e900f8daa99609d54904237622be72219670f3
+file validation/v6_2_habitat_reference.py 06b388fe0629d828ee538225b5125ec7ed0765ee73c44c99161acdb2e01c490d

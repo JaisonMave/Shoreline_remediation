@@ -1,0 +1,8 @@
+region,unit,n,I,p_perm,k,median_nn_km,icc_2km_block,n_blocks,mean_cells_per_block,design_effect,n_eff_blocks_icc
+LA barataria,cell residual (LOBO),5386,0.4423,0.0020,8,0.0996,0.3028,230,23.4174,7.7875,691.6191
+LA breton,cell residual (LOBO),3206,0.4299,0.0020,8,0.0996,0.3045,184,17.4239,6.0019,534.1659
+LA terrebonne,cell residual (LOBO),4104,0.4235,0.0020,8,0.0995,0.3348,161,25.4907,9.2002,446.0750
+LA louisiana_pooled,cell residual (LOBO),12696,0.4493,0.0020,8,0.0996,0.3306,575,22.0800,7.9682,1593.3302
+TX 2012-2018 (M1 residual),cell,278,0.3474,0.0020,8,0.1412,0.2828,53,5.2453,2.2006,126.3283
+"TX 2012-2018 (observed rate, not residual)",cell,278,0.3215,0.0020,8,0.1412,0.2394,53,5.2453,2.0164,137.8727
+"LA pooled (observed rate, not residual)",cell,12696,0.4599,0.0020,8,0.0996,0.3310,575,22.0800,7.9779,1591.3869

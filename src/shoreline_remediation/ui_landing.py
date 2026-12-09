@@ -20,7 +20,8 @@ from src.shoreline_remediation import ui_components as C, ui_intl_cases, ui_map,
 from src.shoreline_remediation.site_view import habitat_coverage
 
 COVERAGE_LINE = ("Every location on one map: Louisiana basins, the Texas coast and shoreline points around each external study "
-                 "location. Forecasts are marsh-edge only; outside Louisiana they are extrapolations.")
+                 "location. Only Louisiana marsh-edge cells inside the validated scope show a validated number; every other point "
+                 "shows what is known and keeps model estimates in a research section.")
 WORLD_LINE = ("Bay Jimmy, external spill cases and research benchmark locations. External points are approximate study areas; "
               "outcome eligibility is set per outcome, and benchmark locations are evidence only.")
 STUDIO_LINE = ("Any shoreline on Earth. A point you click or type is a hypothetical point, not a sampling station, and carries "
@@ -87,7 +88,9 @@ def render_comprehensive() -> None:
     """The merged map: every location on one map, the selected point's panel, study evidence, tables and coverage."""
     from src.shoreline_remediation import atlas_points as AP, ui_atlas
     map_col, panel_col = st.columns([2, 1], gap="medium")
+    ui_atlas.apply_focus_param()                   # optional ?focus=<point or cell id> deep link, applied once per value
     with map_col:
+        ui_atlas.focus_notice()
         pick = ui_atlas.render_map()
         ui_atlas.coordinate_check()
     if ui_atlas.handle_pick(pick):
@@ -109,9 +112,10 @@ def render_comprehensive() -> None:
     with st.expander(COVERAGE_TITLE, icon=":material/public:"):
         st.markdown(f"{ui_map.LEGEND_WHAT}: a sample of at most {ui_map.M.LAYER_CAP:,} cells per basin (Terrebonne, Barataria, "
                     "Breton). Texas: the 350 TXY-3.0 cells. Around each external study location: shoreline points at the "
-                    "land/water edge of ESA WorldCover 2021, with Landsat 8 trends; a point counts as salt marsh when the "
-                    "global tidal-marsh map 2020 covers most of its land, every other point is drawn faint with no "
-                    "forecast.")
+                    "land/water edge of ESA WorldCover 2021, with Landsat 8 trends. Each point's colour is its habitat check "
+                    "(qualified, uncertain, not applicable or missing: an input check from the Session 2 habitat gate, not "
+                    "forecast confidence; the gate's 80 percent precision target was not demonstrated). Study locations are the "
+                    "large white markers.")
         rows = coverage_rows()
         if rows:
             import pandas as pd

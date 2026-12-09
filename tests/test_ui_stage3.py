@@ -30,12 +30,14 @@ APP = str(ROOT / "src" / "shoreline_remediation" / "dashboard.py")
 DRAWS = 400
 # V6 Session 1 merged Map and Scenario Studio into "landing"; "studio" is an alias (ui_nav.PAGE_ALIASES), not a page. Every
 # other page id, label and title is unchanged.
-PAGE_IDS = ["landing", "site", "evidence", "models", "legacy"]
-PAGE_LABELS = {"landing": "Map & Studio", "site": "Assessment", "evidence": "Evidence", "models": "Models",
-               "legacy": "Research"}   # V5.4 short labels
-PAGE_TITLES = {"landing": "Map and Scenario Studio (mapped Louisiana marsh, study and benchmark locations, any shoreline point)",
-               "site": "Site assessment", "evidence": "Evidence explorer", "models": "Model validation",
-               "legacy": "Legacy and research"}
+# V6.2 Session 5: "overview" is the default and four nav areas exist; "models" and "legacy" are sub-pages of Evidence & Confidence.
+PAGE_IDS = ["overview", "landing", "site", "evidence", "models", "legacy"]
+PAGE_LABELS = {"overview": "Overview", "landing": "Explore Shorelines", "site": "Remediation Advisor",
+               "evidence": "Evidence & Confidence", "models": "Evidence & Confidence", "legacy": "Research and historical comparisons"}
+PAGE_TITLES = {"overview": "What this platform does, what is validated and where to start",
+               "landing": "Explore shorelines: one map of mapped Louisiana marsh, study and benchmark locations, and any shoreline point (Scenario Studio)",
+               "site": "Remediation Advisor: evidence-based site assessment", "evidence": "Evidence explorer",
+               "models": "Model validation", "legacy": "Legacy and research"}
 OPENABLE_HABITATS = ["marsh", "mangrove", "beach_fine", "beach_coarse", "beach_mixed", "beach_gravel",
                     "esi_1A", "esi_8A"]
 TIER_KEYS = ["numerical", "experimental", "screening", "unsupported"]
@@ -60,7 +62,12 @@ def new_app() -> AppTest:
 
 
 def go(at: AppTest, page: str) -> None:
-    at.segmented_control(key="page").set_value(page).run()
+    if page in ("models", "legacy"):          # sub-pages of Evidence & Confidence are not nav options (V6.2 Session 5)
+        at.segmented_control(key="page").set_value("evidence").run()
+        at.session_state["sr_subpage"] = page
+        at.run()
+    else:
+        at.segmented_control(key="page").set_value(page).run()
     assert not at.exception, at.exception
 
 
@@ -124,7 +131,7 @@ def test_home_run_action_opens_the_site_page():
 def test_segmented_control_reaches_each_page(page):
     at = new_app()
     go(at, page)
-    assert at.segmented_control(key="page").value == page
+    assert at.segmented_control(key="page").value == {"models": "evidence", "legacy": "evidence"}.get(page, page)
 
 
 
@@ -151,13 +158,21 @@ def test_landing_has_no_home_button(landing):
     assert not any(b.key == "sr_nav_home" for b in landing.button)
 
 
-@pytest.mark.parametrize("page", ["site", "evidence", "models", "legacy"])
+@pytest.mark.parametrize("page", ["site"])   # V6.2: Evidence & Confidence and Research are reached from the navigation, not a home button
 def test_home_button_returns_to_landing_from_each_page(page):
     at = new_app()
     go(at, page)
     at.button(key="sr_nav_home").click().run()
     assert not at.exception, at.exception
     assert at.segmented_control(key="page").value == "landing"
+
+
+def test_research_page_returns_to_evidence_and_confidence():
+    at = new_app()
+    go(at, "legacy")
+    at.button(key="sr_nav_evidence").click().run()
+    assert not at.exception, at.exception
+    assert at.segmented_control(key="page").value == "evidence" and at.session_state["page"] == "evidence"
 
 
 def test_site_selection_survives_a_round_trip_through_home():
@@ -170,7 +185,7 @@ def test_site_selection_survives_a_round_trip_through_home():
     assert at.segmented_control(key="site_habitat").value == "mangrove"
 
 
-@pytest.mark.parametrize("page, n_tabs", [("evidence", 3), ("models", 5)])  # V6 Session 6 benchmark tab; V6.1 "Models at a glance"
+@pytest.mark.parametrize("page, n_tabs", [("evidence", 10), ("models", 10)])  # V6.2: 2 detail tabs + 5 model tabs + 3 evidence-record tabs
 def test_evidence_and_models_pages_are_real_pages_since_v52(page, n_tabs):
     """V5.2 replaced the Session 3 placeholders for these two pages (tests/test_v52_pages.py covers their content). The placeholder
     function itself still refuses to show numbers; this checks that the two pages no longer route to it."""
@@ -360,7 +375,7 @@ def test_page_registry_is_ordered_with_landing_as_default():
     assert dict(ui_nav.PAGES) == PAGE_LABELS
     assert dict(ui_nav.PAGE_TITLES) == PAGE_TITLES
     assert ui_nav.DEFAULT_PAGE == "landing"
-    assert "Legacy" in ui_nav.PAGE_TITLES["legacy"] and ui_nav.PAGES["legacy"] == "Research"
+    assert "Legacy" in ui_nav.PAGE_TITLES["legacy"] and ui_nav.PAGES["legacy"] == "Research and historical comparisons"
 
 
 def test_go_ignores_unknown_page_ids():
@@ -375,7 +390,7 @@ def test_go_ignores_unknown_page_ids():
 def test_go_sets_each_known_page(page):
     at = snippet("from src.shoreline_remediation import ui_nav\n"
                  f"ui_nav.go({page!r})\n"
-                 "st.write('page=' + str(st.session_state.get('page')))\n")
+                 "st.write('page=' + ui_nav.current_page())\n")
     assert any(f"page={page}" in m.value for m in at.markdown)
 
 

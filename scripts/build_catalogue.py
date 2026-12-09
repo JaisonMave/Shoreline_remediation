@@ -83,6 +83,12 @@ DATASETS = [
          acquired="2026-11-11", method="https://data.griidc.org/download/dataset/4762; read with pandas",
          checksums="see catalogue.csv; GRIIDC's listed checksum does not match (SOURCE.md)",
          notes="5-9 plots per group, one site", used_by="P3, erosion priors"),
+    dict(id="EXT-ZENGEL2021", role="external", patterns=["data/external/zengel2021/*.xlsx", "data/external/zengel2021/SHA256SUMS.txt"],
+         name="Zengel et al. 2021 Bay Jimmy planting analysis, site-year cover, oil cover and tPAH 2013-2015",
+         source="GRIIDC doi:10.7266/R47H21AC (UDI R6.x813.000:0006); paper Ecol. Eng. 169:106288", licence="CC0 (GRIIDC terms)",
+         acquired="2026-12-09", method="https://data.griidc.org/download/dataset/4724 (owner-approved); xlsx copied unchanged",
+         checksums="see catalogue.csv; SOURCE.md",
+         notes="Same Bay Jimmy plot network as Zengel 2015/2022 (not an independent study)", used_by="V6.2 treatment-response table"),
     dict(id="REF-TREATMENT-EVIDENCE", role="reference (compiled from literature)",
          patterns=["data/knowledge/*.csv", "data/knowledge/*.md"],
          name="Literature evidence for cleanup treatments without project outcome data, and elicited prior ranges",
@@ -306,6 +312,31 @@ DATASETS = [
                 "only the contact sheets results/map_points_v6_1_tm_imagecheck/sheets/",
          checksums="SHA256SUMS.txt and per-file below",
          notes="Data-quality check only; changes no forecast", used_by="atlas_habitat, ui_atlas"),
+    dict(id="DER-MAP-POINTS-V62-HABITAT", role="derived", patterns=["data/external/map_points_v6_2/*"],
+         name="V6.2 habitat evidence per map point and the qualified inventory (categories, reason codes, input grade)",
+         source="ESA WorldCover 2021 v200, Global tidal marshes 2020 v2.6 (Zenodo 8420753), JRC Global Surface Water "
+                "v1.3, Sentinel-2 L2A 2020-2022 (Copernicus, via Microsoft Planetary Computer)",
+         licence="WorldCover CC BY 4.0; tidal-marsh map CC BY 4.0; JRC GSW and Copernicus Sentinel terms named only, "
+                 "verify (docs/V6_2_DATASET_PROVENANCE.md)", acquired="2026-12-09",
+         method="scripts/build_habitat_evidence_v6_2.py; scripts/build_qualified_inventory_v6_2.py; raw cache "
+                "data/raw/map_points_v6_2/ (Git-ignored)",
+         checksums="SHA256SUMS.txt and per-file below",
+         notes="Rule-based habitat qualification (src/shoreline_remediation/habitat_qualification.py), no probability "
+               "score; the V6.1 inventory is unchanged; HQ-1.0 results in docs/V6_2_HABITAT_QUALITY_REPORT.md",
+         used_by="validation/v6_2_habitat_evaluation.py; not yet used by the dashboard"),
+    dict(id="DER-MAP-POINTS-V62-REFERENCE", role="derived", patterns=["data/external/map_points_v6_2_reference/*"],
+         name="HQ-1.0 independent reference labels: NWI (R1), OpenStreetMap saltmarsh (R2), blind NAIP visual check "
+              "(R4, AI interpretation)",
+         source="USFWS National Wetlands Inventory state geodatabases MS, AL, MA, LA (downloaded 2026-12-09); "
+                "OpenStreetMap via Overpass mirrors; NAIP 1 m 2021 (Planetary Computer)",
+         licence="NWI US Government work (verify); OSM ODbL 1.0; NAIP public domain", acquired="2026-12-09",
+         method="validation/v6_2_habitat_reference.py --set {development,evaluation,louisiana}; "
+                "scripts/build_r4_visual_check_v6_2.py; raw cache data/raw/v6_2_habitat_reference/ (Git-ignored)",
+         checksums="SHA256SUMS.txt and per-file below; reference_eval.csv also in "
+                   "results/v6_2_habitat_eval/reference_eval_digest.txt",
+         notes="Evaluation reference only, never a rule input; deviations DV-1 (NWI state downloads) and DV-2 (Overpass "
+               "mirror) in docs/V6_2_HABITAT_QUALITY_REPORT.md",
+         used_by="validation/v6_2_habitat_evaluation.py"),
     dict(id="DER-HT-REV3", role="derived", patterns=["data/external/ht_rev3/*"],
          name="HT-1.0 revision-3 candidate covariates: wind-weighted fetch and within-site lidar elevation per edge cell",
          source="NAIP 2010/2012 (Planetary Computer); NOAA CO-OPS wind 8761724 (2005-2009), 8771013 (2006-2011); "

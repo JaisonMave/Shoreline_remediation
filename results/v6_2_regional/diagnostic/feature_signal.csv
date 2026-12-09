@@ -1,0 +1,36 @@
+region,feature,n,spearman_with_observed
+LA barataria,water_1km,5386,0.2875
+LA barataria,water_250m,5386,0.2543
+LA barataria,log_fetch,5386,0.4510
+LA barataria,pre_rate,5386,0.2961
+LA barataria,edge_loss_v1 prediction,5386,0.4847
+LA breton,water_1km,3206,0.1818
+LA breton,water_250m,3206,0.0775
+LA breton,log_fetch,3206,0.4241
+LA breton,pre_rate,3206,0.2618
+LA breton,edge_loss_v1 prediction,3206,0.4257
+LA terrebonne,water_1km,4104,0.3172
+LA terrebonne,water_250m,4104,0.3295
+LA terrebonne,log_fetch,4104,0.4329
+LA terrebonne,pre_rate,4104,0.3993
+LA terrebonne,edge_loss_v1 prediction,4104,0.4615
+LA louisiana_pooled,water_1km,12696,0.2772
+LA louisiana_pooled,water_250m,12696,0.2370
+LA louisiana_pooled,log_fetch,12696,0.4313
+LA louisiana_pooled,pre_rate,12696,0.3449
+LA louisiana_pooled,edge_loss_v1 prediction,12696,0.4290
+TX 2012-2018 all,water_1km,278,-0.1516
+TX 2012-2018 all,water_250m,278,-0.2781
+TX 2012-2018 all,log_fetch,278,-0.0153
+TX 2012-2018 all,pre_rate,278,0.1750
+TX 2012-2018 all,edge_loss_v1 prediction,278,0.0518
+TX 2012-2018 in band,water_1km,167,-0.0268
+TX 2012-2018 in band,water_250m,167,-0.0733
+TX 2012-2018 in band,log_fetch,167,0.0253
+TX 2012-2018 in band,pre_rate,167,0.1167
+TX 2012-2018 in band,edge_loss_v1 prediction,167,0.0633
+GB-1.0 (11 units; descriptive),water_1km,11,0.2545
+GB-1.0 (11 units; descriptive),water_250m,11,0.2415
+GB-1.0 (11 units; descriptive),fetch_mean_m,11,0.8273
+GB-1.0 (11 units; descriptive),pre_rate,11,0.1636
+GB-1.0 (11 units; descriptive),edge_loss_v1 prediction,11,0.6545

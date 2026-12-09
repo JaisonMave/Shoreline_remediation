@@ -26,7 +26,12 @@ def text(at) -> str:
 def page(name: str) -> AppTest:
     at = AppTest.from_file(APP, default_timeout=300)
     at.run()
-    at.segmented_control(key="page").set_value(name).run()
+    if name in ("models", "legacy"):          # V6.2: sub-pages of Evidence & Confidence are not nav options
+        at.segmented_control(key="page").set_value("evidence").run()
+        at.session_state["sr_subpage"] = name
+        at.run()
+    else:
+        at.segmented_control(key="page").set_value(name).run()
     assert not at.exception, at.exception
     return at
 
@@ -119,7 +124,9 @@ def test_models_selection_survives_a_round_trip_through_another_page():
     at = page("models")
     at.selectbox(key="mv_model").set_value("pah_decline_v1").run()
     at.segmented_control(key="page").set_value("landing").run()
-    at.segmented_control(key="page").set_value("models").run()
+    at.segmented_control(key="page").set_value("evidence").run()
+    at.session_state["sr_subpage"] = "models"
+    at.run()
     assert at.selectbox(key="mv_model").value == "pah_decline_v1"
 
 
@@ -127,7 +134,7 @@ def test_models_selection_survives_a_round_trip_through_another_page():
 def test_other_pages_still_load_and_invalid_page_falls_back_to_home():
     for name in ("landing", "site", "legacy"):
         at = page(name)
-        assert at.segmented_control(key="page").value == name
+        assert at.segmented_control(key="page").value == ("evidence" if name == "legacy" else name)
     at = AppTest.from_file(APP, default_timeout=300)
     at.query_params["page"] = "no-such-page"
     at.run()
@@ -141,8 +148,9 @@ def test_each_new_page_can_go_home_and_is_reachable_from_the_url(name):
     at.query_params["page"] = name
     at.run()
     assert not at.exception, at.exception
-    assert at.segmented_control(key="page").value == name
-    at.button(key="sr_nav_home").click().run()
+    assert at.segmented_control(key="page").value == "evidence"      # models and evidence are one nav item
+    assert at.session_state["page"] == "evidence" and at.session_state.get("sr_subpage") == ("models" if name == "models" else None)
+    at.segmented_control(key="page").set_value("landing").run()      # V6.2: no home button; the navigation leaves the page
     assert at.segmented_control(key="page").value == "landing"
 
 

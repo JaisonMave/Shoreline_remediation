@@ -1,0 +1,4 @@
+file: data/external/map_points_v6_2_reference/reference_eval.csv
+sha256: e9fe8cd6d7cd9866e1b180570703c663b6672a6f21df785f781bc9c698573ac3
+created: 2026-12-09T04:08:49Z
+protocol_sha256: b29288eac5441d25149dc1b43887631db85a31996a1771bca099b5fbc57a1cc5

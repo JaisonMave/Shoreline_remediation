@@ -16,11 +16,13 @@ import pandas as pd
 import pydeck as pdk
 import streamlit as st
 
-from src.shoreline_remediation import atlas_habitat as AH, atlas_naip as AN, atlas_points as AP, point_forecasts as PF, ui_nav, ui_theme as T
+from src.shoreline_remediation import (atlas_habitat as AH, atlas_naip as AN, atlas_points as AP, point_forecasts as PF,
+                                       regional_baselines as RB, ui_nav, ui_status as S, ui_theme as T)
 
 SEL, SEEN, LOC, FOCUS = "atlas_point", "atlas_seen", "atlas_location", "atlas_focus"
 CASE_SEL = "intl_case"          # the study-location selection is ui_intl_cases.CASE (one selection, one key)
-STATE_KEYS = (SEL, SEEN, LOC, FOCUS, CASE_SEL)
+FOCUS_PARAM, FOCUS_SEEN, FOCUS_NOTICE = "focus", "atlas_focus_param_seen", "atlas_focus_notice"
+STATE_KEYS = (SEL, SEEN, LOC, FOCUS, CASE_SEL, FOCUS_SEEN, FOCUS_NOTICE)
 ALL = "all"
 MAP_HEIGHT = 540
 LABEL_SIZE_M = 3000             # study-location label height in metres (see _layers)
@@ -50,27 +52,34 @@ def _rgb(hex_colour: str, alpha: int) -> list:
 
 @st.cache_data(show_spinner=False)
 def _layer_frame() -> pd.DataFrame:
-    d = AP.layer_points()
-    d = d.copy()
-    has = d.marsh_edge.astype(bool) & d.inputs_valid.astype(bool)
-    d["forecast"] = has.map({True: "both forecasts", False: "no forecast"})
+    """Mapped points. Fill colour = habitat check (ui_status.HABITAT: qualified / uncertain / not applicable / missing), an
+    INPUT check and not forecast confidence. Location is in the tooltip and the 'Go to location' list."""
+    d = AP.layer_points().copy()
+    kinds = d.location_id.map(lambda k: AP.location(k).kind if AP.location(k) else "")
+    d["hkey"] = AH.habitat_keys(d.point_id, d.location_id, kinds)
+    d["check"] = d.hkey.map(lambda k: S.habitat_label(k))
+    d["forecast"] = ["validated forecast available" if k == "louisiana_basin" else "no validated forecast"
+                     for k in kinds]
     d["label"] = d.location_id.map(lambda k: AP.location(k).label if AP.location(k) else k)
-    d["color"] = [_rgb(AP.location(k).colour, SOLID_ALPHA if h else FAINT_ALPHA) for k, h in zip(d.location_id, has)]
+    d["color"] = [_rgb(S.HABITAT[k][2], SOLID_ALPHA) for k in d.hkey]
     d["habitat"] = d.habitat.astype(str)
-    return d[["point_id", "location_id", "lat", "lon", "habitat", "forecast", "label", "color"]]
+    return d[["point_id", "location_id", "lat", "lon", "habitat", "forecast", "check", "label", "color"]]
 
 
 def legend_html() -> str:
-    items = "".join(f'<span class="sr-leg-item"><i style="background:{loc.colour}"></i>{escape(loc.label)}</span>'
-                    for loc in AP.LOCATIONS)
-    return ('<div class="sr-map-legend"><div class="sr-map-legend-title">Locations</div>'
-            f'<div class="sr-leg-row">{items}</div><div class="sr-leg-row">'
-            '<span class="sr-leg-item"><i style="background:#A6B2C2"></i>Solid: salt-marsh edge point, both forecasts</span>'
-            '<span class="sr-leg-item"><i style="background:#A6B2C2;opacity:.35"></i>Faint: no forecast (habitat not '
-            'represented, or inputs failed their gate)</span>'
-            '<span class="sr-leg-item"><i class="sr-leg-ring"></i>Selected</span>'
-            '<span class="sr-leg-item"><i style="background:#FFFFFF;border:2px solid #080D17"></i>Study location marker '
-            '(evidence)</span></div></div>')
+    """Two kinds of marker (mapped point vs study location) and the four habitat-check colours."""
+    hab = "".join(f'<span class="sr-leg-item"><i style="background:{c}"></i>{escape(lbl)}</span>'
+                  for lbl, _m, c in (S.HABITAT[k] for k in S.HABITAT_ORDER))
+    return ('<div class="sr-map-legend"><div class="sr-map-legend-title">Habitat check of a mapped point '
+            '(an input check, not forecast confidence)</div>'
+            f'<div class="sr-leg-row">{hab}</div><div class="sr-leg-row">'
+            '<span class="sr-leg-item"><i style="background:#A6B2C2"></i>Small dot: mapped point (Louisiana or Texas cell, '
+            'or a derived shoreline point)</span>'
+            '<span class="sr-leg-item"><i style="width:15px;height:15px;background:#FFFFFF;border:3px solid #4E9BE8"></i>'
+            'Large white marker with a blue ring and a name: study location (evidence, not a station)</span>'
+            '<span class="sr-leg-item"><i class="sr-leg-ring"></i>Selected</span></div>'
+            '<div class="sr-leg-note" style="color:#A6B2C2;font-size:.8rem;margin-top:.3rem">Habitat check: Session 2 gate for derived points; Louisiana and Texas cells use their own '
+            'shoreline record. The gate\'s 80 percent precision target was not demonstrated, so it is a screening aid.</div></div>')
 
 
 def _view(selected: dict | None) -> dict:
@@ -91,10 +100,10 @@ def _layers(selected: dict | None) -> list:
         m = U.map_frame()
         cols = ["case_id", "name", "lat", "lon"]
         layers += [
-            pdk.Layer("ScatterplotLayer", m[cols].assign(label=m.name, habitat="study location", forecast="evidence panel"),
-                      id="cases", get_position="[lon, lat]", get_fill_color=[255, 255, 255, 235], get_radius=400,
-                      radius_min_pixels=7, radius_max_pixels=11, stroked=True, get_line_color=[8, 13, 23, 255],
-                      line_width_min_pixels=2, pickable=True),
+            pdk.Layer("ScatterplotLayer", m[cols].assign(label=m.name, habitat="study location", forecast="evidence panel", check="not a mapped point"),
+                      id="cases", get_position="[lon, lat]", get_fill_color=[255, 255, 255, 240], get_radius=500,
+                      radius_min_pixels=10, radius_max_pixels=14, stroked=True, get_line_color=[78, 155, 232, 255],
+                      line_width_min_pixels=3, pickable=True),
             pdk.Layer("TextLayer", m[["lat", "lon", "name"]], id="case_labels", get_position="[lon, lat]", get_text="name",
                       # Sized in metres so labels fade out at world zoom, where neighbouring study locations
                       # (Ram Island / Wild Harbor, Grand Bay / Bay Jimmy) would overlap, and read at 12-13 px when zoomed in.
@@ -145,6 +154,51 @@ def select_point(point_id: str) -> None:
         ui_site_panel.select_cell(str(p["cell"]))
 
 
+def parse_focus(value) -> str | None:
+    """Map-point id for a ?focus= value, or None. Accepts a point id ('la:8018_32612', 'tx:<cell>', 'GB-1.0:3649_33598') or
+    a bare Louisiana cell id ('8018_32612'); anything unknown is None. Pure lookup: it never creates a point."""
+    if isinstance(value, (list, tuple)):
+        value = value[0] if value else None
+    v = str(value or "").strip()
+    if not v or len(v) > 80:
+        return None
+    for cand in (v, f"la:{v}", f"tx:{v}"):
+        if AP.point_by_id(cand) is not None:
+            return cand
+    return None
+
+
+def apply_focus_param() -> bool:
+    """Optional, lossless deep link ?focus=<point id or cell id> (used for browser tests and shareable links): selects that
+    point as if clicked, once per distinct value. An unknown id leaves the map as it is and shows a gentle notice.
+    Query parameters are never rewritten, so qlat/qlon/qshore and page links are untouched. Returns True on a new selection."""
+    try:
+        raw = st.query_params.get(FOCUS_PARAM)
+    except Exception:
+        raw = None
+    if not raw or raw == st.session_state.get(FOCUS_SEEN):
+        return False
+    st.session_state[FOCUS_SEEN] = raw
+    pid = parse_focus(raw)
+    if pid is None:
+        st.session_state[FOCUS_NOTICE] = raw
+        return False
+    st.session_state.pop(FOCUS_NOTICE, None)
+    st.session_state[SEEN] = ("point", pid)          # the same click is not applied twice
+    select_point(pid)
+    p = AP.point_by_id(pid)
+    if p:
+        st.session_state[LOC] = p["location_id"]
+    return True
+
+
+def focus_notice() -> None:
+    bad = st.session_state.get(FOCUS_NOTICE)
+    if bad:
+        st.caption(f"The point or cell \"{bad}\" in the link was not found on the map, so nothing was selected. "
+                   "Click a point on the map instead.")
+
+
 def select_case(case_id: str) -> None:
     st.session_state[CASE_SEL] = case_id
     st.session_state[FOCUS] = "case"
@@ -168,10 +222,10 @@ def render_map() -> tuple | None:
     sel = selected_point() if st.session_state.get(FOCUS) == "point" else None
     try:
         deck = pdk.Deck(layers=_layers(sel), initial_view_state=pdk.ViewState(**_view(sel)), map_style="dark",
-                        tooltip={"text": "{label}\n{habitat}\n{forecast}"})
+                        tooltip={"text": "{label}\n{habitat}\nHabitat check: {check}\n{forecast}"})
         event = st.pydeck_chart(deck, on_select="rerun", selection_mode="single-object", key="map_atlas", height=MAP_HEIGHT,
                                 alt="Map of every shoreline location: Louisiana basins, the Texas coast and points around "
-                                    "each external study location, coloured by location")
+                                    "each external study location, coloured by habitat check; study locations are large white markers")
     except Exception:
         st.info("The map could not be drawn. Every location is still listed in the table below.")
         return None
@@ -237,38 +291,122 @@ def open_in_studio(point_id: str) -> None:
     ui_nav.go("studio")
 
 
-def forecast_card(p: dict) -> None:
-    """Both forecasts at one map point, with their grades, reasons and inputs."""
-    loc = AP.location(p["location_id"])
-    f = PF.forecast_point(p, loc.calibration if loc else None)
-    st.markdown("**Marsh-edge retreat forecast** (natural, no intervention; m/yr, positive = loss)")
-    habitat_box(p)
-    if f["blocked"]:
-        st.info(f["blocked"], icon=":material/block:")
-    else:
+def _pill_line(*keys: str) -> None:
+    st.markdown(" ".join(S.pill_html(k) for k in keys), unsafe_allow_html=True)
+
+
+def habitat_check_block(p: dict, hq: dict) -> None:
+    """'Habitat check' (Session 2 gate or the cell's own record): an input check, never forecast confidence."""
+    st.markdown(f"**Habitat check** {S.habitat_pill_html(hq['habitat_key'])}", unsafe_allow_html=True)
+    st.caption(f"{hq['label']}. {hq['source']}")
+    if hq["reasons"]:
+        with st.expander("Why this habitat check", icon=":material/fact_check:"):
+            for r in hq["reasons"]:
+                st.markdown(f"- {r}")
+            if hq.get("input_reasons"):
+                st.markdown(f"**Input check ({hq['input_grade']}):** " + "; ".join(hq["input_reasons"]) + ".")
+            st.caption(AH.GATE_NOTE)
+    elif hq["habitat_key"] != "qualified":
+        st.caption(AH.GATE_NOTE)
+
+
+def references_block(location_id: str, el_number: float | None = None) -> None:
+    """Owner decision D4: 'No change (0 m/yr)' and 'Regional mean of observed rates' with their held-out record."""
+    refs = RB.references(location_id)
+    st.markdown("**Simple local references**")
+    if not refs["available"]:
+        st.caption("No change (0 m/yr): the reference; no held-out record here. Regional mean of observed rates: "
+                   "not available (no regional dataset of observed rates is stored for this location).")
+        return
+    rows = [{"Reference": r["name"].replace(" (model)", ""), "Rate": "per point" if r["value"] is None else f"{r['value']:+.2f}",
+             "MAE": f"{r['mae']:.2f}"} for r in refs["rows"]]
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+    st.caption("Rate in m/yr (retreat positive). MAE = held-out mean absolute error in m/yr on the same units.")
+    st.caption(f"{RB.reference_sentence(refs)} Period: {refs['period']}. {refs['statement']} "
+               f"Source: {refs['source_file']} ({refs['dataset']}).")
+
+
+def _inputs_table(p: dict, loc) -> None:
+    kind = loc.kind if loc else ""
+    sat = "satellite"
+    with st.expander("Inputs at this point (what is known)", icon=":material/table:"):
+        st.dataframe(pd.DataFrame([{"Input": PF.SE.FEATURE_LABELS[k2], "Value": p.get(k1),
+                                    "Status": S.status_label(sat) if p.get(k1) is not None and pd.notna(p.get(k1))
+                                    else "Unavailable",
+                                    "Source": loc.input_source if loc else ""}
+                                   for k1, k2 in zip(PF.INPUTS, PF.SE.FEATURES)]), hide_index=True, width="stretch")
+        st.caption("Satellite-derived: computed from imagery, not field measured." +
+                   (" No observation exists at this point." if kind == "external" else ""))
+
+
+def _research_section(p: dict, loc, f: dict, hq: dict, decision: dict) -> None:
+    """Collapsed research comparison: the existing edge_loss_v1 extrapolation and HT-1.0 rev. 2 estimates."""
+    why = RB.research_reasons(p["location_id"], loc.kind if loc else None, hq["habitat_key"])
+    with st.expander("Research comparison (not an operational forecast)", icon=":material/science:"):
+        st.caption("Experimental or extrapolated estimates for comparison only. They set no recommendation.")
+        if not why["represented"]:
+            st.markdown(f"{S.pill_html('insufficient')} {why['edge_loss']}", unsafe_allow_html=True)
+            return
+        if f["blocked"]:
+            st.markdown(f"{S.pill_html('insufficient')} {f['blocked']}", unsafe_allow_html=True)
+            return
         el, ht = f["edge_loss"], f["ht"]
+        validated_primary = decision["mode"] == RB.VALIDATED
         st.markdown(FORECAST_CSS, unsafe_allow_html=True)
         with st.container(key="atlas_fc_metrics"):
             c1, c2 = st.columns(2, gap="small")          # two per row: three per row truncates in the side panel
-            c1.metric(PF.EL_NAME, _fmt(el), border=True, help=_interval(el))
-            c2.metric(PF.HT_NAME, _fmt(ht), border=True, help=_interval(ht))
+            if not validated_primary:
+                c1.metric(PF.EL_NAME, _fmt(el), border=True, help=_interval(el))
+                c2.metric(PF.HT_NAME, _fmt(ht), border=True, help=_interval(ht))
+            else:
+                c1.metric(PF.HT_NAME, _fmt(ht), border=True, help=_interval(ht))
             st.metric("No change", "0.00 m/yr", border=True, help=PF.NO_CHANGE_NOTE)
-        st.markdown(f"{T.grade_html('validated' if el.get('grade') == PF.EL_VALIDATED else 'experimental', el.get('grade') or 'no number')} "
-                    f"{T.grade_html('experimental', PF.HT_GRADE)}", unsafe_allow_html=True)
-        st.caption(f"edge_loss_v1: {_interval(el)}. HT-1.0: {_interval(ht)}; {ht['calibration_text']}. "
-                   f"Inputs as of {loc.inputs_as_of if loc else 'unknown'}, so the rate applies from then on.")
+        if not validated_primary:
+            st.markdown(f"{S.pill_html('experimental')} **{PF.EL_NAME}**: {why['edge_loss']}", unsafe_allow_html=True)
+            st.caption(f"{_interval(el)}; Louisiana-calibrated interval, not checked here.")
+        st.markdown(f"{S.pill_html('experimental')} **{PF.HT_NAME}**: {why['ht']}", unsafe_allow_html=True)
+        st.caption(f"{_interval(ht)}; {ht['calibration_text']}. Inputs as of {loc.inputs_as_of if loc else 'unknown'}, so "
+                   "the rate applies from then on.")
         with st.expander("Why these grades", icon=":material/info:"):
             for r in (el.get("reasons") or []) + (ht.get("reasons") or []):
                 st.markdown(f"- {r}")
             st.markdown(f"- {PF.NO_CHANGE_NOTE}")
+
+
+def forecast_card(p: dict) -> None:
+    """Model outputs at one map point. Primary view: a validated within-scope number only (edge_loss_v1 at a Louisiana
+    marsh-edge cell inside its scope); every other point abstains with a plain reason, shows what is known and the D4
+    references. The existing edge_loss_v1 extrapolation and HT-1.0 rev. 2 estimates sit in a collapsed research section."""
+    loc = AP.location(p["location_id"])
+    kind = loc.kind if loc else None
+    f = PF.forecast_point(p, loc.calibration if loc else None)
+    hq = AH.point_habitat(p, kind)
+    decision = RB.primary_decision(p, kind, hq["habitat_key"], f)
+    st.markdown("**Marsh-edge retreat** (natural, no intervention; m/yr, positive = loss)")
+    habitat_check_block(p, hq)
+    with st.expander("Habitat evidence for this location", icon=":material/travel_explore:"):
+        habitat_box(p)
+    if decision["mode"] == RB.VALIDATED:
+        el = decision["number"]
+        _pill_line("validated")
+        st.metric(PF.EL_NAME, _fmt(el), border=True)
+        st.caption(f"{_interval(el)}. Method: 5th/95th percentiles of leave-one-basin-out residuals, calibrated in sample "
+                   "(true by construction); scope: Louisiana ESI 10A marsh edge, Deepwater Horizon area. "
+                   f"{decision['reason']} Inputs as of {loc.inputs_as_of if loc else 'unknown'}.")
+    else:
+        st.info(decision["reason"], icon=":material/block:")
+        _pill_line("insufficient")
+        st.caption("Observed and satellite-derived inputs are listed below; model estimates are in the research section.")
     obs = p.get("observed_rate")
     if obs is not None and pd.notna(obs):
-        st.caption(f"{p.get('observed_label')}: {float(obs):.2f} m/yr (Measured).")
-    with st.expander("Inputs at this point", icon=":material/table:"):
-        st.dataframe(pd.DataFrame([{"Input": PF.SE.FEATURE_LABELS[k2], "Value": p.get(k1),
-                                    "Provenance": "Derived" if p.get(k1) is not None and pd.notna(p.get(k1)) else "Unavailable",
-                                    "Source": loc.input_source if loc else ""}
-                                   for k1, k2 in zip(PF.INPUTS, PF.SE.FEATURES)]), hide_index=True, width="stretch")
+        st.markdown(f"{S.pill_html('observed')} {p.get('observed_label')}: {float(obs):.2f} m/yr", unsafe_allow_html=True)
+    if decision["mode"] != RB.VALIDATED:
+        references_block(p["location_id"])
+    _inputs_table(p, loc)
+    _research_section(p, loc, f, hq, decision)
+    if decision["mode"] == RB.VALIDATED:
+        with st.expander("How this compares with simple references (Louisiana held-out basins)", icon=":material/compare_arrows:"):
+            references_block(p["location_id"])
 
 
 def habitat_box(p: dict) -> None:
@@ -299,8 +437,8 @@ def render_point_panel(p: dict) -> None:
         colour = loc.colour if loc else "#A6B2C2"
         st.markdown(f'<div class="sr-panel-title"><span style="color:{colour}">&#9679;</span> '
                     f'{escape(loc.label if loc else p["location_id"])}</div>', unsafe_allow_html=True)
-        st.caption(f"{POINT_KIND.get(loc.kind if loc else '', 'Map point')}. Point {p['point_id']} at "
-                   f"{float(p['lat']):.4f}, {float(p['lon']):.4f}; habitat {p['habitat']}.")
+        st.caption(f"Mapped point: {POINT_KIND.get(loc.kind if loc else '', 'map point')}. Point {p['point_id']} at "
+                   f"{float(p['lat']):.4f}, {float(p['lon']):.4f}; land-cover label: {p['habitat']}.")
         forecast_card(p)
         st.caption(f"Data: {AP.attribution(p['location_id'])}")
         if has_forecast(p):

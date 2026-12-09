@@ -1,5 +1,25 @@
 # Shoreline Remediation Decision Support
 
+## Platform V6.2: research release candidate (branch `model_v6.2`, 9 December 2026, uncommitted, not operational)
+
+Start here: [docs/V6_2_RELEASE_REPORT.md](docs/V6_2_RELEASE_REPORT.md) (verdict and V6.1 → V6.2 comparison),
+[docs/V6_2_SCIENTIFIC_LIMITATIONS.md](docs/V6_2_SCIENTIFIC_LIMITATIONS.md), [docs/V6_2_FUTURE_WORK.md](docs/V6_2_FUTURE_WORK.md)
+and the session ledger [docs/V6_2_HANDOFF.md](docs/V6_2_HANDOFF.md).
+
+- **Dashboard:** four areas: Overview, Explore Shorelines (map and Scenario Studio), Remediation Advisor (Evidence
+  Assessment) and Evidence & Confidence (models, evidence, research page). All old `?page=` links still work.
+- **Validated scope is unchanged:** `edge_loss_v1` and `pah_decline_v1`, within Deepwater Horizon only. No model was
+  promoted and no registry state changed.
+- **Habitat qualification (HQ-1.0):** every external map point has a category and its reasons. The 80% precision
+  target was not met, so habitat colours are a screening aid.
+- **Regional benchmark (post-hoc):** against no change, `edge_loss_v1` has skill +0.114 on held-out Louisiana basins,
+  −0.094 in Texas (worse than no change), and +0.626 at Grand Bay on 11 units, too few to show transfer. This is not
+  validation of transfer.
+- **Treatment evidence:** a harmonised treatment-response table (1,824 rows) and a frozen feasibility protocol. **No
+  treatment-effect estimate is supported**: there are too few independent studies and sites.
+- **Tests:** the last full suite (Session 4) gave 2,101 passed and 3 skipped; the release review ran priority sets
+  only. Software tests are not model validation.
+
 ## Platform V6: unified map, three outcomes, process model v3 & ML benchmarks (delivered on branch `model_v6`)
 
 Plan: [docs/CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md](docs/CLAUDE_V6_UNIFIED_MAP_AND_ML_PLAN.md); session ledger:
@@ -95,7 +115,7 @@ See the [Scenario Studio roadmap](docs/SCENARIO_STUDIO_ROADMAP.md) and
 
 The implemented V5.5 baseline is an evidence-led prototype for screening oil-spill shoreline response options. It combines SCAT/shoreline inputs, feasibility rules, field and literature evidence, and scoped prediction components. It is a research prototype—not an operational response recommendation system.
 
-## Current status (27 Nov 2026, branch `model_v5_5`)
+## Status at V5.5 (27 Nov 2026, branch `model_v5_5`; historical)
 
 - **Continue from:** [docs/V5_5_UPGRADE_HANDOFF.md](docs/V5_5_UPGRADE_HANDOFF.md) (stage table and open-task register),
   then [docs/ROADMAP_STATUS.md](docs/ROADMAP_STATUS.md).

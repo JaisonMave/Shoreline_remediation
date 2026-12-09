@@ -17,8 +17,10 @@ from src.shoreline_remediation import map_sites as M, site_view as SV, ui_nav, u
 
 # V6 Session 1 merged the Map and Scenario Studio pages into "landing" (short label "Map & Studio"); "studio" is now an alias
 # for its Scenario Studio mode (tested below), not a navigation option. Every other page id and label is unchanged.
-PAGE_IDS = ["landing", "site", "evidence", "models", "legacy"]
-SHORT_LABELS = ["Map & Studio", "Assessment", "Evidence", "Models", "Research"]
+# V6.2 Session 5: four nav areas; "models" and "legacy" are sub-pages of Evidence & Confidence (ui_nav.SUBPAGE_KEY).
+PAGE_IDS = ["overview", "landing", "site", "evidence", "models", "legacy"]
+NAV_IDS = ["overview", "landing", "site", "evidence"]
+NAV_LABELS = ["Overview", "Explore Shorelines", "Remediation Advisor", "Evidence & Confidence"]
 FORBIDDEN_INPUTS = re.compile(r"volume|spill age|age of|weather|barrels|gallons|tonnes", re.I)
 
 
@@ -34,12 +36,12 @@ def primary_buttons(at: AppTest) -> list:
 
 
 def test_nav_labels_map_to_unchanged_page_ids():
-    assert list(ui_nav.PAGES) == PAGE_IDS
-    assert list(ui_nav.PAGES.values()) == SHORT_LABELS
+    assert list(ui_nav.PAGES) == PAGE_IDS and list(ui_nav.NAV_ITEMS) == NAV_IDS
+    assert list(ui_nav.NAV_ITEMS.values()) == NAV_LABELS
     assert ui_nav.PAGE_KEY == "page" and ui_nav.DEFAULT_PAGE == "landing"
     at = new_app()
-    assert at.segmented_control(key="page").options == SHORT_LABELS
-    for page in PAGE_IDS:
+    assert at.segmented_control(key="page").options == NAV_LABELS
+    for page in NAV_IDS:
         at.segmented_control(key="page").set_value(page).run()
         assert not at.exception, (page, at.exception)
         assert at.segmented_control(key="page").value == page
@@ -48,14 +50,21 @@ def test_nav_labels_map_to_unchanged_page_ids():
 def test_every_page_shows_the_brand_header():
     at = new_app()
     for page in PAGE_IDS:
-        at.segmented_control(key="page").set_value(page).run()
+        if page in ("models", "legacy"):          # V6.2: sub-pages of Evidence & Confidence
+            at.segmented_control(key="page").set_value("evidence").run()
+            at.session_state["sr_subpage"] = page
+        else:
+            at.segmented_control(key="page").set_value(page).run()
+        at.run()
         md = " ".join(m.value for m in at.markdown)
         assert "Shoreline Remediation" in md and "Scientific decision support for oil spill response" in md, page
 
 
 def test_legacy_page_keeps_its_illustrative_warning():
     at = new_app()
-    at.segmented_control(key="page").set_value("legacy").run()
+    at.segmented_control(key="page").set_value("evidence").run()   # V6.2: legacy is a sub-page of Evidence & Confidence
+    at.session_state["sr_subpage"] = "legacy"
+    at.run()
     assert any("illustrative process model" in w.value for w in at.warning)
 
 

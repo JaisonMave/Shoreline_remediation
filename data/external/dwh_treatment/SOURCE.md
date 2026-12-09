@@ -52,3 +52,20 @@ fluorometry. Same conclusion.
 
 This is plot monitoring inside a "Marsh Response Cleanup Areas" workplan, not a
 SCAT-segment treatment GIS layer.
+
+## NOAA OR&R 42 PDF (added 2026-12-09)
+
+- File: `NOAA_TM_NOS_ORR_42.pdf` (17,713,154 bytes; SHA-256
+  4a7dfe44f9ddb9f407ac2650fa913cbab26e95970addddc393e0e533de112c59).
+- Title page: "NOAA Technical Memorandum NOS OR&R 42. Deepwater Horizon Oil Spill: Salt Marsh Oiling Conditions,
+  Treatment Testing, and Treatment History in Northern Barataria Bay, Louisiana (Interim Report October 2011)", April
+  2013 (Zengel and Michel). 82 PDF pages.
+- Downloaded 2026-12-09 with a plain public request from
+  https://repository.library.noaa.gov/view/noaa/380/noaa_380_DS1.pdf (HTTP 200). The November 2026 scripted attempt
+  had returned 403. Approved by the project owner on 9 December 2026.
+- Licence: CC0 1.0, per the NOAA repository landing page.
+- **Not yet ingested.** No figure is georeferenced, digitised, joined or QA-checked
+  (`validation/treatment_data_readiness.py` contract, master-plan task 4.1). That needs a georeferencing step under
+  the contract (8–12 control points, RMSE at most 100 m, 18 of 20 QA matches).
+- **Page offset:** the contract's figure pages are printed page numbers. Figure 36 appears on PDF page 70 (printed
+  page 62), an offset of 8.

@@ -1,0 +1,6 @@
+protocol: HQ-1.0
+file: docs/V6_2_HABITAT_EVALUATION_PROTOCOL.md
+policy: portable-text-v1 (LF-normalised)
+sha256: b29288eac5441d25149dc1b43887631db85a31996a1771bca099b5fbc57a1cc5
+frozen_utc: 2026-12-09T03:41:51Z
+note: written before any NWI, OpenStreetMap or new AI reference label was fetched; self-attested (no commit authorised)

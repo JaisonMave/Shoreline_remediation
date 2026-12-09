@@ -1,0 +1,5 @@
+ref_label,n,obs_mean,mae_edge_loss_v1,mean_err,no_change_mae,local_trend_mae
+all_sampled,200,0.5799,1.2166,-0.0154,1.3850,1.4739
+REF_EDGE,161,0.3741,1.0848,0.1248,1.1600,1.3002
+REF_MARSH_NO_EDGE,4,1.4799,3.2513,-0.2725,4.1319,2.8105
+REF_NOT_MARSH,35,1.4235,1.5905,-0.6308,2.1056,2.1199

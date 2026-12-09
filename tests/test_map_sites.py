@@ -135,7 +135,10 @@ def test_other_pages_still_load():
     for p in ("evidence", "models", "legacy"):
         at = AppTest.from_file(APP, default_timeout=300)
         at.run()
-        at.segmented_control(key="page").set_value(p).run()
+        at.segmented_control(key="page").set_value("evidence" if p in ("models", "legacy") else p).run()
+        if p in ("models", "legacy"):          # V6.2: sub-pages of Evidence & Confidence
+            at.session_state["sr_subpage"] = p
+            at.run()
         assert not at.exception, (p, at.exception)
         if p == "legacy":
             assert any("illustrative process model" in w.value for w in at.warning)

@@ -1,0 +1,439 @@
+{
+ "acquisition_candidates": [
+  {
+   "candidate_id": "C01",
+   "comparator": "documented untreated control (oiled, no cleanup, no planting) plus reference sites",
+   "habitat_esi_like": "Salt marsh (ESI 10A)",
+   "in_repo": "no (not in data/external; only Zengel 2015 group means are held)",
+   "priority_rank": "1",
+   "replication_uncertainty": "Landing page: 5 sites per group x 4 groups (reference, oiled control, mechanical, mechanical+planted). Raw plot-level values expected in file (unverified); no SE/CI visible without opening file.",
+   "score_total": "16",
+   "spill": "Deepwater Horizon",
+   "treatments": "Mechanical cleanup; mechanical cleanup + Spartina alterniflora planting"
+  },
+  {
+   "candidate_id": "C02",
+   "comparator": "documented untreated control (9 'No Treatment' plots, ~50 m2) plus 5 reference plots",
+   "habitat_esi_like": "Salt marsh",
+   "in_repo": "yes (group means, not plot-level)",
+   "priority_rank": "held_or_excluded",
+   "replication_uncertainty": "n 5/5/9/5 per arm; means +/- 1 SE; RM-ANOVA; authors note modest replication",
+   "score_total": "17",
+   "spill": "Deepwater Horizon",
+   "treatments": "Manual (5 plots, Dec 2010); mechanical (5 plots, May-Jun 2011); planted vs unplanted (5 replicates each, ~20 m2)"
+  },
+  {
+   "candidate_id": "C03",
+   "comparator": "documented set-asides (per memo contents and repo F6 notes; counts unverified)",
+   "habitat_esi_like": "Salt marsh",
+   "in_repo": "no (landing metadata only)",
+   "priority_rank": "8",
+   "replication_uncertainty": "unverified",
+   "score_total": "12",
+   "spill": "Deepwater Horizon",
+   "treatments": "Treatment testing, treatment history, set-asides (details in PDF; unverified)"
+  },
+  {
+   "candidate_id": "C04",
+   "comparator": "none documented",
+   "habitat_esi_like": "Salt marsh",
+   "in_repo": "yes (contents lists + closed tar)",
+   "priority_rank": "held_or_excluded",
+   "replication_uncertainty": "14 plots (repo F6 note)",
+   "score_total": "8",
+   "spill": "Deepwater Horizon",
+   "treatments": "Not recorded as method (14 NRDA plots with oiling and cover per repo F6 note)"
+  },
+  {
+   "candidate_id": "C05",
+   "comparator": "documented untreated oiled plots and reference (repo use)",
+   "habitat_esi_like": "Salt marsh",
+   "in_repo": "yes",
+   "priority_rank": "held_or_excluded",
+   "replication_uncertainty": "nine untreated plots used by P-RET-1 (repo)",
+   "score_total": "17",
+   "spill": "Deepwater Horizon",
+   "treatments": "Planting (and untreated oiled)"
+  },
+  {
+   "candidate_id": "C06",
+   "comparator": "oiled vs reference (oiling gradient)",
+   "habitat_esi_like": "Salt marsh",
+   "in_repo": "yes",
+   "priority_rank": "held_or_excluded",
+   "replication_uncertainty": "1,158 rows; no coordinates",
+   "score_total": "15",
+   "spill": "Deepwater Horizon",
+   "treatments": "unverified (whether cleanup flag is in the file not checked here)"
+  },
+  {
+   "candidate_id": "C07",
+   "comparator": "unplanted/unfertilised oiled plots (per abstract); unverified for unoiled",
+   "habitat_esi_like": "Salt marsh",
+   "in_repo": "no",
+   "priority_rank": "9",
+   "replication_uncertainty": "unverified",
+   "score_total": "11",
+   "spill": "Deepwater Horizon",
+   "treatments": "Spartina alterniflora planting and fertilizer (factorial per abstract)"
+  },
+  {
+   "candidate_id": "C08",
+   "comparator": "none (framework from literature)",
+   "habitat_esi_like": "Sand beach (ESI 3-4)",
+   "in_repo": "no",
+   "priority_rank": "not_ranked (no comparator)",
+   "replication_uncertainty": "not applicable (no plot data)",
+   "score_total": "11",
+   "spill": "Deepwater Horizon",
+   "treatments": "Mechanical treatment (32.4 km LA), excavation/sifting/tilling (60.5 km)"
+  },
+  {
+   "candidate_id": "C09",
+   "comparator": "documented untreated control (oiled, not replanted) and unoiled control",
+   "habitat_esi_like": "Salt marsh mesocosm (Spartina alterniflora)",
+   "in_repo": "no",
+   "priority_rank": "5",
+   "replication_uncertainty": "20 tanks total; per-arm n unverified",
+   "score_total": "14",
+   "spill": "Experimental (marine diesel mesocosm, Charleston SC area; not a spill)",
+   "treatments": "Replanting: field transplants vs nursery stock; plugs vs bare-root; at 2 and 8 months"
+  },
+  {
+   "candidate_id": "C10",
+   "comparator": "unoiled reference",
+   "habitat_esi_like": "Salt marsh",
+   "in_repo": "no (perhaps via C06)",
+   "priority_rank": "not_ranked (no comparator)",
+   "replication_uncertainty": "unverified",
+   "score_total": "10",
+   "spill": "Deepwater Horizon",
+   "treatments": "none (oiling effect only)"
+  },
+  {
+   "candidate_id": "C11",
+   "comparator": "dose gradient",
+   "habitat_esi_like": "Salt marsh mesocosm",
+   "in_repo": "yes (metadata only)",
+   "priority_rank": "held_or_excluded",
+   "replication_uncertainty": "6 trials x 2-3 mesocosms",
+   "score_total": "12",
+   "spill": "Experimental (Juncus mesocosm)",
+   "treatments": "none (oil dose and weathering)"
+  },
+  {
+   "candidate_id": "C12",
+   "comparator": "untreated control unverified (record page does not describe one)",
+   "habitat_esi_like": "Mixed sand/gravel, cobble beach, lingering subsurface oil",
+   "in_repo": "metadata only",
+   "priority_rank": "13",
+   "replication_uncertainty": "unverified",
+   "score_total": "9",
+   "spill": "Exxon Valdez",
+   "treatments": "H2O2 plus nutrient injection, summers 2011 and 2012"
+  },
+  {
+   "candidate_id": "C13",
+   "comparator": "untreated plots (per EPA summaries: field tests with significance; design unverified)",
+   "habitat_esi_like": "Cobble/gravel beach",
+   "in_repo": "no (EPA archive web page seen in search only)",
+   "priority_rank": "12",
+   "replication_uncertainty": "unverified",
+   "score_total": "9",
+   "spill": "Exxon Valdez",
+   "treatments": "Fertilizer (Inipol EAP22; Customblen)"
+  },
+  {
+   "candidate_id": "C14",
+   "comparator": "oiled-uncleaned and unoiled controls (per NOAA summary; exact arm sizes unverified)",
+   "habitat_esi_like": "Rocky/gravel intertidal, mixed",
+   "in_repo": "no",
+   "priority_rank": "6",
+   "replication_uncertainty": "unverified",
+   "score_total": "12",
+   "spill": "Exxon Valdez",
+   "treatments": "High-pressure hot-water washing vs lighter/no cleaning (design as per NOAA education summary)"
+  },
+  {
+   "candidate_id": "C15",
+   "comparator": "unoiled sites and oiled-less-cleaned sites",
+   "habitat_esi_like": "Rocky shore (Fucus gardneri)",
+   "in_repo": "no",
+   "priority_rank": "11",
+   "replication_uncertainty": "unverified",
+   "score_total": "9",
+   "spill": "Exxon Valdez",
+   "treatments": "Hot-water high-pressure wash; less intensive cleaning"
+  },
+  {
+   "candidate_id": "C16",
+   "comparator": "none",
+   "habitat_esi_like": "Beach with lingering subsurface oil",
+   "in_repo": "yes",
+   "priority_rank": "held_or_excluded",
+   "replication_uncertainty": "unverified",
+   "score_total": "10",
+   "spill": "Exxon Valdez",
+   "treatments": "none"
+  },
+  {
+   "candidate_id": "C17",
+   "comparator": "before-after only / trampled vs untrampled (repo: treatment ambiguous)",
+   "habitat_esi_like": "Salt marsh; also rocky shoreline",
+   "in_repo": "yes",
+   "priority_rank": "held_or_excluded",
+   "replication_uncertainty": "41 stakes; uncertainty unverified",
+   "score_total": "16",
+   "spill": "Bouchard B-120",
+   "treatments": "Marsh cleanup; trampling; planting (stems on two transects)"
+  },
+  {
+   "candidate_id": "C18",
+   "comparator": "documented untreated marsh (repo row B03 not treated 4-5 yr; B04 intensively treated), secondary",
+   "habitat_esi_like": "Salt marsh (ESI 10A equivalent)",
+   "in_repo": "partly (secondary recovery windows only; primary records not held)",
+   "priority_rank": "7",
+   "replication_uncertainty": "none (windows)",
+   "score_total": "12",
+   "spill": "Amoco Cadiz",
+   "treatments": "Sediment removal / intensive cleaning (Ile Grande) vs not cleaned"
+  },
+  {
+   "candidate_id": "C19",
+   "comparator": "none (no cleaned/uncleaned labels found)",
+   "habitat_esi_like": "Sandy beaches and muddy tidal flats",
+   "in_repo": "partly (regional summaries only)",
+   "priority_rank": "not_ranked (no comparator)",
+   "replication_uncertainty": "428 samples total; per-site unverified",
+   "score_total": "12",
+   "spill": "Hebei Spirit",
+   "treatments": "Mostly manual removal; method per site unverified"
+  },
+  {
+   "candidate_id": "C20",
+   "comparator": "documented untreated control (oil + seawater, no nutrients) in randomised block design",
+   "habitat_esi_like": "Sand beach (medium-coarse, ESI 4)",
+   "in_repo": "no",
+   "priority_rank": "4",
+   "replication_uncertainty": "randomised block; number of replicates unverified",
+   "score_total": "14",
+   "spill": "Experimental spill (Bonny light crude), Delaware Bay",
+   "treatments": "Nutrients (water-soluble inorganic) vs nutrients+inoculum"
+  },
+  {
+   "candidate_id": "C21",
+   "comparator": "unverified (stations with nutrients described; untreated comparison stations not confirmed)",
+   "habitat_esi_like": "Salt marsh (Spartina)",
+   "in_repo": "no",
+   "priority_rank": "3",
+   "replication_uncertainty": "8 nutrient stations; others unverified",
+   "score_total": "15",
+   "spill": "Chalk Point / Swanson Creek",
+   "treatments": "Trenching/flushing; nutrient biostimulation at 8 stations; replanting (per search snippets)"
+  },
+  {
+   "candidate_id": "C22",
+   "comparator": "reference sites left unvegetated (95% of denuded area unvegetated at 7 years per paper summary)",
+   "habitat_esi_like": "Salt marsh (Spartina alterniflora)",
+   "in_repo": "no",
+   "priority_rank": "2",
+   "replication_uncertainty": "unverified",
+   "score_total": "15",
+   "spill": "Arthur Kill (Exxon Bayway)",
+   "treatments": "Replanting seedlings and transplants (no cleanup contrast)"
+  },
+  {
+   "candidate_id": "C23",
+   "comparator": "none (reference sites; no pre-war baseline per review)",
+   "habitat_esi_like": "Salt marsh; mangrove; rocky shores",
+   "in_repo": "no",
+   "priority_rank": "not_ranked (no comparator)",
+   "replication_uncertainty": "unverified",
+   "score_total": "11",
+   "spill": "Gulf War 1991",
+   "treatments": "Mostly none (natural recovery); tilling in a recent restoration project"
+  },
+  {
+   "candidate_id": "C24",
+   "comparator": "oil-only and unoiled reference (TROPICS; as summarised)",
+   "habitat_esi_like": "Mangrove; reef",
+   "in_repo": "yes (TROPICS)",
+   "priority_rank": "held_or_excluded",
+   "replication_uncertainty": "unverified",
+   "score_total": "13",
+   "spill": "TROPICS (Bocas del Toro experimental oiling) and Galeta (Bahia Las Minas 1986)",
+   "treatments": "Chemically dispersed oil vs oil only (TROPICS); Galeta: sorbents/limited cleanup"
+  },
+  {
+   "candidate_id": "C25",
+   "comparator": "none",
+   "habitat_esi_like": "Mangrove/coral shore unverified",
+   "in_repo": "no (not obtained)",
+   "priority_rank": "not_ranked (no comparator)",
+   "replication_uncertainty": "5 sites",
+   "score_total": "9",
+   "spill": "Wakashio",
+   "treatments": "none"
+  },
+  {
+   "candidate_id": "C26",
+   "comparator": "none",
+   "habitat_esi_like": "Sand beaches, mangrove",
+   "in_repo": "metadata only",
+   "priority_rank": "not_ranked (no comparator)",
+   "replication_uncertainty": "unverified",
+   "score_total": "7",
+   "spill": "Brazil 2019",
+   "treatments": "cleanup bulletins unverified"
+  },
+  {
+   "candidate_id": "C27",
+   "comparator": "untreated enclosure unverified",
+   "habitat_esi_like": "Freshwater shoreline (not marine)",
+   "in_repo": "metadata only",
+   "priority_rank": "10",
+   "replication_uncertainty": "unverified",
+   "score_total": "10",
+   "spill": "Experimental (FOReSt, freshwater enclosures)",
+   "treatments": "remediation treatment key unverified"
+  },
+  {
+   "candidate_id": "C28",
+   "comparator": "none located",
+   "habitat_esi_like": "Rocky, sandy, marsh, mangrove",
+   "in_repo": "no",
+   "priority_rank": "not_ranked (no comparator)",
+   "replication_uncertainty": "unverified",
+   "score_total": "7",
+   "spill": "Sea Empress; Erika; Prestige; Nakhodka; Metula; Ixtoc",
+   "treatments": "various"
+  },
+  {
+   "candidate_id": "C29",
+   "comparator": "uncontaminated sites (reference)",
+   "habitat_esi_like": "Beaches",
+   "in_repo": "no",
+   "priority_rank": "not_ranked (no comparator)",
+   "replication_uncertainty": "unverified",
+   "score_total": "12",
+   "spill": "Agia Zoni II",
+   "treatments": "none"
+  }
+ ],
+ "descriptive_table_rows": 14,
+ "exploratory_analysis_reason": "no cell meets M3 (>= 5 independent studies each meeting M2) and none meets M4 (>= 3 independent sites): protocol section 3 allows no inferential analysis",
+ "exploratory_analysis_run": false,
+ "input_sha256": {
+  "results/ml_benchmarks/treatment_data_readiness.json": "40d1f8f4d3709a96ecb5c47c7bb0fc2b5c455a29c754ea41007615f1199f4c3b",
+  "results/v6_2_treatment/acquisition_candidates.csv": "88f4e1645c68adfdc9ae98c9081a55eec447f5479e7e207ff944cc2b66e00acf",
+  "results/v6_2_treatment/treatment_response_manifest.json": "8fd18bfe3939b16454b518eb1021309caa1687f50e904b62be0c2987e0964348",
+  "results/v6_2_treatment/treatment_response_v1.csv": "79e5d91c7bb6e16b971d36682c6e799b365880f0fb187caea2a080e0c50ff9d9"
+ },
+ "m3_cells": 0,
+ "m4_cells": 0,
+ "max_independent_studies_any_cell": 1,
+ "max_independent_studies_any_cell_if_ai_verified": 2,
+ "max_independent_studies_upper_bound_ignoring_endpoint_detail": 1,
+ "methods_passing_if_ai_verified": {
+  "m1": [
+   {
+    "comparator_type": "untreated_control",
+    "endpoint": "cumulative_shoreline_retreat",
+    "endpoint_detail": "retreat of the plot edge since the plot's first dated survey on/after 2010-12-04 (baseline survey 2010-12-04), mean over plot sides, m; src/shoreline_remediation/recovery_trajectories.field_positions",
+    "habitat": "salt marsh (Spartina alterniflora edge), 10A",
+    "technique": "manual_removal"
+   }
+  ],
+  "m2": [
+   {
+    "comparator_type": "untreated_control",
+    "endpoint": "vegetation_cover_total",
+    "endpoint_detail": "total vegetation cover, group mean of plot visual estimates",
+    "habitat": "salt marsh (Spartina alterniflora edge), 10A",
+    "technique": "manual_removal"
+   },
+   {
+    "comparator_type": "untreated_control",
+    "endpoint": "vegetation_cover_total",
+    "endpoint_detail": "total vegetation cover, group mean of plot visual estimates",
+    "habitat": "salt marsh (Spartina alterniflora edge), 10A",
+    "technique": "mechanical_removal"
+   },
+   {
+    "comparator_type": "untreated_control",
+    "endpoint": "vegetation_cover_total",
+    "endpoint_detail": "total vegetation cover, plot visual estimate, marsh zone 1 (0-6 m from the seaward edge)",
+    "habitat": "salt marsh (Spartina alterniflora edge), 10A",
+    "technique": "manual_removal"
+   },
+   {
+    "comparator_type": "untreated_control",
+    "endpoint": "vegetation_cover_total",
+    "endpoint_detail": "total vegetation cover, plot visual estimate, marsh zone 1 (0-6 m from the seaward edge)",
+    "habitat": "salt marsh (Spartina alterniflora edge), 10A",
+    "technique": "mechanical_removal"
+   }
+  ],
+  "m3": [],
+  "m4": [],
+  "m5": []
+ },
+ "methods_passing_strict": {
+  "m1": [
+   {
+    "comparator_type": "untreated_control",
+    "endpoint": "cumulative_shoreline_retreat",
+    "endpoint_detail": "retreat of the plot edge since the plot's first dated survey on/after 2010-12-04 (baseline survey 2010-12-04), mean over plot sides, m; src/shoreline_remediation/recovery_trajectories.field_positions",
+    "habitat": "salt marsh (Spartina alterniflora edge), 10A",
+    "technique": "manual_removal"
+   }
+  ],
+  "m2": [
+   {
+    "comparator_type": "untreated_control",
+    "endpoint": "vegetation_cover_total",
+    "endpoint_detail": "total vegetation cover, group mean of plot visual estimates",
+    "habitat": "salt marsh (Spartina alterniflora edge), 10A",
+    "technique": "manual_removal"
+   },
+   {
+    "comparator_type": "untreated_control",
+    "endpoint": "vegetation_cover_total",
+    "endpoint_detail": "total vegetation cover, group mean of plot visual estimates",
+    "habitat": "salt marsh (Spartina alterniflora edge), 10A",
+    "technique": "mechanical_removal"
+   },
+   {
+    "comparator_type": "untreated_control",
+    "endpoint": "vegetation_cover_total",
+    "endpoint_detail": "total vegetation cover, plot visual estimate, marsh zone 1 (0-6 m from the seaward edge)",
+    "habitat": "salt marsh (Spartina alterniflora edge), 10A",
+    "technique": "manual_removal"
+   },
+   {
+    "comparator_type": "untreated_control",
+    "endpoint": "vegetation_cover_total",
+    "endpoint_detail": "total vegetation cover, plot visual estimate, marsh zone 1 (0-6 m from the seaward edge)",
+    "habitat": "salt marsh (Spartina alterniflora edge), 10A",
+    "technique": "mechanical_removal"
+   }
+  ],
+  "m3": [],
+  "m4": [],
+  "m5": []
+ },
+ "n_cells": 121,
+ "n_cells_protocol_endpoints": 16,
+ "n_cells_with_ge1_counted_study": 86,
+ "protocol_digest_sha256": "4b9a78cbccb8a4de6aa6ccdd2edacd2fb87eca9c572caf7b5197c8444e2444e2",
+ "protocol_file": "docs/V6_2_TREATMENT_FEASIBILITY_PROTOCOL.md",
+ "rows_by_evidence_kind": {
+  "ai_extracted": 100,
+  "derived_value": 594,
+  "literature_summary": 83,
+  "primary_measurement": 627
+ },
+ "rows_counted_if_ai_verified": 1353,
+ "rows_counted_strict": 1304,
+ "table_rows": 1404
+}

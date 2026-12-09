@@ -183,9 +183,13 @@ def _context_tab(df: pd.DataFrame) -> None:
         st.caption(f"Pipeline abstention: {text}")
 
 
-def render_evidence() -> None:
-    C.section_header("Evidence explorer", kicker="Traceable evidence", anchor="evidence", description=INTRO,
-                     meta="Sources: data/knowledge tables")
+def render_evidence(embedded: bool = False) -> None:
+    """The evidence explorer. `embedded` (used inside Evidence & Confidence) skips the page header and shows the intro as a caption."""
+    if embedded:
+        st.caption(INTRO)
+    else:
+        C.section_header("Evidence explorer", kicker="Traceable evidence", anchor="evidence", description=INTRO,
+                         meta="Sources: data/knowledge tables")
     try:
         df = EC.load_catalog()
     except (OSError, ValueError, KeyError, AttributeError) as exc:

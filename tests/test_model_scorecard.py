@@ -236,9 +236,11 @@ def test_models_at_a_glance_tab_renders():
     from src.shoreline_remediation import ui_models
     at = AppTest.from_file(APP, default_timeout=300)
     at.run()
-    at.segmented_control(key="page").set_value("models").run()
+    at.segmented_control(key="page").set_value("evidence").run()   # V6.2: models is a sub-page of Evidence & Confidence
+    at.session_state["sr_subpage"] = "models"
+    at.run()
     assert not at.exception, at.exception
-    assert [t.label for t in at.tabs][0] == ui_models.GLANCE_TAB
+    assert ui_models.GLANCE_TAB in [t.label for t in at.tabs]   # V6.2: nested under the "Models and validation" tab
     txt = " ".join([m.value for m in at.markdown] + [c.value for c in at.caption] + [i.value for i in at.info])
     for s in ("How much each model beats its simplest baseline", "Models table", "Model by model",
               "Marsh-edge loss v1", "Not adopted", "External check", S.VALIDATION_NOTE[:40]):

@@ -54,6 +54,48 @@ def _comparison_html(comparisons) -> str:
             "No model estimate is admitted to the order.</p>" + "".join(blocks))
 
 
+def _status_block(view, habitat: str) -> str:
+    """V6.2 S5: scientific status, sources, model versions, assumptions and uncertainty (method, level, scope) of the export.
+    Text only, read from the report view; it never changes a category, number or digest."""
+    from . import advisor_view as AV
+    ch = E.field(view.extra, "characterisation", {}) or {}
+    version = E.field(view.extra, "version", {}) or {}
+    models = {}
+    for o in view.options:
+        if o.model_id:
+            models[o.model_id] = str(o.raw.get("model_state") or "not stated")
+    for r in view.reference or []:
+        mid = E.field(r, "model_id")
+        if mid:
+            models[str(mid)] = str(E.field(r, "state") or "not stated")
+    model_text = "; ".join(f"{k} (registry state: {v})" for k, v in sorted(models.items())) or "no numerical model contributes a number to this report"
+    pipe = str(version.get("pipeline_version") or "not stated")
+    assumptions = [str(a) for a in ch.get("assumptions") or []]
+    assumptions += [f"Oil category: {ch.get('oil_category', 'not stated')} ({ch.get('oil_source', 'source not stated')}).",
+                    f"Oiling class: {ch.get('oiling_class', 'not an input')} ({ch.get('oiling_basis', 'basis not stated')}).",
+                    f"NOAA oil category {ch.get('noaa_oil_category', 'not stated')}: {ch.get('noaa_oil_category_basis', 'basis not stated')}.",
+                    f"Season of cleanup: {ch.get('season') or 'not stated'}."]
+    esi = AV.esi_code(None, {"esi": ch.get("esi_code")}, habitat if habitat in AV.HABITAT_KEY_TO_ESI else "")
+    ev = AV.evidence_for([o.option for o in view.options], esi)
+    ev_rows = "".join(f"<tr><td>{escape(r['technique_label'])}</td><td>{escape(r['observed_effect_evidence'])}</td>"
+                      f"<td>{escape(r['outcome_specific_uncertainty'])}</td><td>{escape(r['missing_information'])}</td></tr>" for r in ev)
+    evidence = (f"<h3>Treatment-effect evidence (Session 4 evidence matrix; read-only)</h3><table><thead><tr><th>Option</th><th>Observed effect "
+                f"evidence</th><th>Outcome-specific uncertainty</th><th>Missing information</th></tr></thead><tbody>{ev_rows}</tbody></table>"
+                if ev_rows else "")
+    return (f"<h2>Scientific status, sources, assumptions and uncertainty</h2>"
+            f"<p><b>Scientific status.</b> Recommendation categories are rule-based screening and cited literature, not validated predictions. "
+            f"Only edge_loss_v1 and pah_decline_v1 are validated, within Deepwater Horizon scope; every other number is experimental or an "
+            f"extrapolation. Eligible means not ruled out by harm or feasibility screening; it does not show that an option works.</p>"
+            f"<p><b>Source.</b> Decision pipeline (decision_pipeline.run_decision), literature evidence tables and the treatment-evidence matrix "
+            f"(results/v6_2_treatment/evidence_matrix.csv).</p>"
+            f"<p><b>Model versions.</b> Pipeline version: {escape(pipe)}. Models: {escape(model_text)}.</p>"
+            f"<p><b>Assumptions.</b></p><ul>{''.join(f'<li>{escape(a)}</li>' for a in assumptions)}</ul>"
+            f"<p><b>Uncertainty.</b> Intervals are 90% intervals (method: resampling or simulation named by the model that produced them); "
+            f"validation status is the model's registry state above, and scope is the scope tier shown at the top of this report "
+            f"({escape(view.tier_text)}). They are not calibrated probabilities. Options are not ranked: any order is a display convention.</p>"
+            f"{evidence}")
+
+
 def build_html(view, title: str = "Shoreline Remediation Decision Support", habitat: str = "marsh", comparisons=None) -> str:
     rows = []
     for o in view.options:
@@ -89,5 +131,6 @@ table{{border-collapse:collapse;width:100%;font-size:.9rem}}th,td{{border-bottom
 {_comparison_html(comparisons)}
 <h2>Scenario-composer differences from natural recovery (experimental)</h2>{charts or '<p>No option has a numerical forecast for this input.</p>'}
 <p class="sr-muted">{escape(T.LABELS['interval_note'])}</p>
+{_status_block(view, habitat)}
 <h2>Scope and limits</h2><ul>{limits}</ul><h2>Evidence grades</h2>{legend}
 </body></html>"""

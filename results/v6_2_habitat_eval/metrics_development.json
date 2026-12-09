@@ -1,0 +1,599 @@
+{
+  "set": "development",
+  "rules_digest": "fd133efb13dd2cff9ac5caf4c920a88527af42f2e6fb380e55b77b1c538874fc",
+  "rules": {
+    "tm_qualified": 0.5,
+    "tm_min": 0.2,
+    "built_crop_max": 0.1,
+    "built_crop_exclude": 0.3,
+    "water_min": 0.02,
+    "open_water_min": 0.5,
+    "isolated_exclude": 0.8,
+    "seasonal_max": 0.5,
+    "contact_min_px": 2,
+    "ndvi_veg": 0.3,
+    "ndvi_bare": 0.15,
+    "edge_band": [
+      0.1,
+      0.9
+    ]
+  },
+  "counts": {
+    "n_us_points": 62,
+    "n_with_reference": 62,
+    "n_ref_unavailable": 0,
+    "p1_coverage": 1.0,
+    "categories": {
+      "non_marsh_shoreline": 26,
+      "probable_marsh_edge": 23,
+      "qualified_marsh_edge": 13
+    }
+  },
+  "base_rate": 0.6613,
+  "base_rate_wilson": [
+    0.5372,
+    0.7666
+  ],
+  "primary": {
+    "P0": {
+      "n_points": 62,
+      "n_positives": 39,
+      "n_positive_blocks": 9,
+      "edge_precision": 0.8974,
+      "edge_precision_wilson": [
+        0.7642,
+        0.9594
+      ],
+      "marsh_precision": 0.9231,
+      "marsh_precision_wilson": [
+        0.7968,
+        0.9735
+      ],
+      "recall": 0.8537,
+      "recall_wilson": [
+        0.7156,
+        0.9312
+      ],
+      "false_positives": {
+        "REF_NOT_MARSH": 3,
+        "REF_MARSH_NO_EDGE": 1
+      },
+      "false_positive_types": {
+        "tidal_open_or_unvegetated": 2,
+        "unmapped": 1
+      },
+      "edge_precision_block_bootstrap": {
+        "ci": [
+          0.75,
+          0.9767
+        ],
+        "dropped": 0,
+        "n_boot": 2000
+      }
+    },
+    "P1": {
+      "n_points": 62,
+      "n_positives": 13,
+      "n_positive_blocks": 6,
+      "edge_precision": 1.0,
+      "edge_precision_wilson": [
+        0.7719,
+        1.0
+      ],
+      "marsh_precision": 1.0,
+      "marsh_precision_wilson": [
+        0.7719,
+        1.0
+      ],
+      "recall": 0.3171,
+      "recall_wilson": [
+        0.1956,
+        0.4698
+      ],
+      "false_positives": {},
+      "false_positive_types": {},
+      "edge_precision_block_bootstrap": {
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "dropped": 0,
+        "n_boot": 2000
+      }
+    },
+    "P1_secondary": {
+      "n_points": 62,
+      "n_positives": 36,
+      "n_positive_blocks": 9,
+      "edge_precision": 0.9167,
+      "edge_precision_wilson": [
+        0.7817,
+        0.9713
+      ],
+      "marsh_precision": 0.9444,
+      "marsh_precision_wilson": [
+        0.8186,
+        0.9846
+      ],
+      "recall": 0.8049,
+      "recall_wilson": [
+        0.6599,
+        0.8977
+      ],
+      "false_positives": {
+        "REF_NOT_MARSH": 2,
+        "REF_MARSH_NO_EDGE": 1
+      },
+      "false_positive_types": {
+        "tidal_open_or_unvegetated": 2
+      },
+      "edge_precision_block_bootstrap": {
+        "ci": [
+          0.7857,
+          0.9778
+        ],
+        "dropped": 0,
+        "n_boot": 2000
+      }
+    },
+    "P1_notm": {
+      "n_points": 62,
+      "n_positives": 10,
+      "n_positive_blocks": 5,
+      "edge_precision": 1.0,
+      "edge_precision_wilson": [
+        0.7225,
+        1.0
+      ],
+      "marsh_precision": 1.0,
+      "marsh_precision_wilson": [
+        0.7225,
+        1.0
+      ],
+      "recall": 0.2439,
+      "recall_wilson": [
+        0.1383,
+        0.3934
+      ],
+      "false_positives": {},
+      "false_positive_types": {},
+      "edge_precision_block_bootstrap": {
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "dropped": 0,
+        "n_boot": 2000
+      }
+    }
+  },
+  "unavailable_flag": false,
+  "by_location": {
+    "GB-1.0": {
+      "P0": {
+        "n_points": 27,
+        "n_positives": 22,
+        "n_positive_blocks": 6,
+        "edge_precision": 0.9545,
+        "edge_precision_wilson": [
+          0.782,
+          0.9919
+        ],
+        "marsh_precision": 1.0,
+        "marsh_precision_wilson": [
+          0.8513,
+          1.0
+        ],
+        "recall": 0.8077,
+        "recall_wilson": [
+          0.6212,
+          0.9149
+        ],
+        "false_positives": {
+          "REF_MARSH_NO_EDGE": 1
+        },
+        "false_positive_types": {}
+      },
+      "P1": {
+        "n_points": 27,
+        "n_positives": 8,
+        "n_positive_blocks": 4,
+        "edge_precision": 1.0,
+        "edge_precision_wilson": "not reported (n < 10)",
+        "marsh_precision": 1.0,
+        "marsh_precision_wilson": [
+          0.6756,
+          1.0
+        ],
+        "recall": 0.3077,
+        "recall_wilson": [
+          0.165,
+          0.4999
+        ],
+        "false_positives": {},
+        "false_positive_types": {}
+      },
+      "P1_secondary": {
+        "n_points": 27,
+        "n_positives": 21,
+        "n_positive_blocks": 6,
+        "edge_precision": 0.9524,
+        "edge_precision_wilson": [
+          0.7733,
+          0.9915
+        ],
+        "marsh_precision": 1.0,
+        "marsh_precision_wilson": [
+          0.8454,
+          1.0
+        ],
+        "recall": 0.7692,
+        "recall_wilson": [
+          0.5795,
+          0.8897
+        ],
+        "false_positives": {
+          "REF_MARSH_NO_EDGE": 1
+        },
+        "false_positive_types": {}
+      }
+    },
+    "INTL-B120-RAMISLAND": {
+      "P0": {
+        "n_points": 14,
+        "n_positives": 9,
+        "n_positive_blocks": 1,
+        "edge_precision": 1.0,
+        "edge_precision_wilson": "not reported (n < 10)",
+        "marsh_precision": 1.0,
+        "marsh_precision_wilson": [
+          0.7009,
+          1.0
+        ],
+        "recall": 1.0,
+        "recall_wilson": [
+          0.7009,
+          1.0
+        ],
+        "false_positives": {},
+        "false_positive_types": {}
+      },
+      "P1": {
+        "n_points": 14,
+        "n_positives": 3,
+        "n_positive_blocks": 1,
+        "edge_precision": 1.0,
+        "edge_precision_wilson": "not reported (n < 10)",
+        "marsh_precision": 1.0,
+        "marsh_precision_wilson": [
+          0.4385,
+          1.0
+        ],
+        "recall": 0.3333,
+        "recall_wilson": [
+          0.1206,
+          0.6458
+        ],
+        "false_positives": {},
+        "false_positive_types": {}
+      },
+      "P1_secondary": {
+        "n_points": 14,
+        "n_positives": 9,
+        "n_positive_blocks": 1,
+        "edge_precision": 1.0,
+        "edge_precision_wilson": "not reported (n < 10)",
+        "marsh_precision": 1.0,
+        "marsh_precision_wilson": [
+          0.7009,
+          1.0
+        ],
+        "recall": 1.0,
+        "recall_wilson": [
+          0.7009,
+          1.0
+        ],
+        "false_positives": {},
+        "false_positive_types": {}
+      }
+    },
+    "INTL-FLORIDA-WILDHARBOR": {
+      "P0": {
+        "n_points": 21,
+        "n_positives": 8,
+        "n_positive_blocks": 2,
+        "edge_precision": 0.625,
+        "edge_precision_wilson": "not reported (n < 10)",
+        "marsh_precision": 0.625,
+        "marsh_precision_wilson": [
+          0.3057,
+          0.8632
+        ],
+        "recall": 0.8333,
+        "recall_wilson": [
+          0.4365,
+          0.9699
+        ],
+        "false_positives": {
+          "REF_NOT_MARSH": 3
+        },
+        "false_positive_types": {
+          "tidal_open_or_unvegetated": 2,
+          "unmapped": 1
+        }
+      },
+      "P1": {
+        "n_points": 21,
+        "n_positives": 2,
+        "n_positive_blocks": 1,
+        "edge_precision": 1.0,
+        "edge_precision_wilson": "not reported (n < 10)",
+        "marsh_precision": 1.0,
+        "marsh_precision_wilson": [
+          0.3424,
+          1.0
+        ],
+        "recall": 0.3333,
+        "recall_wilson": [
+          0.0968,
+          0.7
+        ],
+        "false_positives": {},
+        "false_positive_types": {}
+      },
+      "P1_secondary": {
+        "n_points": 21,
+        "n_positives": 6,
+        "n_positive_blocks": 2,
+        "edge_precision": 0.6667,
+        "edge_precision_wilson": "not reported (n < 10)",
+        "marsh_precision": 0.6667,
+        "marsh_precision_wilson": [
+          0.3,
+          0.9032
+        ],
+        "recall": 0.6667,
+        "recall_wilson": [
+          0.3,
+          0.9032
+        ],
+        "false_positives": {
+          "REF_NOT_MARSH": 2
+        },
+        "false_positive_types": {
+          "tidal_open_or_unvegetated": 2
+        }
+      }
+    }
+  },
+  "comparison": {
+    "table": {
+      "P0_and_P1": {
+        "n": 13,
+        "edge_rate": 1.0
+      },
+      "P1_only": {
+        "n": 0,
+        "edge_rate": null
+      },
+      "P0_only": {
+        "n": 26,
+        "edge_rate": 0.8462
+      },
+      "neither": {
+        "n": 23,
+        "edge_rate": 0.2609
+      }
+    },
+    "difference_P1_minus_P0": 0.1026,
+    "difference_block_bootstrap": {
+      "ci": [
+        0.0233,
+        0.25
+      ],
+      "dropped": 0,
+      "n_boot": 2000
+    },
+    "P0_precision_where_P1_classifies": 0.8974358974358975,
+    "difference_statement": "improvement"
+  },
+  "sensitivity": {
+    "strict": {
+      "P0": {
+        "n_points": 62,
+        "n_positives": 39,
+        "n_positive_blocks": 9,
+        "edge_precision": 0.7179,
+        "edge_precision_wilson": [
+          0.5622,
+          0.8346
+        ],
+        "marsh_precision": 0.7436,
+        "marsh_precision_wilson": [
+          0.5892,
+          0.8543
+        ],
+        "recall": 0.8485,
+        "recall_wilson": [
+          0.6908,
+          0.9335
+        ],
+        "false_positives": {
+          "REF_NOT_MARSH": 10,
+          "REF_MARSH_NO_EDGE": 1
+        },
+        "false_positive_types": {
+          "tidal_open_or_unvegetated": 2,
+          "unmapped": 1
+        }
+      },
+      "P1": {
+        "n_points": 62,
+        "n_positives": 13,
+        "n_positive_blocks": 6,
+        "edge_precision": 0.8462,
+        "edge_precision_wilson": [
+          0.5777,
+          0.9567
+        ],
+        "marsh_precision": 0.8462,
+        "marsh_precision_wilson": [
+          0.5777,
+          0.9567
+        ],
+        "recall": 0.3333,
+        "recall_wilson": [
+          0.1975,
+          0.5039
+        ],
+        "false_positives": {
+          "REF_NOT_MARSH": 2
+        },
+        "false_positive_types": {}
+      },
+      "P1_secondary": {
+        "n_points": 62,
+        "n_positives": 36,
+        "n_positive_blocks": 9,
+        "edge_precision": 0.7222,
+        "edge_precision_wilson": [
+          0.5601,
+          0.8415
+        ],
+        "marsh_precision": 0.75,
+        "marsh_precision_wilson": [
+          0.5893,
+          0.8625
+        ],
+        "recall": 0.7879,
+        "recall_wilson": [
+          0.6225,
+          0.8932
+        ],
+        "false_positives": {
+          "REF_NOT_MARSH": 9,
+          "REF_MARSH_NO_EDGE": 1
+        },
+        "false_positive_types": {
+          "tidal_open_or_unvegetated": 2
+        }
+      }
+    },
+    "lenient": {
+      "P0": {
+        "n_points": 62,
+        "n_positives": 39,
+        "n_positive_blocks": 9,
+        "edge_precision": 0.9231,
+        "edge_precision_wilson": [
+          0.7968,
+          0.9735
+        ],
+        "marsh_precision": 0.9487,
+        "marsh_precision_wilson": [
+          0.8311,
+          0.9858
+        ],
+        "recall": 0.8372,
+        "recall_wilson": [
+          0.7003,
+          0.9188
+        ],
+        "false_positives": {
+          "REF_NOT_MARSH": 2,
+          "REF_MARSH_NO_EDGE": 1
+        },
+        "false_positive_types": {
+          "tidal_open_or_unvegetated": 2
+        }
+      },
+      "P1": {
+        "n_points": 62,
+        "n_positives": 13,
+        "n_positive_blocks": 6,
+        "edge_precision": 1.0,
+        "edge_precision_wilson": [
+          0.7719,
+          1.0
+        ],
+        "marsh_precision": 1.0,
+        "marsh_precision_wilson": [
+          0.7719,
+          1.0
+        ],
+        "recall": 0.3023,
+        "recall_wilson": [
+          0.186,
+          0.4511
+        ],
+        "false_positives": {},
+        "false_positive_types": {}
+      },
+      "P1_secondary": {
+        "n_points": 62,
+        "n_positives": 36,
+        "n_positive_blocks": 9,
+        "edge_precision": 0.9167,
+        "edge_precision_wilson": [
+          0.7817,
+          0.9713
+        ],
+        "marsh_precision": 0.9444,
+        "marsh_precision_wilson": [
+          0.8186,
+          0.9846
+        ],
+        "recall": 0.7674,
+        "recall_wilson": [
+          0.6226,
+          0.8685
+        ],
+        "false_positives": {
+          "REF_NOT_MARSH": 2,
+          "REF_MARSH_NO_EDGE": 1
+        },
+        "false_positive_types": {
+          "tidal_open_or_unvegetated": 2
+        }
+      }
+    }
+  },
+  "r4": {
+    "status": "not available"
+  },
+  "verdict_P1_primary": "too few to judge",
+  "verdict_P0": "consistent with the target, not demonstrated",
+  "r2_non_us": {
+    "GV-1.0": {
+      "P0": {
+        "n_positives": 12,
+        "osm_saltmarsh_present": 0
+      },
+      "P1": {
+        "n_positives": 6,
+        "osm_saltmarsh_present": 0
+      },
+      "P1_secondary": {
+        "n_positives": 10,
+        "osm_saltmarsh_present": 0
+      }
+    },
+    "INTL-AMOCO-ILEGRANDE": {
+      "P0": {
+        "n_positives": 3,
+        "osm_saltmarsh_present": 0
+      },
+      "P1": {
+        "n_positives": 3,
+        "osm_saltmarsh_present": 0
+      },
+      "P1_secondary": {
+        "n_positives": 4,
+        "osm_saltmarsh_present": 0
+      }
+    },
+    "INTL-HEBEI-TAEAN": "not assessed (R2 unusable)"
+  },
+  "r3": "not assessed (NOAA C-CAP not retrieved in Session 2)",
+  "non_us_precision": "not assessed (no authoritative independent reference)"
+}

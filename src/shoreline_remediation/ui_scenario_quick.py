@@ -74,6 +74,11 @@ ARM_NOTE = ("Each chosen technique is drawn with an effect you assume. The scree
 REF_LABEL = "No-intervention reference"
 ARM_COLOURS = ("#28B8A5", "#E8B04B", "#C78BE8")          # teal (palette), amber, violet: distinct on #080D17
 REF_COLOUR = "#4E9BE8"
+# V6.2 S5 chart encoding: line style carries the scientific status (ui_status vocabulary); colour only tells lines apart.
+STYLE_EXPERIMENTAL = "Experimental model estimate (used as the default starting assumption)"
+STYLE_HYPOTHETICAL = "Hypothetical (your assumption)"
+STYLE_STARTER = "Illustrative starter (not evidence)"
+STYLE_DASH = {STYLE_EXPERIMENTAL: [1, 0], STYLE_HYPOTHETICAL: [7, 4], STYLE_STARTER: [2, 4]}
 EFFECT_LABELS = {"rate_change": "Retreat rate change (m/yr)", "peak_change": "Cover peak change (points)",
                  "recovery_rate_change": "Cover recovery-rate change (per year)",
                  "reduction_fraction": "Reduction of excess (0-1)"}
@@ -366,6 +371,11 @@ def _model_block(base: Q.QuickRequest) -> None:
             st.session_state[MODEL_SRC] = options[0]
         src = st.radio("Source", options, key=MODEL_SRC, format_func=SRC_LABELS.get, label_visibility="collapsed")
         st.caption(f"{BG.label(badge)} inputs: {provenance}")
+        if src == SRC_HT:
+            from src.shoreline_remediation import ui_status
+            st.markdown(ui_status.pill_html("experimental") + " <b>Experimental model estimate, used as the default starting "
+                        "assumption.</b> HT-1.0 rev. 2 failed its readiness gate: it is not validated and not operational.",
+                        unsafe_allow_html=True)
         with st.expander("Model inputs at this point", icon=":material/tune:", expanded=values is None):
             for k, (lab, lo, hi, step) in MODEL_INPUT_LABELS.items():
                 st.number_input(lab, lo, hi, value=None, step=step, key=MODEL_IN[k],
@@ -600,14 +610,33 @@ def _chart(lf: pd.DataFrame, bf: pd.DataFrame, names: list, y_title: str, unit: 
             tooltip=[alt.Tooltip("Line:N"), alt.Tooltip("date:T", title="Date"),
                      alt.Tooltip("lo:Q", title="Range low", format=".3f"), alt.Tooltip("hi:Q", title="Range high",
                                                                                      format=".3f")]))
+    styles = [x for x in STYLE_DASH if "Status" in lf and x in set(lf["Status"])]
+    dash = (alt.StrokeDash("Status:N", scale=alt.Scale(domain=styles, range=[STYLE_DASH[x] for x in styles]),
+                           legend=alt.Legend(title="Line style = status", orient="bottom", direction="vertical", labelLimit=0,
+                                             symbolStrokeWidth=3, symbolType="stroke"))
+            if styles else alt.StrokeDash("Line:N", legend=None, scale=alt.Scale(
+                domain=domain, range=[[6, 3] if n == REF_LABEL else [1, 0] for n in domain])))
     layers.append(alt.Chart(lf).mark_line(strokeWidth=2.5).encode(
         x=alt.X("date:T", title="Date"), y=alt.Y("value:Q", title=y_title), order=alt.Order("seq:Q"), color=colour,
-        strokeDash=alt.StrokeDash("Line:N", legend=None, scale=alt.Scale(
-            domain=domain, range=[[6, 3] if n == REF_LABEL else [1, 0] for n in domain])),
+        strokeDash=dash,
         tooltip=[alt.Tooltip("date:T", title="Date"), alt.Tooltip("Line:N"),
                  alt.Tooltip("value:Q", title=f"Value ({unit})", format=".3f"),
                  alt.Tooltip("difference:Q", title="Difference from reference", format="+.3f")]))
     return alt.layer(*layers).properties(height=320)
+
+
+def line_status(ws, ok, arms, req, endpoint) -> dict:
+    """{line label: style label} for one chart. The reference line is an experimental model estimate only for the retreat endpoint
+    when a model forecast set its rate (D9: HT-1.0 rev. 2 is the default, not ready); every other line is a hypothetical curve, and
+    an intervention whose parameters are all untouched starters is labelled as such and never drawn as if measured."""
+    out = {REF_LABEL: STYLE_HYPOTHETICAL}
+    if endpoint == EQ.RETREAT_ENDPOINT and any(m[0] == EQ.RETREAT_ENDPOINT for m in req.model_reference):
+        out[REF_LABEL] = STYLE_EXPERIMENTAL
+    for i, r in ok:
+        iv = ws.scenario(r.scenario_id).intervention
+        keys = [BG.badge_of(x) for p in iv.parameters.values() for x in p.values()] if iv is not None else []
+        out[arms[i][0]] = STYLE_STARTER if keys and all(k == "starter" for k in keys) else STYLE_HYPOTHETICAL
+    return out
 
 
 def _period(s, req, endpoint):
@@ -634,11 +663,14 @@ def _trajectory_tab(S, req, ws, ok, arms, endpoint, rr) -> None:
     st.markdown(f"**Hypothetical {EQ.ENDPOINT_LABELS[endpoint].lower()}**{what} · conditional on the assumptions; "
                 "not a forecast")
     lf, bf, names = _frames(req, ok, arms, endpoint, rr)
+    lf["Status"] = lf["Line"].map(line_status(ws, ok, arms, req, endpoint))
     st.altair_chart(_chart(lf, bf, names, S._axis_title(s, unit), unit, _period(s, req, endpoint)), theme="streamlit",
                     width="stretch")
-    st.caption("Dashed blue: the user-defined no-intervention reference. Solid lines: assumed interventions; the pale "
-               "shading marks when they act." + (" Shaded bands: assumption ranges (see above)." if rr else "")
-               + " Starter values are illustrative, not measured.")
+    st.caption("Line style shows status: solid = experimental model estimate; dashed = hypothetical (your assumption); dotted = "
+               "illustrative starter (not evidence). Colour only tells lines apart. No observed points are drawn because this point has "
+               "no observations. The pale shading marks when an intervention acts."
+               + (" Shaded bands are scenario ranges from varying assumed inputs (status: hypothetical), not prediction intervals."
+                  if rr else "") + " Starter values are illustrative, not measured.")
     end = {}
     for line, g in lf.groupby("Line", sort=False):
         end[line] = g.sort_values("seq").iloc[-1]
@@ -739,12 +771,43 @@ def _assumptions(req: Q.QuickRequest, draft: dict) -> None:
                   disabled=not (st.session_state.get(OVER) or st.session_state.get(TIMING) or st.session_state.get(EFFECTS)))
 
 
+def status_section_html(req: Q.QuickRequest, rr) -> str:
+    """V6.2 S5: scientific status, source, model version, assumptions and uncertainty (method, level, scope) for the HTML summary.
+    Added by this presentation layer after Q.summary_html, so no calculation, input_sha256 or calculation_id is touched."""
+    from src.shoreline_remediation import ui_status
+    eq = "; ".join(f"{EQ.ENDPOINT_LABELS[ep]}: {Q.equation_for(req, ep)}" for ep, why in Q.applicable_endpoints(req.habitat_key).items()
+                   if why is None)
+    models = "; ".join(f"{m[3]} ({m[4]})" for m in req.model_reference) or "none: the reference rate is a starter or user value"
+    uncertainty = (Q.RANGE_NOTE.format(pct=round(rr.spread * 100)) + " Method: one-at-a-time input range; level: not a probability level; "
+                   "validation status: hypothetical; scope: this point, this shoreline type and these assumptions only."
+                   if rr is not None else "No assumption range was requested, so no uncertainty band or interval is shown. Nothing here "
+                   "is a prediction interval.")
+    return ("<h2>Scientific status, source, model version and uncertainty</h2><ul>"
+            f"<li><b>Scientific status:</b> {e_(ui_status.status_label('hypothetical'))}. {e_(ui_status.status_meaning('hypothetical'))} "
+            "No line is a validated or operational forecast, and starter treatment effects are illustrative, not evidence.</li>"
+            f"<li><b>Source:</b> scenario_studio quick view; starter set {e_(Q.STARTER_SET_ID)} (illustrative round values) or the user's "
+            "own values, as listed under Assumptions. No observations exist at a clicked point.</li>"
+            f"<li><b>Equations and model versions:</b> {e_(eq)}. Models behind a default reference rate: {e_(models)}. HT-1.0 rev. 2, when "
+            "used, is an experimental model estimate (failed its readiness gate), used as the default starting assumption.</li>"
+            f"<li><b>Uncertainty:</b> {e_(uncertainty)}</li></ul>")
+
+
+def e_(x) -> str:
+    return escape(str(x))
+
+
+def summary_with_status(req, draft, run, rr, screening: str, status: dict) -> str:
+    html = Q.summary_html(req, draft, run, screening=screening, ranges_result=rr, arm_status=status)
+    marker = "<h2>Limitations</h2>"
+    return html.replace(marker, status_section_html(req, rr) + marker, 1) if marker in html else html
+
+
 def _actions(req, draft: dict, run, rr, report, rows_by_option: dict) -> None:
     status = {o: f"{r['status']}: {r['reason']}" for o, r in rows_by_option.items()}
     screening = str(getattr(report, "decision_outcome_label", "") or "") if report is not None else ""
     with st.container(horizontal=True):
         st.download_button("Download summary (HTML)",
-                           Q.summary_html(req, draft, run, screening=screening, ranges_result=rr, arm_status=status),
+                           summary_with_status(req, draft, run, rr, screening, status),
                            file_name="quick_scenario_summary.html", mime="text/html", key="qs_dl_html",
                            icon=":material/description:", on_click="ignore")
         st.download_button("Download workspace (JSON)", ED.dumps(draft), file_name="quick_scenario_workspace.json",

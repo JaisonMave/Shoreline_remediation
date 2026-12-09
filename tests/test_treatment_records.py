@@ -151,7 +151,7 @@ def _readiness():
 
 def test_readiness_record_regenerates_byte_for_byte_and_keeps_the_gates():
     R = _readiness()
-    rec = R.build()
+    rec = R.build(absent=R.V6_ABSENT)           # the frozen V6 record predates the 9 Dec 2026 OR&R 42 PDF download
     out = ROOT / "results" / "ml_benchmarks"
     assert (out / "treatment_data_readiness.json").read_text(encoding="utf-8") == R.json_text(rec)
     assert (out / "treatment_data_readiness.csv").read_text(encoding="utf-8") == R.csv_text(rec)
@@ -163,3 +163,13 @@ def test_readiness_record_regenerates_byte_for_byte_and_keeps_the_gates():
     assert bj[("mechanical_removal", "cumulative_shoreline_retreat")]["readiness"] == "not_observed_since_origin"
     assert all(TR.validate_record(r) == [] for r in rec["treatment_records"])
     assert json.loads(R.json_text(rec))["treatment_record_schema"] == TR.SCHEMA_VERSION
+
+
+def test_readiness_v2_record_regenerates_and_orr42_stays_not_ingested():
+    R = _readiness()
+    rec = R.build()
+    out = ROOT / "results" / "v6_2_treatment"
+    assert (out / "treatment_data_readiness_v2.json").read_text(encoding="utf-8") == R.json_text(rec)
+    assert (out / "treatment_data_readiness_v2.csv").read_text(encoding="utf-8") == R.csv_text(rec)
+    assert rec["orr42"]["present"]["pdf"] is True and rec["orr42"]["status"] == "not_ingested"
+    assert rec["gates"]["OR&R 42"] == "not_ingested" and rec["gates"]["CWV-1.0"] == "NO-GO"

@@ -568,3 +568,10 @@ _APP = _ROOT_VARS + """
 
 COMPONENT_CSS = "<style>" + _COMPONENT + "</style>"
 CSS = "<style>" + _COMPONENT + _APP + "</style>"
+
+# V6.2 Session 5 (additive): the Remediation Advisor sections use `.sr-advtable`, the same look as `.sr-opttable` (kept separate so the
+# technical options table stays the only `.sr-opttable`). Rules are derived from the existing ones; nothing existing changes.
+_ADV_RULES = "".join(line.replace("sr-opttable", "sr-advtable") for line in _APP.splitlines(True) if "sr-opttable" in line)
+_ADV_CSS = (_ADV_RULES.split("  .sr-advtable thead")[0] + "@media (max-width:760px){\n  .sr-advtable thead"
+            + _ADV_RULES.split("  .sr-advtable thead", 1)[1])      # the last rule line already closes the media block
+CSS = CSS.replace("</style>", _ADV_CSS + "</style>")

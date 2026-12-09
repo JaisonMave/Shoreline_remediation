@@ -483,9 +483,13 @@ def _v6_tab() -> None:
                "6 benchmarks did not change it, and the one V6.1 card is registered as experimental.")
 
 
-def render_models() -> None:
-    C.section_header("Model validation", kicker="What has been demonstrated", anchor="models", description=INTRO,
-                     meta="Sources: model registry, results files")
+def render_models(embedded: bool = False) -> None:
+    """The Model validation tabs. `embedded` (used inside Evidence & Confidence) skips the page header and shows the intro as a caption."""
+    if embedded:
+        st.caption(INTRO)
+    else:
+        C.section_header("Model validation", kicker="What has been demonstrated", anchor="models", description=INTRO,
+                         meta="Sources: model registry, results files")
     try:
         MV.inventory()
     except Exception as exc:   # noqa: BLE001 - report an unreadable registry instead of an empty page

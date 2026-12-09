@@ -1,7 +1,8 @@
 """Shoreline Remediation Decision Support: Streamlit entry point (decision D40).
 
 Run: streamlit run src/shoreline_remediation/dashboard.py
-Pages (ui_nav.PAGES; short labels Map & Studio, Assessment, Evidence, Models, Research): Map & Studio (landing, V6 Session 1: one
+Pages (V6.2 Session 5: four nav areas, ui_nav.NAV_ITEMS: Overview (ui_overview; Explore Shorelines stays the default), Explore Shorelines, Remediation Advisor,
+Evidence & Confidence (ui_confidence; page ids evidence and models; legacy is linked from it)). Explore Shorelines (landing, V6 Session 1: one
 map-led page with three spatial modes, ui_landing: mapped Louisiana marsh with the site and spill scenario panel; study and
 benchmark locations; any shoreline point, i.e. Scenario Studio's click-anywhere quick view, which never calls
 the assessment; ?page=studio and ui_nav.go("studio") are aliases for that mode), Site assessment (real data, habitat switcher,
@@ -23,7 +24,7 @@ if str(PROJECT_ROOT) not in sys.path:
 st.set_page_config(page_title="Shoreline Remediation Decision Support", page_icon=":material/water:", layout="wide",
                    initial_sidebar_state="auto")
 
-from src.shoreline_remediation import ui_components as C, ui_evidence_explorer, ui_intl_cases, ui_landing, ui_map, ui_models, ui_nav, ui_site_panel  # noqa: E402
+from src.shoreline_remediation import ui_components as C, ui_confidence, ui_evidence_explorer, ui_intl_cases, ui_landing, ui_map, ui_models, ui_nav, ui_overview, ui_site_panel  # noqa: E402
 from src.shoreline_remediation.site_view import HABITAT_BY_KEY, render_site_evidence, scenario_state_keys, select_site  # noqa: E402
 from src.shoreline_remediation.ui_scenario import render_scenario_view  # noqa: E402
 from src.shoreline_remediation import ui_scenario_quick  # noqa: E402
@@ -47,12 +48,19 @@ def _back_home() -> None:
     st.button("Back to home", key="sr_nav_home", on_click=ui_nav.go, args=("landing",), icon=":material/arrow_back:", type="tertiary")
 
 
+def _back_to_evidence() -> None:
+    st.button("Back to Evidence & Confidence", key="sr_nav_evidence", on_click=ui_nav.go, args=("evidence",),
+              icon=":material/arrow_back:", type="tertiary")
+
+
 def main() -> None:
     C.inject_css()
     ui_nav.keep_alive(("site_habitat", "site_mode") + SITE_PICKER_KEYS + ui_map.STATE_KEYS + ui_site_panel.STATE_KEYS + scenario_state_keys() + ui_evidence_explorer.STATE_KEYS
                       + ui_models.STATE_KEYS + ui_intl_cases.STATE_KEYS + ui_scenario_quick.STATE_KEYS)
     page = ui_nav.render_nav()
-    if page == "landing":
+    if page == "overview":
+        ui_overview.render_overview(on_navigate=ui_nav.go)
+    elif page == "landing":
         ui_landing.render_landing(on_open_site=open_site, on_navigate=ui_nav.go)
     elif page == "site":
         st.markdown('<div id="assessment"></div>', unsafe_allow_html=True)
@@ -62,21 +70,16 @@ def main() -> None:
     elif page == "legacy":
         C.section_header("Legacy and research", kicker="Comparison", anchor="legacy",
                          description="Historical scenario screening, kept for comparison and research.")
-        _back_home()
+        _back_to_evidence()
         st.warning(LEGACY_WARNING)
         with st.sidebar:
             C.evidence_legend()
         render_scenario_view()
-    elif page == "evidence":
-        _back_home()
+    elif page in ("evidence", "models"):
+        # One Evidence & Confidence area; "models" opens its Models tab, "evidence" its evidence-records tab (?page= values unchanged).
         with st.sidebar:
             C.evidence_legend()
-        ui_evidence_explorer.render_evidence()
-    elif page == "models":
-        _back_home()
-        with st.sidebar:
-            C.evidence_legend()
-        ui_models.render_models()
+        ui_confidence.render_confidence(page, on_navigate=ui_nav.go)
     else:
         ui_landing.render_placeholder(page, ui_nav.go)
 

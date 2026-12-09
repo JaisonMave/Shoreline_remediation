@@ -1,5 +1,95 @@
 # Changelog
 
+## 2026-12-09: V6.2 release review, research release candidate (branch `model_v6.2`, uncommitted)
+
+- **Verdict:** GO for a research release candidate, not operational. Conditions: the full suite runs green before
+  tagging, and the owner acknowledges F1/D3. See `docs/V6_2_RELEASE_REPORT.md`.
+- **Checks:**
+  - Frozen protocol and rule hashes match.
+  - Protected paths and `models/` are clean.
+  - The regional benchmark, regional diagnostic, treatment table, feasibility and evidence matrix regenerate
+    byte-for-byte.
+  - Recorded metrics match `summary.csv`.
+  - Registry unchanged (2 validated, 9 experimental).
+- **New docs:** `docs/V6_2_RELEASE_REPORT.md`, `V6_2_SCIENTIFIC_LIMITATIONS.md`, `V6_2_FUTURE_WORK.md`.
+- **Updated docs:** README and `docs/ROADMAP_STATUS.md` now lead with V6.2; the V5.5 status is marked historical.
+- **No feature changes.** No model, registry, model-card or `run_decision()` change.
+
+## 2026-12-09: V6.2 Session 5, stakeholder dashboard refinement (branch `model_v6.2`, uncommitted)
+
+- **Four areas:** Overview, Explore Shorelines, Remediation Advisor, Evidence & Confidence. Models and the research
+  page sit under Evidence & Confidence. Every old `?page=` route and `ui_nav.go()` id still works, and the map stays
+  the default page.
+- **Map:** points are coloured by HQ-1.0 habitat qualification; study locations have a distinct marker. Only
+  in-scope Louisiana marsh-edge cells show a validated number. Elsewhere the card says "No validated forecast" with
+  the reason, shows the D4 references (no change, regional mean) and keeps model estimates in a research section.
+- **One status vocabulary** (`ui_status.py`): observed, satellite-derived, validated within scope, experimental or
+  extrapolated, hypothetical, insufficient evidence. Habitat quality is a separate scale.
+- **Remediation Advisor:** site conditions, eligible and excluded options, treatment-effect evidence (Session 4
+  matrix), missing information and monitoring. No ranking; `run_decision()` unchanged.
+- **Charts and exports:** line style carries status in the quick view. HT-1.0 rev. 2 is labelled the experimental
+  default (D9). The HTML exports state status, source, model version, assumptions and uncertainty.
+- **Review:** `docs/V6_2_UX_REVIEW.md`; screenshots in `results/v6_2_ux/screenshots/`. No model status, protected
+  dataset or recommendation logic changed.
+
+## 2026-12-09: V6.2 Session 4, treatment-response evidence (branch `model_v6.2`, uncommitted)
+
+- **Outcome:** no treatment-effect estimate is supported. The best cell holds one independent study (the Bay Jimmy
+  plots), and no cell meets the pre-specified meta-analysis, hierarchical or BACI requirements. No analysis was run;
+  a data-gap report is delivered instead.
+- **New schema and table:** `treatment-response/1` in `src/shoreline_remediation/treatment_response.py`, built on
+  `treatment_records`, which is unchanged. The table `results/v6_2_treatment/treatment_response_v1.csv` has 1,404
+  rows, keeps original values, and separates primary, derived, literature-summary and AI-extracted rows.
+- **Source inventory and duplicate check, acquisition scan (metadata only), feasibility protocol, feasibility report,
+  and a habitat x technique evidence matrix.** See `docs/V6_2_TREATMENT_EVIDENCE.md`.
+- **No ranking, no model.** No `run_decision()`, registry or knowledge-table change. No download or external request.
+- **Tests:** `tests/test_v6_2_treatment*.py`. These are software tests, not validation.
+
+## 2026-12-09: V6.2 Session 3, regional retreat diagnostics and validation readiness (branch `model_v6.2`, uncommitted)
+
+- **No model fitted. No registry, model-card or `run_decision()` change. Texas Tier 2 untouched.**
+- **Diagnostic** `docs/V6_2_REGIONAL_DIAGNOSTIC.md` covers Louisiana basin errors, Texas transfer, Grand Bay, spatial
+  autocorrelation, bias and coverage.
+- **Benchmark interface** `src/shoreline_remediation/benchmark_compare.py`, run by `validation/v6_2_benchmark_run.py`
+  into `results/v6_2_regional/benchmarks/`:
+  - baselines and models scored on identical eligible units, with a spatial-group bootstrap;
+  - post-hoc on already-opened outcomes only.
+- **Findings:**
+  - `edge_loss_v1` beats no change on the Louisiana P2 held-out basins (skill +0.11).
+  - It is worse than no change in Texas (skill −0.09, 95% −0.165 to −0.049).
+  - Grand Bay rests on 11 units.
+- **Research plan** `docs/V6_2_REGIONAL_MODEL_RESEARCH_PLAN.md`: robust regression, spline GAM and hierarchical
+  candidates are pre-specified and not justified by available data.
+- **Readiness report** `docs/V6_2_VALIDATION_READINESS.md`: no candidate meets a gate, so there is no frozen-test
+  proposal.
+- **PAH model audit** `docs/V6_2_PAH_MODEL_AUDIT.md` and **model applicability matrix**
+  `docs/V6_2_MODEL_APPLICABILITY_MATRIX.md`.
+- **Tests:** `tests/test_v6_2_benchmark.py`. These are software tests, not validation.
+
+## 2026-12-09: V6.2 Session 2, habitat qualification and input quality (branch `model_v6.2`, uncommitted)
+
+- **New habitat-qualification gate** `src/shoreline_remediation/habitat_qualification.py`.
+  - Each point gets one of four categories: qualified marsh edge, probable, non-marsh shoreline, or insufficient data.
+  - Each point carries reason codes and sources, plus an input-quality grade. No probability score is produced.
+  - It is not wired into the dashboard or any model path.
+- **New per-point evidence and versioned inventory** in `data/external/map_points_v6_2/`.
+  - The evidence covers WorldCover classes, tidal-marsh share, JRC water connectivity and seasonality, Sentinel-2
+    2020–2022 NDVI and water frequency, and marsh-water contact.
+  - The V6.1 inventory is unchanged.
+- **HQ-1.0 evaluation**, frozen protocol and rules (`docs/V6_2_HABITAT_QUALITY_REPORT.md`). On 63 US evaluation points
+  against NWI:
+  - The base rate is 0.78.
+  - V6.1 flag precision is 0.93; P1 qualified precision is 0.95 (n = 20).
+  - There is no demonstrated difference between them.
+  - The blind NAIP visual check scores 0.61 and 0.40 respectively.
+  - **The 80% target is not demonstrated.** Non-US precision is not assessed.
+- **Reports:**
+  - `docs/V6_2_GEOSPATIAL_DATA_AUDIT.md`
+  - `docs/V6_2_INPUT_UNCERTAINTY_REPORT.md`
+  - `docs/V6_2_DATASET_PROVENANCE.md`
+  - the input-quality comparison in `results/v6_2_input_quality/`
+- **Tests:** `tests/test_habitat_qualification.py`. These are software tests, not validation.
+
 ## 2026-12-08: Models page: "Models at a glance" tab (branch `model_v6.1`, owner request)
 
 - **New first tab on the Models page** (`?page=models`). It is built from the frozen result files and model cards; no

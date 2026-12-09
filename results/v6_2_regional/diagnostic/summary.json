@@ -1,0 +1,65 @@
+{
+ "la_p2_consistency": {
+  "n_common": 8592,
+  "max_abs_diff_lobo_vs_p2_M1": 4.999880791589639e-05
+ },
+ "la_obs_overall": {
+  "n": 12696,
+  "mean": 0.5712866414618777,
+  "median": 0.4983,
+  "sd": 2.2873069023749695
+ },
+ "texas_reproducibility_2016_vs_2018": {
+  "n": 278,
+  "spearman_rate2016_rate2018": 0.4902406044195792,
+  "pearson": 0.5055583712987272,
+  "mae_between_period_rates": 2.104073408234028
+ },
+ "texas_n_in_band": 168,
+ "texas_n": 279,
+ "texas_band_counts": {
+  "in_band_0.1_0.9": 168,
+  "water_only_lt_0.1": 67,
+  "land_only_gt_0.9": 44
+ },
+ "grand_bay": {
+  "n_units": 11,
+  "obs_mean": 2.009107996523939,
+  "obs_median": 2.0429828644442845,
+  "pred_mean": 1.4784491516406497,
+  "mean_err": -0.5306588448832897,
+  "median_err": -0.4034315358864153,
+  "mae": 0.751402323145867,
+  "no_change_mae": 2.009107996523939,
+  "ht_mean_err": -0.7259366879303178,
+  "ht_mae": 0.8426839017013692,
+  "n_units_underpredicted": 7,
+  "spearman_pred_obs": 0.6545454545454547,
+  "spearman_trend_obs": 0.16363636363636366,
+  "n_transects_in_scored_units": 136,
+  "transect_level_mae": 0.8532564254421705,
+  "transect_level_mean_err": -0.5088216444751538,
+  "transect_level_no_change_mae": 2.038362380896427,
+  "transect_obs_sd": 1.2018899142987327,
+  "median_within_unit_transect_sd": 0.560604059917348,
+  "obs_rate_unit_sd": 1.048927450016909,
+  "window_years_min": 4.58590006844627,
+  "window_years_max": 7.151266255989048,
+  "transect_window_start_min": "2013-09-19",
+  "transect_window_start_max": "2015-02-24",
+  "transect_window_end_max": "2020-11-13",
+  "gb_pred_card_interval_coverage": 1.0,
+  "stored_mpx_interval_coverage": 1.0,
+  "stored_mpx_interval_mean_width": 6.040444500506282
+ },
+ "gb_pooled_unit_n_by_category": {
+  "no point within 300 m": 6,
+  "probable_marsh_edge": 4,
+  "qualified_marsh_edge": 1
+ },
+ "card_interval_offsets": [
+  -3.1589064743499446,
+  2.8815380261563366
+ ],
+ "semivariogram_note": "see la_semivariogram_residuals.csv"
+}

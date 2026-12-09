@@ -1,0 +1,6 @@
+dataset,unit_id,group,reason
+TX_TXY3_2018,3180_32416,159_1620,ineligible: mixed_or_missing_date
+GB1_MPX_units,GB-1.0:1212_11197,SPAL,ineligible: FEWER_THAN_3_TRANSECTS
+GB1_MPX_units,GB-1.0:1215_11193,BSI,ineligible: FEWER_THAN_3_TRANSECTS
+GB1_MPX_units,GB-1.0:1218_11206,BHM,ineligible: FEWER_THAN_3_TRANSECTS
+GB1_MPX_units,GB-1.0:1220_11194,GBE,ineligible: FEWER_THAN_3_TRANSECTS

@@ -16,6 +16,7 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | EXT-CRMS-SOIL | external | CPRA CRMS soil properties (cores by station, date and depth slice), Louisiana, 2006-2023 | CPRA CIMS full-table export https://cims.coastal.la.gov/RequestedDownloads/ZippedFiles/CRMS_Soil_Properties.zip | not found; CRMS disclaimer page says public information, may be copied, byline requested (wording refers to USGS data; applicability ASSUMED) | 2026-11-12 | 1 |
 | EXT-ZENGEL2015 | external | Zengel et al. 2015 S1 Table: heavily oiled marsh, treatment groups 2010-2012 | PLoS ONE 10(7):e0132324, doi:10.1371/journal.pone.0132324, supplementary S1 Table | CC BY 4.0 | 2026-11-11 | 1 |
 | EXT-ZENGEL2022 | external | Zengel et al. 2022 marsh erosion by treatment, plot data 1956-2018 | GRIIDC doi:10.7266/VF524143 (UDI R6.x813.000:0007); paper Sci. Rep. 12:13802 | CC0 | 2026-11-11 | 1 |
+| EXT-ZENGEL2021 | external | Zengel et al. 2021 Bay Jimmy planting analysis, site-year cover, oil cover and tPAH 2013-2015 | GRIIDC doi:10.7266/R47H21AC (UDI R6.x813.000:0006); paper Ecol. Eng. 169:106288 | CC0 (GRIIDC terms) | 2026-12-09 | 2 |
 | REF-TREATMENT-EVIDENCE | reference (compiled from literature) | Literature evidence for cleanup treatments without project outcome data, and elicited prior ranges | Compiled 2026-11-12 by a reading agent from NOAA marsh guidance (2022 update), Hoff 1995, Pezeshki et al. 2000, Michel and Rutherford 2014 (abstract) and others; each row carries its citation and access level | facts compiled from cited sources | 2026-11-12 | 13 |
 | REF-LITERATURE-EFFECTS | reference (compiled from literature) | Per-group literature effect rows (A marsh removal, B washing, C bio/chemical/burning, D beaches and natural recovery, E oiling effect on marsh erosion) and their source lists; merged into data/knowledge/literature_effects.csv | Collected 2026-11-14 by five AI agents (GPT, Gemini, Grok); each row carries citation, DOI, source location, value origin and grade | facts compiled from cited sources | 2026-11-14 | 10 |
 | EXT-TURNER2016 | external | Turner et al. island erosion rates, Barataria Bay, Breton Sound, Terrebonne Bay, 1988-2013 | GRIIDC doi:10.7266/N72J68WS (UDI R4.x264.196:0008) | CC0 (landing-page JSON-LD; visible wording not found) | 2026-11-12 | 1 |
@@ -41,6 +42,8 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | DER-MAP-POINTS-V61-TM-HABITAT | derived | Rebuilt map points: NOAA C-CAP, JRC GSW and tidal-marsh check | As DER-MAP-POINTS-V61-HABITAT | As DER-MAP-POINTS-V61-HABITAT | 2026-12-08 | 3 |
 | DER-MAP-POINTS-V61-TM-NAIP | derived | Rebuilt map points: second 1 m NAIP edge-retreat trend at the US locations | As DER-MAP-POINTS-V61-NAIP | Public domain (USDA NAIP) | 2026-12-08 | 3 |
 | DER-MAP-POINTS-V61-TM-IMAGECHECK | derived | Rebuilt map points: blind visual image check (AI visual interpretation, not expert review) | NAIP 1 m 2021 (USDA) and Sentinel-2 L2A 10 m 2021 (Copernicus), via Microsoft Planetary Computer | NAIP public domain; contains modified Copernicus Sentinel data 2021 | 2026-12-08 | 6 |
+| DER-MAP-POINTS-V62-HABITAT | derived | V6.2 habitat evidence per map point and the qualified inventory (categories, reason codes, input grade) | ESA WorldCover 2021 v200, Global tidal marshes 2020 v2.6 (Zenodo 8420753), JRC Global Surface Water v1.3, Sentinel-2 L2A 2020-2022 (Copernicus, via Microsoft Planetary Computer) | WorldCover CC BY 4.0; tidal-marsh map CC BY 4.0; JRC GSW and Copernicus Sentinel terms named only, verify (docs/V6_2_DATASET_PROVENANCE.md) | 2026-12-09 | 5 |
+| DER-MAP-POINTS-V62-REFERENCE | derived | HQ-1.0 independent reference labels: NWI (R1), OpenStreetMap saltmarsh (R2), blind NAIP visual check (R4, AI interpretation) | USFWS National Wetlands Inventory state geodatabases MS, AL, MA, LA (downloaded 2026-12-09); OpenStreetMap via Overpass mirrors; NAIP 1 m 2021 (Planetary Computer) | NWI US Government work (verify); OSM ODbL 1.0; NAIP public domain | 2026-12-09 | 7 |
 | DER-HT-REV3 | derived | HT-1.0 revision-3 candidate covariates: wind-weighted fetch and within-site lidar elevation per edge cell | NAIP 2010/2012 (Planetary Computer); NOAA CO-OPS wind 8761724 (2005-2009), 8771013 (2006-2011); Louisiana Statewide Lidar 5 m DEM (LOSCO/LSU Atlas); USGS 3DEP TX_Galveston_2006 DTM | public domain (USDA, NOAA, USGS); LSU Atlas lidar: cite 'Atlas: The Louisiana Statewide GIS' | 2026-12-08 | 3 |
 | DER-NAIP-EDGE | derived | NAIP edge cells, Barataria Bay box, 2010-2017 | EXT-NAIP + EXT-SCAT | as inputs | 2026-11-11 | 4 |
 | DER-P1 | derived | P1 exposure and Landsat epochs for the Barataria box | EXT-NAIP + EXT-LANDSAT | as inputs | 2026-11-11 | 4 |
@@ -56,7 +59,7 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | EXT-EVOS-LINGERING | external | Exxon Valdez lingering-oil surveys: 2015 survey tables and 2015-2025 segment-status synthesis | DOI 10.24431/rw1k1h and DOI 10.24431/rw1kaio; see data/external/evos_lingering_oil/SOURCE.md | see SOURCE.md | 2026-11-14 | 15 |
 | EXT-EVTHD | external | Exxon Valdez Trustee Hydrocarbon Database (EVTHD), CSV export | Gulf of Alaska DataONE member node; see data/external/evthd_goa/SOURCE.md | see SOURCE.md | 2026-11-14 | 7 |
 | EXT-EVOS-BIOREM | external (metadata only) | Prince William Sound lingering-oil bioremediation pilot: metadata record only | see data/external/evos_bioremediation_pilot/SOURCE.md | data tables access-controlled | 2026-11-14 | 1 |
-| EXT-PARTIAL-SPILLS | external | Partial second-spill and treatment-record sources (Bouchard 120, TROPICS, DWH CWV archive listings) | see the SOURCE.md in each folder; docs/F6_TREATMENT_RECORDS.md, docs/F7_SECOND_SPILL_INVENTORY.md | see SOURCE.md | 2026-11-14 | 6 |
+| EXT-PARTIAL-SPILLS | external | Partial second-spill and treatment-record sources (Bouchard 120, TROPICS, DWH CWV archive listings) | see the SOURCE.md in each folder; docs/F6_TREATMENT_RECORDS.md, docs/F7_SECOND_SPILL_INVENTORY.md | see SOURCE.md | 2026-11-14 | 7 |
 | EXT-INTL-CASES | reference | International shoreline cases: case registry, endpoint admission, B-120 stake survey, Hebei Spirit regional PAH, Amoco Cadiz recovery windows | B-120 injury report Appendix H (NOAA DIVER admin record 6406); Kim et al. 2017 ESM Table S1; Hoff 1995; NOAA Oil Spills in Marshes Appendix B; see data/external/intl_cases/SOURCE.md and source_manifest.csv | transcribed values only: the B-120 PDF (terms unclear) and the Springer supplement are not redistributed; URLs and SHA-256 in source_manifest.csv | 2026-11-25 | 6 |
 | EXT-MA-SHORELINE | external | Massachusetts Shoreline Change Project (Buzzards Bay) site extract and NWI salt-marsh polygons for protocol IV-2 | USGS Open-File Report 2012-1183 (2013 update, DSAS v4.3), https://pubs.usgs.gov/of/2012/1183/; USFWS National Wetlands Inventory MapServer layer 0 (E2EM); see data/external/ma_shoreline_change/SOURCE.md | public domain (US Government; attribute USGS and Massachusetts CZM) | 2026-11-25 | 9 |
 | EXT-GB-GPS | external | Grand Bay NERR GPS marsh shorelines 2013-2020: metadata extracts (line records, point counts per site and date, 2021 site descriptions) for protocol GB-1.0 | USGS data release doi:10.5066/P9W8TNQM (Terrano and others, 2021; edition 1.0; field data from the Grand Bay National Estuarine Research Reserve); see data/external/grand_bay_gps/SOURCE.md | USGS requests acknowledgement as originator (metadata Use_Constraints); access constraints none; no fees | 2026-11-25 | 3 |
@@ -170,6 +173,22 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | File | Rows | SHA-256 (first 12) |
 | --- | --- | --- |
 | `data/external/zengel2022/zengel2022_griidc_erosion.xlsx` |  | e1615f1317dc |
+
+## EXT-ZENGEL2021: Zengel et al. 2021 Bay Jimmy planting analysis, site-year cover, oil cover and tPAH 2013-2015
+
+- Role: external
+- Source: GRIIDC doi:10.7266/R47H21AC (UDI R6.x813.000:0006); paper Ecol. Eng. 169:106288
+- Licence: CC0 (GRIIDC terms)
+- Obtained: 2026-12-09
+- How obtained and read: https://data.griidc.org/download/dataset/4724 (owner-approved); xlsx copied unchanged
+- Checksums: see catalogue.csv; SOURCE.md
+- Used by: V6.2 treatment-response table
+- Notes: Same Bay Jimmy plot network as Zengel 2015/2022 (not an independent study)
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/zengel2021/SHA256SUMS.txt` |  | a47e69d9a571 |
+| `data/external/zengel2021/zengel2021_planting_analysis.xlsx` |  | db8508f34068 |
 
 ## REF-TREATMENT-EVIDENCE: Literature evidence for cleanup treatments without project outcome data, and elicited prior ranges
 
@@ -628,6 +647,46 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | `data/external/map_points_v6_1_tm_imagecheck/labels_input.csv` | 60 | 50ec3f3e691a |
 | `data/external/map_points_v6_1_tm_imagecheck/sample.csv` | 60 | 4d99dda26bb3 |
 
+## DER-MAP-POINTS-V62-HABITAT: V6.2 habitat evidence per map point and the qualified inventory (categories, reason codes, input grade)
+
+- Role: derived
+- Source: ESA WorldCover 2021 v200, Global tidal marshes 2020 v2.6 (Zenodo 8420753), JRC Global Surface Water v1.3, Sentinel-2 L2A 2020-2022 (Copernicus, via Microsoft Planetary Computer)
+- Licence: WorldCover CC BY 4.0; tidal-marsh map CC BY 4.0; JRC GSW and Copernicus Sentinel terms named only, verify (docs/V6_2_DATASET_PROVENANCE.md)
+- Obtained: 2026-12-09
+- How obtained and read: scripts/build_habitat_evidence_v6_2.py; scripts/build_qualified_inventory_v6_2.py; raw cache data/raw/map_points_v6_2/ (Git-ignored)
+- Checksums: SHA256SUMS.txt and per-file below
+- Used by: validation/v6_2_habitat_evaluation.py; not yet used by the dashboard
+- Notes: Rule-based habitat qualification (src/shoreline_remediation/habitat_qualification.py), no probability score; the V6.1 inventory is unchanged; HQ-1.0 results in docs/V6_2_HABITAT_QUALITY_REPORT.md
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/map_points_v6_2/SHA256SUMS.txt` |  | 3439146f9b83 |
+| `data/external/map_points_v6_2/habitat_evidence.csv` | 259 | 26ed7d9f103f |
+| `data/external/map_points_v6_2/qualified_inventory.csv` | 259 | a992c53a881a |
+| `data/external/map_points_v6_2/s2_scene_inventory.csv` | 546 | 601e8ccb71a4 |
+| `data/external/map_points_v6_2/source_items.csv` | 344 | 930c4cea026b |
+
+## DER-MAP-POINTS-V62-REFERENCE: HQ-1.0 independent reference labels: NWI (R1), OpenStreetMap saltmarsh (R2), blind NAIP visual check (R4, AI interpretation)
+
+- Role: derived
+- Source: USFWS National Wetlands Inventory state geodatabases MS, AL, MA, LA (downloaded 2026-12-09); OpenStreetMap via Overpass mirrors; NAIP 1 m 2021 (Planetary Computer)
+- Licence: NWI US Government work (verify); OSM ODbL 1.0; NAIP public domain
+- Obtained: 2026-12-09
+- How obtained and read: validation/v6_2_habitat_reference.py --set {development,evaluation,louisiana}; scripts/build_r4_visual_check_v6_2.py; raw cache data/raw/v6_2_habitat_reference/ (Git-ignored)
+- Checksums: SHA256SUMS.txt and per-file below; reference_eval.csv also in results/v6_2_habitat_eval/reference_eval_digest.txt
+- Used by: validation/v6_2_habitat_evaluation.py
+- Notes: Evaluation reference only, never a rule input; deviations DV-1 (NWI state downloads) and DV-2 (Overpass mirror) in docs/V6_2_HABITAT_QUALITY_REPORT.md
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/map_points_v6_2_reference/SHA256SUMS.txt` |  | 5e26b8844b1f |
+| `data/external/map_points_v6_2_reference/VISUAL_CHECK_R4.md` |  | a740267ddf67 |
+| `data/external/map_points_v6_2_reference/louisiana_nwi_sample.csv` | 200 | 8baab1a003e8 |
+| `data/external/map_points_v6_2_reference/osm_location_coverage.csv` | 3 | 438b0c4e5256 |
+| `data/external/map_points_v6_2_reference/reference_dev.csv` | 100 | 0b63979da62c |
+| `data/external/map_points_v6_2_reference/reference_eval.csv` | 141 | e9fe8cd6d7cd |
+| `data/external/map_points_v6_2_reference/visual_check_r4.csv` | 46 | 98b5953b219e |
+
 ## DER-HT-REV3: HT-1.0 revision-3 candidate covariates: wind-weighted fetch and within-site lidar elevation per edge cell
 
 - Role: derived
@@ -920,6 +979,7 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | `data/external/dwh_treatment/CWV_Feb2011_ArchivePackageContents.txt` |  | 141fb814edc2 |
 | `data/external/dwh_treatment/CWV_Feb2011_FieldObservations.tar` |  | fa0150aea175 |
 | `data/external/dwh_treatment/CWV_Spring2011_ArchivePackageContents.txt` |  | 866c5c09d8ce |
+| `data/external/dwh_treatment/NOAA_TM_NOS_ORR_42.pdf` |  | 4a7dfe44f9dd |
 | `data/external/tropics/TROPICS40_final.pdf` |  | 18e9ffe82be1 |
 
 ## EXT-INTL-CASES: International shoreline cases: case registry, endpoint admission, B-120 stake survey, Hebei Spirit regional PAH, Amoco Cadiz recovery windows

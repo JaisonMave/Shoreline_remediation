@@ -1,0 +1,12 @@
+unit_id,n_transects,observed,edge_loss_v1,ht_rev2,edge_loss_v1_error,ht_rev2_error,no_change_error,pre_rate,water_1km,fetch_mean_m,nearest_dist_m,habitat_category,v6_1_marsh_edge,input_grade
+GB-1.0:1198_11186,5,2.5573,1.9023,1.5018,-0.6550,-1.0555,-2.5573,1.7109,0.4627,5059.0000,1691.0229,no point within 300 m,no point within 300 m,no point within 300 m
+GB-1.0:1202_11189,14,2.7891,1.8803,1.5381,-0.9089,-1.2510,-2.7891,1.8297,0.5534,4717.0000,146.5794,qualified_marsh_edge,True,uncertain
+GB-1.0:1205_11197,24,1.9741,1.6833,1.6066,-0.2908,-0.3675,-1.9741,3.0076,0.6973,2277.0000,162.2546,probable_marsh_edge,True,uncertain
+GB-1.0:1211_11196,16,2.0430,1.6396,1.4516,-0.4034,-0.5913,-2.0430,1.4877,0.7767,3772.0000,336.1002,no point within 300 m,no point within 300 m,no point within 300 m
+GB-1.0:1212_11196,7,4.0039,1.5418,1.3839,-2.4621,-2.6200,-4.0039,1.5061,0.7602,3204.0000,442.8108,no point within 300 m,no point within 300 m,no point within 300 m
+GB-1.0:1213_11197,14,1.0625,1.4746,1.3151,0.4121,0.2526,-1.0625,2.0859,0.5568,2272.0000,79.7500,probable_marsh_edge,True,uncertain
+GB-1.0:1214_11204,9,0.9397,1.0861,0.9345,0.1464,-0.0053,-0.9397,1.3437,0.4571,1588.0000,199.4400,probable_marsh_edge,True,uncertain
+GB-1.0:1216_11208,15,0.6373,1.0068,0.8138,0.3696,0.1765,-0.6373,1.0916,0.4135,1503.0000,379.1149,no point within 300 m,no point within 300 m,no point within 300 m
+GB-1.0:1218_11202,6,2.2920,1.3253,1.2827,-0.9667,-1.0093,-2.2920,1.8029,0.7814,2036.0000,635.8495,no point within 300 m,no point within 300 m,no point within 300 m
+GB-1.0:1219_11206,8,0.8791,1.1652,1.0921,0.2861,0.2130,-0.8791,1.1128,0.8409,1994.0000,628.3070,no point within 300 m,no point within 300 m,no point within 300 m
+GB-1.0:1220_11195,18,2.9222,1.5577,1.1946,-1.3645,-1.7275,-2.9222,0.0781,0.7788,5365.0000,45.7061,probable_marsh_edge,True,uncertain
