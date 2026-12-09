@@ -1,0 +1,12 @@
+{
+  "experiment": "E-V64-4a",
+  "post_hoc": true,
+  "mae_diff_RP2_minus_EXP1_heavy_moderate": {
+    "diff": 0.006058193829134791,
+    "lo90": -0.005222367747710775,
+    "hi90": 0.017789232794669575
+  },
+  "gate_point": false,
+  "gate_bias": true,
+  "pass": false
+}
