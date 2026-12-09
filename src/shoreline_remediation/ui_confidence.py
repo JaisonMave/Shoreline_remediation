@@ -16,7 +16,7 @@ import streamlit as st
 
 from . import registry
 from . import ui_components as C
-from . import ui_evidence_explorer, ui_models
+from . import ui_evidence_explorer, ui_models, ui_research_layers
 from . import ui_status as ST
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -26,6 +26,7 @@ TREATMENT_MATRIX = ROOT / "results" / "v6_2_treatment" / "evidence_matrix.csv"
 
 MODELS_TAB = "Models and validation"
 RECORDS_TAB = "Evidence records and citations"
+LAYERS_TAB = "Research layers"
 DISPLAY_ORDER_NOTE = "Display order is a convention (validated first, then alphabetical by title), not a ranking."
 LEGACY_LABEL = "Research and historical comparisons"
 MATRIX_COLUMNS = ["habitat_label", "technique_label", "feasibility_screening", "observed_effect_evidence",
@@ -158,11 +159,13 @@ def render_confidence(page: str = "evidence", on_navigate: Callable[[str], None]
     _treatment_section()
     st.divider()
     C.section_header("Go deeper", kicker="On demand")
-    tabs = st.tabs([MODELS_TAB, RECORDS_TAB], default=MODELS_TAB if page == "models" else RECORDS_TAB)
+    tabs = st.tabs([MODELS_TAB, RECORDS_TAB, LAYERS_TAB], default=MODELS_TAB if page == "models" else RECORDS_TAB)
     with tabs[0]:
         ui_models.render_models(embedded=True)
     with tabs[1]:
         ui_evidence_explorer.render_evidence(embedded=True)
+    with tabs[2]:
+        ui_research_layers.render_research_layers()
     st.divider()
     st.markdown(f"**{LEGACY_LABEL}**")
     st.caption("The earlier rule-based scenario screening and illustrative process model, kept for comparison. It does not drive "

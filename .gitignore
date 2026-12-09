@@ -12,3 +12,5 @@ data/external/bahia_las_minas/
 
 # V8.1 human-review label stores (labels come only from people using the apps)
 data/labels/
+data/external/coops_tides/*
+!data/external/coops_tides/SOURCE.md

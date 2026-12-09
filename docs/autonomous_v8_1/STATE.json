@@ -6,8 +6,8 @@
   "branch": "model_v8.1",
   "expected_packages": 10,
   "milestone": "V8.1",
-  "current_task": "W81-8",
-  "next_action": "W81-8 dashboard integration + real desktop/mobile browser checks; then W81-9, W81-10, final report",
+  "current_task": "W81-9",
+  "next_action": "W81-9 research deployment doc; W81-10 manuscript outline; full suite; release report",
   "pending_tests": [],
   "blockers": [
     "B-01",
@@ -21,10 +21,10 @@
   "last_verified_remote_sha": "31ce711174d622660c4d3d2a41d47490b54cef5a",
   "lock": {
     "holder_session": "session_01MX3A3Szd5zYxfyHf3Ucofi",
-    "heartbeat_utc": "2026-12-09T19:20:35Z",
+    "heartbeat_utc": "2026-12-09T19:32:17Z",
     "stale_after_hours": 3
   },
-  "updated_utc": "2026-12-09T19:20:35Z",
+  "updated_utc": "2026-12-09T19:32:17Z",
   "continuation": {
     "mechanism": "Claude Code scheduled task (create_new_session_on_fire)",
     "trigger_id": "trig_01H26qY84fdfPqdJQRLGoAqH",

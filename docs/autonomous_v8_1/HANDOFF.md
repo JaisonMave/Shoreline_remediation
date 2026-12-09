@@ -18,3 +18,5 @@ also fails if the V6.3–V8 completion record differs from `31ce711`.
 - W81-6 `docs/V8_1_TEXAS_HOLDOUT_READINESS.md`: recommend keeping the hold-out unspent.
 - W81-7 `docs/V8_1_PAH_INDEPENDENT_VALIDATION_READINESS.md`: independent validation not feasible now; transfer-test template.
 - New blockers B-06, B-07. Next: W81-8 dashboard integration with real browser checks.
+
+- W81-8 done: Research layers tab, tide-stage investigation, real-browser checks (docs/V8_1_DASHBOARD_INTEGRATION.md). W81-2/3 now VERIFIED after the browser check.

@@ -189,7 +189,10 @@ def main():
         if st.sidebar.button("Switch reviewer"):
             st.session_state.pop("reviewer_id")
             st.rerun()
-    reviewer_page() if page == "Label chips" else coordinator_page()
+    if page == "Label chips":   # an if statement, not a bare expression: Streamlit magic would print its None
+        reviewer_page()
+    else:
+        coordinator_page()
 
 
 main()

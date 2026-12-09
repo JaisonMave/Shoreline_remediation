@@ -1,0 +1,7 @@
+block,station_id,station_name,station_km,n_scenes,n_with_tide,median_level_m,iqr_level_m,trend_m_per_yr,spearman_rho_year,spearman_p,n_within_band,years_with_band_scene,years_total
+351_1616,8764314,"Eugene Island, North of, Atchafalaya Bay",48.9,83,83,0.59,0.29,0.0203,0.283,0.00961,42,11,11
+365_1619,8762075,"Port Fourchon, Belle Pass",44.4,84,83,0.374,0.255,0.0201,0.345,0.00139,49,10,11
+405_1631,8761724,Grand Isle,26.9,239,239,0.32,0.216,0.0166,0.322,3.49e-07,149,11,11
+406_1624,8761724,Grand Isle,18.9,253,253,0.305,0.202,0.0163,0.323,1.52e-07,160,11,11
+415_1633,8761305,Shell Beach,42.9,249,249,0.497,0.245,0.0133,0.234,0.000198,150,11,11
+417_1630,8760721,Pilottown,39.8,246,246,0.148,0.289,0.0055,0.066,0.303,129,11,11

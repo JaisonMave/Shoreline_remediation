@@ -1,0 +1,33 @@
+{
+  "source_cells": "data/demo/p5_sites.csv",
+  "n_cells": 45404,
+  "n_blocks": 1168,
+  "applicability_counts": {
+    "edge_loss_v1": {
+      "abstain": 21657,
+      "validated_in_scope": 12696,
+      "extrapolation": 11051
+    },
+    "pah_decline_v1": {
+      "validated_in_scope": 31501,
+      "extrapolation": 7819,
+      "abstain": 6084
+    }
+  },
+  "action_counts": {
+    "outside_model_domain": 16419,
+    "none": 12696,
+    "acquire_inputs": 7729,
+    "verify_habitat": 6084,
+    "recheck_imagery": 2476
+  },
+  "rules": "V8.1 audit rules (docs/V8_1_RELEASE_AUDIT.md A1-A4); no prediction is made or stored",
+  "order_note": "Order within an action = number of affected cells (display convention); not a value-of-information ranking and not an operational prescription.",
+  "tide": {
+    "source": "NOAA CO-OPS verified 6-minute water level, MLLW, metres (public API)",
+    "n_scenes": 1154,
+    "n_with_tide": 1153,
+    "band_rule": "within +/-0.15 m of the block's median scene tide level (investigation only, not frozen)",
+    "interpretation": "Descriptive. A non-zero trend of scene tide level with year would bias a water-fraction trend; MLLW is a fixed datum, so relative sea-level rise is part of the trend. The V7.5 monitoring indicators remain tide-uncontrolled."
+  }
+}
