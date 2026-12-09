@@ -1,0 +1,26 @@
+{
+  "purpose": "V6.5 WP1: frozen M1-M5 feasibility gates re-applied to treatment-response v2 (unchanged since V6.2; no new eligible data found in V6.3)",
+  "command": "python scripts/v6_2_treatment_feasibility.py --table v2 --out results/v6_5_treatment",
+  "run_utc": "2026-12-09T17:50Z",
+  "protocol_digest": "4b9a78cbccb8a4de6aa6ccdd2edacd2fb87eca9c572caf7b5197c8444e2444e2",
+  "outputs_identical_to_v6_2": {
+    "bay_jimmy_descriptive_v2.csv": {
+      "sha256": "b6d14311804cbf6270039ad7c13f5d987f00a6c095fe45eee65d1b69a4cd7d92",
+      "identical": true
+    },
+    "feasibility_matrix_v2.csv": {
+      "sha256": "1080ba927cbaf7c55cbb08d401ffc3ae4f9f0bea16a20bd5c5fcca44856e8cf7",
+      "identical": true
+    },
+    "feasibility_summary_v2.json": {
+      "sha256": "24252ca36f093f746a4376fb737a3d1b9fedee36684ee65f38b7b4581a68cb98",
+      "identical": true
+    }
+  },
+  "result": {
+    "m3_cells": 0,
+    "m4_cells": 0,
+    "max_independent_studies_any_cell": 2,
+    "exploratory_analysis_run": false
+  }
+}
