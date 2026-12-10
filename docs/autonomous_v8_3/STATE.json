@@ -6,17 +6,19 @@
   "branch": "model_v8.1",
   "expected_packages": 16,
   "milestone": "V8.3",
-  "current_task": "WP11, WP13, WP14, WP15",
-  "next_action": "verify dashboard agent output; README/ROADMAP/CHANGELOG; full suite per file; release report",
-  "pending_tests": [],
+  "current_task": "WP14, WP15",
+  "next_action": "re-run full suite per file after catalogue fix; fill release report \u00a713; set WP14/WP15 VERIFIED and programme COMPLETE; final push",
+  "pending_tests": [
+    "full suite per file after catalogue fix"
+  ],
   "blockers": [],
-  "last_verified_remote_sha": "c0197fccbe355c2ef5187cd3b8e1675f639e5795",
+  "last_verified_remote_sha": "1b9af2387e1d5d5e1e73893bfd71f6f873337667",
   "lock": {
     "holder_session": "session_01MX3A3Szd5zYxfyHf3Ucofi",
-    "heartbeat_utc": "2026-12-10T17:30:00Z",
+    "heartbeat_utc": "2026-12-10T19:00:00Z",
     "stale_after_hours": 3
   },
-  "updated_utc": "2026-12-10T17:30:00Z",
+  "updated_utc": "2026-12-10T19:00:00Z",
   "continuation": {
     "mechanism": "none",
     "trigger_id": null,

@@ -69,6 +69,8 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | KNOW-TABLES | reference | Knowledge tables: technologies, screening rules, habitat table (ESI), NOAA response ratings, literature notes | row-level source and status columns in each table | project; NOAA tables are US Government works | 2026-11-14 | 9 |
 | SCHEMA | derived | Common multi-site schema tables (D14) | schema.py loaders from the committed datasets | as inputs | 2026-11-14 | 6 |
 | META | metadata | Variable dictionary and planned (missing) variables | hand-written | project | 2026-11-11 | 2 |
+| DER-V83-PHYSICAL | derived | V8.3 per-cell physical predictors (fetch, wave power, wind climatology, geomorphology, storm proximity) | NAIP 2010 mosaics, NOAA CO-OPS wind, HURDAT2 (see SOURCE.md) | as inputs (see SOURCE.md) | 2026-12-10 | 1 |
+| DER-V83-CRMS | derived | V8.3 per-cell CRMS pre-2010 soil/hydrology/NDVI (IDW 10 km), SSURGO and SoilGrids features | EXT-CRMS-SOIL, CRMS site data, USDA SSURGO, ISRIC SoilGrids (see SOURCE.md) | as inputs; SSURGO/SoilGrids licences not verified in repo (SOURCE.md) | 2026-12-10 | 5 |
 
 ## EXT-SCAT: Deepwater Horizon SCAT shoreline oiling, Louisiana
 
@@ -1258,3 +1260,37 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | --- | --- | --- |
 | `data/meta/planned_variables.csv` | 15 | d04aadfc30c6 |
 | `data/meta/variable_dictionary.csv` | 56 | 5b9afac12933 |
+
+## DER-V83-PHYSICAL: V8.3 per-cell physical predictors (fetch, wave power, wind climatology, geomorphology, storm proximity)
+
+- Role: derived
+- Source: NAIP 2010 mosaics, NOAA CO-OPS wind, HURDAT2 (see SOURCE.md)
+- Licence: as inputs (see SOURCE.md)
+- Obtained: 2026-12-10
+- How obtained and read: scripts/v8_3_physical_features.py; raw cache data/raw/v8_3_physical_cache (Git-ignored)
+- Checksums: see catalogue.csv
+- Used by: validation/v8_3_physical_experiments.py
+- Notes: retro_ columns are retrospective, never forecast-time
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/v8_3_physical/cell_physical_features.csv` | 12696 | 2ccc289f9492 |
+
+## DER-V83-CRMS: V8.3 per-cell CRMS pre-2010 soil/hydrology/NDVI (IDW 10 km), SSURGO and SoilGrids features
+
+- Role: derived
+- Source: EXT-CRMS-SOIL, CRMS site data, USDA SSURGO, ISRIC SoilGrids (see SOURCE.md)
+- Licence: as inputs; SSURGO/SoilGrids licences not verified in repo (SOURCE.md)
+- Obtained: 2026-12-10
+- How obtained and read: scripts/v8_3_crms_cell_features.py
+- Checksums: see catalogue.csv
+- Used by: validation/v8_3_physical_experiments.py
+- Notes: post_ (2016+) columns excluded from models; 24% of Breton cells borrow values across the basin boundary
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/v8_3_crms_features/cell_crms_features.csv` | 12696 | e6e886a1f9ed |
+| `data/external/v8_3_crms_features/site_summaries_pre2010.csv` | 399 | 961c86121aeb |
+| `data/external/v8_3_crms_features/soilgrids_cells_raw.csv` | 50784 | c5b6986d7113 |
+| `data/external/v8_3_crms_features/ssurgo_cell_mukeys.csv` | 12696 | ad13a5bb026f |
+| `data/external/v8_3_crms_features/ssurgo_horizons_cells.csv` | 245 | 4f8df1d5c77b |

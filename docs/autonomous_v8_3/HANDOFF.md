@@ -15,3 +15,24 @@
 - WP1, WP7 and WP8 docs (f4bd620); WP13 VALIDATION_REPORT, MODEL_COMPARISON, LIMITATIONS and training-fit (c0197fc).
 - WP11 validation dashboard delegated to a Sonnet agent (files ui_v8_3_validation.py, v8_3_validation_data.py, tests/test_v8_3_validation_view.py, ui_nav/dashboard wiring); verify before committing.
 - Remaining: verify and commit WP11; README / ROADMAP_STATUS / CHANGELOG entries (models/ is protected, so registry and card notes go into the docs, not the cards); WP14 full suite per file; WP15 RELEASE_REPORT; STATE COMPLETE.
+
+## 2026-12-10 session 2 close (session limit; owner asked to stop after priority items)
+- WP11 verified: 24 view tests and 4 nav/shell test files pass, and the dashboard was rendered in headless Chromium with
+  no exceptions. Study-weighted vegetation metrics were added to the view (fc591fa).
+- WP13: the 10 V8_3 docs are present (AUDIT, PHYSICAL, CHEMICAL, BIOLOGICAL, INTEGRATED_FRAMEWORK, DATA_INVENTORY,
+  VALIDATION_REPORT, MODEL_COMPARISON, LIMITATIONS, RELEASE_REPORT), plus README, ROADMAP_STATUS and CHANGELOG
+  entries. `models/` is protected, so registry and model cards are unchanged; the V8.3 results are recorded in the
+  docs instead.
+- WP14 full suite per file at 1b9af23: 149 files, 2,499 passed, 1 failed, 3 skipped. Summary:
+  results/v8_3_verification/suite_summary_1b9af23.tsv.
+  - The failure was test_data_catalogue: the new data/external/v8_3_* files were uncatalogued.
+  - Fixed with DER-V83-PHYSICAL and DER-V83-CRMS entries in scripts/build_catalogue.py, then a catalogue rebuild.
+    That file passes on its own: 58 passed.
+- **NEXT (exact):**
+  1. `bash scripts/run_suite_per_file.sh /tmp/suite_v83b`. Expect 0 failures, then record the counts in
+     V8_3_RELEASE_REPORT §13 and remove the "not re-run" note.
+  2. Set WP14 and WP15 to VERIFIED with the guard. Set STATE.json programme_status to COMPLETE (no trigger exists).
+  3. Final push; verify with `git ls-remote`.
+- Open, non-blocking items:
+  - Release report §14 lists commits by hand.
+  - Spatial error maps and temporal plots are not in the dashboard (stated in §12).

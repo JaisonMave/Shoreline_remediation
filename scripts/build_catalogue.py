@@ -508,6 +508,19 @@ DATASETS = [
     dict(id="META", role="metadata", patterns=["data/meta/variable_dictionary.csv", "data/meta/planned_variables.csv"],
          name="Variable dictionary and planned (missing) variables", source="hand-written", licence="project", acquired="2026-11-11",
          method="edited by hand; checked by tests/test_data_catalogue.py", checksums="see catalogue.csv", notes="", used_by="docs"),
+    dict(id="DER-V83-PHYSICAL", role="derived", patterns=["data/external/v8_3_physical/*"],
+         name="V8.3 per-cell physical predictors (fetch, wave power, wind climatology, geomorphology, storm proximity)",
+         source="NAIP 2010 mosaics, NOAA CO-OPS wind, HURDAT2 (see SOURCE.md)", licence="as inputs (see SOURCE.md)",
+         acquired="2026-12-10", method="scripts/v8_3_physical_features.py; raw cache data/raw/v8_3_physical_cache (Git-ignored)",
+         checksums="see catalogue.csv", notes="retro_ columns are retrospective, never forecast-time",
+         used_by="validation/v8_3_physical_experiments.py"),
+    dict(id="DER-V83-CRMS", role="derived", patterns=["data/external/v8_3_crms_features/*"],
+         name="V8.3 per-cell CRMS pre-2010 soil/hydrology/NDVI (IDW 10 km), SSURGO and SoilGrids features",
+         source="EXT-CRMS-SOIL, CRMS site data, USDA SSURGO, ISRIC SoilGrids (see SOURCE.md)",
+         licence="as inputs; SSURGO/SoilGrids licences not verified in repo (SOURCE.md)", acquired="2026-12-10",
+         method="scripts/v8_3_crms_cell_features.py", checksums="see catalogue.csv",
+         notes="post_ (2016+) columns excluded from models; 24% of Breton cells borrow values across the basin boundary",
+         used_by="validation/v8_3_physical_experiments.py"),
 ]
 
 

@@ -146,7 +146,31 @@ target they are unlikely to be reached without items 1–3.
   not load cell geometry.
 
 ## 13. Tests
-TO_BE_FILLED
+**Full suite at `1b9af23`**
+- Command: `bash scripts/run_suite_per_file.sh OUTDIR` (per file, never one process). Summary in
+  `results/v8_3_verification/suite_summary_1b9af23.tsv`.
+- Result: 149 files, **2,499 passed, 1 failed, 3 skipped**. The V8.2 baseline was 145 files, 2,426 passed, 0 failed,
+  3 skipped.
+
+**The one failure was a V8.3 regression, and it is fixed**
+- `tests/test_data_catalogue.py::test_every_data_file_is_catalogued_and_unchanged` failed because the new
+  `data/external/v8_3_*` files were not catalogued.
+- Fix: catalogue entries DER-V83-PHYSICAL and DER-V83-CRMS were added to `scripts/build_catalogue.py`, then
+  `data/meta/catalogue.csv` and `docs/DATA_CATALOGUE.md` were rebuilt.
+- That file has been re-run on its own: 58 passed.
+- The full suite has **not** been re-run after this fix. This is pending for the next session.
+
+**Independent checks**
+- Headline R² and RMSE values were recomputed with scikit-learn from the saved predictions (see
+  `docs/V8_3_VALIDATION_REPORT.md` §4).
+- The dashboard was checked in a browser (§12).
+- No test was weakened.
 
 ## 14. Commits and remote state
-TO_BE_FILLED
+- Commits are incremental and pushed to `origin/model_v8.1` only. The remote head was verified with `git ls-remote`
+  after each push.
+- Commits: b82d25e (bug fixes) through a17c1ad (reconstructions), bc776fa (chemical), 03d2d87 (diagnostics), f4bd620
+  (audit, integration), c0197fc (reports), a56359b and fc591fa (dashboard), 1b9af23 (release report), plus the final
+  catalogue and handoff commit. Use `git log` for the complete list.
+- **Release status: not yet closed.** WP14 needs a clean full-suite re-run after the catalogue fix; WP15 then closes
+  the release. See `docs/autonomous_v8_3/HANDOFF.md`.
