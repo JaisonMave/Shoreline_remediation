@@ -22,7 +22,8 @@ The validated models are unchanged (`edge_loss_v1`, `pah_decline_v1`, DWH scope 
 
 Start here: [docs/V8_1_RELEASE_REPORT.md](docs/V8_1_RELEASE_REPORT.md).
 
-- Stricter scope labels: the PAH class box, and Grand Bay corrected.
+- Stricter scope labels: the PAH class box; at Grand Bay only the class-specific PAH half-lives became
+  extrapolations (the pooled decline stays in scope with an unknown oiling class; see `docs/V8_3_ERRATA.md`).
 - Human-review apps: `apps/hq11_annotation_app.py` and `apps/treatment_review_app.py`.
 - A *Research layers* tab under Evidence & Confidence.
 - Readiness reports and deployment notes.

@@ -18,8 +18,8 @@
   },
   "updated_utc": "2026-12-10T12:00:00Z",
   "continuation": {
-    "mechanism": "Claude Code scheduled task (create_new_session_on_fire)",
+    "mechanism": "none",
     "trigger_id": null,
-    "status": "to configure"
+    "status": "create_trigger denied by the permission check on 2026-12-10; resume manually from RESUME.md"
   }
 }

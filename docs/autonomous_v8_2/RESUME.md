@@ -26,7 +26,8 @@ rejected, fetch and re-check.
 4. Checkpoint: update the register, STATE.json and HANDOFF.md; run the guard and `git diff --check`; stage files
    explicitly; push to `origin model_v8.1`; verify with `git ls-remote`.
 
-Run the full suite in one process (`python -m pytest -q -p no:cacheprovider tests/`, about 18 min) or per file.
+Run the full suite per file only (`bash scripts/run_suite_per_file.sh OUTDIR`), never in one process (CLAUDE.md §14;
+corrected in V8.3, `docs/V8_3_ERRATA.md`).
 
 ## 3. End of session
 Set a precise `next_action`, add a HANDOFF entry, and release the lock (`holder_session: null`).

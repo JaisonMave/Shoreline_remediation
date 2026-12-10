@@ -21,7 +21,8 @@
 - Scope labels, with values unchanged:
   - The PAH validated scope now needs the station box of the site's own SCAT class (7,452 cells moved to
     extrapolation).
-  - Grand Bay PAH is now an extrapolation.
+  - Grand Bay PAH: the class-specific half-lives are now extrapolations; with an unknown oiling class the pooled
+    `pah_decline_v1` decline remains `validated_in_scope` (erratum recorded in V8.3, `docs/V8_3_ERRATA.md`).
   - Assumed oiling is outside the PAH scope.
   - Edge-loss validated scope needs a confirmed mapped cell.
 - New:
