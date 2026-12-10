@@ -1,4 +1,12 @@
-# Roadmap status (current: V8.2 research release, not operational; V8.1, V8 conditional; V6.2, V6, V5.5 and historical V5 below)
+# Roadmap status (current: V8.3 research release, not operational; V8.2, V8.1, V8 conditional; V6.2, V6, V5.5 and historical V5 below)
+
+## Platform V8.3 (branch `model_v8.1`, 10 December 2026)
+
+Plan: [autonomous_v8_3/MASTER_PLAN.md](./autonomous_v8_3/MASTER_PLAN.md). Release: [V8_3_RELEASE_REPORT.md](./V8_3_RELEASE_REPORT.md).
+Register: [autonomous_v8_3/TASK_REGISTER.csv](./autonomous_v8_3/TASK_REGISTER.csv). Experiments:
+[autonomous_v8_3/EXPERIMENT_REGISTER.csv](./autonomous_v8_3/EXPERIMENT_REGISTER.csv). Scientific model enhancement across the physical,
+chemical and biological pillars, with R² and RMSE as primary metrics. No candidate passed its pre-registered gates and no model
+status changed. Next data: [V8_3_LIMITATIONS_AND_RESEARCH_GAPS.md](./V8_3_LIMITATIONS_AND_RESEARCH_GAPS.md).
 
 ## Platform V8.2 (branch `model_v8.1`, 10 December 2026)
 

@@ -20,8 +20,10 @@ NAV_ITEMS = {"overview": "Overview", "landing": "Explore Shorelines", "site": "R
 # Every routable page id -> its label (areas share the label of the nav item that contains them).
 PAGES = {"overview": "Overview", "landing": "Explore Shorelines", "site": "Remediation Advisor", "evidence": "Evidence & Confidence",
          "models": "Evidence & Confidence", "legacy": "Research and historical comparisons"}
+# V8.3 WP11: secondary routable pages that are not in PAGES (the PAGES contract is pinned by tests). Reached from Evidence & Confidence.
+SECONDARY_PAGES = {"validation_v8_3": "Model validation (V8.3)"}
 # Pages that are shown under another nav item.
-NAV_GROUP = {"models": "evidence", "legacy": "evidence"}
+NAV_GROUP = {"models": "evidence", "legacy": "evidence", "validation_v8_3": "evidence"}
 # Full page names, shown in the navigation tooltip (the page headers use them too).
 PAGE_TITLES = {"overview": "What this platform does, what is validated and where to start",
                "landing": "Explore shorelines: one map of mapped Louisiana marsh, study and benchmark locations, and any shoreline point (Scenario Studio)",
@@ -61,7 +63,7 @@ def go(page: str) -> None:
         target, view = PAGE_ALIASES[page]
         _open(target)
         st.session_state[MAP_VIEW_KEY] = view
-    elif page in PAGES:
+    elif page in PAGES or page in SECONDARY_PAGES:
         _open(page)
 
 
@@ -128,7 +130,7 @@ def render_nav() -> str:
             wanted = st.query_params.get(PAGE_KEY)
         except Exception:
             wanted = None
-        go(wanted if wanted in PAGES or wanted in PAGE_ALIASES else DEFAULT_PAGE)
+        go(wanted if wanted in PAGES or wanted in SECONDARY_PAGES or wanted in PAGE_ALIASES else DEFAULT_PAGE)
     current_page()
     st.markdown(NAV_CSS, unsafe_allow_html=True)
     with st.container(key="sr_shell"):

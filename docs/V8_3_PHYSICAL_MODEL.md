@@ -135,3 +135,35 @@ The research milestone R² ≥ 0.25 is not reached by any forecast-time model.
   3. Hindcast waves (WIS/WW3) at the edge, replacing two-station wind climatology.
   4. Field erodibility (CSM or jet tests).
 - The Texas post-2018 hold-out remains unspent.
+
+## 7. Diagnostics X-D0 (WP9; descriptive, selects nothing)
+Source: `validation/v8_3_residual_diagnostics.py` → `results/v8_3_experiments/diagnostics/`.
+
+**Semivariogram at 100 m**
+- γ(100 m)/variance of the observed rate is 0.29–0.42 per basin. Adjacent 100 m cells already differ by about a third
+  of the total variance.
+- This is an indicator, not a formal measurement-error estimate. It is consistent with substantial unstructured
+  cell-scale variance, which limits any cell-scale R².
+
+**Residual autocorrelation**
+- Held-out residual Moran's I within 300 m is 0.36–0.48 (permutation p = 0.005, the floor for 199 permutations) in
+  every basin, for both OLS_M1 and E2 OLS.
+- Spatially structured processes therefore remain unexplained.
+- For E2 OLS, the residual semivariance still rises to 0.73–0.83 of the target variance at 5 km.
+
+**Learning curve (E2 OLS, LOBO, training 2 km blocks subsampled, 5 seeds)**
+
+| Share of training blocks | 10% | 25% | 50% | 100% |
+|---|---|---|---|---|
+| Held-out R² | −0.104 | 0.061 | 0.106 | 0.118 |
+
+The curve is flattening. More cells from the same three basins are unlikely to add much; new basins or better
+predictors would.
+
+**Basin × oiling breakdown**
+- Heavy cells in Terrebonne (n = 16) and moderate cells in Breton (n = 48) have negative R² under both models.
+- Breton non-oiled cells are under-predicted by about 0.5 m/yr.
+
+**Collinearity**
+- Variance inflation factors: log directional fetch 97, log wave power 68, log fetch 46, Gustav/Ike distance about 19.
+- Individual exposure coefficients are not interpretable. Only their combined prediction is evaluated.

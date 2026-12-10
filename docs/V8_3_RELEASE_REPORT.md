@@ -1,0 +1,136 @@
+# V8.3 release report: scientific model enhancement and integrated framework
+
+- **Branch:** `model_v8.1`. V8.3 is a release designation; no new branch was created.
+- **Baseline:** `22be480` / `d3e0757`.
+- **Status:** research release, not operational. No model was promoted, no registry status changed, and no gate was
+  altered after results.
+- **Plan and tracker:** `docs/autonomous_v8_3/`.
+
+Answers to the master prompt §18 follow. Every number is labelled as one of:
+- **[measured]** computed in V8.3 from held-out predictions;
+- **[reconstructed]** recomputed from earlier predictions;
+- **[target]** a proposed research milestone;
+- **[scenario]** unvalidated.
+
+## 1. Original and final R² / RMSE per applicable model
+| Pillar / benchmark | Original (deployed or reference) | Best V8.3 candidate | Gate |
+|---|---|---|---|
+| Erosion P-BENCH (12,696 cells, leave-one-basin-out, m/yr) | OLS_M1 R² 0.0842 [0.061, 0.107], RMSE 2.189 [reconstructed] | E2 OLS R² 0.132, RMSE 2.131; Δ R² +0.048 [0.029, 0.065] [measured] | fail (GP3 bias +0.144 > 0.059) |
+| Erosion, best earlier learner | Spline_GAM_L1 R² 0.1037, RMSE 2.165 [reconstructed] | — | — |
+| PAH C-BENCH (61 stations, change scale) | B_emp_fold R² 0.038 [−0.062, 0.119], RMSE 1.055 [reconstructed] | C3 R² 0.336 [0.184, 0.428], RMSE 0.876; C6 0.348 [measured] | GC1–GC3 pass; not put forward (regression to the mean: later-interval R² 0.007) |
+| PAH `pah_decline_v1` (196 stations) | change-scale R² 0.078 [0.015, 0.136], RMSE 0.817; absolute 0.676 [reconstructed] | — | — |
+| Vegetation B-BENCH (9 studies, study-weighted lnRR) | M2 `veg_recovery_v1` R² −0.017, RMSE 0.616; M1 0.028, RMSE 0.603 [reconstructed] | B3 R² 0.076, RMSE 0.587 [measured] | fail (GB1 Δ RMSE −0.060 [−0.186, +0.053]) |
+
+All models and blocks are listed in `docs/V8_3_MODEL_COMPARISON.md`.
+
+## 2. Processes added
+**Physical**
+- Fetch-limited wave power (Young & Verhagen form) and directional fetch exposure.
+- Pre-2010 wind climatology and pre-2010 storm proximity (forecast-time only).
+- Shoreline orientation relative to the dominant wave direction.
+- Land fraction, edge density and fragmentation.
+- A physics-constrained wave-power erosion term with a residual learner (E6).
+
+**Chemical**
+- Two-pool kinetics (C2).
+- Environment-dependent first-order rate (C3).
+- Class shrinkage (C5).
+- Process plus residual learner (C6).
+- Burial dilution (C4, re-scored).
+
+**Biological**
+- Asymptotic incomplete recovery (B2), with study-equal pooling (B3).
+- Spline in log time (B5).
+- Anchoring on a first survey (B6).
+
+**Integration**
+- Five couplings were specified (K1–K5), and those testable with current data were evaluated. None improves held-out
+  skill, so none is implemented.
+
+## 3. Datasets acquired and unavailable
+**Acquired** (see `docs/V8_3_DATA_INVENTORY.md`):
+- 16 m NAIP 2010 mosaics for directional fetch;
+- NOAA CO-OPS wind for 2005–2009 (2 stations);
+- HURDAT2 tracks;
+- CRMS soil, hydrology and NDVI;
+- SSURGO and SoilGrids.
+
+**Unavailable or not acquired:**
+- per-cell wave hindcasts and bathymetry;
+- repeat post-2015 shoreline positions;
+- raw DIVER sample files;
+- co-located PAH–vegetation plot data;
+- treatment designs meeting M3, M4 or M5.
+
+## 4. Most valuable features
+- Erosion: hydrodynamic exposure (log wave power, onshore wave power, directional fetch) gives most of the gain,
+  Δ R² +0.037 [0.021, 0.053] over E0. Geomorphic terms add little (+0.001).
+- These exposure terms are strongly collinear (VIF up to 97), so individual importances are not interpretable.
+- CRMS soil, vegetation and hydrology, and the oiling class, reduce transfer.
+- PAH: initial concentration carries most of the change-scale skill, and that skill is mostly regression to the mean.
+
+## 5. Comparable performance changes and uncertainty
+- Erosion, same 12,696 cells and folds: R² +0.048 [0.029, 0.065] (block bootstrap). RMSE 2.189 → 2.131.
+- PAH, same 130 observations: change R² +0.298 [0.129, 0.421] for C3. On later intervals (69 intervals, 40 stations)
+  every model's R² lies between −0.033 and 0.027.
+- Vegetation: study-weighted RMSE −0.060 [−0.186, +0.053] for B3.
+- R² and RMSE on a fixed cohort are linked and are not independent evidence.
+
+## 6. Heavy-oiling performance
+- Erosion, 552 heavy cells:
+  - OLS_M1: R² 0.103, MAE 1.047, bias −0.446 (under-prediction).
+  - E2 OLS: heavy MAE 1.039, within GP4.
+- PAH, heavy class: C1 RMSE 0.918; C3 0.862; HGBR 0.833. GC3 is met by C3.
+- Vegetation, 22 heavy units / 4 studies: every model has negative R². The best is B5 (−0.055), versus M0 −0.048.
+
+## 7. Spatial and temporal transfer
+- Leave-one-basin-out is the only spatial transfer test for erosion.
+  - OLS_M1 R² by basin: Barataria 0.120, Breton 0.005, Terrebonne 0.060.
+  - E2 OLS improves Breton and Terrebonne, but basin biases remain.
+- Held-out residuals remain spatially autocorrelated (Moran's I 0.36–0.48).
+- No temporal hold-out exists for erosion: there is only one interval, and the Texas post-2018 hold-out is unspent.
+- PAH transfer across states was not re-tested. V6 reported no gain under state hold-out (flag F2).
+
+## 8. Deployment versus experimental status
+| Status | Models |
+|---|---|
+| Deployed, validated (DWH scope) | `edge_loss_v1`, `pah_decline_v1` (unchanged) |
+| Experimental | `veg_recovery_v1` and earlier experimental models (unchanged) |
+| Research, not promoted | all V8.3 candidates |
+
+The model cards and `models/` are protected and were not edited; this report and the model comparison record the
+V8.3 results.
+
+## 9. Coupling benefit
+- K1 oiling → erosion: none (E5 worse than E2).
+- K2 erosion or burial → PAH: none (C4 −0.009 versus reference; Phase C fail).
+- K3 PAH → vegetation: not testable.
+- K4 vegetation → erosion: none (Phase C fail).
+- K5 hydrology: none (E4 worse).
+
+The pillars remain uncoupled.
+
+## 10. Remaining scientific limitations
+See `docs/V8_3_LIMITATIONS_AND_RESEARCH_GAPS.md`. The main ones:
+- a single retreat interval and three basins;
+- cell-scale noise (γ(100 m) is 0.29–0.42 of variance);
+- t0 measurement error in PAH;
+- 9 vegetation studies (4 heavy);
+- no identifiable treatment effect.
+
+## 11. Highest-value additional data
+1. Repeat shoreline positions after 2015.
+2. Per-cell wave hindcast, water level and bathymetry.
+3. Accretion and erodibility measurements.
+4. Replicate t0 PAH cores and longer follow-up.
+5. Co-located PAH–vegetation plots.
+6. Plot-level treatment designs with untreated oiled controls.
+
+**[target]** The erosion R² milestones of 0.25, 0.40 and 0.60 were not reached. With the present single-interval
+target they are unlikely to be reached without items 1–3.
+
+## 12. Tests
+TO_BE_FILLED
+
+## 13. Commits and remote state
+TO_BE_FILLED

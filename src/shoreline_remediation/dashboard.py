@@ -27,7 +27,7 @@ st.set_page_config(page_title="Shoreline Remediation Decision Support", page_ico
 from src.shoreline_remediation import ui_components as C, ui_confidence, ui_evidence_explorer, ui_intl_cases, ui_landing, ui_map, ui_models, ui_nav, ui_overview, ui_site_panel  # noqa: E402
 from src.shoreline_remediation.site_view import HABITAT_BY_KEY, render_site_evidence, scenario_state_keys, select_site  # noqa: E402
 from src.shoreline_remediation.ui_scenario import render_scenario_view  # noqa: E402
-from src.shoreline_remediation import ui_scenario_quick  # noqa: E402
+from src.shoreline_remediation import ui_scenario_quick, ui_v8_3_validation  # noqa: E402
 
 LEGACY_WARNING = ("This is the legacy scenario screening and illustrative process model. It is kept for comparison and research "
                   "and does not drive production recommendations.")
@@ -56,7 +56,7 @@ def _back_to_evidence() -> None:
 def main() -> None:
     C.inject_css()
     ui_nav.keep_alive(("site_habitat", "site_mode") + SITE_PICKER_KEYS + ui_map.STATE_KEYS + ui_site_panel.STATE_KEYS + scenario_state_keys() + ui_evidence_explorer.STATE_KEYS
-                      + ui_models.STATE_KEYS + ui_intl_cases.STATE_KEYS + ui_scenario_quick.STATE_KEYS)
+                      + ui_models.STATE_KEYS + ui_intl_cases.STATE_KEYS + ui_scenario_quick.STATE_KEYS + ui_v8_3_validation.STATE_KEYS)
     page = ui_nav.render_nav()
     if page == "overview":
         ui_overview.render_overview(on_navigate=ui_nav.go)
@@ -75,11 +75,17 @@ def main() -> None:
         with st.sidebar:
             C.evidence_legend()
         render_scenario_view()
+    elif page == ui_v8_3_validation.PAGE_ID:
+        # V8.3 WP11: secondary, read-only view of committed held-out results (a sub-page of Evidence & Confidence).
+        _back_to_evidence()
+        ui_v8_3_validation.render_validation_v8_3()
     elif page in ("evidence", "models"):
         # One Evidence & Confidence area; "models" opens its Models tab, "evidence" its evidence-records tab (?page= values unchanged).
         with st.sidebar:
             C.evidence_legend()
         ui_confidence.render_confidence(page, on_navigate=ui_nav.go)
+        st.button(ui_v8_3_validation.PAGE_LABEL, key="ec_open_v83_validation", on_click=ui_nav.go, args=(ui_v8_3_validation.PAGE_ID,),
+                  icon=":material/query_stats:", help="Held-out validation results of the V8.3 benchmarks (read-only).")
     else:
         ui_landing.render_placeholder(page, ui_nav.go)
 

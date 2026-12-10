@@ -1,5 +1,24 @@
 # Shoreline Remediation Decision Support
 
+## Platform V8.3: scientific model enhancement (branch `model_v8.1`, 10 December 2026, not operational)
+
+Start here: [docs/V8_3_RELEASE_REPORT.md](docs/V8_3_RELEASE_REPORT.md). Model comparison:
+[docs/V8_3_MODEL_COMPARISON.md](docs/V8_3_MODEL_COMPARISON.md).
+
+- **Validation engine:** held-out R² (1 − SSE/SST, negative values kept) and RMSE are the primary metrics. It has group
+  bootstraps and prediction-level exports under `results/v8_3_validation/`.
+- **Physical:** wave-exposure and shoreline-geometry predictors raise held-out retreat R² from 0.084 to 0.132
+  (leave-one-basin-out). The candidate fails the pre-registered bias gate and is not promoted.
+- **Chemical:** PAH change-scale R² of about 0.33 (environment-dependent decay, HGBR) is mostly regression to the mean
+  of the first sample: R² is about 0 on later intervals. Two-pool kinetics are not identifiable.
+- **Biological:** no recovery curve beats the training mean across studies with confidence (best study-weighted R²
+  0.08).
+- **Couplings and treatment effects:** none passes held-out validation, and none is identifiable from current data.
+- **Fixes:** bugs B1–B12 from the V8.2 review are fixed.
+- **Dashboard:** a *Model validation (V8.3)* view shows held-out results, labelled by protocol.
+
+The validated models are unchanged (`edge_loss_v1`, `pah_decline_v1`, DWH scope only).
+
 ## Platform V8.2: usability, workflows and verification readiness (branch `model_v8.1`, 10 December 2026, not operational)
 
 Start here: [docs/V8_2_RELEASE_REPORT.md](docs/V8_2_RELEASE_REPORT.md). Users: [docs/V8_2_USER_GUIDE.md](docs/V8_2_USER_GUIDE.md).

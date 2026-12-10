@@ -1,5 +1,35 @@
 # Changelog
 
+## 2026-12-10: V8.3 scientific model enhancement (branch `model_v8.1`)
+
+- Release report: `docs/V8_3_RELEASE_REPORT.md`. Research use only. No model was promoted and no gate was changed;
+  gates were pre-registered in `docs/autonomous_v8_3/ACCEPTANCE_GATES.md`.
+- Bug fixes B1–B12 from the V8.2 review:
+  - B1 explicit salt-marsh habitat mapping;
+  - B2 UTM 2 km block id;
+  - B3 report request spec;
+  - B4 batch fingerprint;
+  - B5 3,000 draws;
+  - B6 stated habitat;
+  - B7 missing review labels;
+  - B8 CSV writer;
+  - B9 attempt counts;
+  - B10 ZIP compression;
+  - B11/B12 documentation errata (`docs/V8_3_ERRATA.md`).
+  Tests: `tests/test_v8_3_bugfixes.py`.
+- Validation engine: `v8_3_metrics.py`, with R², RMSE and safeguards, cluster bootstraps and prediction exports.
+  Held-out predictions were reconstructed for erosion, PAH and vegetation (`results/v8_3_validation/`).
+- Physical (X-P0): new hydrodynamic and geomorphic predictors (`data/external/v8_3_physical/`) and CRMS features
+  (`data/external/v8_3_crms_features/`). E2 OLS reaches R² 0.132 vs 0.084 but fails GP3 (bias). Diagnostics X-D0 cover
+  the semivariogram, Moran's I, the learning curve and VIF.
+- Chemical (X-C0): models C0–C6. C3/C6 pass GC1–GC3 as written, but a post hoc check attributes the gain to
+  regression to the mean, so they are not put forward. C2 is not identifiable.
+- Biological (X-B0): models B2–B6. GB1 and GB2 fail.
+- Documents: `docs/V8_3_*.md`, covering the audit, the physical, chemical and biological models, the integrated
+  framework (couplings and interventions), data inventory, validation report, model comparison, limitations, release
+  report and errata.
+- Dashboard: *Model validation (V8.3)* view (`ui_v8_3_validation.py`, `v8_3_validation_data.py`).
+
 ## 2026-12-10: V8.2 usability, workflows and verification readiness (branch `model_v8.1`)
 
 - Release report: `docs/V8_2_RELEASE_REPORT.md`. Research use only; no model promoted, no gate changed.
