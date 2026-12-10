@@ -228,6 +228,24 @@ def _limitations(d: dict) -> dict:
     return {"general": list(GENERAL_LIMITATIONS), "case_specific": extra}
 
 
+def request_from_spec(spec) -> dict:
+    """The run_decision request behind a dashboard run spec (ui_pipeline.decision_for_site / decision_for_scenario):
+    {"inputs": the site/scenario input dict, plus the keyword arguments actually passed}. Lets a bundle record the
+    engine's own inputs (including cell coordinates) instead of the UI run record."""
+    from src.shoreline_remediation.ui_constants import UI_DRAWS
+    if not spec or spec[0] not in ("site", "scenario") or len(spec) < 3:
+        return {}              # no engine run behind this record (e.g. an unsupported habitat): nothing to reproduce
+    kind, *a = spec
+    if kind == "site":
+        items, oil, season, *rest = a
+        return {"inputs": {k: v for k, v in items if v is not None}, "habitat": "salt_marsh", "oil": oil, "season": season,
+                "n_draws": rest[0] if rest else UI_DRAWS}
+    fields, oiling, oil, season, *rest = a
+    habitat = rest[0] if rest else None
+    return {"inputs": dict(fields), "habitat": habitat, "oiling_class": oiling, "oil": oil, "season": season,
+            "n_draws": rest[1] if len(rest) > 1 else UI_DRAWS}
+
+
 def build_bundle(req, report) -> dict:
     """Reformat an existing run_decision() report (and the request that produced it) into the ordered report bundle."""
     d = _d(report)
@@ -392,6 +410,7 @@ def to_zip(bundle: dict) -> bytes:
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
         def put(name, text):
             zi = zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0))     # fixed timestamp: the zip is byte-stable for a given bundle
+            zi.compress_type = zipfile.ZIP_DEFLATED               # ZipInfo defaults to STORED and overrides the archive setting
             z.writestr(zi, text.encode("utf-8"))
         put("report.html", to_html(bundle))
         put("report.json", to_json(bundle))

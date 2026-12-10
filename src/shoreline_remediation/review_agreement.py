@@ -25,7 +25,7 @@ def _read(src) -> pd.DataFrame | None:
     if src is None:
         return None
     if isinstance(src, pd.DataFrame):
-        return src.astype(str)
+        return src.astype(object).where(src.notna(), "").astype(str)    # NaN/None -> blank, never the label 'nan'
     if isinstance(src, (bytes, bytearray)):
         return pd.read_csv(io.BytesIO(src), dtype=str, keep_default_na=False)
     p = Path(src)
@@ -84,20 +84,26 @@ def compare_reviewers(resp_a, resp_b, frozen_items, required_items_complete: boo
     ra, rb = a[REVIEWER_COL].iloc[0], b[REVIEWER_COL].iloc[0]
     if ra == rb:
         raise AgreementError(f"Both files carry the same reviewer_id '{ra}'; two independent reviewers are required.")
+    missing = {}
     for name, df in ((ra, a), (rb, b)):
         got = set(df[ITEM_COL])
         extra = sorted(got - set(frozen))
         if extra:
             raise AgreementError(f"Reviewer {name} has items outside the frozen sample: {extra[:5]}")
-        if required_items_complete and (set(frozen) - got):
-            raise AgreementError(f"Reviewer {name} left {len(set(frozen) - got)} frozen items unanswered.")
+        missing[name] = sorted(set(frozen) - got)         # blank/missing labels were dropped by load_responses
+        if required_items_complete and missing[name]:
+            raise AgreementError(f"Reviewer {name} left {len(missing[name])} frozen items unanswered "
+                                 f"(missing: {missing[name][:5]}); agreement is incomplete and was not computed.")
     common = sorted(set(a[ITEM_COL]) & set(b[ITEM_COL]))
-    if required_items_complete and common != frozen:
-        raise AgreementError("The two reviewers' item sets differ from the frozen sample.")
+    missing_items = sorted(set(missing[ra]) | set(missing[rb]))
     la = a.set_index(ITEM_COL).loc[common, LABEL_COL].tolist()
     lb = b.set_index(ITEM_COL).loc[common, LABEL_COL].tolist()
     po, _, k = cohens_kappa(la, lb)
     dis = pd.DataFrame([{ITEM_COL: c, "label_a": x, "label_b": y} for c, x, y in zip(common, la, lb) if x != y],
                        columns=[ITEM_COL, "label_a", "label_b"])
-    return {"status": "human labels received; agreement computed before adjudication", "n_items": len(common),
-            "raw_agreement_pct": 100 * po, "kappa": k, "disagreements": dis, "reviewer_a": ra, "reviewer_b": rb}
+    status = ("human labels received; agreement computed before adjudication" if not missing_items else
+              f"agreement incomplete: {len(missing_items)} frozen item(s) lack a label from at least one reviewer; "
+              "agreement computed on the items both reviewers labelled only")
+    return {"status": status, "n_items": len(common), "raw_agreement_pct": None if po is None else 100 * po, "kappa": k, "disagreements": dis,
+            "reviewer_a": ra, "reviewer_b": rb, "missing_items": missing_items, "n_missing": len(missing_items),
+            "missing_by_reviewer": missing}

@@ -14,6 +14,8 @@ abstain).
 """
 from __future__ import annotations
 
+import re
+
 import json
 import math
 from dataclasses import dataclass, field
@@ -143,15 +145,22 @@ class SiteProfile:
                 "rows": [dict(r) for r in self.rows], "applicability": self.applicability, "note": self.note}
 
 
+_SALT_MARSH_TERMS = {"salt_marsh", "saltmarsh", "salt_marsh_10a", "10a", "spartina", "esi_10a", "salt_marsh_(10a)"}
+_BEACH_TERMS = {"sand_beach", "sandy_beach", "sand", "beach", "fine_sand_beach", "sand_beaches"}
+
+
 def _habitat_class(habitat: str | None, point: dict | None) -> str | None:
     """Habitat class understood by applicability.SCOPES; never guessed from coordinates."""
     if habitat and str(habitat).strip():
-        h = str(habitat).strip().lower().replace(" ", "_")
-        if "mangrove" in h:
+        h = re.sub(r"[\s\-]+", "_", str(habitat).strip().lower())
+        toks = set(re.split(r"[^a-z0-9]+", h)) - {""}
+        if "mangrove" in toks or h.startswith("mangrove"):
             return "mangrove"
-        if "marsh" in h or h == "10a":
+        # Only explicit salt-marsh terms; "freshwater marsh", "brackish marsh", "not marsh" etc. stay unknown classes.
+        negated = bool(toks & {"not", "no", "non", "nonsalt"})
+        if h in _SALT_MARSH_TERMS or (not negated and (("salt" in toks and "marsh" in toks) or "saltmarsh" in toks)):
             return "salt_marsh"
-        if "beach" in h or "sand" in h:
+        if h in _BEACH_TERMS:
             return "sand_beach"
         return h
     if point is not None and bool(point.get("marsh_edge")):

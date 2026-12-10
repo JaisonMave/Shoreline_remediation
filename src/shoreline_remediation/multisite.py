@@ -202,18 +202,29 @@ def compare_sites(sites: list, profiles: list | None = None) -> pd.DataFrame:
 # ------------------------------------------------------------------------------------------------- batch assessment
 
 def _engine_summary(profile: SP.SiteProfile) -> dict:
-    """run_decision() summary for a site matching a Louisiana SCAT cell; otherwise {'engine_run': False, 'engine_note'}."""
+    """run_decision() summary for a site matching a Louisiana SCAT cell; otherwise {'engine_run': False, 'engine_note'}.
+
+    Uses the Advisor's settings (ui_constants.UI_DRAWS draws, default seed, salt-marsh cell) so the same cell gives the same
+    bounds in both places. A stated habitat other than salt marsh is not run: the SCAT cell record is a salt-marsh cell.
+    `engine_attempted` is True whenever run_decision() was called (successful or not); the export cap counts attempts.
+    """
     cell = (profile.point or {}).get("cell")
     if not cell or cell not in SP._scat_cells().index:
-        return {"engine_run": False, "engine_note": ENGINE_NOT_RUN}
+        return {"engine_run": False, "engine_attempted": False, "engine_note": ENGINE_NOT_RUN}
+    if profile.habitat_class not in (None, "salt_marsh"):
+        return {"engine_run": False, "engine_attempted": False,
+                "engine_note": ("not run: the engine was not run because the stated habitat "
+                                f"('{profile.habitat_input}') differs from the SCAT salt-marsh cell record")}
     from . import decision_pipeline as D
+    from .ui_constants import UI_DRAWS
     rec = SP._scat_cells().loc[cell].to_dict()
     rec["cell"] = cell
     try:
-        rep = D.run_decision(rec, habitat="salt_marsh", n_draws=500, label=str(cell))
+        rep = D.run_decision(rec, habitat="salt_marsh", n_draws=UI_DRAWS, label=str(cell))
     except Exception as e:      # an engine failure for one site must not stop the batch
-        return {"engine_run": False, "engine_note": f"engine error: {type(e).__name__}: {e}"}
-    return {"engine_run": True, "engine_note": "run_decision() Evidence Assessment (n_draws=500, seed default)",
+        return {"engine_run": False, "engine_attempted": True, "engine_note": f"engine error: {type(e).__name__}: {e}"}
+    return {"engine_run": True, "engine_attempted": True,
+            "engine_note": f"run_decision() Evidence Assessment (n_draws={UI_DRAWS}, seed default)",
             "scope_tier": rep.scope_tier, "decision_outcome": rep.decision_outcome_label,
             "evidence_state": rep.evidence_state_label, "headline": rep.headline,
             "abstentions": len(rep.abstentions)}
@@ -223,13 +234,14 @@ def batch_assessment(sites: list, run_engine: bool = True) -> dict:
     """{'schema_version', 'scope_note', 'sites': [...]} with per-site profile, applicability and (bounded) engine summary."""
     if len(sites) > MAX_SITES:
         raise ValueError(f"{len(sites)} sites exceeds the limit of {MAX_SITES}")
-    out, runs = [], 0
+    out, runs, attempts = [], 0, 0
     for s in sites:
         p = profile_site(s)
         eng = {"engine_run": False, "engine_note": "engine not requested: profile and applicability only"}
         if run_engine and (p.point or {}).get("cell"):
-            if runs < MAX_DECISION_RUNS:
+            if attempts < MAX_DECISION_RUNS:
                 eng = _engine_summary(p)
+                attempts += int(eng.get("engine_attempted", False))
                 runs += int(eng["engine_run"])
             else:
                 eng = {"engine_run": False, "engine_note": ENGINE_NOT_RUN}

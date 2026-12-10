@@ -264,7 +264,7 @@ def _scenario_row(report, rec: dict, key: str, comps: dict) -> None:
                               data=ui_report.build_html(view, title=str(rec.get("where", "")), habitat=key, comparisons=list(comps.values())),
                               file_name=f"shoreline_report_{key}.html")
         from src.shoreline_remediation import assessment_report as AR      # V8.2 WP16: same report, reformatted
-        bundle = AR.build_bundle({k: v for k, v in rec.items() if k != "report"}, report)
+        bundle = AR.build_bundle(AR.request_from_spec(rec["spec"]), report)      # engine inputs, not the UI run record
         right.download_button("Assessment record (ZIP)", key=f"dlz_{key}", icon=":material/folder_zip:", width="stretch",
                               mime="application/zip", data=AR.to_zip(bundle), file_name=f"shoreline_assessment_{key}.zip",
                               help="HTML readable without the app, JSON and CSV tables, with versions and a reproducibility digest. "

@@ -11,7 +11,8 @@ import streamlit as st
 
 from src.shoreline_remediation import site_evidence as se
 
-UI_DRAWS = 3000                      # Monte Carlo draws used in the dashboard (the pipeline default is 5000)
+from src.shoreline_remediation.ui_constants import UI_DRAWS  # noqa: E402  (Monte Carlo draws used in the dashboard)
+
 SITE_KEYS = (*se.FEATURES, "max_oiling", "status", "esi_main", "lat", "lon", "cell", "basin", "segment", "cell_2km")
 
 

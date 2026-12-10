@@ -1,12 +1,27 @@
 """V8.2 WP05: multi-site workspace page (Streamlit, presentation only; logic lives in multisite and site_profile)."""
 from __future__ import annotations
 
+import csv
+import io
+import json
+
 import streamlit as st
 
 from . import multisite as M
 from . import site_profile as SP
 
 K_SITES, K_GROUPS = "ms_sites", "ms_groups"
+K_BATCH, K_BATCH_FP = "ms_batch_result", "ms_batch_fp"
+
+
+def _fingerprint(sites: list) -> str:
+    return json.dumps(sites, sort_keys=True, default=str)
+
+
+def _drop_batch() -> None:
+    """Discard a batch assessment: its downloads describe a site list that no longer exists."""
+    st.session_state.pop(K_BATCH, None)
+    st.session_state.pop(K_BATCH_FP, None)
 EXAMPLE = "site_id,lat,lon,habitat,label\nbayjimmy_1,29.43598,-89.83912,salt marsh,Barataria cell\n"
 
 
@@ -24,6 +39,7 @@ def _merge(new: list, replace: bool) -> None:
         st.error(f"The workspace would hold {len(cur)} sites; the limit is {M.MAX_SITES}. Nothing was added.")
         return
     st.session_state[K_SITES] = cur
+    _drop_batch()
     st.success(f"{added} site(s) added; {len(new) - added} skipped as duplicate site_id. Workspace: {len(cur)} site(s).")
 
 
@@ -48,7 +64,11 @@ def _import_panel() -> None:
         lon = c[2].text_input("lon", key="ms_one_lon")
         hab = c[3].text_input("habitat (optional)", key="ms_one_hab")
         if c[4].button("Add site", key="ms_one_add"):
-            res = M.parse_sites_csv(f"site_id,lat,lon,habitat\n{sid},{lat},{lon},{hab}\n")
+            buf = io.StringIO()
+            w = csv.writer(buf, lineterminator="\n")
+            w.writerow(["site_id", "lat", "lon", "habitat"])
+            w.writerow([sid, lat, lon, hab])
+            res = M.parse_sites_csv(buf.getvalue())
             for e in res.errors:
                 st.error(e["message"])
             if res.sites:
@@ -71,6 +91,7 @@ def _group_panel(sites: list) -> None:
         pick = c[1].selectbox("Saved groups", list(groups), key="ms_group_pick", label_visibility="collapsed")
         if c[2].button("Load group", key="ms_group_load"):
             st.session_state[K_SITES] = [dict(s) for s in groups[pick]]
+            _drop_batch()
             st.rerun()
         st.download_button("Download group (JSON)", M.group_to_json(pick, groups[pick]), file_name=f"{pick}.json",
                            mime="application/json", key="ms_group_dl")
@@ -80,6 +101,7 @@ def _group_panel(sites: list) -> None:
             gname, gsites = M.group_from_json(gup.getvalue())
             groups[gname] = gsites
             st.session_state[K_SITES] = [dict(s) for s in gsites]
+            _drop_batch()
             st.rerun()
         except ValueError as e:
             st.error(str(e))
@@ -90,6 +112,8 @@ def render_multisite() -> None:
     st.caption(f"Up to {M.MAX_SITES} sites. {M.NOT_A_RISK}")
     _import_panel()
     sites = st.session_state.get(K_SITES, [])
+    if st.session_state.get(K_BATCH_FP) != _fingerprint(sites):      # stale: made for a different site list
+        _drop_batch()
     if not sites:
         st.info("No sites yet. Import a CSV, paste text or add one site above.")
         _group_panel(sites)
@@ -98,6 +122,7 @@ def render_multisite() -> None:
     c1.markdown(f"**{len(sites)} site(s) in the workspace**")
     if c2.button("Clear workspace", key="ms_clear"):
         st.session_state[K_SITES] = []
+        _drop_batch()
         st.rerun()
     _group_panel(sites)
 
@@ -114,8 +139,9 @@ def render_multisite() -> None:
                         f"{M.MAX_DECISION_RUNS} sites; otherwise profile and applicability only)", value=False, key="ms_engine")
     if st.button("Build batch assessment", key="ms_batch"):
         with st.spinner("Assessing sites"):
-            st.session_state["ms_batch_result"] = M.batch_assessment(sites, run_engine=n_eng)
-    b = st.session_state.get("ms_batch_result")
+            st.session_state[K_BATCH] = M.batch_assessment(sites, run_engine=n_eng)
+            st.session_state[K_BATCH_FP] = _fingerprint(sites)
+    b = st.session_state.get(K_BATCH)
     if b:
         st.caption(f"{b['n_sites']} site(s); engine run for {b['n_engine_runs']}. {b['scope_note']}")
         d = st.columns(2)

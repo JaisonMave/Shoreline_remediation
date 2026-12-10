@@ -162,22 +162,55 @@ def _km(lat1, lon1, lat2, lon2):
     return 6371.0088 * 2 * np.arcsin(np.sqrt(a))
 
 
+def _utm15n(lat: float, lon: float) -> tuple[float, float]:
+    """WGS84 UTM zone 15N (EPSG:32615) easting/northing in metres (Krueger series; no pyproj runtime dependency).
+
+    The 2 km blocks of the mapped cells are defined on this grid (scripts/build_edge_cells.py: cell_2km =
+    floor(x/2000)_floor(y/2000)), so containment is decided on that grid, not by distance to a block centroid.
+    """
+    import math
+    a, f, k0, lon0 = 6378137.0, 1 / 298.257223563, 0.9996, math.radians(-93.0)
+    n = f / (2 - f)
+    A = a / (1 + n) * (1 + n ** 2 / 4 + n ** 4 / 64)
+    alpha = (n / 2 - 2 * n ** 2 / 3 + 5 * n ** 3 / 16, 13 * n ** 2 / 48 - 3 * n ** 3 / 5, 61 * n ** 3 / 240)
+    e = math.sqrt(f * (2 - f))
+    phi, dl = math.radians(lat), math.radians(lon) - lon0
+    t = math.sinh(math.atanh(math.sin(phi)) - e * math.atanh(e * math.sin(phi)))
+    xi = math.atan2(t, math.cos(dl))
+    eta = math.atanh(math.sin(dl) / math.sqrt(1 + t * t))
+    xs = xi + sum(alpha[j] * math.sin(2 * (j + 1) * xi) * math.cosh(2 * (j + 1) * eta) for j in range(3))
+    es = eta + sum(alpha[j] * math.cos(2 * (j + 1) * xi) * math.sinh(2 * (j + 1) * eta) for j in range(3))
+    return 500000.0 + k0 * A * es, k0 * A * xs
+
+
+def block_id_of(lat: float, lon: float) -> str:
+    """cell_2km id of the 2 km square (UTM 15N grid) that contains the coordinate."""
+    import math
+    x, y = _utm15n(lat, lon)
+    return f"{math.floor(x / 2000)}_{math.floor(y / 2000)}"
+
+
 def locate(lat: float, lon: float, model_id: str) -> dict:
     """The mapped block containing a coordinate, if any, and its dominant status for `model_id`.
 
-    Geographic proximity alone is not applicability: a point farther from every block centre than the block
-    half-diagonal is reported as "not mapped" (no status), never given the nearest block's status. A point inside a
-    block gets the block's dominant cell status, which is a screening summary, not the status of that exact point:
-    the Remediation Advisor computes the point's own status from its inputs.
+    Containment is decided by the block's own 2 km square on the UTM 15N grid: a point outside every mapped square is
+    reported as "not mapped" (no status), never given the nearest block's status. A point inside a block gets the
+    block's dominant cell status, which is a screening summary, not the status of that exact point: the Remediation
+    Advisor computes the point's own status from its inputs.
     """
     if not (-90 <= lat <= 90 and -180 <= lon <= 180):
         raise ValueError("latitude must be in [-90, 90] and longitude in [-180, 180]")
     d = dominant_status(model_id)
     km = _km(lat, lon, d["lat"].to_numpy(), d["lon"].to_numpy())
-    i = int(km.argmin())
+    bid = block_id_of(lat, lon)
+    hit = d.index[d["cell_2km"].astype(str) == bid]
+    contained = len(hit) > 0
+    i = int(d.index.get_loc(hit[0])) if contained else int(km.argmin())
     row = d.iloc[i]
     nearest = {"cell_2km": row["cell_2km"], "basin": row["basin"], "km": round(float(km[i]), 2)}
-    if km[i] > BLOCK_HALF_DIAGONAL_KM:
+    if not contained:
+        j = int(km.argmin())
+        nearest = {"cell_2km": d.iloc[j]["cell_2km"], "basin": d.iloc[j]["basin"], "km": round(float(km[j]), 2)}
         return {"mapped": False, "status": None, "nearest": nearest,
                 "message": f"Not in a mapped Louisiana block (nearest block centre {nearest['km']:.1f} km away). No "
                            "applicability status is inferred from proximity; open the Remediation Advisor with this "
