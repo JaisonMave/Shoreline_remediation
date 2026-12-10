@@ -1,4 +1,11 @@
-# Roadmap status (current: V8 research release, conditional; V6.2, V6, V5.5 and historical V5 below)
+# Roadmap status (current: V8.2 research release, not operational; V8.1, V8 conditional; V6.2, V6, V5.5 and historical V5 below)
+
+## Platform V8.2 (branch `model_v8.1`, 10 December 2026)
+
+Plan: [autonomous_v8_2/MASTER_PLAN.md](./autonomous_v8_2/MASTER_PLAN.md). Release: [V8_2_RELEASE_REPORT.md](./V8_2_RELEASE_REPORT.md).
+Register: [autonomous_v8_2/TASK_REGISTER.csv](./autonomous_v8_2/TASK_REGISTER.csv). Owner actions:
+[V8_2_OWNER_ACTION_GUIDE.md](./V8_2_OWNER_ACTION_GUIDE.md). Next: [V8_2_FUTURE_WORK.md](./V8_2_FUTURE_WORK.md).
+All 20 work packages are delivered; the remaining blockers (B-01 to B-07) need people, data or owner decisions.
 
 ## Platform V8.1 (branch `model_v8.1`, 9–10 December 2026)
 

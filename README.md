@@ -1,5 +1,23 @@
 # Shoreline Remediation Decision Support
 
+## Platform V8.2: usability, workflows and verification readiness (branch `model_v8.1`, 10 December 2026, not operational)
+
+Start here: [docs/V8_2_RELEASE_REPORT.md](docs/V8_2_RELEASE_REPORT.md). Users: [docs/V8_2_USER_GUIDE.md](docs/V8_2_USER_GUIDE.md).
+
+- Guided assessment steps, a sectioned *Research layers* tab with map filters and a coordinate lookup (proximity is
+  never applicability), and WCAG contrast checks.
+- *Several sites (compare)* map mode: CSV import, saved groups, site profiles with explicit missingness, batch export
+  (no ranking, missing is not low risk).
+- Advisor: option profile (harm, prerequisites, evidence), research monitoring checklist, and an assessment record ZIP
+  (HTML/JSON/CSV, reformatting the same run).
+- *Model performance* tab: metrics read from committed artifacts with their sources.
+- Tide-controlled Landsat indicator (pre-registered E-V82-11a) shown next to the original; observation updating checks
+  support, date, matrix and depth.
+- Reviewer packages for HQ-1.1 and the treatment rows (awaiting human reviewers), deployment guide and public-snapshot
+  manifest (no deployment, no licence chosen).
+
+The validated models are unchanged (`edge_loss_v1`, `pah_decline_v1`, DWH scope only).
+
 ## Platform V8.1: validation readiness and research deployment (branch `model_v8.1`, 10 December 2026, not operational)
 
 Start here: [docs/V8_1_RELEASE_REPORT.md](docs/V8_1_RELEASE_REPORT.md).

@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-10: V8.2 usability, workflows and verification readiness (branch `model_v8.1`)
+
+- Release report: `docs/V8_2_RELEASE_REPORT.md`. Research use only; no model promoted, no gate changed.
+- UX: guided assessment steps (`guided_assessment.py`), sectioned Research layers tab (3,893 → 1,348 px), map status and
+  basin filters, coordinate lookup without proximity inference, contrast tests.
+- Workflows: multi-site workspace and site profile (`multisite.py`, `site_profile.py`, `ui_multisite.py`); advisor
+  option profile; research monitoring checklist (`monitoring_checklist.py`); assessment record export
+  (`assessment_report.py`); Model performance tab (`model_performance.py`).
+- Observation updating (`assimilation.py`): optional spatial support, period, matrix and depth checks; experimental label.
+- Recovery view: the PAH-decline panel labels extrapolation outside the station or oiling-class box (values unchanged).
+- Science: E-V82-11a tide-controlled monitoring (C0 reproduced exactly; C1 shown next to C0; C4 tide criterion met in
+  2 of 6 blocks); environmental feature audit (E1/E2 drafted, not run); targeted data acquisition (M3/M4/M5 still 0/0/0).
+- Governance: reviewer packages and agreement module (no labels created), public distribution audit, snapshot manifest,
+  deployment guide with licence options only, performance before/after (no regression, no speed-up claimed).
+
 ## 2026-12-10: V8.1 scientific validation and research deployment (branch `model_v8.1`)
 
 - Release report: `docs/V8_1_RELEASE_REPORT.md`. Research use only; no model promoted.
