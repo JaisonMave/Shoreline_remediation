@@ -1,0 +1,192 @@
+{
+  "bundle_version": "assessment-report-v1",
+  "executive_assessment": {
+    "headline": "Unsupported habitat: 'kelp' is not a shoreline type this platform has screening rules or evidence for, so no option is screened, compared or recommended. Supported shoreline types: salt- to brackish-water marsh (ESI 10A), mangrove (scrub-shrub wetland) (ESI 10D), inundated low-lying tundra (ESI 10E), exposed rocky shore (ESI 1A), fine- to medium-grained sand beach (ESI 3A), coarse-grained sand beach (ESI 4), mixed sand and gravel beach (ESI 5), gravel beach (ESI 6A), sheltered rocky shore and scarp (ESI 8A), peat shoreline (ESI 8E), sheltered tidal flat (mudflat) (ESI 9A). A site-specific assessment by a qualified specialist is needed.",
+    "decision_outcome": "unsupported_habitat",
+    "decision_outcome_label": "Unsupported habitat: no screening, comparison or recommendation was made",
+    "scope_tier": "unsupported_habitat",
+    "scope_message": "Unsupported habitat: 'kelp' is not a shoreline type this platform has screening rules or evidence for, so no option is screened, compared or recommended. Supported shoreline types: salt- to brackish-water marsh (ESI 10A), mangrove (scrub-shrub wetland) (ESI 10D), inundated low-lying tundra (ESI 10E), exposed rocky shore (ESI 1A), fine- to medium-grained sand beach (ESI 3A), coarse-grained sand beach (ESI 4), mixed sand and gravel beach (ESI 5), gravel beach (ESI 6A), sheltered rocky shore and scarp (ESI 8A), peat shoreline (ESI 8E), sheltered tidal flat (mudflat) (ESI 9A). A site-specific assessment by a qualified specialist is needed.",
+    "evidence_state": "insufficient_evidence",
+    "evidence_state_label": "Insufficient evidence to compare with natural recovery",
+    "abstained": true,
+    "recommendation_summary": {
+      "recommended": [],
+      "conditional": [],
+      "natural_recovery_monitoring": [],
+      "no_demonstrated_benefit": [],
+      "insufficient_evidence": [],
+      "excluded": []
+    },
+    "abstention_text": "Unsupported habitat: 'kelp' is not a shoreline type this platform has screening rules or evidence for, so no option is screened, compared or recommended. Supported shoreline types: salt- to brackish-water marsh (ESI 10A), mangrove (scrub-shrub wetland) (ESI 10D), inundated low-lying tundra (ESI 10E), exposed rocky shore (ESI 1A), fine- to medium-grained sand beach (ESI 3A), coarse-grained sand beach (ESI 4), mixed sand and gravel beach (ESI 5), gravel beach (ESI 6A), sheltered rocky shore and scarp (ESI 8A), peat shoreline (ESI 8E), sheltered tidal flat (mudflat) (ESI 9A). A site-specific assessment by a qualified specialist is needed.",
+    "statement": "Evidence Assessment (screening and scoped recommendations). Not a validated forecast. Natural recovery with monitoring remains the reference option unless the evidence below supports otherwise."
+  },
+  "site_and_spill": {
+    "label": null,
+    "habitat": "kelp",
+    "spill_note": "No site assessment was made for this case."
+  },
+  "map_and_environment": {
+    "coordinates_from_request": null,
+    "coordinate_note": "No coordinates were supplied with the request; none are inferred.",
+    "environment": null,
+    "habitat_descriptors": null,
+    "site_scope_flags": null,
+    "scope_reasons": null
+  },
+  "intervention_screening": {
+    "abstained": true,
+    "abstention_text": "Unsupported habitat: 'kelp' is not a shoreline type this platform has screening rules or evidence for, so no option is screened, compared or recommended. Supported shoreline types: salt- to brackish-water marsh (ESI 10A), mangrove (scrub-shrub wetland) (ESI 10D), inundated low-lying tundra (ESI 10E), exposed rocky shore (ESI 1A), fine- to medium-grained sand beach (ESI 3A), coarse-grained sand beach (ESI 4), mixed sand and gravel beach (ESI 5), gravel beach (ESI 6A), sheltered rocky shore and scarp (ESI 8A), peat shoreline (ESI 8E), sheltered tidal flat (mudflat) (ESI 9A). A site-specific assessment by a qualified specialist is needed.",
+    "rows": [],
+    "recommendation_summary": {
+      "recommended": [],
+      "conditional": [],
+      "natural_recovery_monitoring": [],
+      "no_demonstrated_benefit": [],
+      "insufficient_evidence": [],
+      "excluded": []
+    },
+    "order_convention": "Grouped by assessment category; alphabetical or by the pipeline's own basis within a group. A display convention, not a ranking.",
+    "eligible_note": "Eligible means not ruled out by harm or feasibility screening. It does not show that the option works."
+  },
+  "trajectories": {
+    "available": false,
+    "abstention_text": "No numerical forecast is shown: the platform has no validated or experimental outcome model for this case, or the case is outside what it can assess. This is an abstention, not a finding of no effect.",
+    "cumulative_edge_loss": null,
+    "paired_differences": [],
+    "natural_recovery_reference": [],
+    "label": "Model output as returned by the decision pipeline; trajectories are not validated forecasts unless the row's state says validated."
+  },
+  "evidence": {
+    "evidence_state": "insufficient_evidence",
+    "evidence_state_label": "Insufficient evidence to compare with natural recovery",
+    "per_option": [],
+    "literature_notes": [],
+    "evidence_matrix": []
+  },
+  "applicability": {
+    "scope_tier": "unsupported_habitat",
+    "scope_message": "Unsupported habitat: 'kelp' is not a shoreline type this platform has screening rules or evidence for, so no option is screened, compared or recommended. Supported shoreline types: salt- to brackish-water marsh (ESI 10A), mangrove (scrub-shrub wetland) (ESI 10D), inundated low-lying tundra (ESI 10E), exposed rocky shore (ESI 1A), fine- to medium-grained sand beach (ESI 3A), coarse-grained sand beach (ESI 4), mixed sand and gravel beach (ESI 5), gravel beach (ESI 6A), sheltered rocky shore and scarp (ESI 8A), peat shoreline (ESI 8E), sheltered tidal flat (mudflat) (ESI 9A). A site-specific assessment by a qualified specialist is needed.",
+    "scope_reasons": [],
+    "site_scope_flags": null,
+    "models": [],
+    "abstentions": [
+      {
+        "kind": "unsupported_habitat",
+        "text": "Unsupported habitat: 'kelp' is not a shoreline type this platform has screening rules or evidence for, so no option is screened, compared or recommended. Supported shoreline types: salt- to brackish-water marsh (ESI 10A), mangrove (scrub-shrub wetland) (ESI 10D), inundated low-lying tundra (ESI 10E), exposed rocky shore (ESI 1A), fine- to medium-grained sand beach (ESI 3A), coarse-grained sand beach (ESI 4), mixed sand and gravel beach (ESI 5), gravel beach (ESI 6A), sheltered rocky shore and scarp (ESI 8A), peat shoreline (ESI 8E), sheltered tidal flat (mudflat) (ESI 9A). A site-specific assessment by a qualified specialist is needed."
+      }
+    ]
+  },
+  "uncertainty": {
+    "intervals": [],
+    "note": "Intervals are model intervals with their validation status; they are not calibrated probabilities for this site.",
+    "abstention_text": "No prediction interval is shown because no numerical forecast is available."
+  },
+  "monitoring": {
+    "natural_recovery_monitoring": null,
+    "text": "Further monitoring or assessment is necessary; no site-specific forecast is available.",
+    "reference_option": "no intervention assessed"
+  },
+  "assumptions": {
+    "declared_assumptions": [],
+    "ecological_score": [],
+    "noaa_oil_category_basis": null,
+    "advisories": [],
+    "request_parameters": {},
+    "note": "ASSUMED labels follow the pipeline. Advisories are AI-proposed and not expert reviewed."
+  },
+  "sources": {
+    "source_ids": [],
+    "rule_sources": [],
+    "pipeline_step_sources": [
+      {
+        "step": 1,
+        "name": "characterise",
+        "sources": [
+          "data/knowledge/tables/habitat.csv"
+        ]
+      },
+      {
+        "step": 2,
+        "name": "hard_constraints",
+        "sources": []
+      },
+      {
+        "step": 3,
+        "name": "do_no_harm",
+        "sources": []
+      },
+      {
+        "step": 4,
+        "name": "benefit_vs_natural_recovery",
+        "sources": []
+      },
+      {
+        "step": 5,
+        "name": "endpoint_and_time",
+        "sources": []
+      },
+      {
+        "step": 6,
+        "name": "trade_offs",
+        "sources": []
+      },
+      {
+        "step": 7,
+        "name": "recommendation",
+        "sources": []
+      },
+      {
+        "step": 8,
+        "name": "report",
+        "sources": []
+      }
+    ]
+  },
+  "versions": {
+    "package_version": "not installed as a distribution (run from source tree)",
+    "pipeline_version": "f9-v3",
+    "git_commit": "99876fc79c65091eb199fb1a61836d8f07266213",
+    "source_tree": "clean",
+    "python": null,
+    "numpy": null,
+    "pandas": null,
+    "seed": null,
+    "n_draws": null,
+    "models": {},
+    "models_used": [],
+    "knowledge_checksums": {},
+    "report_bundle_version": "assessment-report-v1"
+  },
+  "reproducibility": {
+    "request_sha256": "faed19d6485f62681d368c9265d45ac0291e3f7dcb62380576195b276c2b884c",
+    "digest_method": "sha256 of canonical JSON (sorted keys, compact separators) of the request",
+    "pipeline_version": "f9-v3",
+    "seed": null,
+    "n_draws": null,
+    "how_to_reproduce": "Call decision_pipeline.run_decision with the request recorded in assumptions.request_parameters and the inputs digested here, at the git commit shown under versions; the pipeline is deterministic for a given seed.",
+    "trace_steps": [
+      "characterise",
+      "hard_constraints",
+      "do_no_harm",
+      "benefit_vs_natural_recovery",
+      "endpoint_and_time",
+      "trade_offs",
+      "recommendation",
+      "report"
+    ]
+  },
+  "limitations": {
+    "general": [
+      "This is an Evidence Assessment: rule-based screening and scoped, cited recommendations. It is not a validated forecast and not operational permission to treat.",
+      "Only edge_loss_v1 and pah_decline_v1 are validated, within Deepwater Horizon (northern Gulf) scope only. Other models carry their registry state (experimental) and are shown for transparency.",
+      "Assessment categories are not measured treatment effects. Eligible means not ruled out by screening; it does not show that the option works.",
+      "Forecasts outside a model's validated scope are extrapolations and are labelled as such; the scope tier is not raised by them.",
+      "Prediction intervals are 90% model intervals with the validation status shown beside them; they are not calibrated probabilities for this site.",
+      "Options are grouped by category and ordered by the pipeline's own display convention; the order is not a ranking.",
+      "AI-proposed advisory notes are not reviewed by an expert. No expert review is claimed."
+    ],
+    "case_specific": [
+      "Unsupported habitat: 'kelp' is not a shoreline type this platform has screening rules or evidence for, so no option is screened, compared or recommended. Supported shoreline types: salt- to brackish-water marsh (ESI 10A), mangrove (scrub-shrub wetland) (ESI 10D), inundated low-lying tundra (ESI 10E), exposed rocky shore (ESI 1A), fine- to medium-grained sand beach (ESI 3A), coarse-grained sand beach (ESI 4), mixed sand and gravel beach (ESI 5), gravel beach (ESI 6A), sheltered rocky shore and scarp (ESI 8A), peat shoreline (ESI 8E), sheltered tidal flat (mudflat) (ESI 9A). A site-specific assessment by a qualified specialist is needed."
+    ]
+  }
+}
