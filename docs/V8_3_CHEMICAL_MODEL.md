@@ -112,3 +112,27 @@ when the true concentration has not changed. Two checks were added after C3 pass
   - per-station temperature, redox, organic carbon and hopane-normalised composition;
   - follow-up beyond 3 years.
 - The absolute-scale R² (0.48–0.68) must not be quoted as predictive skill.
+
+## 7. Errors-in-variables follow-up (X-C1, owner-requested R² programme)
+Code: `validation/v8_3_chemical_eiv.py`. Outputs: `results/v8_3_experiments/chemical_eiv/`.
+
+**Estimating measurement error**
+- There are no sample-level replicates. Each cell is the median of 1–6 cores, and the raw DIVER files are absent.
+- Reliability λ of ln PAH0 was therefore estimated inside the training folds from the later/anchored slope ratio:
+  0.96, 0.30, 0.17, 0.26 and 0.39 per fold.
+
+**Results on the primary metric, later-interval R²** (69 intervals, 40 stations)
+
+| Model | Later-interval R² | Difference from B_emp_fold [90%] |
+|---|---|---|
+| B_emp_fold (reference) | 0.016 | — |
+| C3 with shrunken baseline | 0.006 | — |
+| C1 with regression-to-the-mean correction | −0.026 | — |
+| Later-interval first-order | 0.030 | +0.014 [−0.089, 0.108] |
+
+- The shrinkage is absorbed by the coefficient in the C3 and later-interval forms, so it changes nothing there.
+- Post hoc, the ratio estimator proved biased low on synthetic data. A moment estimator was added as a labelled
+  sensitivity analysis; the conclusion is unchanged.
+
+**Conclusion:** with current data, no PAH model has detectable skill beyond a mean first-order decline. Raising PAH R²
+needs replicate t0 samples and longer series, not model structure.
