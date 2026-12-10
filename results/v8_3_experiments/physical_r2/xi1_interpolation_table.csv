@@ -1,0 +1,17 @@
+label,base,basin,variant,n,r2,rmse,mae,bias
+"within-basin interpolation, NOT transfer",HGBR_L1_Mono,barataria,without_spatial_residual,5386,0.196165,2.21675,1.20717,0.0923419
+"within-basin interpolation, NOT transfer",HGBR_L1_Mono,barataria,with_spatial_residual,5386,0.202481,2.20802,1.23208,0.0513447
+"within-basin interpolation, NOT transfer",HGBR_L1_Mono,breton,without_spatial_residual,3206,0.219026,1.95936,1.16313,0.128562
+"within-basin interpolation, NOT transfer",HGBR_L1_Mono,breton,with_spatial_residual,3206,0.211341,1.96898,1.1922,0.0130621
+"within-basin interpolation, NOT transfer",HGBR_L1_Mono,terrebonne,without_spatial_residual,4104,0.181407,1.85257,1.01839,-0.027066
+"within-basin interpolation, NOT transfer",HGBR_L1_Mono,terrebonne,with_spatial_residual,4104,0.156595,1.88044,1.05348,0.00313512
+"within-basin interpolation, NOT transfer",OLS,barataria,without_spatial_residual,5386,0.188808,2.22687,1.38404,-0.0100257
+"within-basin interpolation, NOT transfer",OLS,barataria,with_spatial_residual,5386,0.185007,2.23208,1.38935,0.0173794
+"within-basin interpolation, NOT transfer",OLS,breton,without_spatial_residual,3206,0.174241,2.01476,1.34734,0.0290637
+"within-basin interpolation, NOT transfer",OLS,breton,with_spatial_residual,3206,0.168838,2.02134,1.35281,0.00305402
+"within-basin interpolation, NOT transfer",OLS,terrebonne,without_spatial_residual,4104,0.124956,1.91538,1.15701,-0.00494067
+"within-basin interpolation, NOT transfer",OLS,terrebonne,with_spatial_residual,4104,0.119249,1.92162,1.16706,-0.013483
+"within-basin interpolation, NOT transfer",HGBR_L1_Mono,POOLED,without_spatial_residual,12696,0.204125,2.04047,1.13503,0.0628895
+"within-basin interpolation, NOT transfer",HGBR_L1_Mono,POOLED,with_spatial_residual,12696,0.199005,2.04702,1.16428,0.0260938
+"within-basin interpolation, NOT transfer",OLS,POOLED,without_spatial_residual,12696,0.175227,2.07718,1.30138,0.00148891
+"within-basin interpolation, NOT transfer",OLS,POOLED,with_spatial_residual,12696,0.170582,2.08302,1.30827,0.0037856

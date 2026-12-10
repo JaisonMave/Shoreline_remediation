@@ -167,3 +167,42 @@ predictors would.
 **Collinearity**
 - Variance inflation factors: log directional fetch 97, log wave power 68, log fetch 46, Gustav/Ike distance about 19.
 - Individual exposure coefficients are not interpretable. Only their combined prediction is evaluated.
+
+## 8. Owner-requested R² programme (X-P1, X-S1, X-I1; pre-registered as D6)
+Code: `validation/v8_3_physical_r2.py`. Outputs: `results/v8_3_experiments/physical_r2/`. The headline R² and RMSE
+values were recomputed independently with scikit-learn.
+
+**X-P1: spatial-context predictors**
+- Predictors: means within a 300 m, 1 km and 2 km radius, a pre-rate standard deviation, and distance to open water.
+- Cohort and folds: P-BENCH, 12,696 cells, leave-one-basin-out.
+- Result: no arm beats OLS_M1, whose held-out R² is 0.084.
+
+| Arm | Held-out R² | RMSE | ΔR² vs OLS_M1 [90%] |
+|---|---|---|---|
+| P1:ExtraTrees (best) | 0.074 | 2.201 | −0.011 [−0.026, +0.005] |
+| P1:OLS | 0.057 | — | — |
+| P1:HGBR | 0.058 | — | — |
+
+- Bias-controlled variants do no better.
+- The gate run on the best arm fails GP1, GP2 and GP3.
+- Context features overfit basin-specific structure and do not transfer.
+
+**X-S1: spatial support (separately labelled targets, never gated)**
+- Aggregating to 500 m, 1 km or 2 km blocks does not raise R². OLS_M1 gives 0.078, 0.066 and 0.064; refits give
+  0.05–0.07.
+- The observed standard deviation falls only from 2.29 to 1.96 m/yr, so the unexplained variance is spatially coherent
+  within each basin rather than independent cell noise.
+- This qualifies the X-D0 noise reading.
+
+**X-I1: within-basin interpolation (quarantined, not transfer)**
+- Even with observed cells in the same basin, the best model (HGBR on P1 features) reaches only R² 0.204 pooled
+  (0.18–0.22 per basin).
+- A spatial residual model adds nothing.
+
+**Implication for the owner's 0.7 target**
+- No model, feature set or support scale reaches it with the current predictors and single-interval target. Neither
+  transfer nor interpolation exceeds 0.21.
+- The variance that remains is coherent at kilometre scale but is not explained by any available forecast-time
+  predictor.
+- The next step is new data: a second NAIP interval for a temporal test (2015 and 2019 imagery is reachable; see
+  `docs/V8_3_DATA_ACQUISITION_R2.md`), and hydrodynamic forcing. The WIS hindcast is blocked here.

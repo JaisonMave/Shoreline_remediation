@@ -1,0 +1,3 @@
+arm,n,r2,rmse,mae,bias,coverage,winkler,r2_minus_OLS_M1,lo90,hi90,heavy_mae,rmse_terrebonne,rmse_barataria,rmse_breton,coverage_terrebonne,coverage_barataria,coverage_breton,GP1_r2_ci_above_0,GP2_basin_rmse_within_2pct,GP3_mae_and_bias,GP4_heavy_mae,GP5_intervals,GP6_plausible,point_gates_pass,all_gates_pass,disclosure
+OLS_M1,12696,0.0841991,2.18881,1.29558,0.00942969,0.90052,11.2981,0,0,0,1.04655,1.98475,2.31919,2.21216,0.918616,0.901597,0.875546,,True,True,True,True,True,,,comparator
+P1:ExtraTrees,12696,0.07367,2.20136,1.3387,-0.0157011,0.897999,11.2997,-0.0105291,-0.0264517,0.00466514,0.997261,2.04793,2.31372,2.19732,0.905945,0.898812,0.886463,False,False,False,True,True,True,False,False,post-selection (best X-P1 arm by pooled R2 chosen on the same cells)
