@@ -1,0 +1,7 @@
+model,basin,n,I,p_perm,n_pairs
+OLS_M1,barataria,5386,0.355127,0.005,19625
+OLS_M1,breton,3206,0.467366,0.005,8977
+OLS_M1,terrebonne,4104,0.4316,0.005,15927
+E2_OLS,barataria,4899,0.376384,0.005,18058
+E2_OLS,breton,2684,0.477818,0.005,7554
+E2_OLS,terrebonne,3465,0.358039,0.005,13392

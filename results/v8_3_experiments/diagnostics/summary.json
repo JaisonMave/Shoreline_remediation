@@ -1,0 +1,22 @@
+{
+ "vif_E2": {
+  "water_1km_2010": 5.904755421343214,
+  "water_250m_2010": 7.816096170597182,
+  "log_fetch": 45.47397094209436,
+  "pre_rate": 1.1981154016092492,
+  "log_wave_power": 68.02536472862141,
+  "log_wave_power_onshore": 12.401682966311405,
+  "log_dir_fetch": 97.33143841528226,
+  "wave_height_mean_m": 10.37055526003055,
+  "prestorm_gustav2008_min_dist_km": 19.31952470125035,
+  "prestorm_ike2008_min_dist_km": 19.005346828228106,
+  "shore_cos_to_dom_wave_dir": 1.9987944597627716,
+  "land_frac_100m": 2.6496657821968954,
+  "land_frac_500m": 10.809714928593161,
+  "edge_px_density_250m_per_km2": 2.1910171753406495,
+  "n_land_patches_500m_min10px": 1.776085737269742,
+  "shore_gradmag_per_m": 1.843774779263256
+ },
+ "n_cohort": 11048,
+ "note": "gamma_over_variance at 100 m: share of variance differing between adjacent 100 m cells; an indicator, not a formal measurement-error estimate. Learning curve and VIF are descriptive."
+}
