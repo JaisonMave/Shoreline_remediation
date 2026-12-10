@@ -98,8 +98,14 @@ def _headline_table(lb: pd.DataFrame, pillar: str) -> pd.DataFrame:
     t = t.rename(columns={"model": "Model", "status": "Status", "protocol": "Validation protocol", "r2": "Held-out R2", "rmse": "Held-out RMSE",
                           "mae": "MAE", "bias": "Bias (pred - obs)", "skill_rmse": "RMSE skill vs baseline", "coverage": "Interval coverage",
                           "baseline": "Baseline"})
-    return t[["Model", "Status", "Held-out R2", "Held-out RMSE", "observations / groups", "Validation protocol", "MAE", "Bias (pred - obs)",
-              "RMSE skill vs baseline", "Baseline", "Interval coverage"]]
+    cols = ["Model", "Status", "Held-out R2", "Held-out RMSE", "observations / groups", "Validation protocol", "MAE", "Bias (pred - obs)",
+            "RMSE skill vs baseline", "Baseline", "Interval coverage"]
+    if "r2_study_weighted" in t:          # biological: study-weighted metrics are the primary benchmark statistics
+        t = t.rename(columns={"Held-out R2": "Held-out R2 (observation-weighted)", "Held-out RMSE": "Held-out RMSE (observation-weighted)",
+                              "r2_study_weighted": "Held-out R2 (study-weighted)", "rmse_study_weighted": "Held-out RMSE (study-weighted)"})
+        cols = ["Model", "Status", "Held-out R2 (study-weighted)", "Held-out RMSE (study-weighted)", "Held-out R2 (observation-weighted)",
+                "Held-out RMSE (observation-weighted)"] + cols[4:]
+    return t[cols]
 
 
 def _pillar_tab(pillar: str) -> None:

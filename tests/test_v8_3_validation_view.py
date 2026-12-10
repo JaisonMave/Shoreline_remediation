@@ -163,3 +163,13 @@ def test_evidence_page_links_to_view():
     btn[0].click().run()
     assert not at.exception, at.exception
     assert at.session_state["page"] == "evidence" and at.session_state["sr_subpage"] == "validation_v8_3"
+
+
+def test_biological_study_weighted_metrics_exposed():
+    """B-BENCH headline statistics are study-weighted; both sources expose them next to observation-weighted values."""
+    from src.shoreline_remediation import v8_3_validation_data as VD
+    v = VD.pillar_leaderboard("biological", source="validation", cohort="all").set_index("model")
+    assert abs(v.loc["M1", "r2_study_weighted"] - 0.027797) < 1e-5 and abs(v.loc["M0", "r2_study_weighted"] + 0.1227) < 1e-4
+    assert abs(v.loc["M1", "r2"] + 0.030628) < 1e-5                      # observation-weighted, negative kept
+    e = VD.pillar_leaderboard("biological", source="experiments", cohort="all").set_index("model")
+    assert abs(e.loc["B3", "rmse_study_weighted"] - 0.587) < 1e-3

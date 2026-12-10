@@ -122,8 +122,8 @@ LEADERBOARD_COLUMNS = ["source", "cohort", "model", "status", "protocol", "n_obs
 
 
 def _frame(rows: list[dict]) -> pd.DataFrame:
-    df = pd.DataFrame(rows, columns=LEADERBOARD_COLUMNS)
-    return df
+    extra = [c for c in ("r2_study_weighted", "rmse_study_weighted") if any(c in r for r in rows)]
+    return pd.DataFrame(rows, columns=LEADERBOARD_COLUMNS + extra)
 
 
 def _row(pillar, source, cohort, model, n_obs, n_groups, r2, rmse, mae, bias, skill, coverage=np.nan, scale="") -> dict:
@@ -182,8 +182,13 @@ def _lb_biological(source: str, cohort: str | None) -> pd.DataFrame:
             d = _read_csv(_path(source, "vegetation", fname))
             pooled = d[(d["scope"] == "pooled") & (d["weighting"] == "unweighted") & (d["transform"] == "log response ratio")]
             d = d[d["transform"] == "log response ratio"]     # the file also holds back-transformed (cover ratio) rows
-            rows += [_row("biological", source, sub, r.model, int(r.n), _n_groups(d, r.model, "study"), r.r2, r.rmse, r.mae, r.bias,
-                          r.skill_rmse, np.nan, "target") for r in pooled.itertuples()]
+            sw = d[(d["scope"] == "pooled") & (d["weighting"] == "equal_per_group(study)")].set_index("model")
+            for r in pooled.itertuples():
+                row = _row("biological", source, sub, r.model, int(r.n), _n_groups(d, r.model, "study"), r.r2, r.rmse, r.mae,
+                           r.bias, r.skill_rmse, np.nan, "target")
+                row["r2_study_weighted"] = sw["r2"].get(r.model, np.nan)
+                row["rmse_study_weighted"] = sw["rmse"].get(r.model, np.nan)
+                rows.append(row)
         return _frame(rows)
     d = _read_csv(_path(source, "biological", "leaderboard.csv"))
     if cohort:
@@ -193,8 +198,10 @@ def _lb_biological(source: str, cohort: str | None) -> pd.DataFrame:
         base = g.loc[g["model"] == "M0", "rmse_obs"]
         for r in g.itertuples():
             skill = (1 - r.rmse_obs / base.iloc[0]) if len(base) else np.nan
-            rows.append(_row("biological", source, sub, r.model, int(r.n), int(r.n_studies), r.r2_obs, r.rmse_obs, r.mae_obs, r.bias,
-                             skill, np.nan, "target"))
+            row = _row("biological", source, sub, r.model, int(r.n), int(r.n_studies), r.r2_obs, r.rmse_obs, r.mae_obs, r.bias,
+                       skill, np.nan, "target")
+            row["r2_study_weighted"], row["rmse_study_weighted"] = r.r2_study, r.rmse_study
+            rows.append(row)
     return _frame(rows)
 
 
