@@ -73,3 +73,28 @@ See §6 at release.
   cards). Chip text inherits the primary text colour.
 - Keyboard: all new controls are native Streamlit widgets (focusable, labelled); the coordinate lookup is a form
   submitted with Enter or the Find button.
+
+## V8.2 module map (as delivered)
+
+All new logic is pure (no Streamlit) with a thin `ui_*` presentation module; `run_decision()` remains the single engine
+and nothing below recalculates its outputs.
+
+| Concern | Logic (pure) | Presentation | Where in the dashboard |
+|---|---|---|---|
+| Guided steps (WP02) | `guided_assessment.py` | `site_view._progress_panel` | Remediation Advisor, above results |
+| Research map filters / lookup (WP03/04) | `research_layers.filter_blocks`, `locate` | `ui_research_layers` (segmented sections) | Evidence & Confidence → Research layers |
+| Multi-site workspace (WP05) | `multisite.py` | `ui_multisite.py` | Explore Shorelines → *Several sites (compare)* |
+| Site profile (WP06) | `site_profile.py` | `ui_multisite` per-site expander | same |
+| Advisor option profile (WP07) | `advisor_view.option_profile_rows` | `ui_results` section 4 | Remediation Advisor |
+| Recovery labels (WP08) | `recovery_view.pah_scope_reasons` | `ui_results` trajectories | Remediation Advisor |
+| Observation updating (WP10) | `assimilation.compatibility`, `update` | `ui_research_layers._updating` | Research layers → Observation updating |
+| Monitoring checklist (WP10) | `monitoring_checklist.py` | `ui_results._monitoring_checklist` | Advisor section 6 (CSV download) |
+| Tide control (WP11) | `validation/v8_2_tide_controlled_monitoring.py` → `results/v8_2_tide/`; `research_layers.tide_control_*` | `ui_research_layers._tide_control` | Research layers → Landsat monitoring |
+| Model performance (WP13) | `model_performance.py` | `ui_model_performance.py` | Evidence & Confidence → Model performance |
+| Reviewer packages (WP15) | `scripts/v8_2_build_reviewer_packages.py`, `review_agreement.py` | existing `apps/` | offline packages |
+| Assessment record (WP16) | `assessment_report.py` | `ui_results._scenario_row` ZIP button | Remediation Advisor header |
+| Performance / distribution (WP17/18) | `scripts/v8_2_perf.*`, `scripts/v8_2_public_snapshot_manifest.py` | — | — |
+| Verification (WP19) | `scripts/v8_2_case_matrix.py`, `scripts/v8_2_browser_checks.js` | — | — |
+
+Imports of the new views are lazy (inside the branch that draws them) so pages that do not show them pay no import
+cost (`docs/V8_2_PERFORMANCE_REPORT.md`).
