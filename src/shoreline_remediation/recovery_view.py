@@ -296,7 +296,27 @@ def _pah_support(oiling_class: str) -> tuple | None:
     return float(med.min()), float(med.max())
 
 
-def pah_decline_panel(oiling: str) -> Panel:
+PAH_DECLINE_EVIDENCE_OUT = ("Experimental: extrapolation of pah_decline_v1 outside the area of its Deepwater Horizon stations (shown at the "
+                            "owner's request); not a validated prediction")
+
+
+def pah_scope_reasons(site: dict, oiling: str) -> list:
+    """V8.2 WP08: reasons the PAH decline reference is an extrapolation at this site (empty when the site lies inside the box of the
+    Deepwater Horizon PAH stations and of the stations of its own oiling class). Presentation label only; no number changes."""
+    from src.shoreline_remediation import applicability as ap
+    try:
+        lat, lon = float(site.get("lat")), float(site.get("lon"))
+    except (TypeError, ValueError):
+        return ["site has no coordinates, so Deepwater Horizon context cannot be confirmed"]
+    if not (lat == lat and lon == lon):
+        return ["site has no coordinates, so Deepwater Horizon context cannot be confirmed"]
+    b = ap.PAH_DWH_STATION_BOX
+    if not (b["lat_min"] <= lat <= b["lat_max"] and b["lon_min"] <= lon <= b["lon_max"]):
+        return ["site lies outside the area of the Deepwater Horizon PAH stations (northern Gulf of Mexico, Louisiana to Alabama)"]
+    return ap.pah_class_scope_reasons(oiling, lat, lon)
+
+
+def pah_decline_panel(oiling: str, outside_reasons: list | None = None) -> Panel:
     """DIVER soil PAH-sum decline reference for the cell's SCAT class: index 100 at the first sampling campaign, first-order decline
     with the class decline rate k and its 90% interval. No treatment variable; supported only between the first and last campaign."""
     p = Panel("pah_index", "Soil PAH sum, decline reference", "index",
@@ -320,7 +340,8 @@ def pah_decline_panel(oiling: str) -> Panel:
                            "all management and natural loss at DIVER stations of this SCAT class; no treatment variable, so not labelled untreated",
                            "90% interval of the class decline rate k (half-life 90% interval), applied to the index",
                            "pah_decline_v1 (results/pah_decline/by_oiling_class.csv; models/pah_decline_v1.json)",
-                           "Validated within Deepwater Horizon only (held-out stations); a decline of the sum, not shown degradation",
+                           ("Validated within Deepwater Horizon only (held-out stations); a decline of the sum, not shown degradation"
+                            if not outside_reasons else PAH_DECLINE_EVIDENCE_OUT + ". " + " ".join(outside_reasons)),
                            f"{oiling} oiling class, northern Gulf marsh, one spill"))
     return p
 
@@ -345,7 +366,7 @@ def build(site_row: dict | None, report, statuses: dict | None = None, deployed:
     else:
         panels += [Panel("vegetation", "Total vegetation cover", "%", unavailable="Treatment-specific vegetation cover is unavailable: the field plots are heavily oiled marsh only."),
                    Panel("pah", "Soil PAH, concentration", "mg/kg", unavailable="Treatment-specific PAH estimates are unavailable: the field plots are heavily oiled marsh only.")]
-    panels.append(pah_decline_panel(oiling.replace("_", " ")))
+    panels.append(pah_decline_panel(oiling.replace("_", " "), pah_scope_reasons(site, oiling) or None))
     pah = panels[2]
     if heavy and pah.series:
         pah.missing = [("Treatment-specific PAH decline curve", "PAH measured on treated and untreated plots at three or more times, or a PAH model with a treatment variable"),

@@ -161,3 +161,49 @@ def monitoring_items(natural, report, codes, esi: str) -> list:
         items = [f"To support a comparison, the evidence table lists as missing: {x}" for x in
                  dict.fromkeys(str(r["missing_information"]).split(" | ")[0] for r in evidence_for(codes, esi)) if x]
     return items[:6]
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# V8.2 WP07: one row per option with potential harm, prerequisite, evidence strength and availability of a quantitative effect.
+# Read-only over the evidence matrix and the pipeline's own prerequisite table; nothing is classified or ranked here.
+RESPONSE_STAGE_LIMITATION = ("The option catalogue does not record whether a method belongs to immediate response, cleanup, "
+                             "restoration or monitoring, so no such grouping is shown and none is inferred.")
+PROFILE_NOTE = ("Per-option summary read from the evidence matrix and the pipeline's prerequisite table. 'Quantitative effect' says "
+                "whether the matrix holds a method-passed treatment-effect comparison; it is not a statement that the option works. "
+                + RESPONSE_STAGE_LIMITATION)
+
+
+def quantitative_effect_text(methods_passed: str) -> str:
+    """Plain statement of whether the matrix has a quantitative treatment-effect comparison for an option."""
+    mp = str(methods_passed or "").strip()
+    if not mp or mp == "none":
+        return "None: no treatment-effect comparison passed a method"
+    if "M2" in mp:
+        return "Comparison passed a method (see evidence table, not an effect claim): " + mp
+    return "Descriptive only, no effect estimate: " + mp
+
+
+def prerequisites() -> dict:
+    """{option code: method it presupposes} from decision_pipeline's own table (empty if the table is not exposed)."""
+    from src.shoreline_remediation import decision_pipeline as DP
+    return dict(getattr(DP, "_PREREQUISITE", {}) or {})
+
+
+def option_profile_rows(codes, esi: str, category_by_code: dict | None = None) -> list:
+    """[{Option, Assessment category, Potential harm, Prerequisite, Evidence strength, Quantitative effect, Evidence sources}] for the
+    option codes present in the matrix of this habitat, in the given order."""
+    pre = prerequisites()
+    out = []
+    for r in evidence_for(codes, esi):
+        code = r["technique_code"]
+        out.append({
+            "Option": r["technique_label"],
+            "Assessment category": (category_by_code or {}).get(code, "not stated"),
+            "Potential harm": r["potential_harm"] or "not stated",
+            "Prerequisite": ("presupposes " + E.plain_name(pre[code])) if code in pre else "none recorded",
+            "Evidence strength": f"{r['counted_independent_studies_max']} counted independent stud(ies) at most; "
+                                 f"{r['studies_if_ai_verified_max']} if AI-extracted rows were verified",
+            "Quantitative effect": quantitative_effect_text(r["methods_passed"]),
+            "Habitat applicability": r["applicability_limitations"] or "not stated",
+        })
+    return out

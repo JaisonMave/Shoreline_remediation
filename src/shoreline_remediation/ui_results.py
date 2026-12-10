@@ -616,6 +616,12 @@ def _advisor_sections(report, m: B.BoardModel, comps: dict, rec: dict, ctx: dict
         st.caption(f"No treatment-response observations in the evidence table for: {none}.")
     if not ev:
         st.caption("No treatment-evidence matrix rows exist for this habitat; no treatment effect can be described.")
+    profile = AV.option_profile_rows(codes, esi, {n: r["status"] for n, r in by_name.items()})
+    if profile:
+        with st.expander(f"Option profile: potential harm, prerequisites and evidence strength ({len(profile)})", expanded=False,
+                         icon=":material/fact_check:"):
+            st.caption(AV.PROFILE_NOTE)
+            st.dataframe(pd.DataFrame(profile), hide_index=True, width="stretch")
     if esi == "10A":
         bj = AV.bay_jimmy_descriptive()
         with st.expander(f"Bay Jimmy field plots ({AV.BAY_JIMMY_LABEL})", expanded=False, icon=":material/table_chart:"):
