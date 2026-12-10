@@ -1,0 +1,68 @@
+{
+  "experiment_id": "E-V82-11a",
+  "status": "DESCRIPTIVE",
+  "protocol": "docs/V8_2_TIDE_CONTROLLED_MONITORING_PROTOCOL.md",
+  "c0_reproduces_v7_5": {
+    "max_abs_diff": 0.0,
+    "n_compared": 5725,
+    "missing": 0
+  },
+  "n_c0_cells_with_trend": 534,
+  "usable": {
+    "C1": {
+      "cells_with_trend": 532,
+      "share_of_c0_cells": 0.996,
+      "min_years_any_block": 6,
+      "usable": true
+    },
+    "C2": {
+      "cells_with_trend": 534,
+      "share_of_c0_cells": 1.0,
+      "min_years_any_block": 10,
+      "usable": true
+    },
+    "C3": {
+      "cells_with_trend": 399,
+      "share_of_c0_cells": 0.747,
+      "min_years_any_block": 6,
+      "usable": true
+    },
+    "C4": {
+      "cells_with_trend": 534,
+      "share_of_c0_cells": 1.0,
+      "min_years_any_block": 11,
+      "usable": true
+    },
+    "C5": {
+      "cells_with_trend": 433,
+      "share_of_c0_cells": 0.811,
+      "min_years_any_block": 5,
+      "usable": false
+    }
+  },
+  "blocks_with_majority_positive_significant_tide_coef": 2,
+  "decision": "SHOW_C1_NEXT_TO_C0",
+  "spearman_trend_vs_2010_2015_observed_rate": {
+    "C0": {
+      "rho": 0.27,
+      "p": 2.23e-10,
+      "n": 534
+    },
+    "C1": {
+      "rho": 0.246,
+      "p": 9.38e-09,
+      "n": 532
+    },
+    "C4": {
+      "rho": 0.335,
+      "p": 1.73e-15,
+      "n": 534
+    }
+  },
+  "caveats": [
+    "descriptive; spatially dependent cells; bootstrap intervals under-cover",
+    "gauges 19-49 km away",
+    "MNDWI > 0 threshold unvalidated",
+    "no marsh-loss or sea-level inference"
+  ]
+}

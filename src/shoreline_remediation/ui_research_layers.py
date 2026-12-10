@@ -97,12 +97,35 @@ def _monitoring() -> None:
         "spearman_rho_year": "Tide vs year rho", "spearman_p": "p"}), hide_index=True, width="stretch")
     st.warning("Tide check (V8.1 investigation): in five of the six blocks the tide level at image time rose over "
                "2014–2024 (about 1.3–2.0 cm per year at the gauges, which includes relative sea-level rise). A rising "
-               "water-fraction trend in these blocks can therefore partly reflect tide stage, not marsh loss. The "
-               "indicators are not tide-controlled and are not used to update any forecast.", icon=":material/waves:")
+               "water-fraction trend in these blocks can therefore partly reflect tide stage, not marsh loss. The table above "
+               "is the original indicator; the tide-controlled version (V8.2) is shown below it. Neither is used to update "
+               "any forecast.", icon=":material/waves:")
+    _tide_control()
     with st.expander("Scene-level tide stage"):
         st.dataframe(RL.scene_tide(), hide_index=True, width="stretch", height=300)
         st.caption("NOAA CO-OPS verified 6-minute water level (MLLW), linearly interpolated to the scene time at the "
                    "nearest gauge with data. Public domain (US government).")
+
+
+def _tide_control() -> None:
+    """V8.2 WP11: the pre-registered tide-controlled indicator (C1) next to the original (C0); descriptive only."""
+    ts = RL.tide_control_summary()
+    st.markdown("##### Tide-controlled comparison (V8.2, pre-registered)")
+    st.caption(f"Decision by the rule fixed before the comparison ({ts['protocol']}): **{ts['decision'].replace('_', ' ').lower()}**. "
+               "C1 keeps only scenes taken within ±0.15 m of each block's median scene tide level; C0 is the original "
+               "indicator (reproduced exactly: "
+               f"{ts['c0_reproduces_v7_5']['n_compared']:,} cell-years, largest difference "
+               f"{ts['c0_reproduces_v7_5']['max_abs_diff']}).")
+    st.dataframe(RL.tide_control_by_block().rename(columns={
+        "block": "Block", "cells_c0": "Cells C0", "trend_c0": "Median trend C0 /yr", "cells_c1": "Cells C1",
+        "trend_c1": "Median trend C1 /yr", "c1_ci90_lo": "C1 90% bootstrap low", "c1_ci90_hi": "C1 90% bootstrap high",
+        "scenes_c0": "Scenes C0", "scenes_c1": "Scenes C1", "share_sign_change": "Cells whose trend sign changed",
+        "median_tide_coef": "Per-scene tide coefficient (median, per m)", "share_pos_sig": "Cells with positive significant tide coefficient"}),
+        hide_index=True, width="stretch")
+    st.caption("Most cells are entirely water or entirely land in every annual median, so median cell trends are often 0; the "
+               "change shows in the share of cells whose trend sign changed. Bootstrap intervals treat cells as independent "
+               "and under-cover. A tide gauge 19–49 km away stands for the block. Neither indicator measures marsh loss, "
+               "and acquisition-time water levels say nothing about sea-level rise. No forecast uses either indicator.")
 
 
 def _availability() -> None:

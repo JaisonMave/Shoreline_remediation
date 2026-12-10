@@ -186,3 +186,30 @@ def locate(lat: float, lon: float, model_id: str) -> dict:
             "nearest": nearest,
             "message": f"Inside block {row['cell_2km']} ({row['basin']}): {row['status_label']} for "
                        f"{row['share']:.0%} of its {int(row['n_cells'])} cells. Block summary, not this exact point."}
+
+
+# V8.2 WP11: tide-controlled comparison (E-V82-11a, protocol committed in 83e14e7 before the comparison was run).
+TIDE_CONTROL = ROOT / "results/v8_2_tide"
+
+
+@lru_cache(maxsize=1)
+def tide_control_summary() -> dict:
+    return json.loads((TIDE_CONTROL / "summary.json").read_text(encoding="utf-8"))
+
+
+def tide_control_by_block() -> pd.DataFrame:
+    """Per block: median cell trend for the original indicator (C0) and the selected control (C1, scenes within
+    +/-0.15 m of the block's median scene tide), cells kept, scenes kept, and the share of cells whose trend sign changed."""
+    b = pd.read_csv(TIDE_CONTROL / "block_summary.csv", dtype={"block": str})
+    r = pd.read_csv(TIDE_CONTROL / "retention.csv", dtype={"block": str})
+    p = pd.read_csv(TIDE_CONTROL / "paired_change.csv", dtype={"block": str})
+    t = pd.read_csv(TIDE_CONTROL / "tide_effect.csv", dtype={"block": str})
+    out = b[b.control == "C0"][["block", "n_cells", "median_trend"]].rename(columns={"n_cells": "cells_c0", "median_trend": "trend_c0"})
+    c1 = b[b.control == "C1"][["block", "n_cells", "median_trend", "ci90_lo", "ci90_hi"]].rename(
+        columns={"n_cells": "cells_c1", "median_trend": "trend_c1", "ci90_lo": "c1_ci90_lo", "ci90_hi": "c1_ci90_hi"})
+    sc = r[r.control.isin(["C0", "C1"])].pivot(index="block", columns="control", values="scenes_selected").reset_index()
+    sc.columns = ["block", "scenes_c0", "scenes_c1"]
+    sign = p[p.control == "C1"][["block", "share_sign_change"]]
+    out = out.merge(c1, on="block").merge(sc, on="block").merge(sign, on="block", how="left").merge(
+        t[["block", "median_tide_coef", "share_pos_sig"]], on="block", how="left")
+    return out

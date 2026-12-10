@@ -163,7 +163,7 @@ def _trends(cy: pd.DataFrame) -> dict:
 
 def analyse() -> dict:
     sites = _sites()
-    tide = pd.read_csv(TIDE, dtype={"block": str}).set_index("scene")
+    tide_all = pd.read_csv(TIDE, dtype={"block": str})
     scenes = pd.read_csv(ROOT / "results/v7_5_monitoring/scenes_used.csv", dtype={"block": str})
     v75 = pd.read_csv(ROOT / "results/v7_5_monitoring/cell_year_indicators.csv", dtype={"block": str, "cell": str})
     rng = np.random.default_rng(SEED)
@@ -172,7 +172,8 @@ def analyse() -> dict:
     for b in V.BLOCKS:
         z = np.load(CACHE / f"{b}.npz")
         stack, sc, cell_of = z["mndwi"], z["scene"], z["cell_of"]
-        meta = scenes.set_index("scene").loc[sc]
+        meta = scenes[scenes.block == b].drop_duplicates("scene").set_index("scene").loc[sc]
+        tide = tide_all[tide_all.block == b].drop_duplicates("scene").set_index("scene")
         years = meta.year.to_numpy()
         month = pd.to_datetime(meta.datetime, format="ISO8601").dt.month.to_numpy()
         tl = tide.reindex(sc).water_level_m_mllw.to_numpy(dtype=float)
