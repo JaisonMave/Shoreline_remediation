@@ -4,7 +4,7 @@ A page-by-page map of the current dashboard (`streamlit run src/shoreline_remedi
 widget keys were read from the code; file names are given so each can be re-checked. Task-oriented instructions are in
 `docs/V8_2_USER_GUIDE.md`; the architecture is in `docs/V8_2_ARCHITECTURE.md`. This guide does not claim that any
 control was exercised in a browser beyond the real-browser audit recorded in `docs/V8_2_ARCHITECTURE.md` section 2 and the
-screenshots listed in section 7.
+screenshots listed in section 8.
 
 ## 1. Navigation and URLs
 
@@ -151,6 +151,10 @@ Real-browser captures (Chromium, desktop 1440x900 and phone) from `scripts/v8_2_
 - After: `docs/v8_2_screenshots/after/after_desktop_{landing,overview,site,evidence}.png`,
   `after_mobile_{landing,overview,site,evidence}.png`, `desktop_evidence_research_layers.png`.
 
-The element screenshots of the Research layers tab paint only the viewport-visible part. The multi-site workspace, Model
-performance tab and assessment record download have unit tests (`tests/test_v8_2_*.py`) and no dedicated screenshot in
-this folder.
+- Final (WP19): `docs/v8_2_screenshots/final/final_{desktop,mobile}_{landing,overview,site,evidence}.png`,
+  `desktop_multisite.png` (multi-site workspace after importing two sites) and `desktop_model_performance.png`.
+  Interactive browser checks (`scripts/v8_2_browser_checks.js`, results in `results/v8_2_verification/browser_checks.json`)
+  imported sites in the multi-site mode, opened the Model performance tab and ran the Advisor to the assessment-record ZIP
+  button and the monitoring checklist, with no exception or page error.
+
+The element screenshots of the Research layers tab paint only the viewport-visible part.
