@@ -1,0 +1,197 @@
+{
+ "experiments": [
+  "X-LT1",
+  "X-LT2"
+ ],
+ "n_panel": 12696,
+ "deviations": [
+  "D1: the 2015-2023 rate used for repeatability is (land_2015 - land_2023) * 100 / years between the two flight dates on the LT-cell cohort (cells passing the 2010->2023 filters), i.e. no separate 2015->2023 block-share filter is applied. 2010-2015 rate = the P-BENCH `rate` column. Out-of-fold R2 is that of a univariate OLS y_1523 ~ rate_1015 (identity-prediction R2 is also reported).",
+  "D2: a SCAT segment can span two basins (a segment code occurs in more than one basin). Units for LT-seg are (basin, segment) pairs so that every unit sits in exactly one LOBO fold; the >= 5 cells rule applies per unit.",
+  "D3: LT-seg and LT-1km models are fitted to unit means of the E0/E2 predictors (and of the target); the inner tuning groups are the unit itself (segments) or the enclosing 2 km block (1 km blocks); the bootstrap groups are the same (cell and 1 km: 2 km block; segment: the unit).",
+  "D4: PM2 exposure f(edge) = (edge_px_density_250m_per_km2)^k, exact form decided before running: log R = log c + m log P + k log(edge density), fitted on R > 0 rows by bounded least squares (scipy lsq_linear) with m in [0.5, 2] (registered) and k in [0, 2] (bound chosen by me: exposure must not reduce erosion). Predictions exp(log c) P^m edge^k for ALL rows (R <= 0 rows included in scoring); no smearing/back-transformation bias correction (geometric-mean prediction). The registered land-fraction proxy variant is not run.",
+  "D5: PM3 reuses v8_3_physical_experiments.PhysResidual unchanged (power column = wave_power_onshore_w_m, inner OOF grouped by the arm's tuning group, HGBR_L1 residual learner with the spec's monotone terms on E2).",
+  "D6: GP1-GP6 analogues reuse the gate_table formulas (comparator = E0 OLS on the same target). GP5 needs intervals: 90% cross-conformal intervals (leave-one-basin-out calibration) are computed only for the arms that are gated (post-selection best LT1 arm, best LT2 arm, and the comparator). GP4 (heavy-oiling MAE) uses cells with max_oiling == Heavy, and for segment/block units those whose modal max_oiling is Heavy; not evaluable (None) with fewer than 30 such rows. Gates are evaluated on LOBO only (interpolation is never gated). All gate results are post-selection on the same cells and cannot support promotion; the Texas hold-out is untouched.",
+  "D7: ExtraTrees uses mb.ForestModel('et', n_estimators=300, max_depth=6, min_samples_leaf=50, max_features=1.0) as in X-P1 (no inner tuning). Within-basin interpolation folds: mb.grouped_folds over 2 km blocks (cells) or over units (segments, 1 km blocks), per basin.",
+  "D8: LT-cell cohort = P-BENCH cells with a 2023 record passing valid_fraction >= 0.9 and the 1 km block-share filter |share_2023 - share_2010| <= 0.15 (the 2010 edge/valid filters hold by P-BENCH construction). The 0.20 QC variant uses the *_qc020 files with identical filters."
+ ],
+ "identity_2010_2015_vs_p2_max_abs_diff": {
+  "terrebonne_2010": 0.0,
+  "terrebonne_2015": 0.0,
+  "barataria_2010": 0.0,
+  "barataria_2015": 0.0,
+  "breton_2010": 0.0,
+  "breton_2015": 0.0
+ },
+ "n_boot": 2000,
+ "label": "post-selection gate evaluation on the same cells; no promotion possible; Texas hold-out unspent",
+ "qc010": {
+  "attrition": [
+   {
+    "basin": "barataria",
+    "n_panel": 5386,
+    "has_record": 5342,
+    "pass_edge_0.1_0.9": 5342,
+    "pass_valid_0.9_both": 5340,
+    "pass_block_share_0.15": 4536,
+    "variant": "qc010"
+   },
+   {
+    "basin": "breton",
+    "n_panel": 3206,
+    "has_record": 3140,
+    "pass_edge_0.1_0.9": 3140,
+    "pass_valid_0.9_both": 3135,
+    "pass_block_share_0.15": 2933,
+    "variant": "qc010"
+   },
+   {
+    "basin": "terrebonne",
+    "n_panel": 4104,
+    "has_record": 4053,
+    "pass_edge_0.1_0.9": 4053,
+    "pass_valid_0.9_both": 4053,
+    "pass_block_share_0.15": 3755,
+    "variant": "qc010"
+   },
+   {
+    "basin": "ALL",
+    "n_panel": 12696,
+    "has_record": 12535,
+    "pass_edge_0.1_0.9": 12535,
+    "pass_valid_0.9_both": 12528,
+    "pass_block_share_0.15": 11224,
+    "variant": "qc010"
+   }
+  ],
+  "n_units": {
+   "LT-cell": 11224,
+   "LT-seg": 418,
+   "LT-1km": 803
+  },
+  "n_segments_spanning_basins_in_panel": 2,
+  "repeatability": [
+   {
+    "level": "cell",
+    "n": 11224,
+    "pearson_r": 0.08757565374297113,
+    "spearman_rho": 0.2864463248325231,
+    "r2_oof_ols": 0.003932165581093328,
+    "r2_identity": -1.0368338521621987,
+    "sd_1015": 2.056857187410374,
+    "sd_1523": 1.8542006054996885,
+    "folds": "grouped 5-fold by 2 km block",
+    "variant": "qc010"
+   },
+   {
+    "level": "seg",
+    "n": 418,
+    "pearson_r": 0.1289648124484615,
+    "spearman_rho": 0.3152930214323933,
+    "r2_oof_ols": -0.0036833135399416683,
+    "r2_identity": -0.945820650930635,
+    "sd_1015": 1.4838483332101844,
+    "sd_1523": 1.338365526127494,
+    "folds": "5-fold over units (grouped)",
+    "variant": "qc010"
+   },
+   {
+    "level": "1km",
+    "n": 803,
+    "pearson_r": 0.21970238802499578,
+    "spearman_rho": 0.3422792343503243,
+    "r2_oof_ols": 0.045805740687932195,
+    "r2_identity": -1.1151294349738836,
+    "sd_1015": 1.560405371105541,
+    "sd_1523": 1.2019048569571573,
+    "folds": "5-fold over units (grouped)",
+    "variant": "qc010"
+   }
+  ],
+  "runtime_s": 417
+ },
+ "qc020": {
+  "attrition": [
+   {
+    "basin": "barataria",
+    "n_panel": 5386,
+    "has_record": 5386,
+    "pass_edge_0.1_0.9": 5386,
+    "pass_valid_0.9_both": 5386,
+    "pass_block_share_0.15": 4540,
+    "variant": "qc020"
+   },
+   {
+    "basin": "breton",
+    "n_panel": 3206,
+    "has_record": 3206,
+    "pass_edge_0.1_0.9": 3206,
+    "pass_valid_0.9_both": 3206,
+    "pass_block_share_0.15": 3001,
+    "variant": "qc020"
+   },
+   {
+    "basin": "terrebonne",
+    "n_panel": 4104,
+    "has_record": 4104,
+    "pass_edge_0.1_0.9": 4104,
+    "pass_valid_0.9_both": 4104,
+    "pass_block_share_0.15": 3756,
+    "variant": "qc020"
+   },
+   {
+    "basin": "ALL",
+    "n_panel": 12696,
+    "has_record": 12696,
+    "pass_edge_0.1_0.9": 12696,
+    "pass_valid_0.9_both": 12696,
+    "pass_block_share_0.15": 11297,
+    "variant": "qc020"
+   }
+  ],
+  "n_units": {
+   "LT-cell": 11297,
+   "LT-seg": 423,
+   "LT-1km": 810
+  },
+  "n_segments_spanning_basins_in_panel": 2,
+  "repeatability": [
+   {
+    "level": "cell",
+    "n": 11297,
+    "pearson_r": 0.08712904071004582,
+    "spearman_rho": 0.28173299482665026,
+    "r2_oof_ols": 0.005119639804583187,
+    "r2_identity": -1.0580714417060637,
+    "sd_1015": 2.0823050802969765,
+    "sd_1523": 1.8610457076102507,
+    "folds": "grouped 5-fold by 2 km block",
+    "variant": "qc020"
+   },
+   {
+    "level": "seg",
+    "n": 423,
+    "pearson_r": 0.11209497802271498,
+    "spearman_rho": 0.2958836646048999,
+    "r2_oof_ols": -0.006704066078083715,
+    "r2_identity": -1.0377937304913192,
+    "sd_1015": 1.5154758276799656,
+    "sd_1523": 1.3335099104557655,
+    "folds": "5-fold over units (grouped)",
+    "variant": "qc020"
+   },
+   {
+    "level": "1km",
+    "n": 810,
+    "pearson_r": 0.22297247733808448,
+    "spearman_rho": 0.34982343732791465,
+    "r2_oof_ols": 0.04847638029907064,
+    "r2_identity": -1.0805155314011476,
+    "sd_1015": 1.5556822990541666,
+    "sd_1523": 1.209615746123413,
+    "folds": "5-fold over units (grouped)",
+    "variant": "qc020"
+   }
+  ],
+  "runtime_s": 357
+ }
+}

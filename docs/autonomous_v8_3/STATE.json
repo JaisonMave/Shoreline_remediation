@@ -1,22 +1,22 @@
 {
-  "programme_status": "IN_PROGRESS",
+  "programme_status": "COMPLETE",
   "programme": "V8.3 Scientific Model Enhancement and Integrated Shoreline Recovery Framework",
   "baseline_sha": "d3e075764c676849b66cb210844f6ad5e41f46ef",
   "baseline_branch": "model_v8.1",
   "branch": "model_v8.1",
   "expected_packages": 21,
   "milestone": "V8.3",
-  "current_task": "WP20 X-LT1/X-LT2",
-  "next_action": "NAIP extraction for the end year, then X-LT1 models and X-LT2 process models",
+  "current_task": null,
+  "next_action": "None registered. A higher erosion R\u00b2 needs new repeat-survey data or owner authorisation (see HANDOFF session 3).",
   "pending_tests": [],
   "blockers": [],
   "last_verified_remote_sha": "1b9af2387e1d5d5e1e73893bfd71f6f873337667",
   "lock": {
     "holder_session": "session_01MX3A3Szd5zYxfyHf3Ucofi",
-    "heartbeat_utc": "2026-12-10T19:00:00Z",
+    "heartbeat_utc": "2026-12-10T23:59:00Z",
     "stale_after_hours": 3
   },
-  "updated_utc": "2026-12-10T23:30:00Z",
+  "updated_utc": "2026-12-10T23:59:00Z",
   "continuation": {
     "mechanism": "none",
     "trigger_id": null,

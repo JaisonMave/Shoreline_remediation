@@ -50,3 +50,22 @@
   - WP15: set STATE to COMPLETE once the owner accepts.
   - Optional new benchmark, owner decision needed: multi-decadal or segment-scale retreat target from NAIP 2010–2023
     (about hundreds of tiles; data reachable).
+
+## 2026-12-10 session 3: X-LT1 / X-LT2 (owner: "improve process representation … reach 0.7")
+- Pre-registered X-LT1 (2010–2023 retreat at cell, segment and 1 km scale) and X-LT2 (wave-power laws PM1–PM3) were run
+  by a Sonnet agent. Files: validation/v8_3_long_term.py, tests/test_v8_3_long_term.py (6 passed),
+  results/v8_3_experiments/long_term/ (9 MB).
+- The orchestrator independently recomputed R² from the held-out predictions with sklearn r2_score and confirmed that
+  each basin was predicted by a model that excluded it. The values match.
+- Result: best leave-one-basin-out R² is 0.161 (LT-cell, E2 HGBR) vs 0.101 for E0 OLS.
+  - Segment 0.074 and 1 km 0.087.
+  - The wave-power laws alone are worse than E0 OLS.
+  - Repeatability between 2010–15 and 2015–23 is Pearson 0.09 / 0.13 / 0.22 (cell / segment / 1 km).
+  - No milestone of 0.25 or above is reached. Gates fail at the registered 0.10 QC; they pass at 0.20 QC only because
+    the bias shifts, which is recorded as QC-threshold sensitivity.
+- Docs: PHYSICAL_MODEL §10 and RELEASE_REPORT §11b. EXPERIMENT_REGISTER X-LT1/X-LT2 are COMPLETE. WP20 is VERIFIED.
+- Conclusion for the owner: a held-out R² of 0.7 is not attainable for marsh-edge retreat with these data. The binding
+  limit is that the target does not repeat between periods; the models are not the limit.
+  - Remaining routes need new data: repeat-survey shoreline positions with error estimates, and measured nearshore
+    waves (WIS was blocked).
+  - Or they need an owner-authorised use of the Texas post-2018 hold-out, which stays untouched.

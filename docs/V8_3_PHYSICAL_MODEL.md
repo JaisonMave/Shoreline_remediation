@@ -234,3 +234,62 @@ identical to P-BENCH.
 - Higher R² would need a different, more repeatable target, measured with repeat surveys and error estimates. Examples:
   multi-decadal shoreline-position change, or area loss per marsh segment. That target would be specified, labelled and
   validated as a new benchmark.
+
+## 10. Long-interval and segment-scale target (X-LT1) and wave-power laws (X-LT2), pre-registered
+Code: `validation/v8_3_long_term.py`. Outputs: `results/v8_3_experiments/long_term/`. Tests: `tests/test_v8_3_long_term.py`.
+NAIP 2023 land fractions were extracted for the P-BENCH cells with the unchanged classifier
+(`data/external/v8_3_naip_lt/`). Targets:
+- **LT-cell:** 2010–2023 retreat rate per cell, with the P-BENCH filters. 11,224 of the 12,696 cells pass at the
+  registered 0.10 tile-QC threshold; the block-share filter removes most of the rest.
+- **LT-seg:** mean per SCAT segment, segments with at least 5 cells (n = 418).
+- **LT-1km:** mean per 1 km block, blocks with at least 5 cells (n = 803).
+
+**Repeatability: 2010–2015 vs 2015–2023 rates**
+
+| Level | n | Pearson | Spearman | OOF R² |
+|---|---|---|---|---|
+| cell | 11,224 | 0.088 | 0.286 | 0.004 |
+| segment | 418 | 0.129 | 0.315 | −0.004 |
+| 1 km | 803 | 0.220 | 0.342 | 0.046 |
+
+Even with an 8-year second interval, and even after aggregation, retreat rates barely repeat between periods. This
+confirms X-T1 (§9) on all three basins.
+
+**Held-out results, leave one basin out** (best arm per target, selected after scoring and therefore optimistic)
+
+| Target | E0 OLS comparator | Best arm | R² | ΔR² vs E0 OLS [90% CI] | Gates |
+|---|---|---|---|---|---|
+| LT-cell | 0.101 | E2 HGBR_L1_Mono | 0.161 | +0.059 [0.043, 0.077] | fail GP3 (bias −0.17), GP4 |
+| LT-seg | 0.059 | E2 ExtraTrees | 0.074 | +0.014 [−0.027, 0.054] | fail GP1, GP2 |
+| LT-1km | 0.033 | E0 ExtraTrees | 0.087 | +0.053 [0.019, 0.095] | fail GP2 |
+| 2010–2015 cell (reference) | 0.084 | PM3 | 0.089 | +0.005 [−0.009, 0.019] | fail GP1 |
+
+**Process laws (X-LT2)**
+
+| Target | PM1: R = a·P + b, a ≥ 0 | PM2: R = c·P^m·E^k (log fit) | PM3: PM1 + E2 residual |
+|---|---|---|---|
+| LT-cell | 0.052 | 0.066 | 0.156 |
+| LT-seg | −0.009 | 0.057 | −0.109 |
+| LT-1km | −0.107 | 0.038 | −0.179 |
+| 2010–2015 cell | 0.062 | 0.054 | 0.089 |
+
+P is onshore wave power and E is edge density. All values are R² under leave-one-basin-out. Onshore wave power alone,
+whether linear or power law, predicts held-out retreat worse than E0 OLS. PM3's gain on LT-cell comes entirely from
+the residual learner, and PM3 collapses at segment and 1 km scale. The citations behind the hypothesis (Marani et al.
+2011; Leonardi et al. 2016) are still unverified.
+
+**Interpolation within basins** (2 km-block CV; not transfer): best R² 0.244 (LT-cell), 0.178 (LT-seg), 0.247 (LT-1km).
+
+**0.20 QC sensitivity.** LT-cell R² is 0.184, and the best arm then passes all six gates because its bias shrinks
+(−0.17 → −0.005). The registered primary is 0.10, so this is reported as sensitivity to the QC threshold, not as a gate
+pass.
+
+**Reading**
+- The longer interval improves the cell-scale transfer R² from 0.084 to 0.161. That is a real gain (its CI excludes 0)
+  but a small one.
+- No arm reaches the 0.25 milestone, let alone 0.70.
+- Aggregation does not help transfer.
+- Representing the physics as a single wave-power law makes things worse. Wave power estimated at cell scale does not
+  carry the between-basin signal.
+- The limit is still the target: rates are not repeatable between periods. An R² of 0.7 for held-out retreat is not
+  attainable with these data and predictors.

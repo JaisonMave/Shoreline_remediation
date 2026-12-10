@@ -1,0 +1,4 @@
+level,n,pearson_r,spearman_rho,r2_oof_ols,r2_identity,sd_1015,sd_1523,folds,variant
+cell,11224,0.0875757,0.286446,0.00393217,-1.03683,2.05686,1.8542,grouped 5-fold by 2 km block,qc010
+seg,418,0.128965,0.315293,-0.00368331,-0.945821,1.48385,1.33837,5-fold over units (grouped),qc010
+1km,803,0.219702,0.342279,0.0458057,-1.11513,1.56041,1.2019,5-fold over units (grouped),qc010
