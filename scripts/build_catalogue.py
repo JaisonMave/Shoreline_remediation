@@ -528,6 +528,13 @@ DATASETS = [
          method="scripts/v8_3_naip_lt_extract.py and v8_3_naip_lt_assemble.py (classification functions of scripts/naip_edge_extract.py unchanged)",
          checksums="see catalogue.csv and SOURCE.md", notes="2010/2015 reproduce data/external/p2 exactly; end year chosen from coverage only",
          used_by="X-LT1/X-LT2 (validation/v8_3_long_term.py)"),
+    dict(id="DER-V83-PROCESS", role="derived", patterns=["data/external/v8_3_process/*"],
+         name="V8.3 X-LT3 per-cell process predictors: CoNED elevation, CO-OPS tidal datums / inundation depth, NHD river distance, HURDAT2 hindcast storms 2010-2025",
+         source="USGS CoNED NGOM2 (ScienceBase 61df2301d34ed79294021f13, windowed COG read); NOAA CO-OPS datums API; USGS NHD (The National Map); NOAA NHC HURDAT2",
+         licence="as stated by providers (see SOURCE.md); CoNED licence unverified", acquired="2026-12-11",
+         method="scripts/v8_3_process_features.py",
+         checksums="see catalogue.csv", notes="hind_* columns are HINDCAST forcing (concurrent with the outcome window), never forecast predictors; tide inputs coarse (few NAVD88-linked gauges)",
+         used_by="X-LT3"),
 ]
 
 

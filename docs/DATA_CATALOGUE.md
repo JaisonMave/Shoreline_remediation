@@ -72,6 +72,7 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | DER-V83-PHYSICAL | derived | V8.3 per-cell physical predictors (fetch, wave power, wind climatology, geomorphology, storm proximity) | NAIP 2010 mosaics, NOAA CO-OPS wind, HURDAT2 (see SOURCE.md) | as inputs (see SOURCE.md) | 2026-12-10 | 1 |
 | DER-V83-CRMS | derived | V8.3 per-cell CRMS pre-2010 soil/hydrology/NDVI (IDW 10 km), SSURGO and SoilGrids features | EXT-CRMS-SOIL, CRMS site data, USDA SSURGO, ISRIC SoilGrids (see SOURCE.md) | as inputs; SSURGO/SoilGrids licences not verified in repo (SOURCE.md) | 2026-12-10 | 5 |
 | DER-V83-NAIP-LT | derived | V8.3 X-LT1 NAIP land fraction per P-BENCH cell, 2023 (plus recomputed 2010/2015 identity copies, 0.20 QC variant) | USDA NAIP via Microsoft Planetary Computer STAC 'naip' (licence field 'proprietary'; see SOURCE.md) | as stated by provider (see SOURCE.md); not asserted public domain | 2026-12-11 | 15 |
+| DER-V83-PROCESS | derived | V8.3 X-LT3 per-cell process predictors: CoNED elevation, CO-OPS tidal datums / inundation depth, NHD river distance, HURDAT2 hindcast storms 2010-2025 | USGS CoNED NGOM2 (ScienceBase 61df2301d34ed79294021f13, windowed COG read); NOAA CO-OPS datums API; USGS NHD (The National Map); NOAA NHC HURDAT2 | as stated by providers (see SOURCE.md); CoNED licence unverified | 2026-12-11 | 4 |
 
 ## EXT-SCAT: Deepwater Horizon SCAT shoreline oiling, Louisiana
 
@@ -1324,3 +1325,21 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | `data/external/v8_3_naip_lt/terrebonne/cell_land_by_year_2023.csv` | 4104 | 05d9aaa5a78f |
 | `data/external/v8_3_naip_lt/terrebonne/cell_land_by_year_2023_qc020.csv` | 4104 | 2c95e5cefe6a |
 | `data/external/v8_3_naip_lt/terrebonne/tile_qc_log_2023.csv` | 235 | 43ace2812463 |
+
+## DER-V83-PROCESS: V8.3 X-LT3 per-cell process predictors: CoNED elevation, CO-OPS tidal datums / inundation depth, NHD river distance, HURDAT2 hindcast storms 2010-2025
+
+- Role: derived
+- Source: USGS CoNED NGOM2 (ScienceBase 61df2301d34ed79294021f13, windowed COG read); NOAA CO-OPS datums API; USGS NHD (The National Map); NOAA NHC HURDAT2
+- Licence: as stated by providers (see SOURCE.md); CoNED licence unverified
+- Obtained: 2026-12-11
+- How obtained and read: scripts/v8_3_process_features.py
+- Checksums: see catalogue.csv
+- Used by: X-LT3
+- Notes: hind_* columns are HINDCAST forcing (concurrent with the outcome window), never forecast predictors; tide inputs coarse (few NAVD88-linked gauges)
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/v8_3_process/cell_process_features.csv` | 12696 | f97123b046e3 |
+| `data/external/v8_3_process/coverage_by_basin.csv` | 30 | de6247e46fb8 |
+| `data/external/v8_3_process/summary_by_basin.csv` | 224 | c8462f46fef5 |
+| `data/external/v8_3_process/tide_stations_used.csv` | 22 | 0319d0412959 |
