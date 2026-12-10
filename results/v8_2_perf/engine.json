@@ -1,0 +1,13 @@
+{
+  "cold_import_dashboard_s": 2.596,
+  "import_engine_modules_s": 0.853,
+  "load_sites_first_s": 0.072,
+  "run_decision_marsh_first_s": 0.431,
+  "run_decision_marsh_warm_s": 0.1816,
+  "run_decision_mangrove_warm_s": 0.1396,
+  "assessment_bundle_zip_s": 0.0029,
+  "research_map_layer_s": 0.0037,
+  "locate_point_s": 0.0037,
+  "multisite_compare_50_s": 0.0741,
+  "peak_rss_kb": 286476
+}

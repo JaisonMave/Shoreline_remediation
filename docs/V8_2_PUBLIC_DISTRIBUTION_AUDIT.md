@@ -133,3 +133,14 @@ docs/reference/restricted/                  (already git-ignored; keep ignored)
 ## 7. Short summary
 
 48 PDFs: 33 keep, 14 replace with citation and link, 1 exclude. No secrets found. No confidential markers in content. One employer-related signal: an employer-domain author address in commit metadata on 12 commits, which is a further reason not to publish this history. No LICENSE file exists at the repository root. Many "public domain" claims rest on the project's own index or landing-page JSON-LD and are not independently verified.
+
+## 8. WP18 addendum: snapshot manifest, secrets scan, dependencies (10 December 2026)
+
+Added without changing sections 1-7. Script: `scripts/v8_2_public_snapshot_manifest.py` (deterministic for a fixed tree; writes only inside `results/v8_2_distribution/`). Outputs: `results/v8_2_distribution/public_snapshot_manifest.csv` (path, size, sha256, decision, reason) and `public_snapshot_summary.json`. Test: `tests/test_v8_2_public_snapshot.py`.
+
+- Tracked files classified: 1765. Decisions: 1725 include, 14 replace_with_citation (the 14 PDFs of the audit), 26 exclude (1 PDF plus the data, draft and cache paths listed in section 6). Included size about 0.35 GB.
+- PDF decisions follow `pdf_manifest.csv` exactly (33 keep, 14 replace, 1 exclude). Section 6 above lists 15 PDFs under "exclude"; that list combines the 14 replace-with-citation PDFs and the 1 excluded PDF.
+- Secrets scan (regex for AWS keys, GitHub/Slack/Google/API tokens, private-key blocks, password and secret assignments over text files under 5 MB): 0 findings. Pattern hits would be recorded as path, line and pattern name only. A regex scan is not proof of absence; PDFs and binaries were not scanned.
+- Dependency licences (offline, importlib.metadata) are listed in the summary JSON; several packages report free-text licence fields (for example matplotlib, scipy) that need human reading. No copyleft licence was identified among the direct requirements, but transitive dependencies were not audited.
+- Employer-owned IP: only the commit-metadata signal in section 7; no confidential markers in content. Determining ownership is an owner and employer matter, not an agent finding.
+- Deployment and licence options: `docs/V8_2_DEPLOYMENT_GUIDE.md` (options only, owner decision pending).

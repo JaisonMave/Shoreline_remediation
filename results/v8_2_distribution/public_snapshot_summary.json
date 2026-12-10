@@ -1,0 +1,188 @@
+{
+  "bytes_by_decision": {
+    "exclude": 15136430,
+    "include": 348796406,
+    "replace_with_citation": 47149277
+  },
+  "bytes_included": 348796406,
+  "counts_by_decision": {
+    "exclude": 26,
+    "include": 1725,
+    "replace_with_citation": 14
+  },
+  "dependencies": [
+    {
+      "files": [
+        "requirements-analysis.txt"
+      ],
+      "installed_version": "1.2.1",
+      "licence": "BSD-3-Clause",
+      "package": "geopandas",
+      "spec": "geopandas>=1.0"
+    },
+    {
+      "files": [
+        "requirements.txt"
+      ],
+      "installed_version": "3.11.2",
+      "licence": "License agreement for matplotlib versions 1.3.0 and later",
+      "package": "matplotlib",
+      "spec": "matplotlib>=3.8"
+    },
+    {
+      "files": [
+        "requirements.txt"
+      ],
+      "installed_version": "2.5.3",
+      "licence": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "package": "numpy",
+      "spec": "numpy>=1.26"
+    },
+    {
+      "files": [
+        "requirements-analysis.txt",
+        "requirements.txt"
+      ],
+      "installed_version": "3.1.5",
+      "licence": "MIT",
+      "package": "openpyxl",
+      "spec": "openpyxl>=3.1"
+    },
+    {
+      "files": [
+        "requirements.txt"
+      ],
+      "installed_version": "3.0.5",
+      "licence": "BSD 3-Clause License",
+      "package": "pandas",
+      "spec": "pandas>=2.0"
+    },
+    {
+      "files": [
+        "requirements-analysis.txt"
+      ],
+      "installed_version": "1.0.0",
+      "licence": "MIT License",
+      "package": "planetary-computer",
+      "spec": "planetary-computer>=1.0"
+    },
+    {
+      "files": [
+        "requirements-analysis.txt"
+      ],
+      "installed_version": "3.8.0",
+      "licence": "MIT",
+      "package": "pyproj",
+      "spec": "pyproj>=3.6"
+    },
+    {
+      "files": [
+        "requirements-analysis.txt"
+      ],
+      "installed_version": "0.9.1",
+      "licence": "Apache-2.0",
+      "package": "pystac-client",
+      "spec": "pystac-client>=0.8"
+    },
+    {
+      "files": [
+        "requirements-analysis.txt"
+      ],
+      "installed_version": "9.1.1",
+      "licence": "MIT",
+      "package": "pytest",
+      "spec": "pytest>=8"
+    },
+    {
+      "files": [
+        "requirements-analysis.txt"
+      ],
+      "installed_version": "1.5.2",
+      "licence": "BSD-3-Clause",
+      "package": "rasterio",
+      "spec": "rasterio>=1.3"
+    },
+    {
+      "files": [
+        "requirements.txt"
+      ],
+      "installed_version": "1.9.1",
+      "licence": "BSD-3-Clause",
+      "package": "scikit-learn",
+      "spec": "scikit-learn>=1.4"
+    },
+    {
+      "files": [
+        "requirements.txt"
+      ],
+      "installed_version": "1.18.1",
+      "licence": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.",
+      "package": "scipy",
+      "spec": "scipy>=1.11"
+    },
+    {
+      "files": [
+        "requirements-analysis.txt"
+      ],
+      "installed_version": "0.13.2",
+      "licence": "BSD License",
+      "package": "seaborn",
+      "spec": "seaborn>=0.13"
+    },
+    {
+      "files": [
+        "requirements-analysis.txt"
+      ],
+      "installed_version": "2.2.0",
+      "licence": "BSD-3-Clause",
+      "package": "shapely",
+      "spec": "shapely>=2.0"
+    },
+    {
+      "files": [
+        "requirements-analysis.txt"
+      ],
+      "installed_version": "0.15.0",
+      "licence": "BSD-3-Clause",
+      "package": "statsmodels",
+      "spec": "statsmodels>=0.14"
+    },
+    {
+      "files": [
+        "requirements.txt"
+      ],
+      "installed_version": "1.68.0",
+      "licence": "Apache-2.0",
+      "package": "streamlit",
+      "spec": "streamlit>=1.67"
+    },
+    {
+      "files": [
+        "requirements.txt"
+      ],
+      "installed_version": "3.4.1",
+      "licence": "Apache-2.0",
+      "package": "xgboost",
+      "spec": "xgboost>=2.0"
+    }
+  ],
+  "note": "Documents a export procedure only; no snapshot or repository was created.",
+  "secrets_scan": {
+    "counts_by_pattern": {},
+    "finding_count": 0,
+    "findings_path_line_pattern_only": [],
+    "note": "Pattern hits need human review; values are never recorded.",
+    "patterns": [
+      "anthropic_or_openai_key",
+      "aws_access_key_id",
+      "github_token",
+      "google_api_key",
+      "password_assignment",
+      "private_key_block",
+      "secret_assignment",
+      "slack_token"
+    ],
+    "scanned_max_bytes": 5000000
+  },
+  "tracked_files": 1765
+}
