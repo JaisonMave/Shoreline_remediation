@@ -351,3 +351,43 @@ cell scale. So the 15-year trend is reliably measured, but it is not a stable ra
    0.15 would need predictors of episodic loss that are known before the outcome. These do not exist in open data at
    cell scale today. Examples: storm surge and wave fields at cell scale, and marsh condition from imagery before the
    loss. The latter needs annual or better imagery.
+
+## 12. Oiling inputs and heavy-cell weighting (X-LT4, pre-registered; D12)
+Code: `validation/v8_3_x_lt4.py`. Outputs: `results/v8_3_experiments/x_lt4/`. Tests: `tests/test_v8_3_x_lt4.py` (7 passed).
+
+**Question.** Does adding SCAT 2010 oiling classes (+OIL), and/or a fixed weight of 3 on heavy-oiled cells in training
+(+W), remove the X-LT1 GP4 failure? That failure was a heavy-oiled MAE of 1.009 against 0.913 for the comparator.
+
+**Design**
+- Three cohort sets, each with its own refitted E0 OLS comparator:
+  - LT-cell E2 cohort (primary): 11,224 cells, 495 heavy;
+  - LT-cell E6 cohort: 9,914 cells, 472 heavy;
+  - T3-cell: 9,821 cells, 498 heavy.
+- The "552 / 501" figure in D12 refers to the full 12,696-cell panel. In these cohorts about 454 of the heavy cells lie in
+  Barataria.
+
+**Primary result: leave-one-basin-out, LT-cell, E2 cohort** (comparator E0 OLS: R² 0.101, heavy MAE 0.913)
+
+| Arm | R² | Heavy MAE | Bias | Gates |
+|---|---|---|---|---|
+| E2 HGBR (base) | 0.161 | 1.009 | −0.172 | GP3 and GP4 fail |
+| + OIL | 0.177 | 0.920 | −0.115 | GP3 fails |
+| + W | 0.181 | 0.792 (Δ vs E0 −0.121 [−0.166, −0.074]) | +0.071 | GP3 fails (bias limit 0.063) |
+| + OIL + W | 0.175 | 0.790 | +0.070 | GP3 fails |
+| E2 OLS + OIL + W | 0.148 | 0.816 | +0.116 | GP3 fails |
+
+**Other cohorts**
+- LT-cell, E6 cohort: all 8 arms pass the GP1–GP6 analogues. HGBR variants cut heavy MAE by 0.05–0.085 relative to
+  E0 OLS. R² is 0.150–0.164.
+- T3-cell: E6 HGBR +OIL, +W and +OIL+W pass all the analogues, with R² 0.150–0.154.
+
+**Interpolation.** Within-basin results are reported in the CSV and are not transfer. There, +OIL and +W change almost
+nothing, because in-basin models already see oiled neighbours.
+
+**Reading**
+- Heavy-cell weighting fixes the heavy-oiled error the gate review flagged: −22% MAE on heavy cells under transfer.
+  Pooled R² does not fall; it rises slightly, by +0.021 [−0.002, 0.042] against the base arm.
+- On the primary cohort the fix shifts bias positive overall, including +0.34 on moderate-oiled cells. GP3 still fails,
+  narrowly.
+- R² stays at 0.15–0.18. X-LT4 improves accuracy where it matters most. It does not change the R² ceiling of §11.
+- All gate results were obtained after selection, on the same cells. No arm can be promoted by an agent.

@@ -89,3 +89,12 @@
   - between-basin offsets are only 0.5% of target variance (oracle intercept correction 0.161 → 0.19);
   - GP4 flags that the best X-LT1 model is worse on heavily oiled cells.
   - Proposed X-LT4 (oiling inputs and heavy-cell weighting) awaits the owner's answer and is not registered.
+
+## 2026-12-11 session 3: X-LT4 (owner-approved)
+- Pre-registered in 03ea06c (D12). Run by a Sonnet agent. Files: validation/v8_3_x_lt4.py, tests/test_v8_3_x_lt4.py
+  (7 passed), results/v8_3_experiments/x_lt4/.
+- The orchestrator recomputed R² and heavy MAE with sklearn, using the heavy flag taken from the panel. The values match.
+- Result: weighting heavy cells cuts heavy MAE from 1.009 to 0.792 under transfer, and R² rises from 0.161 to 0.181.
+  GP3 bias still fails narrowly on the primary cohort. The E6/T3 variants pass all gate analogues. Physical model doc §12.
+- Next: none registered. Promotion requires an owner decision, independent human review and an independent hold-out.
+  The Texas post-2018 hold-out is untouched.

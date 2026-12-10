@@ -143,6 +143,7 @@ model, and the data show why 0.7 is not attainable for this target.
 | X-LT1 | New target: 2010–2023 retreat at cell, SCAT-segment and 1 km scale (NAIP 2023 extracted) | Repeatability still low (Pearson 0.09 cell / 0.13 segment / 0.22 1 km); best leave-one-basin-out R² 0.161 (LT-cell, E2 HGBR) vs E0 OLS 0.101; segment 0.074, 1 km 0.087; gates fail; no milestone ≥ 0.25 |
 | X-LT2 | Wave-power erosion laws (linear, power law, law + residual learner) | R² −0.18 to 0.16; laws alone worse than E0 OLS; gains only from the residual learner |
 | X-LT3 | 8-epoch NAIP trend target (2010–2025), reliability ceiling, process domains, new elevation / tide / river / hindcast-storm predictors | Target reliability rho ≈ 0.67 (cell), the approximate R² ceiling; best transfer R² 0.147 (cell), 0.095 (segment), 0.085 (1 km); interpolation 0.33; hindcast storms and process-domain laws add nothing under transfer |
+| X-LT4 | SCAT oiling inputs and weight 3 on heavy-oiled cells | Removes the heavy-oiling error (GP4): heavy MAE 1.009 → 0.792 under transfer, R² 0.161 → 0.181; GP3 bias still fails narrowly on the primary cohort; E6-cohort and T3 variants pass all gate analogues (post-selection, not promoted) |
 | WP18 | Data availability | NAIP 2015–2025 reachable; WIS blocked; CoNED windowed only |
 
 **Conclusion:** the best transfer R² is 0.161, on the new 2010–2023 cell target (X-LT1, gate fail); on the original 2010–2015 target it remains 0.13 (E2 OLS, gate fail). The ceiling comes from the target, not from the

@@ -1,0 +1,13 @@
+set,target,basin,n_cells,n_heavy,n_moderate,n_light,target_mean,target_sd
+LT-cell|E2cohort,LT-cell,barataria,4536,453,480,353,0.622125,1.53975
+LT-cell|E2cohort,LT-cell,breton,2933,23,37,108,0.598041,1.21122
+LT-cell|E2cohort,LT-cell,terrebonne,3755,19,93,106,0.820803,1.47376
+LT-cell|E2cohort,LT-cell,ALL,11224,495,610,567,0.682299,1.44136
+LT-cell|E6cohort,LT-cell,barataria,4250,434,443,328,0.648625,1.47332
+LT-cell|E6cohort,LT-cell,breton,2468,23,30,67,0.55159,1.1483
+LT-cell|E6cohort,LT-cell,terrebonne,3196,15,49,87,0.789165,1.34245
+LT-cell|E6cohort,LT-cell,ALL,9914,472,522,482,0.669775,1.35929
+T3-cell|common,T3-cell,barataria,4304,454,436,351,0.72643,1.31389
+T3-cell|common,T3-cell,breton,2540,30,48,69,0.641615,0.953638
+T3-cell|common,T3-cell,terrebonne,2977,14,59,90,0.915643,1.18002
+T3-cell|common,T3-cell,ALL,9821,498,543,510,0.76185,1.19375
