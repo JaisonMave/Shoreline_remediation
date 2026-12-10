@@ -1,0 +1,37 @@
+{
+  "id_check": {
+    "panel_cells_F1_F7": 4241,
+    "pbench_cells_all": 12696,
+    "pbench_barataria": 5386,
+    "naip_edge_cells_10A": 9160,
+    "panel_in_pbench_any_basin": 3773,
+    "panel_in_pbench_barataria": 3773,
+    "panel_not_in_pbench": 468,
+    "pbench_barataria_not_in_panel": 1613,
+    "max_abs_rate_diff_1015_vs_pbench": 0.0,
+    "pearson_rate_1015_vs_pbench": 1.0,
+    "cell_2km_identical_fraction": 1.0,
+    "naip_rate_1015_internal_check_max_abs": 0.0,
+    "panel_filter_log": {
+      "2010-2015 sample after F1-F4": 4779,
+      "2010-2017 sample after F1-F4": 4727,
+      "cells passing F1-F4 in both periods": 4255,
+      "removed by F5 (block share 2015 vs 2017 > 0.15)": 14,
+      "removed by F6 (no exposure / Landsat pre-spill trend)": 0,
+      "removed by F7 (non-positive 2015-2017 interval)": 0,
+      "final cells": 4241
+    }
+  },
+  "n_cohort_b_c": 3773,
+  "n_train_b": 12696,
+  "train_mean_rate": 0.5712868151320236,
+  "recompute": {
+    "headline_b_OLS_E0_transfer_r2_pipeline": 0.031815230298834485,
+    "sklearn_LinearRegression_r2_score": 0.031815230298834374,
+    "headline_a_oof_r2_cell_pbench_cohort_pipeline": -0.011487109036723231,
+    "sklearn_GroupKFold5_r2_a": -0.011027807438699133,
+    "note_a": "GroupKFold tie order may differ from mb.grouped_folds; small differences expected"
+  },
+  "seed": 0,
+  "n_boot": 2000
+}

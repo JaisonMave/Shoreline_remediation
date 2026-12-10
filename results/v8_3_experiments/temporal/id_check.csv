@@ -1,0 +1,13 @@
+item,value
+panel_cells_F1_F7,4241.0
+pbench_cells_all,12696.0
+pbench_barataria,5386.0
+naip_edge_cells_10A,9160.0
+panel_in_pbench_any_basin,3773.0
+panel_in_pbench_barataria,3773.0
+panel_not_in_pbench,468.0
+pbench_barataria_not_in_panel,1613.0
+max_abs_rate_diff_1015_vs_pbench,0.0
+pearson_rate_1015_vs_pbench,1.0
+cell_2km_identical_fraction,1.0
+naip_rate_1015_internal_check_max_abs,0.0

@@ -206,3 +206,31 @@ values were recomputed independently with scikit-learn.
   predictor.
 - The next step is new data: a second NAIP interval for a temporal test (2015 and 2019 imagery is reachable; see
   `docs/V8_3_DATA_ACQUISITION_R2.md`), and hydrodynamic forcing. The WIS hindcast is blocked here.
+
+## 9. Temporal repeatability and transfer (X-T1, pre-registered)
+Code: `validation/v8_3_temporal.py`. Outputs: `results/v8_3_experiments/temporal/`. The panel is the existing Barataria
+NAIP panel, 2010 / 2015 / 2017, 4,241 cells. Of these, 3,773 are shared with P-BENCH, and their 2010–2015 rates are
+identical to P-BENCH.
+
+**Repeatability**
+- Cell retreat in 2015–2017 is unrelated to retreat in 2010–2015: Pearson 0.004, Spearman 0.22, out-of-fold R² −0.012.
+  Block means behave the same way.
+- Persistence (predicting the earlier rate) gives R² −0.31, worse than the training mean.
+
+**Temporal transfer**
+- OLS models fitted on 2010–2015 predict 2015–2017 with R² 0.032 [0.010, 0.051] (E0) and 0.035 (E2).
+- This is small but beats both baselines.
+
+**Within-Barataria interpolation** (2 km-block CV; not transfer)
+- E2 R² 0.250 for the 2010–2015 target.
+- E2 R² 0.274 for 2010–2017. This is a different target, and it overlaps the first.
+
+**Reading**
+- At cell scale, the retreat rate measured over 2–5 years is not a repeatable property of a cell.
+- Two things cannot be separated with these data: measurement noise in short-interval NAIP rates, and genuine changes
+  in rate regime (for example storms such as Isaac in 2012).
+- Either way, the empirical ceiling for a cell-scale forecast of a short-interval rate is far below 0.7. A held-out R²
+  of 0.7 is not attainable for this target with any model.
+- Higher R² would need a different, more repeatable target, measured with repeat surveys and error estimates. Examples:
+  multi-decadal shoreline-position change, or area loss per marsh segment. That target would be specified, labelled and
+  validated as a new benchmark.

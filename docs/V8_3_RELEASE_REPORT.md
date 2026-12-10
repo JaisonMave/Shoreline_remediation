@@ -129,6 +129,23 @@ See `docs/V8_3_LIMITATIONS_AND_RESEARCH_GAPS.md`. The main ones:
 **[target]** The erosion R² milestones of 0.25, 0.40 and 0.60 were not reached. With the present single-interval
 target they are unlikely to be reached without items 1–3.
 
+## 11b. Owner-requested R² programme (WP16–WP19; pre-registered D6, X-T1)
+The owner set a target of R² 0.7. Every route was pre-registered and run; none raises transfer R² above the deployed
+model, and the data show why 0.7 is not attainable for this target.
+
+| Experiment | What it tested | Result |
+|---|---|---|
+| X-P1 | Spatial-context predictors (300 m–2 km), four learners, bias control | Best R² 0.074 vs OLS_M1 0.084; gates fail |
+| X-S1 | Block support 500 m–2 km (separate targets) | R² 0.06–0.08; unexplained variance is spatially coherent |
+| X-I1 | Within-basin interpolation (quarantined) | R² ≈ 0.20 |
+| X-T1 | Temporal repeatability and transfer (Barataria 2010/2015/2017) | Cell rates not repeatable between periods (Pearson ≈ 0); 2010–2015 models predict 2015–2017 with R² 0.03 |
+| X-C1 | PAH errors in variables | Later-interval R² ≈ 0 for every model |
+| WP18 | Data availability | NAIP 2015–2025 reachable; WIS blocked; CoNED windowed only |
+
+**Conclusion:** the best transfer R² remains 0.13 (E2 OLS, gate fail). The ceiling comes from the target, not from the
+models. A higher R² requires a new, more repeatable target with measured uncertainty, as described in
+`docs/V8_3_PHYSICAL_MODEL.md` §9 and the limitations document.
+
 ## 12. Dashboard (WP11, secondary)
 *Model validation (V8.3)* view: `?page=validation_v8_3`, or the button under Evidence & Confidence. Code:
 `src/shoreline_remediation/ui_v8_3_validation.py` and `v8_3_validation_data.py`.

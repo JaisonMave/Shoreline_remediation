@@ -36,3 +36,17 @@
 - Open, non-blocking items:
   - Release report §14 lists commits by hand.
   - Spatial error maps and temporal plots are not in the dashboard (stated in §12).
+
+## 2026-12-10 session 2, owner-requested R² programme (target 0.7)
+- The full suite passed after the catalogue fix: 149 files, 2,500 passed, 0 failed, 3 skipped (55e069e). WP14 VERIFIED.
+- Pre-registered (61d3582, be9f145) and run:
+  - X-C1 (ed35cbc): negative.
+  - WP18 survey (cf5f88c).
+  - X-P1, X-S1 and X-I1 (9d9d829): negative.
+  - X-T1 (this commit): cell rates are not repeatable between periods.
+- Conclusion recorded in V8_3_PHYSICAL_MODEL §8–9 and RELEASE_REPORT §11b: 0.7 is not attainable for the
+  short-interval cell retreat target. A new repeatable target would have to be defined as a new benchmark.
+- Remaining:
+  - WP15: set STATE to COMPLETE once the owner accepts.
+  - Optional new benchmark, owner decision needed: multi-decadal or segment-scale retreat target from NAIP 2010–2023
+    (about hundreds of tiles; data reachable).
