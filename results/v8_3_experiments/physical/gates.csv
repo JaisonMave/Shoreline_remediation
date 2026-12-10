@@ -1,0 +1,5 @@
+arm,n,r2,rmse,mae,bias,coverage,winkler,r2_minus_OLS_M1,lo90,hi90,heavy_mae,rmse_terrebonne,rmse_barataria,rmse_breton,coverage_terrebonne,coverage_barataria,coverage_breton,GP1_r2_ci_above_0,GP2_basin_rmse_within_2pct,GP3_mae_and_bias,GP4_heavy_mae,GP5_intervals,GP6_plausible,point_gates_pass,all_gates_pass
+OLS_M1,12696,0.0841991,2.18881,1.29558,0.00942969,0.90052,11.2981,0,0,0,1.04655,1.98475,2.31919,2.21216,0.918616,0.901597,0.875546,,True,True,True,True,True,,
+E1:OLS,12696,0.125346,2.13907,1.25705,0.158712,0.890438,12.8863,0.0411471,0.0248182,0.0569795,1.02583,1.93547,2.28026,2.14228,0.92885,0.836985,0.931067,True,True,False,True,True,True,False,False
+E2:OLS,12696,0.131979,2.13095,1.27471,0.143754,0.882719,12.9739,0.0477799,0.0293331,0.0646562,1.03908,1.93032,2.26932,2.13567,0.934698,0.81489,0.930131,True,True,False,True,True,True,False,False
+E2:HGBR_L1_Mono,12696,0.103815,2.16524,1.2871,-0.182437,0.905246,11.1547,0.0196161,0.00750747,0.0318413,1.0557,1.99629,2.30139,2.13697,0.921296,0.904196,0.886463,True,True,False,True,True,True,False,False

@@ -1,0 +1,26 @@
+{
+  "attrition": {
+    "n_panel": 12696,
+    "n_common_cohort": 11048,
+    "by_basin": {
+      "barataria": {
+        "sum": 4899,
+        "size": 5386
+      },
+      "breton": {
+        "sum": 2684,
+        "size": 3206
+      },
+      "terrebonne": {
+        "sum": 3465,
+        "size": 4104
+      }
+    }
+  },
+  "E0_OLS_full_panel": {
+    "r2": 0.08419913939292001,
+    "rmse": 2.1888089876775463,
+    "n": 12696
+  },
+  "runtime_s": 1342
+}
