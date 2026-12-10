@@ -73,6 +73,8 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | DER-V83-CRMS | derived | V8.3 per-cell CRMS pre-2010 soil/hydrology/NDVI (IDW 10 km), SSURGO and SoilGrids features | EXT-CRMS-SOIL, CRMS site data, USDA SSURGO, ISRIC SoilGrids (see SOURCE.md) | as inputs; SSURGO/SoilGrids licences not verified in repo (SOURCE.md) | 2026-12-10 | 5 |
 | DER-V83-NAIP-LT | derived | V8.3 X-LT1 NAIP land fraction per P-BENCH cell, 2023 (plus recomputed 2010/2015 identity copies, 0.20 QC variant) | USDA NAIP via Microsoft Planetary Computer STAC 'naip' (licence field 'proprietary'; see SOURCE.md) | as stated by provider (see SOURCE.md); not asserted public domain | 2026-12-11 | 60 |
 | DER-V83-PROCESS | derived | V8.3 X-LT3 per-cell process predictors: CoNED elevation, CO-OPS tidal datums / inundation depth, NHD river distance, HURDAT2 hindcast storms 2010-2025 | USGS CoNED NGOM2 (ScienceBase 61df2301d34ed79294021f13, windowed COG read); NOAA CO-OPS datums API; USGS NHD (The National Map); NOAA NHC HURDAT2 | as stated by providers (see SOURCE.md); CoNED licence unverified | 2026-12-11 | 4 |
+| DER-V83-HISTORY | derived | V8.3 X-LT5 pre-2010 land-loss history per P-BENCH cell (USGS coastal Louisiana land area composites 1985-2009) | USGS data release, Land area in coastal Louisiana (1932 to 2016), ScienceBase 5be09ce7e4b0b3fc5cf33e55, DOI 10.5066/P99LJJZZ (as stated in item metadata) | USGS data release (see SOURCE.md) | 2026-12-11 | 1 |
+| DER-V83-SITE | derived | V8.3 X-C2/X-B1 site process features: 61 DIVER PAH stations (CoNED, tides, NHD, fetch/wave, CRMS soil) and documented vegetation-study locations | USGS CoNED NGOM2; NOAA CO-OPS; USGS NHD; USDA NAIP 2010 via Planetary Computer; CPRA CRMS; repository Zengel 2021/2022 and DIVER site files | as stated by providers (see SOURCE.md) | 2026-12-11 | 5 |
 
 ## EXT-SCAT: Deepwater Horizon SCAT shoreline oiling, Louisiana
 
@@ -1388,3 +1390,37 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | `data/external/v8_3_process/coverage_by_basin.csv` | 30 | de6247e46fb8 |
 | `data/external/v8_3_process/summary_by_basin.csv` | 224 | c8462f46fef5 |
 | `data/external/v8_3_process/tide_stations_used.csv` | 22 | 0319d0412959 |
+
+## DER-V83-HISTORY: V8.3 X-LT5 pre-2010 land-loss history per P-BENCH cell (USGS coastal Louisiana land area composites 1985-2009)
+
+- Role: derived
+- Source: USGS data release, Land area in coastal Louisiana (1932 to 2016), ScienceBase 5be09ce7e4b0b3fc5cf33e55, DOI 10.5066/P99LJJZZ (as stated in item metadata)
+- Licence: USGS data release (see SOURCE.md)
+- Obtained: 2026-12-11
+- How obtained and read: scripts/v8_3_history_features.py; only periods with all scenes before 2010-01-01
+- Checksums: see catalogue.csv
+- Used by: X-LT5
+- Notes: pre-forecast predictors only; cell-scale Landsat classification is water-level sensitive
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/v8_3_history/cell_history_features.csv` | 12696 | 3328daa335ea |
+
+## DER-V83-SITE: V8.3 X-C2/X-B1 site process features: 61 DIVER PAH stations (CoNED, tides, NHD, fetch/wave, CRMS soil) and documented vegetation-study locations
+
+- Role: derived
+- Source: USGS CoNED NGOM2; NOAA CO-OPS; USGS NHD; USDA NAIP 2010 via Planetary Computer; CPRA CRMS; repository Zengel 2021/2022 and DIVER site files
+- Licence: as stated by providers (see SOURCE.md)
+- Obtained: 2026-12-11
+- How obtained and read: scripts/v8_3_site_features.py
+- Checksums: see catalogue.csv
+- Used by: X-C2, X-B1
+- Notes: 7 of 9 vegetation studies have no documented coordinates (not geocoded); Zengel (A) label match unverified
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/v8_3_site_features/chem_station_features.csv` | 61 | 3d073b475af7 |
+| `data/external/v8_3_site_features/tide_stations_used.csv` | 22 | 0319d0412959 |
+| `data/external/v8_3_site_features/veg_site_features.csv` | 33 | 2b95447546cd |
+| `data/external/v8_3_site_features/veg_site_locations.csv` | 33 | a1290f67fa3b |
+| `data/external/v8_3_site_features/veg_study_status.csv` | 9 | 8dae6ab76d16 |

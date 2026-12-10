@@ -535,6 +535,19 @@ DATASETS = [
          method="scripts/v8_3_process_features.py",
          checksums="see catalogue.csv", notes="hind_* columns are HINDCAST forcing (concurrent with the outcome window), never forecast predictors; tide inputs coarse (few NAVD88-linked gauges)",
          used_by="X-LT3"),
+    dict(id="DER-V83-HISTORY", role="derived", patterns=["data/external/v8_3_history/*"],
+         name="V8.3 X-LT5 pre-2010 land-loss history per P-BENCH cell (USGS coastal Louisiana land area composites 1985-2009)",
+         source="USGS data release, Land area in coastal Louisiana (1932 to 2016), ScienceBase 5be09ce7e4b0b3fc5cf33e55, DOI 10.5066/P99LJJZZ (as stated in item metadata)",
+         licence="USGS data release (see SOURCE.md)", acquired="2026-12-11",
+         method="scripts/v8_3_history_features.py; only periods with all scenes before 2010-01-01",
+         checksums="see catalogue.csv", notes="pre-forecast predictors only; cell-scale Landsat classification is water-level sensitive",
+         used_by="X-LT5"),
+    dict(id="DER-V83-SITE", role="derived", patterns=["data/external/v8_3_site_features/*"],
+         name="V8.3 X-C2/X-B1 site process features: 61 DIVER PAH stations (CoNED, tides, NHD, fetch/wave, CRMS soil) and documented vegetation-study locations",
+         source="USGS CoNED NGOM2; NOAA CO-OPS; USGS NHD; USDA NAIP 2010 via Planetary Computer; CPRA CRMS; repository Zengel 2021/2022 and DIVER site files",
+         licence="as stated by providers (see SOURCE.md)", acquired="2026-12-11", method="scripts/v8_3_site_features.py",
+         checksums="see catalogue.csv", notes="7 of 9 vegetation studies have no documented coordinates (not geocoded); Zengel (A) label match unverified",
+         used_by="X-C2, X-B1"),
 ]
 
 

@@ -136,3 +136,37 @@ Code: `validation/v8_3_chemical_eiv.py`. Outputs: `results/v8_3_experiments/chem
 
 **Conclusion:** with current data, no PAH model has detectable skill beyond a mean first-order decline. Raising PAH R²
 needs replicate t0 samples and longer series, not model structure.
+
+## 8. Station process predictors (X-C2, pre-registered; D13)
+Code: `validation/v8_3_chem_process.py`. Features: `data/external/v8_3_site_features/` (`scripts/v8_3_site_features.py`).
+Outputs: `results/v8_3_experiments/x_c2/`.
+
+**Features, per station**
+- CoNED elevation and inundation depth.
+- Tidal range. The tide stations are 31–109 km away, so this is coarse.
+- Fetch, wave power and distance to open water, from NAIP 2010.
+- Nearest CRMS organic matter and bulk density.
+- Distance to the Mississippi channel.
+
+**Models**
+- K1: first-order decay with k = k0·exp(b′x), ridge-fitted.
+- K2: K1 with sign constraints set a priori.
+- HGBR_L1: depth 2.
+
+**Later-interval R²** (primary; 69 intervals, 40 stations; 90% station bootstrap)
+
+| Model | R² |
+|---|---|
+| C1 | 0.016 [−0.051, 0.067] |
+| HGBR_L1 | 0.001 [−0.189, 0.172] |
+| K2 | −0.127 |
+| K1 | −0.472 |
+
+No candidate beats C1. GC1 fails, and none is put forward.
+
+K2's wave-exposure coefficients sit at their zero bound. Disclosure: a key bug in the K2 sign map was found and fixed
+after a first run had been seen. The a priori signs were not changed, and the first numbers were discarded.
+
+**Conclusion.** Static site conditions do not explain PAH decline between campaigns in this cohort. With 69 intervals,
+the remaining variation is indistinguishable from measurement and sampling noise. An R² near 0.7 would need replicate
+cores (measurement variance) and longer follow-up. It cannot be obtained from more covariates.

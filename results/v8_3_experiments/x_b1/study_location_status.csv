@@ -1,0 +1,10 @@
+study,n_units,n_sites_located,status,note
+Cebrian,2,0,BLOCKED,no coordinates in any repository source (not geocoded)
+Hester,8,0,BLOCKED,no coordinates in any repository source (not geocoded)
+Hughes,2,0,BLOCKED,no coordinates in any repository source (not geocoded)
+McClenahan,3,0,BLOCKED,no coordinates in any repository source (not geocoded)
+Rabalais,2,0,BLOCKED,no coordinates in any repository source (not geocoded)
+Silliman,6,0,BLOCKED,no coordinates in any repository source (not geocoded)
+Willis,6,0,BLOCKED,no coordinates in any repository source (not geocoded)
+Zengel (A),2,14,located,label_match_unverified
+Zengel (B),6,19,located,documented_label_match

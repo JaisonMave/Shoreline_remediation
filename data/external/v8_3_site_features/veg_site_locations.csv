@@ -1,0 +1,34 @@
+study,site,lat,lon,coord_source,coord_status,id
+Zengel (B),3,29.44428233,-89.8885745861,data/external/zengel2021 'site coordinates',documented_label_match,Zengel (B)|3
+Zengel (B),8,29.4438333935999,-89.8875783533,data/external/zengel2021 'site coordinates',documented_label_match,Zengel (B)|8
+Zengel (B),11,29.443495582352938,-89.8869768,data/external/zengel2022 'GIS field erosion points' (mean of points),documented_label_match,Zengel (B)|11
+Zengel (B),12,29.4433530625,-89.88678549375,data/external/zengel2022 'GIS field erosion points' (mean of points),documented_label_match,Zengel (B)|12
+Zengel (B),13,29.4445154375,-89.8892009725,data/external/zengel2021 'site coordinates',documented_label_match,Zengel (B)|13
+Zengel (B),15,29.4445822108999,-89.8895935426999,data/external/zengel2021 'site coordinates',documented_label_match,Zengel (B)|15
+Zengel (B),16,29.4446440575,-89.8897821296999,data/external/zengel2021 'site coordinates',documented_label_match,Zengel (B)|16
+Zengel (B),17,29.444716925,-89.88996171875,data/external/zengel2022 'GIS field erosion points' (mean of points),documented_label_match,Zengel (B)|17
+Zengel (B),18,29.44478916875,-89.8901343125,data/external/zengel2022 'GIS field erosion points' (mean of points),documented_label_match,Zengel (B)|18
+Zengel (B),19,29.4448418,-89.89025061428572,data/external/zengel2022 'GIS field erosion points' (mean of points),documented_label_match,Zengel (B)|19
+Zengel (B),20,29.444846157142855,-89.89037159285715,data/external/zengel2022 'GIS field erosion points' (mean of points),documented_label_match,Zengel (B)|20
+Zengel (B),21,29.444874933333335,-89.89049124,data/external/zengel2022 'GIS field erosion points' (mean of points),documented_label_match,Zengel (B)|21
+Zengel (B),22,29.444899421428573,-89.89060756428572,data/external/zengel2022 'GIS field erosion points' (mean of points),documented_label_match,Zengel (B)|22
+Zengel (B),23,29.4449343,-89.89071547142858,data/external/zengel2022 'GIS field erosion points' (mean of points),documented_label_match,Zengel (B)|23
+Zengel (B),24,29.4406498001999,-89.8859392764999,data/external/zengel2021 'site coordinates',documented_label_match,Zengel (B)|24
+Zengel (B),25,29.4407819750999,-89.8858825517999,data/external/zengel2021 'site coordinates',documented_label_match,Zengel (B)|25
+Zengel (B),26,29.4414360707,-89.8857784780999,data/external/zengel2021 'site coordinates',documented_label_match,Zengel (B)|26
+Zengel (B),27,29.4415737831999,-89.8857777629999,data/external/zengel2021 'site coordinates',documented_label_match,Zengel (B)|27
+Zengel (B),28,29.4417591664,-89.8858060333,data/external/zengel2021 'site coordinates',documented_label_match,Zengel (B)|28
+Zengel (A),B-06,29.44725548,-89.93781348,data/external/dwh_treatment CWV Feb 2011 site-visit CSV (median shoreline waypoint),label_match_unverified,Zengel (A)|B-06
+Zengel (A),B-07,29.44493551,-89.93623415,data/external/dwh_treatment CWV Feb 2011 site-visit CSV (median shoreline waypoint),label_match_unverified,Zengel (A)|B-07
+Zengel (A),C-10,29.44575539,-89.9284057,data/external/dwh_treatment CWV Feb 2011 site-visit CSV (median shoreline waypoint),label_match_unverified,Zengel (A)|C-10
+Zengel (A),C-11,29.44764475,-89.92355809,data/external/dwh_treatment CWV Feb 2011 site-visit CSV (median shoreline waypoint),label_match_unverified,Zengel (A)|C-11
+Zengel (A),D-12,29.4603282,-89.92084406,data/external/dwh_treatment CWV Feb 2011 site-visit CSV (median shoreline waypoint),label_match_unverified,Zengel (A)|D-12
+Zengel (A),D-13,29.45976927,-89.91958727,data/external/dwh_treatment CWV Feb 2011 site-visit CSV (median shoreline waypoint),label_match_unverified,Zengel (A)|D-13
+Zengel (A),E-14,29.46400852,-89.91886858,data/external/dwh_treatment CWV Feb 2011 site-visit CSV (median shoreline waypoint),label_match_unverified,Zengel (A)|E-14
+Zengel (A),H-01,29.44099873,-89.90380579,data/external/dwh_treatment CWV Feb 2011 site-visit CSV (median shoreline waypoint),label_match_unverified,Zengel (A)|H-01
+Zengel (A),H-02,29.44007827,-89.90514491,data/external/dwh_treatment CWV Feb 2011 site-visit CSV (median shoreline waypoint),label_match_unverified,Zengel (A)|H-02
+Zengel (A),H-03,29.44111983,-89.90298599,data/external/dwh_treatment CWV Feb 2011 site-visit CSV (median shoreline waypoint),label_match_unverified,Zengel (A)|H-03
+Zengel (A),H-04,29.44274902,-89.9005104,data/external/dwh_treatment CWV Feb 2011 site-visit CSV (median shoreline waypoint),label_match_unverified,Zengel (A)|H-04
+Zengel (A),I-01,29.45314931,-89.84428428,data/external/dwh_treatment CWV Feb 2011 site-visit CSV (median shoreline waypoint),label_match_unverified,Zengel (A)|I-01
+Zengel (A),I-03,29.45042048,-89.89697584,data/external/dwh_treatment CWV Feb 2011 site-visit CSV (median shoreline waypoint),label_match_unverified,Zengel (A)|I-03
+Zengel (A),I-04,29.44910825,-89.89983296,data/external/dwh_treatment CWV Feb 2011 site-visit CSV (median shoreline waypoint),label_match_unverified,Zengel (A)|I-04

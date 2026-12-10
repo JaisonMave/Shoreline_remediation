@@ -84,3 +84,11 @@ the first survey value is far worse (RMSE 1.14). Measured first-year damage is a
    - The V8.2 Landsat indicators are tide-confounded in 2 of 6 blocks.
 4. A separate model of the mortality versus no-mortality outcome (classification) before the recovery curve. The
    heavy-oiling error is mostly about whether dieback happened.
+
+## 6. Site process predictors (X-B1, pre-registered; D13): BLOCKED
+Only 2 of the 9 B-BENCH studies have documented site coordinates in the repository: Zengel (B), and Zengel (A) with an
+unverified label match. Both are at Bay Jimmy. The rule set before scoring required at least 5 located studies, so no
+model was scored. Coordinates were not geocoded from study names.
+
+To unblock: site coordinates for Cebrian, Hester, Hughes, McClenahan, Rabalais, Silliman and Willis, taken from the
+original publications and verified by a person. Even then, 9 study groups limit any leave-one-study-out (LOSO) R².

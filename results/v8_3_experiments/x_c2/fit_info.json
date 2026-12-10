@@ -1,0 +1,296 @@
+{
+ "K1": [
+  {
+   "fold": 0,
+   "logk0": -0.8896942996484579,
+   "b": {
+    "elev_median_m": -0.44217192288405405,
+    "inundation_depth_m": -0.21420277220184317,
+    "mn_tidal_range_m": 0.48923587045541367,
+    "log1p(fetch_mean16_m)": -0.23672465782356175,
+    "log1p(wave_power_mean_w_m)": 0.3295386356245985,
+    "log1p(dist_open_water_m)": 0.21728202923021703,
+    "crms_om_pct": 0.2237030794901367,
+    "crms_bd_gcm3": -0.5594737474253613,
+    "log1p(dist_mississippi_channel_km)": -0.05918004037649861
+   },
+   "success": true,
+   "n_at_bound": 0,
+   "scaler_stations": 48,
+   "scaler_mean": {
+    "elev_median_m": -0.32109723124999995,
+    "inundation_depth_m": 0.526076075,
+    "mn_tidal_range_m": 0.3353491666666666,
+    "log1p(fetch_mean16_m)": 7.362694827548076,
+    "log1p(wave_power_mean_w_m)": 1.7947917646931408,
+    "log1p(dist_open_water_m)": 2.5314711396551375,
+    "crms_om_pct": 21.960676250000002,
+    "crms_bd_gcm3": 0.36655114583333326,
+    "log1p(dist_mississippi_channel_km)": 3.0419758746011074
+   }
+  },
+  {
+   "fold": 1,
+   "logk0": -1.45973905140358,
+   "b": {
+    "elev_median_m": -0.31440760565761344,
+    "inundation_depth_m": 0.09528285986003947,
+    "mn_tidal_range_m": 0.33601588981805924,
+    "log1p(fetch_mean16_m)": 0.1748923269418317,
+    "log1p(wave_power_mean_w_m)": -1.072144199791977,
+    "log1p(dist_open_water_m)": -0.0903165091133855,
+    "crms_om_pct": 1.007055778433104,
+    "crms_bd_gcm3": 0.6955098156352852,
+    "log1p(dist_mississippi_channel_km)": 1.336309023956878
+   },
+   "success": true,
+   "n_at_bound": 0,
+   "scaler_stations": 49,
+   "scaler_mean": {
+    "elev_median_m": -0.31953239897959185,
+    "inundation_depth_m": 0.5237147324489796,
+    "mn_tidal_range_m": 0.34328716326530617,
+    "log1p(fetch_mean16_m)": 7.416102998661585,
+    "log1p(wave_power_mean_w_m)": 1.8449206512581668,
+    "log1p(dist_open_water_m)": 2.5816968016548176,
+    "crms_om_pct": 21.074525510204083,
+    "crms_bd_gcm3": 0.40183695918367335,
+    "log1p(dist_mississippi_channel_km)": 3.13787807507626
+   }
+  },
+  {
+   "fold": 2,
+   "logk0": -1.9657090690852155,
+   "b": {
+    "elev_median_m": 0.5067500403731396,
+    "inundation_depth_m": -0.4450758488557853,
+    "mn_tidal_range_m": 0.4429130915195315,
+    "log1p(fetch_mean16_m)": 1.056677292479867,
+    "log1p(wave_power_mean_w_m)": -1.5727075827318957,
+    "log1p(dist_open_water_m)": -0.13066505853517366,
+    "crms_om_pct": 0.7681436780968953,
+    "crms_bd_gcm3": 0.8743009552935322,
+    "log1p(dist_mississippi_channel_km)": 0.4591644750484898
+   },
+   "success": true,
+   "n_at_bound": 0,
+   "scaler_stations": 49,
+   "scaler_mean": {
+    "elev_median_m": -0.29962625204081633,
+    "inundation_depth_m": 0.5103462528571429,
+    "mn_tidal_range_m": 0.33734171428571424,
+    "log1p(fetch_mean16_m)": 7.398901688290197,
+    "log1p(wave_power_mean_w_m)": 1.8352152752350734,
+    "log1p(dist_open_water_m)": 2.419557497123825,
+    "crms_om_pct": 21.62083551020408,
+    "crms_bd_gcm3": 0.36760795918367345,
+    "log1p(dist_mississippi_channel_km)": 3.0957227345480773
+   }
+  },
+  {
+   "fold": 3,
+   "logk0": -1.2827886874018533,
+   "b": {
+    "elev_median_m": -0.21809114672423266,
+    "inundation_depth_m": -0.05021774606093343,
+    "mn_tidal_range_m": 0.6974353041297686,
+    "log1p(fetch_mean16_m)": 0.006776554862261,
+    "log1p(wave_power_mean_w_m)": -0.6034395837952269,
+    "log1p(dist_open_water_m)": 0.04199577971469023,
+    "crms_om_pct": 0.7948524620669406,
+    "crms_bd_gcm3": -0.09036647513519148,
+    "log1p(dist_mississippi_channel_km)": 1.4607754247756388
+   },
+   "success": true,
+   "n_at_bound": 0,
+   "scaler_stations": 49,
+   "scaler_mean": {
+    "elev_median_m": -0.28002267653061225,
+    "inundation_depth_m": 0.4847430814285715,
+    "mn_tidal_range_m": 0.33674161224489796,
+    "log1p(fetch_mean16_m)": 7.343855528231883,
+    "log1p(wave_power_mean_w_m)": 1.7732581176239588,
+    "log1p(dist_open_water_m)": 2.4775103908170535,
+    "crms_om_pct": 22.06490244897959,
+    "crms_bd_gcm3": 0.3809979795918367,
+    "log1p(dist_mississippi_channel_km)": 3.102213812009109
+   }
+  },
+  {
+   "fold": 4,
+   "logk0": -1.4482970455245368,
+   "b": {
+    "elev_median_m": -0.5834086704501635,
+    "inundation_depth_m": -0.12384058041965697,
+    "mn_tidal_range_m": 0.574482014490266,
+    "log1p(fetch_mean16_m)": 0.14153850334433646,
+    "log1p(wave_power_mean_w_m)": -1.0582775025101752,
+    "log1p(dist_open_water_m)": 0.07959725152573553,
+    "crms_om_pct": 0.1526298714886067,
+    "crms_bd_gcm3": 0.33271997711258855,
+    "log1p(dist_mississippi_channel_km)": 0.7088485316063432
+   },
+   "success": true,
+   "n_at_bound": 0,
+   "scaler_stations": 49,
+   "scaler_mean": {
+    "elev_median_m": -0.3039733806122449,
+    "inundation_depth_m": 0.5177278671428571,
+    "mn_tidal_range_m": 0.33703685714285714,
+    "log1p(fetch_mean16_m)": 7.468695888824077,
+    "log1p(wave_power_mean_w_m)": 1.9019002703289987,
+    "log1p(dist_open_water_m)": 2.5396243257518702,
+    "crms_om_pct": 20.625717346938774,
+    "crms_bd_gcm3": 0.4032768775510204,
+    "log1p(dist_mississippi_channel_km)": 3.153624401469496
+   }
+  }
+ ],
+ "K2": [
+  {
+   "fold": 0,
+   "logk0": -0.8811920187156774,
+   "b": {
+    "elev_median_m": -0.24971205683437359,
+    "inundation_depth_m": 4.1883753579425226e-10,
+    "mn_tidal_range_m": 0.5348424983436515,
+    "log1p(fetch_mean16_m)": 1.4339287806192792e-14,
+    "log1p(wave_power_mean_w_m)": 0.10057188441878548,
+    "log1p(dist_open_water_m)": 0.19504524223918748,
+    "crms_om_pct": 0.15733644541415046,
+    "crms_bd_gcm3": -0.5697148405184549,
+    "log1p(dist_mississippi_channel_km)": -0.12559792097282518
+   },
+   "success": true,
+   "n_at_bound": 0,
+   "scaler_stations": 48,
+   "scaler_mean": {
+    "elev_median_m": -0.32109723124999995,
+    "inundation_depth_m": 0.526076075,
+    "mn_tidal_range_m": 0.3353491666666666,
+    "log1p(fetch_mean16_m)": 7.362694827548076,
+    "log1p(wave_power_mean_w_m)": 1.7947917646931408,
+    "log1p(dist_open_water_m)": 2.5314711396551375,
+    "crms_om_pct": 21.960676250000002,
+    "crms_bd_gcm3": 0.36655114583333326,
+    "log1p(dist_mississippi_channel_km)": 3.0419758746011074
+   }
+  },
+  {
+   "fold": 1,
+   "logk0": -0.8621483376086796,
+   "b": {
+    "elev_median_m": -0.10701926229430024,
+    "inundation_depth_m": 5.584802290282158e-36,
+    "mn_tidal_range_m": 0.21538792771720194,
+    "log1p(fetch_mean16_m)": 7.3096529994343135e-40,
+    "log1p(wave_power_mean_w_m)": 1.6888074331342683e-39,
+    "log1p(dist_open_water_m)": -0.1459836934433316,
+    "crms_om_pct": 0.32022503051477147,
+    "crms_bd_gcm3": 0.05461794239892173,
+    "log1p(dist_mississippi_channel_km)": 0.42985812449524136
+   },
+   "success": true,
+   "n_at_bound": 0,
+   "scaler_stations": 49,
+   "scaler_mean": {
+    "elev_median_m": -0.31953239897959185,
+    "inundation_depth_m": 0.5237147324489796,
+    "mn_tidal_range_m": 0.34328716326530617,
+    "log1p(fetch_mean16_m)": 7.416102998661585,
+    "log1p(wave_power_mean_w_m)": 1.8449206512581668,
+    "log1p(dist_open_water_m)": 2.5816968016548176,
+    "crms_om_pct": 21.074525510204083,
+    "crms_bd_gcm3": 0.40183695918367335,
+    "log1p(dist_mississippi_channel_km)": 3.13787807507626
+   }
+  },
+  {
+   "fold": 2,
+   "logk0": -1.2053694245153384,
+   "b": {
+    "elev_median_m": -1.6453203214111063e-20,
+    "inundation_depth_m": 2.7000338604779263e-20,
+    "mn_tidal_range_m": 1.1563582174675409,
+    "log1p(fetch_mean16_m)": 7.582315408633054e-23,
+    "log1p(wave_power_mean_w_m)": 8.94218116349205e-28,
+    "log1p(dist_open_water_m)": -0.040956808280437004,
+    "crms_om_pct": 0.6444426561691329,
+    "crms_bd_gcm3": 0.3254108628894368,
+    "log1p(dist_mississippi_channel_km)": -0.33801092969780216
+   },
+   "success": true,
+   "n_at_bound": 0,
+   "scaler_stations": 49,
+   "scaler_mean": {
+    "elev_median_m": -0.29962625204081633,
+    "inundation_depth_m": 0.5103462528571429,
+    "mn_tidal_range_m": 0.33734171428571424,
+    "log1p(fetch_mean16_m)": 7.398901688290197,
+    "log1p(wave_power_mean_w_m)": 1.8352152752350734,
+    "log1p(dist_open_water_m)": 2.419557497123825,
+    "crms_om_pct": 21.62083551020408,
+    "crms_bd_gcm3": 0.36760795918367345,
+    "log1p(dist_mississippi_channel_km)": 3.0957227345480773
+   }
+  },
+  {
+   "fold": 3,
+   "logk0": -0.9741107212921227,
+   "b": {
+    "elev_median_m": -0.016406660112450823,
+    "inundation_depth_m": 5.994915958456344e-15,
+    "mn_tidal_range_m": 0.5105044412541274,
+    "log1p(fetch_mean16_m)": 2.4737513446805644e-20,
+    "log1p(wave_power_mean_w_m)": 8.96243586049853e-20,
+    "log1p(dist_open_water_m)": -0.01908293360104558,
+    "crms_om_pct": 0.6178497543433487,
+    "crms_bd_gcm3": -0.19318877087859346,
+    "log1p(dist_mississippi_channel_km)": 0.9010855274706832
+   },
+   "success": true,
+   "n_at_bound": 0,
+   "scaler_stations": 49,
+   "scaler_mean": {
+    "elev_median_m": -0.28002267653061225,
+    "inundation_depth_m": 0.4847430814285715,
+    "mn_tidal_range_m": 0.33674161224489796,
+    "log1p(fetch_mean16_m)": 7.343855528231883,
+    "log1p(wave_power_mean_w_m)": 1.7732581176239588,
+    "log1p(dist_open_water_m)": 2.4775103908170535,
+    "crms_om_pct": 22.06490244897959,
+    "crms_bd_gcm3": 0.3809979795918367,
+    "log1p(dist_mississippi_channel_km)": 3.102213812009109
+   }
+  },
+  {
+   "fold": 4,
+   "logk0": -0.7507764394636126,
+   "b": {
+    "elev_median_m": -0.10495582490653191,
+    "inundation_depth_m": 2.5050463464946053e-06,
+    "mn_tidal_range_m": 0.5299097734894541,
+    "log1p(fetch_mean16_m)": 1.9666028194632345e-21,
+    "log1p(wave_power_mean_w_m)": 6.94673558419103e-24,
+    "log1p(dist_open_water_m)": -0.04103320183819411,
+    "crms_om_pct": -0.006671929396415623,
+    "crms_bd_gcm3": -0.12509318698070943,
+    "log1p(dist_mississippi_channel_km)": 0.10350793517948106
+   },
+   "success": true,
+   "n_at_bound": 0,
+   "scaler_stations": 49,
+   "scaler_mean": {
+    "elev_median_m": -0.3039733806122449,
+    "inundation_depth_m": 0.5177278671428571,
+    "mn_tidal_range_m": 0.33703685714285714,
+    "log1p(fetch_mean16_m)": 7.468695888824077,
+    "log1p(wave_power_mean_w_m)": 1.9019002703289987,
+    "log1p(dist_open_water_m)": 2.5396243257518702,
+    "crms_om_pct": 20.625717346938774,
+    "crms_bd_gcm3": 0.4032768775510204,
+    "log1p(dist_mississippi_channel_km)": 3.153624401469496
+   }
+  }
+ ]
+}

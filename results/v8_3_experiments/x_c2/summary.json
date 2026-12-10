@@ -1,0 +1,62 @@
+{
+ "experiment": "X-C2",
+ "decision": "D13",
+ "cohort": "C-BENCH core",
+ "n_stations": 61,
+ "n_cells": 130,
+ "n_later_intervals": 69,
+ "n_later_stations": 40,
+ "folds": "frozen whole-station 5 folds (column fold of build_f5_set core)",
+ "features": [
+  "elev_median_m",
+  "inundation_depth_m",
+  "mn_tidal_range_m",
+  "log1p(fetch_mean16_m)",
+  "log1p(wave_power_mean_w_m)",
+  "log1p(dist_open_water_m)",
+  "crms_om_pct",
+  "crms_bd_gcm3",
+  "log1p(dist_mississippi_channel_km)"
+ ],
+ "k2_signs": {
+  "elev_median_m": -1,
+  "inundation_depth_m": 1,
+  "log1p(fetch_mean16_m)": 1,
+  "log1p(wave_power_mean_w_m)": 1
+ },
+ "ridge_alpha": 1.0,
+ "n_boot": 2000,
+ "deviations": [
+  "Hyperparameters not given in the register (HGBR min_samples_leaf 10, learning_rate 0.1, l2 1.0, monotone -1 on elapsed; K-model bounds) were fixed in the module docstring before scoring.",
+  "GC4 evaluated only as a fold-wise proxy; no parameter bootstrap was run.",
+  "Station features are static per station; the Atchafalaya distance is not used.",
+  "Implementation bug fixed before the final run: the first execution keyed the K2 sign constraints by raw column names, so the two log1p features (fetch, wave power) were left unconstrained. The a-priori signs themselves were not changed; sign_bounds now raises on unknown keys. The first (buggy) K2 numbers are discarded."
+ ],
+ "gc4_proxy": {
+  "K1": {
+   "converged_share": 1.0,
+   "share_of_folds_with_coef_at_bound": 0.0,
+   "GC4_proxy_pass": true,
+   "note": "fold-wise proxy only; parameter bootstrap intervals not computed"
+  },
+  "K2": {
+   "converged_share": 1.0,
+   "share_of_folds_with_coef_at_bound": 0.0,
+   "GC4_proxy_pass": true,
+   "note": "fold-wise proxy only; parameter bootstrap intervals not computed"
+  }
+ },
+ "primary_gates_pass": {
+  "C0": false,
+  "K1": false,
+  "K2": false,
+  "HGBR_L1": false
+ },
+ "secondary_gates_pass": {
+  "C0": false,
+  "K1": false,
+  "K2": false,
+  "HGBR_L1": false
+ },
+ "note": "No model is promoted. Gates were not changed after results. Secondary target is contaminated by regression to the mean (D5); the primary target excludes the t0 measurement."
+}

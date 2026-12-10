@@ -1,0 +1,47 @@
+{
+ "experiment": "X-B1",
+ "decision": "D13",
+ "cohort": "B-BENCH (37 units, 9 studies)",
+ "min_studies_rule": 5,
+ "studies_total": 9,
+ "studies_located": 2,
+ "studies_located_documented_label_match": 1,
+ "located": [
+  "Zengel (A)",
+  "Zengel (B)"
+ ],
+ "blocked": [
+  "Cebrian",
+  "Hester",
+  "Hughes",
+  "McClenahan",
+  "Rabalais",
+  "Silliman",
+  "Willis"
+ ],
+ "features_planned": [
+  "elev_median_m",
+  "inundation_depth_m",
+  "mn_tidal_range_m",
+  "log1p(fetch_mean16_m)",
+  "log1p(wave_power_mean_w_m)",
+  "log1p(dist_open_water_m)",
+  "crms_om_pct",
+  "crms_bd_gcm3"
+ ],
+ "models_planned": [
+  "M0",
+  "M0_ridge",
+  "HGBR_L1"
+ ],
+ "ridge_alpha": 1.0,
+ "result": "BLOCKED",
+ "reason": "Only 2 of 9 studies have coordinates in documented repository sources (1 by documented label match, 1 by an unverified label match); the other 7 have none and were not geocoded. The pre-fixed rule requires at least 5. No model was scored; there is no X-B1 leaderboard.",
+ "what_would_unblock": "Site coordinates (or plot-to-GRIIDC site-ID tables) for Hester, Silliman, Willis, McClenahan, Rabalais, Hughes and Cebrian from the study authors or the GRIIDC/NRDA metadata; or a documented plot-ID match for Zengel (A).",
+ "deviations": [
+  "NDVI site feature (named in the register) was not built: the experiment is blocked before modelling.",
+  "Models and gate code are implemented and unit-tested on synthetic fixtures only (tests/test_v8_3_chem_veg_process.py)."
+ ],
+ "reduced_cohort_option": "Not run: with 2 located studies (both Bay Jimmy plots) LOSO leaves one training study, so out-of-fold residuals and the ridge cannot be fitted, and the cohort would not be comparable with B-BENCH.",
+ "note": "No model is promoted. Gates were not changed."
+}
