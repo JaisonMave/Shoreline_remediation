@@ -1,0 +1,16 @@
+{
+ "intervals_from_t0": {
+  "n_intervals": 130,
+  "n_stations": 61,
+  "slope_rate_per_ln_pah0": -0.43040392144740786,
+  "slope_lo90": -0.6628806110861316,
+  "slope_hi90": -0.17699533037701493
+ },
+ "later_intervals_without_t0": {
+  "n_intervals": 69,
+  "n_stations": 40,
+  "slope_rate_per_ln_pah0": -0.14185441344703165,
+  "slope_lo90": -0.21682553937535592,
+  "slope_hi90": -0.06368033901510017
+ }
+}
