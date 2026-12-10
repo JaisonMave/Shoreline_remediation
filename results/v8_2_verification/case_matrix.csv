@@ -1,0 +1,7 @@
+case,scope_tier,evidence_state,n_options,n_abstentions,n_checklist,trajectory_items,never_validated_outside_dwh_marsh,abstains_or_no_options_when_unsupported,natural_recovery_reference_present,report_sections_complete,checklist_traced,no_ranking_column,digest_stable,all_pass
+bay_jimmy_marsh,validated,benefit,16,1,4,0,True,True,True,True,True,True,True,True
+rocky_bedrock,rules_and_literature,no_clear_difference,16,6,9,0,True,True,True,True,True,True,True,True
+mangrove,experimental,insufficient_evidence,16,7,11,0,True,True,True,True,True,True,True,True
+unsupported_kelp,unsupported_habitat,insufficient_evidence,0,1,2,0,True,True,True,True,True,True,True,True
+out_of_scope_chemical,out_of_scope,insufficient_evidence,0,1,2,0,True,True,True,True,True,True,True,True
+research_map_far_point,,,,,,,,,,,,,,True
