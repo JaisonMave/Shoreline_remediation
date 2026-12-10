@@ -69,3 +69,23 @@
   - Remaining routes need new data: repeat-survey shoreline positions with error estimates, and measured nearshore
     waves (WIS was blocked).
   - Or they need an owner-authorised use of the Texas post-2018 hold-out, which stays untouched.
+
+## 2026-12-11 session 3: X-LT3 (owner: strategy toward R² 0.7)
+- Pre-registered (432c405; D10, D11) before extraction. Process features committed in 245b1b9 and NAIP epochs in
+  1ad63dc. Modelling: validation/v8_3_x_lt3.py, tests/test_v8_3_x_lt3.py (13 passed), results/v8_3_experiments/x_lt3/.
+- Verified by the orchestrator:
+  - split-half rho recomputed from the raw epoch files: 0.653 on the common cohort, consistent with 0.670 on the full
+    cohort;
+  - LOBO R² from the held-out predictions matches.
+- Result:
+  - reliability ceiling about 0.67;
+  - best transfer R² 0.147 (cell);
+  - interpolation 0.33;
+  - hindcast and process-domain models add nothing under transfer;
+  - temporal stability about 0.
+- The bottleneck is now the predictors of episodic loss, not target noise. Physical model doc §11.
+- Gate review for the owner, given in chat:
+  - gates do not limit accuracy;
+  - between-basin offsets are only 0.5% of target variance (oracle intercept correction 0.161 → 0.19);
+  - GP4 flags that the best X-LT1 model is worse on heavily oiled cells.
+  - Proposed X-LT4 (oiling inputs and heavy-cell weighting) awaits the owner's answer and is not registered.

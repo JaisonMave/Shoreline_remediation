@@ -1,0 +1,1100 @@
+{
+ "experiment": "X-LT3",
+ "n_panel": 12696,
+ "epochs": [
+  2010,
+  2013,
+  2015,
+  2017,
+  2019,
+  2021,
+  2023,
+  2025
+ ],
+ "half_A": [
+  2010,
+  2015,
+  2019,
+  2025
+ ],
+ "half_B": [
+  2013,
+  2017,
+  2021,
+  2023
+ ],
+ "deviations": [
+  "D1 (epochs): D11 supersedes the registered nine epochs (no NAIP 2022 exists): 2010, 2013, 2015, 2017, 2019, 2021, 2023, 2025; halves A={2010,2015,2019,2025}, B={2013,2017,2021,2023}. The 2021 campaign is leaf-off (seasonal caveat).",
+  "D2 (cohort): the T3 cohort is the P-BENCH panel (12,696 cells, which already passed the 2010-2015 filters, including valid_fraction_2015 >= 0.9 and the 2010->2015 block-share filter) intersected with the registered T3 filters. That inherited 2015 requirement is a selection of cells with a valid 2015 record and is not removed. The block-share filter compares the block land share at the LAST valid epoch with the 2010 share (<= 0.15). The QC 0.20 variant uses *_qc020 files for 2013, 2017, 2019, 2021, 2023, 2025; no 0.20 variant exists for 2010 and 2015, which are the unchanged p2 files in both variants.",
+  "D3 (decimal date, SE): t = days since 2010-01-01 / 365.25 at the cell's own flight date; T3 = -100 x OLS slope of land fraction vs t (m/yr equivalent, positive = retreat); SE = 100 x sqrt(RSS/(n-2)/Sxx).",
+  "D4 (reliability rule): split-half slopes require >= 3 valid epochs (valid >= 0.9) in EACH half; cells failing this are excluded from the reliability sample only (not from modelling). Temporal stability uses the epoch sets 2010/2013/2015/2017 and 2017/2019/2021/2023/2025 (2017 is shared) with >= 3 valid epochs in each. Segment and 1 km reliability use unit means of the half slopes over cells that satisfy the rule, units >= 5 such cells. Spearman-Brown rho = 2r/(1+r) on Pearson r; the ceiling is approximate: halves share the 2010 classifier training and span different date ranges, which can raise r (shared error) or lower it (real non-linearity).",
+  "D5 (missing predictors): the E4/CRMS features are missing for 7-16 % of cells. All arms (E0..E7) are fitted and scored on ONE common cohort = T3 cohort cells with complete E7 features (X-P0 rule, no imputation, no NaN-tolerant learners). A supplementary run of the NaN-free families E0/E2 on the full T3 cohort (cell, LOBO) is reported with cohort = 'T3_full' so that the cost of the restriction is visible.",
+  "D6 (domains): EDGE = fetch_mean16_m >= 1000 m, INTERIOR otherwise, from the 2010-based predictor only. For segment and 1 km units the domain is that of the UNIT-MEAN fetch_mean16_m. Models other than PM-D are trained on the full cohort and scored separately on the EDGE / INTERIOR subsets (R2 within a scope uses that scope's own mean). dR2 in a scope is against E0 OLS (full-cohort fit) scored in the same scope.",
+  "D7 (PM-D): EDGE base R = c P_onshore^m, m in [0.5, 2], log-space bounded least squares on R > 0 rows (the X-LT2 PM2 procedure with the edge-density exponent removed; predicts all rows, no smearing). INTERIOR base: HGBR_L1 on (inundation_depth_m, crms_sy_flood_gs_pct, crms_soil_organic_matter_pct_0_24cm, mn_tidal_range_m) with monotone + on inundation depth and flood % (organic matter and tidal range unconstrained: no firm sign). Each domain base is followed by an HGBR_L1 residual learner (UNCONSTRAINED: residual signs are unknown) on E6 features fitted to inner out-of-fold residuals (grouped 5-fold by the arm's group inside the training rows of that domain). Monotone HGBR arms use MONO (log_fetch, pre_rate, log_wave_power_onshore, inundation_depth_m, crms_sy_flood_gs_pct all +1; applied where the feature is in the family). No PM-D hindcast (E7) variant was registered and none is run.",
+  "D8 (aggregates): T3-seg = (basin, SCAT segment) unit means; T3-1km = 1 km block unit means; units need >= 5 cohort cells; features and target are unit means (L.aggregate_units); inner/bootstrap groups are the unit (seg) or the enclosing 2 km block (1 km) as in X-LT1.",
+  "D9 (weights): inverse-variance weights 1/SE^2 with the cell SE^2 floored at the 5th percentile of cohort SE^2 (decided before scoring; avoids infinite weights from near-perfect fits); unit weight = n_cells / mean(floored SE^2). Weighted sensitivity covers the OLS, HGBR_L1_Mono and ExtraTrees arms of E0, E2, E6 (LOBO only), scored with the same weights; PM-D and E7 are not re-run weighted.",
+  "D10 (gates): GP1-GP6 analogues reuse L.gate_row (comparator = E0 OLS on the same target and cohort) for the best forecast arm (E0/E2/E6/PM-D, excluding the comparator) and the best hindcast arm (E7) per target by pooled LOBO R2 on the full cohort; 90% cross-conformal intervals (LOBO calibration). Post-selection on the same cells; cannot support promotion; the Texas hold-out is untouched. Interpolation is never gated.",
+  "D12 (monotone limitation): HGBR_L1_Mono uses scikit-learn's absolute_error loss, which refits leaf values by the median after tree growth; the monotonic_cst is then honoured only approximately (synthetic check: reversals up to about 5-8 % of the effect range; strictly monotone with squared_error). The machinery (mb.HGBRModel) is reused unchanged and the arm keeps the registered name; 'Mono' therefore means 'monotone-constrained in tree growth', not a guarantee of monotone predictions. Not altered after scoring.",
+  "D11 (models): OLS = mb.OLSModel; HGBR_L1_Mono = mb.HGBRModel (L1, max_depth 3); ExtraTrees = mb.ForestModel('et', n_estimators=300, max_depth=6, min_samples_leaf=50, max_features=1.0) as X-LT1; no inner tuning. Spline_GAM was not registered here and is not run. Bootstraps: 90% cluster bootstrap (2 km block, unit for segments), seed 0, 2000 draws (1000 for the qc020 variant)."
+ ],
+ "families": {
+  "E0": [
+   "water_1km_2010",
+   "water_250m_2010",
+   "log_fetch",
+   "pre_rate"
+  ],
+  "E2": [
+   "water_1km_2010",
+   "water_250m_2010",
+   "log_fetch",
+   "pre_rate",
+   "log_wave_power",
+   "log_wave_power_onshore",
+   "log_dir_fetch",
+   "wave_height_mean_m",
+   "prestorm_gustav2008_min_dist_km",
+   "prestorm_ike2008_min_dist_km",
+   "shore_cos_to_dom_wave_dir",
+   "land_frac_100m",
+   "land_frac_500m",
+   "edge_px_density_250m_per_km2",
+   "n_land_patches_500m_min10px",
+   "shore_gradmag_per_m"
+  ],
+  "E6": [
+   "water_1km_2010",
+   "water_250m_2010",
+   "log_fetch",
+   "pre_rate",
+   "log_wave_power",
+   "log_wave_power_onshore",
+   "log_dir_fetch",
+   "wave_height_mean_m",
+   "prestorm_gustav2008_min_dist_km",
+   "prestorm_ike2008_min_dist_km",
+   "shore_cos_to_dom_wave_dir",
+   "land_frac_100m",
+   "land_frac_500m",
+   "edge_px_density_250m_per_km2",
+   "n_land_patches_500m_min10px",
+   "shore_gradmag_per_m",
+   "crms_soil_bulk_density_gcm3_0_24cm",
+   "crms_soil_organic_matter_pct_0_24cm",
+   "crms_soil_organic_density_gcm3_0_24cm",
+   "crms_soil_moisture_pct_0_24cm",
+   "crms_sy_ndvi_gs_mean",
+   "crms_sy_cover_total_pct",
+   "crms_sy_flood_gs_pct",
+   "crms_sy_wlm_gs_mean",
+   "crms_sy_sal_gs_mean_ppt",
+   "elev_median_m",
+   "elev_p10_m",
+   "elev_p90_m",
+   "mhw_navd88_m",
+   "mn_tidal_range_m",
+   "inundation_depth_m",
+   "dist_mississippi_channel_km",
+   "dist_atchafalaya_waxlake_km"
+  ],
+  "E7": [
+   "water_1km_2010",
+   "water_250m_2010",
+   "log_fetch",
+   "pre_rate",
+   "log_wave_power",
+   "log_wave_power_onshore",
+   "log_dir_fetch",
+   "wave_height_mean_m",
+   "prestorm_gustav2008_min_dist_km",
+   "prestorm_ike2008_min_dist_km",
+   "shore_cos_to_dom_wave_dir",
+   "land_frac_100m",
+   "land_frac_500m",
+   "edge_px_density_250m_per_km2",
+   "n_land_patches_500m_min10px",
+   "shore_gradmag_per_m",
+   "crms_soil_bulk_density_gcm3_0_24cm",
+   "crms_soil_organic_matter_pct_0_24cm",
+   "crms_soil_organic_density_gcm3_0_24cm",
+   "crms_soil_moisture_pct_0_24cm",
+   "crms_sy_ndvi_gs_mean",
+   "crms_sy_cover_total_pct",
+   "crms_sy_flood_gs_pct",
+   "crms_sy_wlm_gs_mean",
+   "crms_sy_sal_gs_mean_ppt",
+   "elev_median_m",
+   "elev_p10_m",
+   "elev_p90_m",
+   "mhw_navd88_m",
+   "mn_tidal_range_m",
+   "inundation_depth_m",
+   "dist_mississippi_channel_km",
+   "dist_atchafalaya_waxlake_km",
+   "hind_isaac2012_min_dist_km",
+   "hind_isaac2012_vmax_kt_at_closest",
+   "hind_zeta2020_min_dist_km",
+   "hind_zeta2020_vmax_kt_at_closest",
+   "hind_ida2021_min_dist_km",
+   "hind_ida2021_vmax_kt_at_closest",
+   "hind_francine2024_min_dist_km",
+   "hind_francine2024_vmax_kt_at_closest",
+   "hind_nate2017_min_dist_km",
+   "hind_nate2017_vmax_kt_at_closest",
+   "hind_barry2019_min_dist_km",
+   "hind_barry2019_vmax_kt_at_closest",
+   "hind_marco2020_min_dist_km",
+   "hind_marco2020_vmax_kt_at_closest",
+   "hind_nicholas2021_min_dist_km",
+   "hind_nicholas2021_vmax_kt_at_closest",
+   "hind_n_hurricanes_100km_2010_2025",
+   "hind_storm_power_index"
+  ]
+ },
+ "monotone": {
+  "log_fetch": 1,
+  "pre_rate": 1,
+  "log_wave_power_onshore": 1,
+  "inundation_depth_m": 1,
+  "crms_sy_flood_gs_pct": 1
+ },
+ "interior_features": [
+  "inundation_depth_m",
+  "crms_sy_flood_gs_pct",
+  "crms_soil_organic_matter_pct_0_24cm",
+  "mn_tidal_range_m"
+ ],
+ "edge_fetch_m": 1000.0,
+ "label": "post-selection gate evaluation on the same cells; no promotion possible; Texas hold-out unspent; E7 is HINDCAST (storm forcing realised in the target window), never a forecast; interpolation is not transfer",
+ "identity_2010_2015_vs_p2_max_abs_diff": {
+  "terrebonne_2010": 0.0,
+  "terrebonne_2015": 0.0,
+  "barataria_2010": 0.0,
+  "barataria_2015": 0.0,
+  "breton_2010": 0.0,
+  "breton_2015": 0.0
+ },
+ "qc010": {
+  "n_cohort": 11188,
+  "n_common": 9821,
+  "n_units": {
+   "T3-cell": 9821,
+   "T3-seg": 366,
+   "T3-1km": 696
+  },
+  "target_sd": {
+   "T3-cell": 1.1937496541363268,
+   "T3-seg": 0.8721848631298523,
+   "T3-1km": 0.8648552341601717
+  },
+  "target_mean": {
+   "T3-cell": 0.7618498588010101,
+   "T3-seg": 0.8142339198502828,
+   "T3-1km": 0.8098403130161765
+  },
+  "domain_counts": {
+   "T3-cell": {
+    "INTERIOR": 5607,
+    "EDGE": 4214
+   },
+   "T3-seg": {
+    "EDGE": 187,
+    "INTERIOR": 179
+   },
+   "T3-1km": {
+    "INTERIOR": 349,
+    "EDGE": 347
+   }
+  },
+  "domain_counts_by_basin": {
+   "T3-cell": {
+    "barataria|EDGE": 1555,
+    "barataria|INTERIOR": 2749,
+    "breton|EDGE": 1556,
+    "breton|INTERIOR": 984,
+    "terrebonne|EDGE": 1103,
+    "terrebonne|INTERIOR": 1874
+   },
+   "T3-seg": {
+    "barataria|EDGE": 77,
+    "barataria|INTERIOR": 98,
+    "breton|EDGE": 65,
+    "breton|INTERIOR": 30,
+    "terrebonne|EDGE": 45,
+    "terrebonne|INTERIOR": 51
+   },
+   "T3-1km": {
+    "barataria|EDGE": 123,
+    "barataria|INTERIOR": 167,
+    "breton|EDGE": 142,
+    "breton|INTERIOR": 72,
+    "terrebonne|EDGE": 82,
+    "terrebonne|INTERIOR": 110
+   }
+  },
+  "n_T3_full_cell": 11188,
+  "runtime_s": 376,
+  "attrition": [
+   {
+    "basin": "barataria",
+    "stage": "panel",
+    "n_cells": 5386,
+    "variant": "qc010"
+   },
+   {
+    "basin": "barataria",
+    "stage": "2010 valid >= 0.9",
+    "n_cells": 5386,
+    "variant": "qc010"
+   },
+   {
+    "basin": "barataria",
+    "stage": "0.1 <= land_2010 <= 0.9",
+    "n_cells": 5386,
+    "variant": "qc010"
+   },
+   {
+    "basin": "barataria",
+    "stage": ">= 6 valid epochs",
+    "n_cells": 5384,
+    "variant": "qc010"
+   },
+   {
+    "basin": "barataria",
+    "stage": "last valid epoch >= 2023",
+    "n_cells": 5384,
+    "variant": "qc010"
+   },
+   {
+    "basin": "barataria",
+    "stage": "|block share(last) - share(2010)| <= 0.15 = T3 cohort",
+    "n_cells": 4647,
+    "variant": "qc010"
+   },
+   {
+    "basin": "barataria",
+    "stage": "common cohort (complete E7 features; used for modelling)",
+    "n_cells": 4304,
+    "variant": "qc010"
+   },
+   {
+    "basin": "barataria",
+    "stage": "seg units (>= 5 common-cohort cells)",
+    "n_cells": 175,
+    "variant": "qc010"
+   },
+   {
+    "basin": "barataria",
+    "stage": "1km units (>= 5 common-cohort cells)",
+    "n_cells": 290,
+    "variant": "qc010"
+   },
+   {
+    "basin": "breton",
+    "stage": "panel",
+    "n_cells": 3206,
+    "variant": "qc010"
+   },
+   {
+    "basin": "breton",
+    "stage": "2010 valid >= 0.9",
+    "n_cells": 3206,
+    "variant": "qc010"
+   },
+   {
+    "basin": "breton",
+    "stage": "0.1 <= land_2010 <= 0.9",
+    "n_cells": 3206,
+    "variant": "qc010"
+   },
+   {
+    "basin": "breton",
+    "stage": ">= 6 valid epochs",
+    "n_cells": 3181,
+    "variant": "qc010"
+   },
+   {
+    "basin": "breton",
+    "stage": "last valid epoch >= 2023",
+    "n_cells": 3181,
+    "variant": "qc010"
+   },
+   {
+    "basin": "breton",
+    "stage": "|block share(last) - share(2010)| <= 0.15 = T3 cohort",
+    "n_cells": 3059,
+    "variant": "qc010"
+   },
+   {
+    "basin": "breton",
+    "stage": "common cohort (complete E7 features; used for modelling)",
+    "n_cells": 2540,
+    "variant": "qc010"
+   },
+   {
+    "basin": "breton",
+    "stage": "seg units (>= 5 common-cohort cells)",
+    "n_cells": 95,
+    "variant": "qc010"
+   },
+   {
+    "basin": "breton",
+    "stage": "1km units (>= 5 common-cohort cells)",
+    "n_cells": 214,
+    "variant": "qc010"
+   },
+   {
+    "basin": "terrebonne",
+    "stage": "panel",
+    "n_cells": 4104,
+    "variant": "qc010"
+   },
+   {
+    "basin": "terrebonne",
+    "stage": "2010 valid >= 0.9",
+    "n_cells": 4104,
+    "variant": "qc010"
+   },
+   {
+    "basin": "terrebonne",
+    "stage": "0.1 <= land_2010 <= 0.9",
+    "n_cells": 4104,
+    "variant": "qc010"
+   },
+   {
+    "basin": "terrebonne",
+    "stage": ">= 6 valid epochs",
+    "n_cells": 3848,
+    "variant": "qc010"
+   },
+   {
+    "basin": "terrebonne",
+    "stage": "last valid epoch >= 2023",
+    "n_cells": 3848,
+    "variant": "qc010"
+   },
+   {
+    "basin": "terrebonne",
+    "stage": "|block share(last) - share(2010)| <= 0.15 = T3 cohort",
+    "n_cells": 3482,
+    "variant": "qc010"
+   },
+   {
+    "basin": "terrebonne",
+    "stage": "common cohort (complete E7 features; used for modelling)",
+    "n_cells": 2977,
+    "variant": "qc010"
+   },
+   {
+    "basin": "terrebonne",
+    "stage": "seg units (>= 5 common-cohort cells)",
+    "n_cells": 96,
+    "variant": "qc010"
+   },
+   {
+    "basin": "terrebonne",
+    "stage": "1km units (>= 5 common-cohort cells)",
+    "n_cells": 192,
+    "variant": "qc010"
+   },
+   {
+    "basin": "ALL",
+    "stage": "panel",
+    "n_cells": 12696,
+    "variant": "qc010"
+   },
+   {
+    "basin": "ALL",
+    "stage": "2010 valid >= 0.9",
+    "n_cells": 12696,
+    "variant": "qc010"
+   },
+   {
+    "basin": "ALL",
+    "stage": "0.1 <= land_2010 <= 0.9",
+    "n_cells": 12696,
+    "variant": "qc010"
+   },
+   {
+    "basin": "ALL",
+    "stage": ">= 6 valid epochs",
+    "n_cells": 12413,
+    "variant": "qc010"
+   },
+   {
+    "basin": "ALL",
+    "stage": "last valid epoch >= 2023",
+    "n_cells": 12413,
+    "variant": "qc010"
+   },
+   {
+    "basin": "ALL",
+    "stage": "|block share(last) - share(2010)| <= 0.15 = T3 cohort",
+    "n_cells": 11188,
+    "variant": "qc010"
+   },
+   {
+    "basin": "ALL",
+    "stage": "common cohort (complete E7 features; used for modelling)",
+    "n_cells": 9821,
+    "variant": "qc010"
+   },
+   {
+    "basin": "ALL",
+    "stage": "seg units (>= 5 common-cohort cells)",
+    "n_cells": 366,
+    "variant": "qc010"
+   },
+   {
+    "basin": "ALL",
+    "stage": "1km units (>= 5 common-cohort cells)",
+    "n_cells": 696,
+    "variant": "qc010"
+   }
+  ]
+ },
+ "qc020": {
+  "n_cohort": 11304,
+  "n_common": 9955,
+  "n_units": {
+   "T3-cell": 9955,
+   "T3-seg": 369,
+   "T3-1km": 703
+  },
+  "target_sd": {
+   "T3-cell": 1.1648818580093319,
+   "T3-seg": 0.8521202753746693,
+   "T3-1km": 0.8311037111577438
+  },
+  "target_mean": {
+   "T3-cell": 0.7735400155456286,
+   "T3-seg": 0.8093024205436767,
+   "T3-1km": 0.8182255641633717
+  },
+  "domain_counts": {
+   "T3-cell": {
+    "INTERIOR": 5760,
+    "EDGE": 4195
+   },
+   "T3-seg": {
+    "EDGE": 185,
+    "INTERIOR": 184
+   },
+   "T3-1km": {
+    "INTERIOR": 358,
+    "EDGE": 345
+   }
+  },
+  "domain_counts_by_basin": {
+   "T3-cell": {
+    "barataria|EDGE": 1554,
+    "barataria|INTERIOR": 2759,
+    "breton|EDGE": 1537,
+    "breton|INTERIOR": 986,
+    "terrebonne|EDGE": 1104,
+    "terrebonne|INTERIOR": 2015
+   },
+   "T3-seg": {
+    "barataria|EDGE": 77,
+    "barataria|INTERIOR": 98,
+    "breton|EDGE": 62,
+    "breton|INTERIOR": 30,
+    "terrebonne|EDGE": 46,
+    "terrebonne|INTERIOR": 56
+   },
+   "T3-1km": {
+    "barataria|EDGE": 123,
+    "barataria|INTERIOR": 168,
+    "breton|EDGE": 141,
+    "breton|INTERIOR": 72,
+    "terrebonne|EDGE": 81,
+    "terrebonne|INTERIOR": 118
+   }
+  },
+  "n_T3_full_cell": 11304,
+  "runtime_s": 216,
+  "attrition": [
+   {
+    "basin": "barataria",
+    "stage": "panel",
+    "n_cells": 5386,
+    "variant": "qc020"
+   },
+   {
+    "basin": "barataria",
+    "stage": "2010 valid >= 0.9",
+    "n_cells": 5386,
+    "variant": "qc020"
+   },
+   {
+    "basin": "barataria",
+    "stage": "0.1 <= land_2010 <= 0.9",
+    "n_cells": 5386,
+    "variant": "qc020"
+   },
+   {
+    "basin": "barataria",
+    "stage": ">= 6 valid epochs",
+    "n_cells": 5386,
+    "variant": "qc020"
+   },
+   {
+    "basin": "barataria",
+    "stage": "last valid epoch >= 2023",
+    "n_cells": 5386,
+    "variant": "qc020"
+   },
+   {
+    "basin": "barataria",
+    "stage": "|block share(last) - share(2010)| <= 0.15 = T3 cohort",
+    "n_cells": 4656,
+    "variant": "qc020"
+   },
+   {
+    "basin": "barataria",
+    "stage": "common cohort (complete E7 features; used for modelling)",
+    "n_cells": 4313,
+    "variant": "qc020"
+   },
+   {
+    "basin": "barataria",
+    "stage": "seg units (>= 5 common-cohort cells)",
+    "n_cells": 175,
+    "variant": "qc020"
+   },
+   {
+    "basin": "barataria",
+    "stage": "1km units (>= 5 common-cohort cells)",
+    "n_cells": 291,
+    "variant": "qc020"
+   },
+   {
+    "basin": "breton",
+    "stage": "panel",
+    "n_cells": 3206,
+    "variant": "qc020"
+   },
+   {
+    "basin": "breton",
+    "stage": "2010 valid >= 0.9",
+    "n_cells": 3206,
+    "variant": "qc020"
+   },
+   {
+    "basin": "breton",
+    "stage": "0.1 <= land_2010 <= 0.9",
+    "n_cells": 3206,
+    "variant": "qc020"
+   },
+   {
+    "basin": "breton",
+    "stage": ">= 6 valid epochs",
+    "n_cells": 3206,
+    "variant": "qc020"
+   },
+   {
+    "basin": "breton",
+    "stage": "last valid epoch >= 2023",
+    "n_cells": 3206,
+    "variant": "qc020"
+   },
+   {
+    "basin": "breton",
+    "stage": "|block share(last) - share(2010)| <= 0.15 = T3 cohort",
+    "n_cells": 3037,
+    "variant": "qc020"
+   },
+   {
+    "basin": "breton",
+    "stage": "common cohort (complete E7 features; used for modelling)",
+    "n_cells": 2523,
+    "variant": "qc020"
+   },
+   {
+    "basin": "breton",
+    "stage": "seg units (>= 5 common-cohort cells)",
+    "n_cells": 92,
+    "variant": "qc020"
+   },
+   {
+    "basin": "breton",
+    "stage": "1km units (>= 5 common-cohort cells)",
+    "n_cells": 213,
+    "variant": "qc020"
+   },
+   {
+    "basin": "terrebonne",
+    "stage": "panel",
+    "n_cells": 4104,
+    "variant": "qc020"
+   },
+   {
+    "basin": "terrebonne",
+    "stage": "2010 valid >= 0.9",
+    "n_cells": 4104,
+    "variant": "qc020"
+   },
+   {
+    "basin": "terrebonne",
+    "stage": "0.1 <= land_2010 <= 0.9",
+    "n_cells": 4104,
+    "variant": "qc020"
+   },
+   {
+    "basin": "terrebonne",
+    "stage": ">= 6 valid epochs",
+    "n_cells": 4104,
+    "variant": "qc020"
+   },
+   {
+    "basin": "terrebonne",
+    "stage": "last valid epoch >= 2023",
+    "n_cells": 4104,
+    "variant": "qc020"
+   },
+   {
+    "basin": "terrebonne",
+    "stage": "|block share(last) - share(2010)| <= 0.15 = T3 cohort",
+    "n_cells": 3611,
+    "variant": "qc020"
+   },
+   {
+    "basin": "terrebonne",
+    "stage": "common cohort (complete E7 features; used for modelling)",
+    "n_cells": 3119,
+    "variant": "qc020"
+   },
+   {
+    "basin": "terrebonne",
+    "stage": "seg units (>= 5 common-cohort cells)",
+    "n_cells": 102,
+    "variant": "qc020"
+   },
+   {
+    "basin": "terrebonne",
+    "stage": "1km units (>= 5 common-cohort cells)",
+    "n_cells": 199,
+    "variant": "qc020"
+   },
+   {
+    "basin": "ALL",
+    "stage": "panel",
+    "n_cells": 12696,
+    "variant": "qc020"
+   },
+   {
+    "basin": "ALL",
+    "stage": "2010 valid >= 0.9",
+    "n_cells": 12696,
+    "variant": "qc020"
+   },
+   {
+    "basin": "ALL",
+    "stage": "0.1 <= land_2010 <= 0.9",
+    "n_cells": 12696,
+    "variant": "qc020"
+   },
+   {
+    "basin": "ALL",
+    "stage": ">= 6 valid epochs",
+    "n_cells": 12696,
+    "variant": "qc020"
+   },
+   {
+    "basin": "ALL",
+    "stage": "last valid epoch >= 2023",
+    "n_cells": 12696,
+    "variant": "qc020"
+   },
+   {
+    "basin": "ALL",
+    "stage": "|block share(last) - share(2010)| <= 0.15 = T3 cohort",
+    "n_cells": 11304,
+    "variant": "qc020"
+   },
+   {
+    "basin": "ALL",
+    "stage": "common cohort (complete E7 features; used for modelling)",
+    "n_cells": 9955,
+    "variant": "qc020"
+   },
+   {
+    "basin": "ALL",
+    "stage": "seg units (>= 5 common-cohort cells)",
+    "n_cells": 369,
+    "variant": "qc020"
+   },
+   {
+    "basin": "ALL",
+    "stage": "1km units (>= 5 common-cohort cells)",
+    "n_cells": 703,
+    "variant": "qc020"
+   }
+  ]
+ },
+ "independent_r2_recompute_qc010": [
+  {
+   "target": "T3-1km",
+   "protocol": "LOBO",
+   "track": "best_forecast",
+   "arm": "E6:ExtraTrees",
+   "n": 696,
+   "r2_leaderboard": 0.0846599,
+   "r2_sklearn": 0.08465990626245956,
+   "abs_diff": 6.2624595648097525e-09
+  },
+  {
+   "target": "T3-1km",
+   "protocol": "LOBO",
+   "track": "best_hindcast",
+   "arm": "E7:ExtraTrees",
+   "n": 696,
+   "r2_leaderboard": 0.0876486,
+   "r2_sklearn": 0.08764874153823288,
+   "abs_diff": 1.4153823288398648e-07
+  },
+  {
+   "target": "T3-1km",
+   "protocol": "LOBO",
+   "track": "comparator_E0_OLS",
+   "arm": "E0:OLS",
+   "n": 696,
+   "r2_leaderboard": -0.0304289,
+   "r2_sklearn": -0.03042867365874513,
+   "abs_diff": 2.2634125486711842e-07
+  },
+  {
+   "target": "T3-1km",
+   "protocol": "interp",
+   "track": "best_forecast",
+   "arm": "E6:HGBR_L1_Mono",
+   "n": 696,
+   "r2_leaderboard": 0.343989,
+   "r2_sklearn": 0.3439881614009155,
+   "abs_diff": 8.3859908450723e-07
+  },
+  {
+   "target": "T3-1km",
+   "protocol": "interp",
+   "track": "best_hindcast",
+   "arm": "E7:HGBR_L1_Mono",
+   "n": 696,
+   "r2_leaderboard": 0.349262,
+   "r2_sklearn": 0.34926167950637343,
+   "abs_diff": 3.204936265821523e-07
+  },
+  {
+   "target": "T3-1km",
+   "protocol": "interp",
+   "track": "comparator_E0_OLS",
+   "arm": "E0:OLS",
+   "n": 696,
+   "r2_leaderboard": 0.276812,
+   "r2_sklearn": 0.2768123285810762,
+   "abs_diff": 3.285810761810559e-07
+  },
+  {
+   "target": "T3-cell",
+   "protocol": "LOBO",
+   "track": "best_forecast",
+   "arm": "E6:HGBR_L1_Mono",
+   "n": 9821,
+   "r2_leaderboard": 0.146642,
+   "r2_sklearn": 0.14664162191162167,
+   "abs_diff": 3.7808837832775666e-07
+  },
+  {
+   "target": "T3-cell",
+   "protocol": "LOBO",
+   "track": "best_hindcast",
+   "arm": "E7:HGBR_L1_Mono",
+   "n": 9821,
+   "r2_leaderboard": 0.13991,
+   "r2_sklearn": 0.13990952516103172,
+   "abs_diff": 4.748389682840415e-07
+  },
+  {
+   "target": "T3-cell",
+   "protocol": "LOBO",
+   "track": "comparator_E0_OLS",
+   "arm": "E0:OLS",
+   "n": 9821,
+   "r2_leaderboard": 0.0900292,
+   "r2_sklearn": 0.09002922549977832,
+   "abs_diff": 2.5499778316673272e-08
+  },
+  {
+   "target": "T3-cell",
+   "protocol": "interp",
+   "track": "best_forecast",
+   "arm": "E6:HGBR_L1_Mono",
+   "n": 9821,
+   "r2_leaderboard": 0.3334,
+   "r2_sklearn": 0.3333997322901606,
+   "abs_diff": 2.677098393522037e-07
+  },
+  {
+   "target": "T3-cell",
+   "protocol": "interp",
+   "track": "best_hindcast",
+   "arm": "E7:HGBR_L1_Mono",
+   "n": 9821,
+   "r2_leaderboard": 0.337896,
+   "r2_sklearn": 0.3378960264876092,
+   "abs_diff": 2.648760921708515e-08
+  },
+  {
+   "target": "T3-cell",
+   "protocol": "interp",
+   "track": "comparator_E0_OLS",
+   "arm": "E0:OLS",
+   "n": 9821,
+   "r2_leaderboard": 0.162767,
+   "r2_sklearn": 0.16276699904753178,
+   "abs_diff": 9.524682154093966e-10
+  },
+  {
+   "target": "T3-seg",
+   "protocol": "LOBO",
+   "track": "best_forecast",
+   "arm": "E0:HGBR_L1_Mono",
+   "n": 366,
+   "r2_leaderboard": 0.0947595,
+   "r2_sklearn": 0.09475957887844877,
+   "abs_diff": 7.887844877263461e-08
+  },
+  {
+   "target": "T3-seg",
+   "protocol": "LOBO",
+   "track": "best_hindcast",
+   "arm": "E7:ExtraTrees",
+   "n": 366,
+   "r2_leaderboard": 0.101582,
+   "r2_sklearn": 0.10158211161763375,
+   "abs_diff": 1.1161763374678557e-07
+  },
+  {
+   "target": "T3-seg",
+   "protocol": "LOBO",
+   "track": "comparator_E0_OLS",
+   "arm": "E0:OLS",
+   "n": 366,
+   "r2_leaderboard": 0.0248218,
+   "r2_sklearn": 0.02482188916041972,
+   "abs_diff": 8.916041971743227e-08
+  },
+  {
+   "target": "T3-seg",
+   "protocol": "interp",
+   "track": "best_forecast",
+   "arm": "E0:OLS",
+   "n": 366,
+   "r2_leaderboard": 0.235586,
+   "r2_sklearn": 0.23558638447602998,
+   "abs_diff": 3.8447602998537e-07
+  },
+  {
+   "target": "T3-seg",
+   "protocol": "interp",
+   "track": "best_hindcast",
+   "arm": "E7:HGBR_L1_Mono",
+   "n": 366,
+   "r2_leaderboard": 0.19494,
+   "r2_sklearn": 0.1949401865740249,
+   "abs_diff": 1.8657402489630215e-07
+  },
+  {
+   "target": "T3-seg",
+   "protocol": "interp",
+   "track": "comparator_E0_OLS",
+   "arm": "E0:OLS",
+   "n": 366,
+   "r2_leaderboard": 0.235586,
+   "r2_sklearn": 0.23558638447602998,
+   "abs_diff": 3.8447602998537e-07
+  }
+ ],
+ "independent_r2_recompute_qc020": [
+  {
+   "target": "T3-1km",
+   "protocol": "LOBO",
+   "track": "best_forecast",
+   "arm": "E6:ExtraTrees",
+   "n": 703,
+   "r2_leaderboard": 0.0802308,
+   "r2_sklearn": 0.08023095581166884,
+   "abs_diff": 1.558116688310518e-07
+  },
+  {
+   "target": "T3-1km",
+   "protocol": "LOBO",
+   "track": "best_hindcast",
+   "arm": "E7:ExtraTrees",
+   "n": 703,
+   "r2_leaderboard": 0.0908175,
+   "r2_sklearn": 0.09081745674915653,
+   "abs_diff": 4.3250843462239175e-08
+  },
+  {
+   "target": "T3-1km",
+   "protocol": "LOBO",
+   "track": "comparator_E0_OLS",
+   "arm": "E0:OLS",
+   "n": 703,
+   "r2_leaderboard": -0.0175742,
+   "r2_sklearn": -0.017574115539485513,
+   "abs_diff": 8.446051448854353e-08
+  },
+  {
+   "target": "T3-1km",
+   "protocol": "interp",
+   "track": "best_forecast",
+   "arm": "E6:HGBR_L1_Mono",
+   "n": 703,
+   "r2_leaderboard": 0.326559,
+   "r2_sklearn": 0.3265583718733521,
+   "abs_diff": 6.281266478613823e-07
+  },
+  {
+   "target": "T3-1km",
+   "protocol": "interp",
+   "track": "best_hindcast",
+   "arm": "E7:HGBR_L1_Mono",
+   "n": 703,
+   "r2_leaderboard": 0.321799,
+   "r2_sklearn": 0.32179877841127735,
+   "abs_diff": 2.2158872264865792e-07
+  },
+  {
+   "target": "T3-1km",
+   "protocol": "interp",
+   "track": "comparator_E0_OLS",
+   "arm": "E0:OLS",
+   "n": 703,
+   "r2_leaderboard": 0.2794,
+   "r2_sklearn": 0.279399976951037,
+   "abs_diff": 2.3048962960459107e-08
+  },
+  {
+   "target": "T3-cell",
+   "protocol": "LOBO",
+   "track": "best_forecast",
+   "arm": "E2:HGBR_L1_Mono",
+   "n": 9955,
+   "r2_leaderboard": 0.162789,
+   "r2_sklearn": 0.1627888452890941,
+   "abs_diff": 1.5471090589191938e-07
+  },
+  {
+   "target": "T3-cell",
+   "protocol": "LOBO",
+   "track": "best_hindcast",
+   "arm": "E7:HGBR_L1_Mono",
+   "n": 9955,
+   "r2_leaderboard": 0.127698,
+   "r2_sklearn": 0.12769796572498104,
+   "abs_diff": 3.427501896191565e-08
+  },
+  {
+   "target": "T3-cell",
+   "protocol": "LOBO",
+   "track": "comparator_E0_OLS",
+   "arm": "E0:OLS",
+   "n": 9955,
+   "r2_leaderboard": 0.0907478,
+   "r2_sklearn": 0.09074783773849449,
+   "abs_diff": 3.77384944821868e-08
+  },
+  {
+   "target": "T3-cell",
+   "protocol": "interp",
+   "track": "best_forecast",
+   "arm": "E6:HGBR_L1_Mono",
+   "n": 9955,
+   "r2_leaderboard": 0.314114,
+   "r2_sklearn": 0.3141136391417073,
+   "abs_diff": 3.6085829269172365e-07
+  },
+  {
+   "target": "T3-cell",
+   "protocol": "interp",
+   "track": "best_hindcast",
+   "arm": "E7:HGBR_L1_Mono",
+   "n": 9955,
+   "r2_leaderboard": 0.32477,
+   "r2_sklearn": 0.32477032625851765,
+   "abs_diff": 3.2625851764667146e-07
+  },
+  {
+   "target": "T3-cell",
+   "protocol": "interp",
+   "track": "comparator_E0_OLS",
+   "arm": "E0:OLS",
+   "n": 9955,
+   "r2_leaderboard": 0.156458,
+   "r2_sklearn": 0.15645793257304552,
+   "abs_diff": 6.742695449202252e-08
+  },
+  {
+   "target": "T3-seg",
+   "protocol": "LOBO",
+   "track": "best_forecast",
+   "arm": "E6:ExtraTrees",
+   "n": 369,
+   "r2_leaderboard": 0.0910217,
+   "r2_sklearn": 0.09102198486915958,
+   "abs_diff": 2.8486915958081394e-07
+  },
+  {
+   "target": "T3-seg",
+   "protocol": "LOBO",
+   "track": "best_hindcast",
+   "arm": "E7:ExtraTrees",
+   "n": 369,
+   "r2_leaderboard": 0.0944021,
+   "r2_sklearn": 0.09440212488712973,
+   "abs_diff": 2.4887129732031887e-08
+  },
+  {
+   "target": "T3-seg",
+   "protocol": "LOBO",
+   "track": "comparator_E0_OLS",
+   "arm": "E0:OLS",
+   "n": 369,
+   "r2_leaderboard": 0.0304162,
+   "r2_sklearn": 0.03041621179877907,
+   "abs_diff": 1.1798779068344922e-08
+  },
+  {
+   "target": "T3-seg",
+   "protocol": "interp",
+   "track": "best_forecast",
+   "arm": "E0:OLS",
+   "n": 369,
+   "r2_leaderboard": 0.183511,
+   "r2_sklearn": 0.18351072117286904,
+   "abs_diff": 2.7882713096727407e-07
+  },
+  {
+   "target": "T3-seg",
+   "protocol": "interp",
+   "track": "best_hindcast",
+   "arm": "E7:HGBR_L1_Mono",
+   "n": 369,
+   "r2_leaderboard": 0.157144,
+   "r2_sklearn": 0.15714387239510086,
+   "abs_diff": 1.2760489914720452e-07
+  },
+  {
+   "target": "T3-seg",
+   "protocol": "interp",
+   "track": "comparator_E0_OLS",
+   "arm": "E0:OLS",
+   "n": 369,
+   "r2_leaderboard": 0.183511,
+   "r2_sklearn": 0.18351072117286904,
+   "abs_diff": 2.7882713096727407e-07
+  }
+ ],
+ "total_runtime_s": 594
+}

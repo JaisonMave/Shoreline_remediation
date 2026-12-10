@@ -1,13 +1,13 @@
 {
-  "programme_status": "IN_PROGRESS",
+  "programme_status": "COMPLETE",
   "programme": "V8.3 Scientific Model Enhancement and Integrated Shoreline Recovery Framework",
   "baseline_sha": "d3e075764c676849b66cb210844f6ad5e41f46ef",
   "baseline_branch": "model_v8.1",
   "branch": "model_v8.1",
   "expected_packages": 22,
   "milestone": "V8.3",
-  "current_task": "WP21 X-LT3",
-  "next_action": "NAIP epochs 2013/2017/2019/2021/2022/2025 and process features, then X-LT3 modelling",
+  "current_task": null,
+  "next_action": "Owner decision on proposed X-LT4 (oiling inputs / heavy-cell weighting); otherwise none.",
   "pending_tests": [],
   "blockers": [],
   "last_verified_remote_sha": "1b9af2387e1d5d5e1e73893bfd71f6f873337667",
@@ -16,7 +16,7 @@
     "heartbeat_utc": "2026-12-10T23:59:00Z",
     "stale_after_hours": 3
   },
-  "updated_utc": "2026-12-10T23:59:00Z",
+  "updated_utc": "2026-12-11T06:00:00Z",
   "continuation": {
     "mechanism": "none",
     "trigger_id": null,

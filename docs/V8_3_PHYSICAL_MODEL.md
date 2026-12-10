@@ -293,3 +293,61 @@ pass.
   carry the between-basin signal.
 - The limit is still the target: rates are not repeatable between periods. An R² of 0.7 for held-out retreat is not
   attainable with these data and predictors.
+
+## 11. Multi-epoch trend target, reliability ceiling and process domains (X-LT3, pre-registered; D10, D11)
+Code: `validation/v8_3_x_lt3.py`. Outputs: `results/v8_3_experiments/x_lt3/`. Tests: `tests/test_v8_3_x_lt3.py` (13 passed).
+New data:
+- `data/external/v8_3_naip_lt/` holds NAIP epochs 2013, 2017, 2019, 2021 and 2025. 2022 has no items (D11).
+- `data/external/v8_3_process/` holds CoNED elevation, CO-OPS tidal datums and inundation depth, NHD river distance,
+  and HURDAT2 storms for 2010–2025. The storm columns are hindcast only.
+
+**Target.** T3 is the OLS trend of land fraction over the 8 epochs from 2010 to 2025.
+- 11,188 cells pass the filters. 9,821 cells with complete features form the common modelling cohort.
+- Aggregates: 366 segments and 696 1 km blocks.
+
+**Reliability.** The split-half compares interleaved epoch halves, A = {2010, 2015, 2019, 2025} and B = {2013, 2017, 2021, 2023}.
+
+| Scale | Pearson r | Spearman–Brown rho, ≈ R² ceiling |
+|---|---|---|
+| cell | 0.50 | 0.67 [0.63, 0.70] |
+| segment | 0.48 | 0.65 |
+| 1 km | 0.54 | 0.70 |
+
+The orchestrator recomputed the cell value from the raw epoch files, on the common cohort, and got rho 0.653.
+
+The multi-epoch trend is much more reliable than a two-date difference. Even so, a perfect predictor would reach only
+about 0.65–0.70. An R² of 0.7 is at or above the measurement ceiling of this target.
+
+Temporal stability is poor. The 2010–2017 slope versus the 2017–2025 slope gives Pearson −0.09 and Spearman +0.08 at
+cell scale. So the 15-year trend is reliably measured, but it is not a stable rate: loss is episodic.
+
+**Held-out R² on the common cohort.** These are the best arms, picked after scoring.
+
+| Target | E0 OLS | Best forecast, LOBO | Best hindcast (E7), LOBO | PM-D, LOBO | Best interpolation |
+|---|---|---|---|---|---|
+| cell | 0.090 | 0.147 (E6 HGBR; ΔR² +0.057 [0.020, 0.093]) | 0.140 | 0.027 | 0.333 (E6 HGBR) |
+| segment | 0.025 | 0.095 (E0 HGBR) | 0.102 | 0.019 | 0.236 |
+| 1 km | −0.030 | 0.085 (E6 ExtraTrees) | 0.088 | −0.126 | 0.344 |
+
+- No transfer arm reaches 0.25. Interpolation reaches 0.33–0.34; that is within-basin, not transfer.
+- E6 and E7 OLS extrapolate catastrophically across basins. They are reported, not hidden.
+- The realised storm forcing (hindcast) adds nothing under transfer.
+- PM-D, the process-domain model, does not beat E0 OLS under transfer. The single-mechanism laws (edge wave erosion,
+  interior drowning) do not carry across basins with these inputs.
+- Gate analogues:
+  - the best forecast cell arm fails GP3;
+  - the hindcast arms pass the analogues, but they are hindcast arms, selected after scoring, with R² ≤ 0.14, and they
+    cannot be promoted.
+- The 0.20 QC and inverse-variance-weighted sensitivity runs do not change the conclusions.
+- HGBR with L1 loss is only approximately monotone (deviation D12).
+
+**Reading**
+1. Target noise was a real problem, and X-LT3 largely removed it. The target is now about 65–70% reliable.
+2. The bottleneck has moved to the predictors. They explain about 0.15 of the variance across basins and about 0.33
+   within basins, against a ceiling of about 0.67.
+3. The missing signal is episodic. Loss in the two halves of the period is uncorrelated. Static predictors (elevation,
+   fetch, soils, wave climate), and even storm proximity, do not locate where and when the episodes occur.
+4. A held-out R² of 0.7 is not attainable on this target: it equals the measurement ceiling. A transfer R² well above
+   0.15 would need predictors of episodic loss that are known before the outcome. These do not exist in open data at
+   cell scale today. Examples: storm surge and wave fields at cell scale, and marsh condition from imagery before the
+   loss. The latter needs annual or better imagery.

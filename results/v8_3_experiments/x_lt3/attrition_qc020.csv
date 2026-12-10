@@ -1,0 +1,37 @@
+basin,stage,n_cells,variant
+barataria,panel,5386,qc020
+barataria,2010 valid >= 0.9,5386,qc020
+barataria,0.1 <= land_2010 <= 0.9,5386,qc020
+barataria,>= 6 valid epochs,5386,qc020
+barataria,last valid epoch >= 2023,5386,qc020
+barataria,|block share(last) - share(2010)| <= 0.15 = T3 cohort,4656,qc020
+barataria,common cohort (complete E7 features; used for modelling),4313,qc020
+barataria,seg units (>= 5 common-cohort cells),175,qc020
+barataria,1km units (>= 5 common-cohort cells),291,qc020
+breton,panel,3206,qc020
+breton,2010 valid >= 0.9,3206,qc020
+breton,0.1 <= land_2010 <= 0.9,3206,qc020
+breton,>= 6 valid epochs,3206,qc020
+breton,last valid epoch >= 2023,3206,qc020
+breton,|block share(last) - share(2010)| <= 0.15 = T3 cohort,3037,qc020
+breton,common cohort (complete E7 features; used for modelling),2523,qc020
+breton,seg units (>= 5 common-cohort cells),92,qc020
+breton,1km units (>= 5 common-cohort cells),213,qc020
+terrebonne,panel,4104,qc020
+terrebonne,2010 valid >= 0.9,4104,qc020
+terrebonne,0.1 <= land_2010 <= 0.9,4104,qc020
+terrebonne,>= 6 valid epochs,4104,qc020
+terrebonne,last valid epoch >= 2023,4104,qc020
+terrebonne,|block share(last) - share(2010)| <= 0.15 = T3 cohort,3611,qc020
+terrebonne,common cohort (complete E7 features; used for modelling),3119,qc020
+terrebonne,seg units (>= 5 common-cohort cells),102,qc020
+terrebonne,1km units (>= 5 common-cohort cells),199,qc020
+ALL,panel,12696,qc020
+ALL,2010 valid >= 0.9,12696,qc020
+ALL,0.1 <= land_2010 <= 0.9,12696,qc020
+ALL,>= 6 valid epochs,12696,qc020
+ALL,last valid epoch >= 2023,12696,qc020
+ALL,|block share(last) - share(2010)| <= 0.15 = T3 cohort,11304,qc020
+ALL,common cohort (complete E7 features; used for modelling),9955,qc020
+ALL,seg units (>= 5 common-cohort cells),369,qc020
+ALL,1km units (>= 5 common-cohort cells),703,qc020
