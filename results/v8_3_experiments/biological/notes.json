@@ -1,0 +1,20 @@
+{
+  "experiment": "X-B0",
+  "B4": "NO-GO: 9 studies cannot identify study-level variance of three curve parameters",
+  "B7": "NO-GO: process ML on 37 units",
+  "K_GRID": [
+    0.05,
+    5.0,
+    60
+  ],
+  "bounds_Vinf_V0": [
+    [
+      -3.0,
+      -5.0
+    ],
+    [
+      0.5,
+      0.5
+    ]
+  ]
+}
