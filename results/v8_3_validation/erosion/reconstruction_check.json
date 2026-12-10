@@ -1,0 +1,97 @@
+{
+  "M0": {
+    "frozen_mae": 1.416489,
+    "reconstructed_mae": 1.4164885444260336,
+    "match_1e-6": true
+  },
+  "OLS_M1": {
+    "frozen_mae": 1.29558,
+    "reconstructed_mae": 1.2955798504035534,
+    "match_1e-6": true
+  },
+  "Ridge": {
+    "frozen_mae": 1.28134,
+    "reconstructed_mae": 1.2813397302057397,
+    "match_1e-6": true
+  },
+  "Huber": {
+    "frozen_mae": 1.252215,
+    "reconstructed_mae": 1.2522145523858075,
+    "match_1e-6": true
+  },
+  "Quantile_L1": {
+    "frozen_mae": 1.249421,
+    "reconstructed_mae": 1.2494209792669784,
+    "match_1e-6": true
+  },
+  "Spline_GAM_L1": {
+    "frozen_mae": 1.24203,
+    "reconstructed_mae": 1.2420297239838458,
+    "match_1e-6": true
+  },
+  "Spline_GAM_Huber": {
+    "frozen_mae": 1.250958,
+    "reconstructed_mae": 1.2509401304036585,
+    "match_1e-6": false
+  },
+  "Spline_GAM_Ridge": {
+    "frozen_mae": 1.284832,
+    "reconstructed_mae": 1.2848317895629209,
+    "match_1e-6": true
+  },
+  "HGBR_L1_Mono": {
+    "frozen_mae": 1.266228,
+    "reconstructed_mae": 1.265928067762852,
+    "match_1e-6": false
+  },
+  "HGBR_Quantile_Mono": {
+    "frozen_mae": 1.266228,
+    "reconstructed_mae": 1.265928067762852,
+    "match_1e-6": false
+  },
+  "XGB_L1_Mono": {
+    "frozen_mae": 1.268414,
+    "reconstructed_mae": 1.267682711575448,
+    "match_1e-6": false
+  },
+  "XGB_Quantile_Mono": {
+    "frozen_mae": 1.268517,
+    "reconstructed_mae": 1.2508422763864488,
+    "match_1e-6": false
+  },
+  "RandomForest": {
+    "frozen_mae": 1.307426,
+    "reconstructed_mae": 1.3074264974961787,
+    "match_1e-6": true
+  },
+  "ExtraTrees": {
+    "frozen_mae": 1.296128,
+    "reconstructed_mae": 1.2961275822745992,
+    "match_1e-6": true
+  },
+  "GP_Block_Exact": {
+    "frozen_mae": 1.489553,
+    "reconstructed_mae": 1.4895535452642756,
+    "match_1e-6": true
+  },
+  "GP_Nystroem": {
+    "frozen_mae": 1.278079,
+    "reconstructed_mae": 1.2780795981909185,
+    "match_1e-6": true
+  },
+  "Hybrid_OLS_Plus_BlockGP": {
+    "frozen_mae": 1.427475,
+    "reconstructed_mae": 1.403630475190276,
+    "match_1e-6": false
+  },
+  "Hybrid_OLS_Plus_HGBR_Mono": {
+    "frozen_mae": 1.295863,
+    "reconstructed_mae": 1.2961256060942599,
+    "match_1e-6": false
+  },
+  "Convex_Stack": {
+    "frozen_mae": 1.263704,
+    "reconstructed_mae": 1.2622666856739702,
+    "match_1e-6": false
+  }
+}
