@@ -4,9 +4,9 @@
   "baseline_sha": "d3e075764c676849b66cb210844f6ad5e41f46ef",
   "baseline_branch": "model_v8.1",
   "branch": "model_v8.1",
-  "expected_packages": 19,
+  "expected_packages": 20,
   "milestone": "V8.3",
-  "current_task": "WP14 (suite re-run), WP16-WP18",
+  "current_task": "WP19 X-T1",
   "next_action": "owner asked (2026-12-10) to raise R2 toward 0.7; experiments X-P1, X-S1, X-I1, X-C1 pre-registered",
   "pending_tests": [
     "full suite per file after catalogue fix"

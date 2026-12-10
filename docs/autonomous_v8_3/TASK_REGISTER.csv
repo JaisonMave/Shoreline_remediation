@@ -18,3 +18,4 @@ WP15,package,,V8.3,"Release report, final push, disable continuation",WP14,,docs
 WP16,package,,V8.3,"Owner-requested R2 programme: erosion spatial context (X-P1), scale analysis (X-S1), within-basin interpolation (X-I1)",WP04;WP09,,results/v8_3_experiments/physical_r2/,see EXPERIMENT_REGISTER.csv; gates unchanged,orchestrator,VERIFIED,,,,
 WP17,package,,V8.3,Owner-requested R2 programme: PAH errors-in-variables (X-C1),WP05,,results/v8_3_experiments/chemical_eiv/,see EXPERIMENT_REGISTER.csv; gates unchanged,orchestrator,VERIFIED,,,,
 WP18,package,,V8.3,"Owner-requested R2 programme: data availability for repeat shorelines, wave hindcast, topobathymetry",WP12,,docs/V8_3_DATA_ACQUISITION_R2.md,see EXPERIMENT_REGISTER.csv; gates unchanged,orchestrator,VERIFIED,,,,
+WP19,package,,V8.3,Owner-requested R2 programme: temporal repeatability and transfer (X-T1),WP16;WP18,,results/v8_3_experiments/temporal/,see EXPERIMENT_REGISTER.csv,orchestrator,NOT_STARTED,,,,
