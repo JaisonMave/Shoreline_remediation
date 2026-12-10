@@ -71,7 +71,7 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | META | metadata | Variable dictionary and planned (missing) variables | hand-written | project | 2026-11-11 | 2 |
 | DER-V83-PHYSICAL | derived | V8.3 per-cell physical predictors (fetch, wave power, wind climatology, geomorphology, storm proximity) | NAIP 2010 mosaics, NOAA CO-OPS wind, HURDAT2 (see SOURCE.md) | as inputs (see SOURCE.md) | 2026-12-10 | 1 |
 | DER-V83-CRMS | derived | V8.3 per-cell CRMS pre-2010 soil/hydrology/NDVI (IDW 10 km), SSURGO and SoilGrids features | EXT-CRMS-SOIL, CRMS site data, USDA SSURGO, ISRIC SoilGrids (see SOURCE.md) | as inputs; SSURGO/SoilGrids licences not verified in repo (SOURCE.md) | 2026-12-10 | 5 |
-| DER-V83-NAIP-LT | derived | V8.3 X-LT1 NAIP land fraction per P-BENCH cell, 2023 (plus recomputed 2010/2015 identity copies, 0.20 QC variant) | USDA NAIP via Microsoft Planetary Computer STAC 'naip' (licence field 'proprietary'; see SOURCE.md) | as stated by provider (see SOURCE.md); not asserted public domain | 2026-12-11 | 15 |
+| DER-V83-NAIP-LT | derived | V8.3 X-LT1 NAIP land fraction per P-BENCH cell, 2023 (plus recomputed 2010/2015 identity copies, 0.20 QC variant) | USDA NAIP via Microsoft Planetary Computer STAC 'naip' (licence field 'proprietary'; see SOURCE.md) | as stated by provider (see SOURCE.md); not asserted public domain | 2026-12-11 | 60 |
 | DER-V83-PROCESS | derived | V8.3 X-LT3 per-cell process predictors: CoNED elevation, CO-OPS tidal datums / inundation depth, NHD river distance, HURDAT2 hindcast storms 2010-2025 | USGS CoNED NGOM2 (ScienceBase 61df2301d34ed79294021f13, windowed COG read); NOAA CO-OPS datums API; USGS NHD (The National Map); NOAA NHC HURDAT2 | as stated by providers (see SOURCE.md); CoNED licence unverified | 2026-12-11 | 4 |
 
 ## EXT-SCAT: Deepwater Horizon SCAT shoreline oiling, Louisiana
@@ -1311,20 +1311,65 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | File | Rows | SHA-256 (first 12) |
 | --- | --- | --- |
 | `data/external/v8_3_naip_lt/barataria/cell_land_by_year_2010_recomputed.csv` | 5386 | 637625779c78 |
+| `data/external/v8_3_naip_lt/barataria/cell_land_by_year_2013.csv` | 5386 | 1a99fb22eaec |
+| `data/external/v8_3_naip_lt/barataria/cell_land_by_year_2013_qc020.csv` | 5386 | 488e0f6e6588 |
 | `data/external/v8_3_naip_lt/barataria/cell_land_by_year_2015_recomputed.csv` | 5386 | 0dcbc187fe42 |
+| `data/external/v8_3_naip_lt/barataria/cell_land_by_year_2017.csv` | 5386 | 3859453360bf |
+| `data/external/v8_3_naip_lt/barataria/cell_land_by_year_2017_qc020.csv` | 5386 | 01df964981f2 |
+| `data/external/v8_3_naip_lt/barataria/cell_land_by_year_2019.csv` | 5386 | f23331790dd5 |
+| `data/external/v8_3_naip_lt/barataria/cell_land_by_year_2019_qc020.csv` | 5386 | 57f306ae991d |
+| `data/external/v8_3_naip_lt/barataria/cell_land_by_year_2021.csv` | 5386 | c8f3b2f3139c |
+| `data/external/v8_3_naip_lt/barataria/cell_land_by_year_2021_qc020.csv` | 5386 | 70e0fe0d3cc4 |
 | `data/external/v8_3_naip_lt/barataria/cell_land_by_year_2023.csv` | 5386 | 63f22192af43 |
 | `data/external/v8_3_naip_lt/barataria/cell_land_by_year_2023_qc020.csv` | 5386 | 81120709b343 |
+| `data/external/v8_3_naip_lt/barataria/cell_land_by_year_2025.csv` | 5386 | 870a1ceaaa15 |
+| `data/external/v8_3_naip_lt/barataria/cell_land_by_year_2025_qc020.csv` | 5386 | 7513ad6091b4 |
+| `data/external/v8_3_naip_lt/barataria/tile_qc_log_2013.csv` | 135 | 178ca65d47f5 |
+| `data/external/v8_3_naip_lt/barataria/tile_qc_log_2017.csv` | 135 | 35092000e2de |
+| `data/external/v8_3_naip_lt/barataria/tile_qc_log_2019.csv` | 135 | 5df029d0cea4 |
+| `data/external/v8_3_naip_lt/barataria/tile_qc_log_2021.csv` | 135 | ca3594ebbce5 |
 | `data/external/v8_3_naip_lt/barataria/tile_qc_log_2023.csv` | 404 | 3848dafbf224 |
+| `data/external/v8_3_naip_lt/barataria/tile_qc_log_2025.csv` | 133 | aa40b3d9b2da |
 | `data/external/v8_3_naip_lt/breton/cell_land_by_year_2010_recomputed.csv` | 3206 | 0c84acd99987 |
+| `data/external/v8_3_naip_lt/breton/cell_land_by_year_2013.csv` | 3206 | 2a2417eef040 |
+| `data/external/v8_3_naip_lt/breton/cell_land_by_year_2013_qc020.csv` | 3206 | 1f8dd572ced3 |
 | `data/external/v8_3_naip_lt/breton/cell_land_by_year_2015_recomputed.csv` | 3206 | 0c921cc7c34c |
+| `data/external/v8_3_naip_lt/breton/cell_land_by_year_2017.csv` | 3206 | 1f05dde4520d |
+| `data/external/v8_3_naip_lt/breton/cell_land_by_year_2017_qc020.csv` | 3206 | e70414f8578e |
+| `data/external/v8_3_naip_lt/breton/cell_land_by_year_2019.csv` | 3206 | 30a6dd8cdd6a |
+| `data/external/v8_3_naip_lt/breton/cell_land_by_year_2019_qc020.csv` | 3206 | 25f9811b894c |
+| `data/external/v8_3_naip_lt/breton/cell_land_by_year_2021.csv` | 3206 | db188702b3cb |
+| `data/external/v8_3_naip_lt/breton/cell_land_by_year_2021_qc020.csv` | 3206 | 2b1d1fef0792 |
 | `data/external/v8_3_naip_lt/breton/cell_land_by_year_2023.csv` | 3206 | 1123fee7ef8b |
 | `data/external/v8_3_naip_lt/breton/cell_land_by_year_2023_qc020.csv` | 3206 | ed3cc34bb9cd |
+| `data/external/v8_3_naip_lt/breton/cell_land_by_year_2025.csv` | 3206 | 8d4c35aa1072 |
+| `data/external/v8_3_naip_lt/breton/cell_land_by_year_2025_qc020.csv` | 3206 | 0f114f01da6b |
+| `data/external/v8_3_naip_lt/breton/tile_qc_log_2013.csv` | 232 | fd3357793849 |
+| `data/external/v8_3_naip_lt/breton/tile_qc_log_2017.csv` | 232 | 1e4ec5b477ab |
+| `data/external/v8_3_naip_lt/breton/tile_qc_log_2019.csv` | 232 | 0cb0a76d964e |
+| `data/external/v8_3_naip_lt/breton/tile_qc_log_2021.csv` | 265 | 873352b3c77a |
 | `data/external/v8_3_naip_lt/breton/tile_qc_log_2023.csv` | 725 | 294decf609c1 |
+| `data/external/v8_3_naip_lt/breton/tile_qc_log_2025.csv` | 265 | 81cbfff65088 |
 | `data/external/v8_3_naip_lt/terrebonne/cell_land_by_year_2010_recomputed.csv` | 4104 | 1c78aff45832 |
+| `data/external/v8_3_naip_lt/terrebonne/cell_land_by_year_2013.csv` | 4104 | 5e42922c6fa5 |
+| `data/external/v8_3_naip_lt/terrebonne/cell_land_by_year_2013_qc020.csv` | 4104 | 4e593e6d3e0d |
 | `data/external/v8_3_naip_lt/terrebonne/cell_land_by_year_2015_recomputed.csv` | 4104 | 16d3dcedf685 |
+| `data/external/v8_3_naip_lt/terrebonne/cell_land_by_year_2017.csv` | 4104 | ea3c70a1e43b |
+| `data/external/v8_3_naip_lt/terrebonne/cell_land_by_year_2017_qc020.csv` | 4104 | 4e4fd276d6fa |
+| `data/external/v8_3_naip_lt/terrebonne/cell_land_by_year_2019.csv` | 4104 | 25652529d0bb |
+| `data/external/v8_3_naip_lt/terrebonne/cell_land_by_year_2019_qc020.csv` | 4104 | 4bb0a57d96e7 |
+| `data/external/v8_3_naip_lt/terrebonne/cell_land_by_year_2021.csv` | 4104 | 2bded0130c79 |
+| `data/external/v8_3_naip_lt/terrebonne/cell_land_by_year_2021_qc020.csv` | 4104 | b206ea5a3c89 |
 | `data/external/v8_3_naip_lt/terrebonne/cell_land_by_year_2023.csv` | 4104 | 05d9aaa5a78f |
 | `data/external/v8_3_naip_lt/terrebonne/cell_land_by_year_2023_qc020.csv` | 4104 | 2c95e5cefe6a |
+| `data/external/v8_3_naip_lt/terrebonne/cell_land_by_year_2025.csv` | 4104 | 42ca59bf83b9 |
+| `data/external/v8_3_naip_lt/terrebonne/cell_land_by_year_2025_qc020.csv` | 4104 | fcf7ea6232c2 |
+| `data/external/v8_3_naip_lt/terrebonne/tile_qc_log_2013.csv` | 79 | bd644eed46bb |
+| `data/external/v8_3_naip_lt/terrebonne/tile_qc_log_2017.csv` | 79 | eb7ccb93211e |
+| `data/external/v8_3_naip_lt/terrebonne/tile_qc_log_2019.csv` | 79 | bb2c732ed679 |
+| `data/external/v8_3_naip_lt/terrebonne/tile_qc_log_2021.csv` | 79 | 886b43abc152 |
 | `data/external/v8_3_naip_lt/terrebonne/tile_qc_log_2023.csv` | 235 | 43ace2812463 |
+| `data/external/v8_3_naip_lt/terrebonne/tile_qc_log_2025.csv` | 79 | 1e2c0e47d668 |
 
 ## DER-V83-PROCESS: V8.3 X-LT3 per-cell process predictors: CoNED elevation, CO-OPS tidal datums / inundation depth, NHD river distance, HURDAT2 hindcast storms 2010-2025
 
