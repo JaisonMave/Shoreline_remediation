@@ -1,0 +1,16 @@
+feature,is_hist,is_oil,baseline_r2,importance_dR2_mean,importance_dR2_sd,rank
+log_wave_power_onshore,False,False,0.184432,0.0664759,0.00161596,1
+hist_loss_rate_250m,True,False,0.184432,0.0381774,0.00149076,2
+land_frac_100m,False,False,0.184432,0.0224423,0.0019388,3
+wave_height_mean_m,False,False,0.184432,0.0155608,0.00150126,4
+pre_rate,False,False,0.184432,0.00952486,0.000720373,5
+log_fetch,False,False,0.184432,0.00805702,0.000584335,6
+elev_p90_m,False,False,0.184432,0.00493961,0.000762588,7
+shore_gradmag_per_m,False,False,0.184432,0.00447729,0.000812255,8
+land_frac_500m,False,False,0.184432,0.00375658,0.000848574,9
+elev_p10_m,False,False,0.184432,0.00360161,0.000702542,10
+hist_frac_converted_250m,True,False,0.184432,0.00339901,0.000329227,11
+inundation_depth_m,False,False,0.184432,0.00310543,0.000214441,12
+water_250m_2010,False,False,0.184432,0.00253143,0.000314581,13
+log_dir_fetch,False,False,0.184432,0.00232589,0.000478325,14
+edge_px_density_250m_per_km2,False,False,0.184432,0.00218194,0.000243014,15

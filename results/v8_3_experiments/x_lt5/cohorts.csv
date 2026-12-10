@@ -1,0 +1,17 @@
+set,target,basin,n,n_heavy,target_mean,target_sd,nan_hist_years_since_last_loss,nan_hist_frac_converted_250m,nan_hist_frac_converted_500m,nan_hist_frac_converted_1km
+T3-cell|common,T3-cell,barataria,4304,454,0.72643,1.31389,40,4,0,0
+T3-cell|common,T3-cell,breton,2540,30,0.641615,0.953638,57,0,0,0
+T3-cell|common,T3-cell,terrebonne,2977,14,0.915643,1.18002,3,0,0,0
+T3-cell|common,T3-cell,ALL,9821,498,0.76185,1.19375,100,4,0,0
+T3-seg|common,T3-seg,barataria,175,19,0.769555,0.934759,0,0,0,0
+T3-seg|common,T3-seg,breton,95,1,0.699136,0.697451,0,0,0,0
+T3-seg|common,T3-seg,terrebonne,96,0,1.00958,0.886297,0,0,0,0
+T3-seg|common,T3-seg,ALL,366,20,0.814234,0.872185,0,0,0,0
+T3-1km|common,T3-1km,barataria,290,32,0.81973,0.993315,0,0,0,0
+T3-1km|common,T3-1km,breton,214,2,0.656603,0.708605,0,0,0,0
+T3-1km|common,T3-1km,terrebonne,192,0,0.965698,0.786083,0,0,0,0
+T3-1km|common,T3-1km,ALL,696,34,0.80984,0.864855,0,0,0,0
+LT-cell|E6cohort,LT-cell,barataria,4250,434,0.648625,1.47332,40,4,0,0
+LT-cell|E6cohort,LT-cell,breton,2468,23,0.55159,1.1483,55,0,0,0
+LT-cell|E6cohort,LT-cell,terrebonne,3196,15,0.789165,1.34245,3,0,0,0
+LT-cell|E6cohort,LT-cell,ALL,9914,472,0.669775,1.35929,98,4,0,0

@@ -391,3 +391,33 @@ nothing, because in-basin models already see oiled neighbours.
   narrowly.
 - R² stays at 0.15–0.18. X-LT4 improves accuracy where it matters most. It does not change the R² ceiling of §11.
 - All gate results were obtained after selection, on the same cells. No arm can be promoted by an agent.
+
+## 13. Combined erosion model with pre-2010 land-loss history (X-LT5, pre-registered; D13)
+Code: `validation/v8_3_x_lt5.py`. Outputs: `results/v8_3_experiments/x_lt5/`. Tests: 9 passed.
+
+**Data.** HIST predictors come from the USGS coastal Louisiana land-area composites, 1985–2009, at 11 periods; no scene
+is dated 2010 or later. Source: `data/external/v8_3_history/`.
+
+**Families.** E6, E8 = E6 + oil + HIST, and E8_nooil. Arms: OLS, HGBR, HGBR+W, ExtraTrees, and STACK (equal-weight
+mean of HGBR and ExtraTrees).
+
+**Leave-one-basin-out R²** (the best arm is chosen after scoring and is therefore optimistic; ceiling ρ from X-LT3)
+
+| Target | E0 OLS | E6 HGBR | Best arm | R² | ΔR² vs E0 OLS [90%] | R²/ρ |
+|---|---|---|---|---|---|---|
+| T3-cell | 0.090 | 0.147 | E8_nooil STACK | 0.187 | +0.097 | 0.29 |
+| T3-seg | 0.025 | 0.059 | E8 STACK | 0.133 | +0.108 [0.032, 0.194] | 0.20 |
+| T3-1km | −0.030 | 0.044 | E8 STACK | 0.151 | | 0.21 |
+| LT-cell | 0.093 | 0.163 | E8_nooil HGBR | 0.196 | | |
+
+- **Interpolation** (within-basin, not transfer): up to 0.364 (T3-cell) and 0.408 (T3-1km).
+- **Most important features:** onshore wave power, then the pre-2010 250 m loss rate. The oil one-hots add nothing.
+- **Breton** transfer stays poor (T3-cell R² ≈ 0.04).
+- **OLS** on the large families collapses across basins (R² −0.5 to −0.96).
+- **Gate analogues:** E8 STACK and E8_nooil STACK pass on T3-cell. These comparisons are against a weak E0 OLS
+  comparator and selected after scoring, so they cannot support promotion.
+
+**Reading**
+- Pre-2010 history is the most useful predictor added in V8.3. Transfer R² on the reliable target rises from 0.147 to
+  0.187, about 29% of the measurement ceiling.
+- It still falls far short of 0.7, because the episodic component of loss is not predictable from pre-2010 information.

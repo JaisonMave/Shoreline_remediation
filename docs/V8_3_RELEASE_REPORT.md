@@ -144,6 +144,9 @@ model, and the data show why 0.7 is not attainable for this target.
 | X-LT2 | Wave-power erosion laws (linear, power law, law + residual learner) | R² −0.18 to 0.16; laws alone worse than E0 OLS; gains only from the residual learner |
 | X-LT3 | 8-epoch NAIP trend target (2010–2025), reliability ceiling, process domains, new elevation / tide / river / hindcast-storm predictors | Target reliability rho ≈ 0.67 (cell), the approximate R² ceiling; best transfer R² 0.147 (cell), 0.095 (segment), 0.085 (1 km); interpolation 0.33; hindcast storms and process-domain laws add nothing under transfer |
 | X-LT4 | SCAT oiling inputs and weight 3 on heavy-oiled cells | Removes the heavy-oiling error (GP4): heavy MAE 1.009 → 0.792 under transfer, R² 0.161 → 0.181; GP3 bias still fails narrowly on the primary cohort; E6-cohort and T3 variants pass all gate analogues (post-selection, not promoted) |
+| X-LT5 | All erosion routes combined, plus pre-2010 USGS land-loss history (1985–2009) | Best transfer R² 0.187 (T3-cell), 0.133 (segment), 0.151 (1 km), 0.196 (LT-cell); about 29% of the measurement ceiling |
+| X-C2 | Station process features for PAH decline | Later-interval R² ≤ 0.016 for all models; no gain |
+| X-B1 | Vegetation site features | BLOCKED: 2 of 9 studies have documented coordinates |
 | WP18 | Data availability | NAIP 2015–2025 reachable; WIS blocked; CoNED windowed only |
 
 **Conclusion:** the best transfer R² is 0.161, on the new 2010–2023 cell target (X-LT1, gate fail); on the original 2010–2015 target it remains 0.13 (E2 OLS, gate fail). The ceiling comes from the target, not from the
