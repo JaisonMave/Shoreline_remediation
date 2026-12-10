@@ -64,8 +64,10 @@ def _render():
     ui_research_layers.render_research_layers()
 
 
-def _app():
-    return AppTest.from_function(_render, default_timeout=60).run()
+def _app(section="updating"):
+    at = AppTest.from_function(_render, default_timeout=60)
+    at.session_state["rl_section"] = section          # V8.2 WP03: the tab shows one sub-section at a time
+    return at.run()
 
 
 def test_tab_renders_and_update_refuses_without_source():

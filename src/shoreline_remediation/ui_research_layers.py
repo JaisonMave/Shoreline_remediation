@@ -20,11 +20,28 @@ OBS_QUANTITY, OBS_UNIT = "marsh-edge retreat rate", "m/yr"
 def _applicability_map() -> None:
     st.markdown("#### Where each validated model applies")
     model = st.radio("Model", RL.MODELS, format_func=RL.MODEL_LABELS.get, horizontal=True, key=KEY + "model")
-    d = RL.dominant_status(model)
+    full = RL.dominant_status(model)
+    f1, f2 = st.columns(2)
+    statuses = f1.multiselect("Show status", list(A.STATUSES), default=list(A.STATUSES), format_func=RL.STATUS_LABELS.get,
+                              key=KEY + "f_status_sel")
+    basins = sorted(full["basin"].unique())
+    basin_sel = f2.multiselect("Basin", basins, default=basins, format_func=str.title, key=KEY + "f_basin")
+    d = RL.filter_blocks(full, statuses, basin_sel)
+    st.caption(f"{len(d)} of {len(full)} blocks shown.")
+    layers = []
     layer = pdk.Layer("ScatterplotLayer", d, id="blocks", get_position="[lon, lat]", get_fill_color="color",
                       get_radius=900, radius_min_pixels=3, radius_max_pixels=10, pickable=True)
-    deck = pdk.Deck(layers=[layer], map_style="dark",
-                    initial_view_state=pdk.ViewState(latitude=29.45, longitude=-90.0, zoom=7.2),
+    layers.append(layer)
+    view = pdk.ViewState(latitude=29.45, longitude=-90.0, zoom=7.2)
+    found = _coordinate_lookup(model)
+    if found is not None:
+        lat, lon = found
+        layers.append(pdk.Layer("ScatterplotLayer", [{"lat": lat, "lon": lon}], id="query", get_position="[lon, lat]",
+                                get_fill_color=[244, 247, 250, 0], get_line_color=[244, 247, 250, 255], stroked=True,
+                                filled=False, line_width_min_pixels=2, get_radius=1500, radius_min_pixels=8))
+        view = pdk.ViewState(latitude=lat, longitude=lon, zoom=9)
+    deck = pdk.Deck(layers=layers, map_style="dark",
+                    initial_view_state=view,
                     tooltip={"text": "Block {cell_2km} ({basin})\n{status_label}\n{share} of {n_cells} cells"})
     st.pydeck_chart(deck, height=430, key=KEY + "map")
     legend = " ".join(f"<span style='display:inline-block;margin:0 .9rem .3rem 0'><span style='display:inline-block;width:.8rem;"
@@ -36,6 +53,25 @@ def _applicability_map() -> None:
                "for edge-loss validated scope. No prediction is drawn; this map is about scope only. Louisiana only: "
                "absence from the map is not evidence of anything.")
     st.dataframe(RL.status_totals(model), hide_index=True, width="stretch")
+
+
+def _coordinate_lookup(model: str):
+    """Coordinate entry for the applicability map; returns (lat, lon) after a valid lookup, else None."""
+    with st.form(KEY + "locate_form"):
+        c1, c2, c3 = st.columns([2, 2, 1])
+        lat = c1.number_input("Latitude", value=29.45, min_value=-90.0, max_value=90.0, step=0.01, format="%.5f",
+                              key=KEY + "q_lat")
+        lon = c2.number_input("Longitude", value=-90.0, min_value=-180.0, max_value=180.0, step=0.01, format="%.5f",
+                              key=KEY + "q_lon")
+        go = c3.form_submit_button("Find", width="stretch")
+    if go:
+        st.session_state[KEY + "q_found"] = (float(lat), float(lon))
+    found = st.session_state.get(KEY + "q_found")
+    if found is None:
+        return None
+    res = RL.locate(found[0], found[1], model)
+    (st.info if res["mapped"] else st.warning)(res["message"], icon=":material/location_on:")
+    return found
 
 
 def _categories() -> None:
@@ -116,16 +152,14 @@ def _updating() -> None:
             st.caption(f"Method: {u.method}. Assumption: {u.assumptions[0]}")
 
 
+SECTIONS = {"map": "Applicability map", "categories": "Number categories", "monitoring": "Landsat monitoring",
+            "availability": "Data availability", "priorities": "Data priorities", "updating": "Observation updating"}
+
+
 def render_research_layers() -> None:
     st.info(RL.DISCONNECTED_TEXT, icon=":material/link_off:")
-    _applicability_map()
-    st.divider()
-    _categories()
-    st.divider()
-    _monitoring()
-    st.divider()
-    _availability()
-    st.divider()
-    _priorities()
-    st.divider()
-    _updating()
+    # V8.2 WP03: one sub-section at a time (the stacked V8.1 tab was the longest page in the dashboard).
+    choice = st.segmented_control("Research layer", list(SECTIONS), format_func=SECTIONS.get, default="map",
+                                  key=KEY + "section") or "map"
+    {"map": _applicability_map, "categories": _categories, "monitoring": _monitoring, "availability": _availability,
+     "priorities": _priorities, "updating": _updating}[choice]()

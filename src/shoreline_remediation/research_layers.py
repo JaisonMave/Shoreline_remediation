@@ -139,3 +139,50 @@ def data_availability() -> pd.DataFrame:
          "Note": (f"of {s['tide']['n_scenes']} scenes; nearest gauge with data "
                   f"{km.min():.0f}–{km.max():.0f} km from the block")},
     ])
+
+
+# V8.2 WP04: map filters and coordinate lookup (pure functions; presentation in ui_research_layers).
+BLOCK_HALF_DIAGONAL_KM = 1.42      # a 2 km block's centre-to-corner distance
+
+
+def filter_blocks(d: pd.DataFrame, statuses=None, basins=None) -> pd.DataFrame:
+    """Rows of `d` whose status and basin are in the given selections (None keeps all; an empty selection keeps none)."""
+    keep = pd.Series(True, index=d.index)
+    if statuses is not None:
+        keep &= d["status"].isin(list(statuses))
+    if basins is not None:
+        keep &= d["basin"].isin(list(basins))
+    return d[keep]
+
+
+def _km(lat1, lon1, lat2, lon2):
+    import numpy as np
+    p1, p2 = np.radians(lat1), np.radians(lat2)
+    a = np.sin((p2 - p1) / 2) ** 2 + np.cos(p1) * np.cos(p2) * np.sin(np.radians(lon2 - lon1) / 2) ** 2
+    return 6371.0088 * 2 * np.arcsin(np.sqrt(a))
+
+
+def locate(lat: float, lon: float, model_id: str) -> dict:
+    """The mapped block containing a coordinate, if any, and its dominant status for `model_id`.
+
+    Geographic proximity alone is not applicability: a point farther from every block centre than the block
+    half-diagonal is reported as "not mapped" (no status), never given the nearest block's status. A point inside a
+    block gets the block's dominant cell status, which is a screening summary, not the status of that exact point:
+    the Remediation Advisor computes the point's own status from its inputs.
+    """
+    if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        raise ValueError("latitude must be in [-90, 90] and longitude in [-180, 180]")
+    d = dominant_status(model_id)
+    km = _km(lat, lon, d["lat"].to_numpy(), d["lon"].to_numpy())
+    i = int(km.argmin())
+    row = d.iloc[i]
+    nearest = {"cell_2km": row["cell_2km"], "basin": row["basin"], "km": round(float(km[i]), 2)}
+    if km[i] > BLOCK_HALF_DIAGONAL_KM:
+        return {"mapped": False, "status": None, "nearest": nearest,
+                "message": f"Not in a mapped Louisiana block (nearest block centre {nearest['km']:.1f} km away). No "
+                           "applicability status is inferred from proximity; open the Remediation Advisor with this "
+                           "point's own inputs."}
+    return {"mapped": True, "status": row["status"], "status_label": row["status_label"], "share": float(row["share"]),
+            "nearest": nearest,
+            "message": f"Inside block {row['cell_2km']} ({row['basin']}): {row['status_label']} for "
+                       f"{row['share']:.0%} of its {int(row['n_cells'])} cells. Block summary, not this exact point."}

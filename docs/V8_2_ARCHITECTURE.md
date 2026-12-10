@@ -56,3 +56,20 @@ metrics: `docs/v8_2_screenshots/before/`. Every page rendered with 0 Streamlit e
 ## 5. V8.2 additions (filled in as packages land)
 
 See §6 at release.
+
+## WP03/WP04 delivered (V8.2)
+
+- **Research layers tab sectioned** (`ui_research_layers.render_research_layers`): the six V8.1 layers are now chosen
+  with one segmented control and shown one at a time. Measured with Playwright (desktop 1440x900, tab panel height):
+  3,893 px before (stacked) -> 1,348 px after (applicability map section), -65 %. Element screenshots in
+  `docs/v8_2_screenshots/{before,after}/desktop_evidence_research_layers.png` paint only the viewport-visible part.
+- **Map filters**: status and basin multiselects (`research_layers.filter_blocks`); the count of blocks shown is printed.
+- **Coordinate lookup** (`research_layers.locate`): a point inside a mapped 2 km block (centre distance <= 1.42 km,
+  the half-diagonal) gets the block's dominant cell status, labelled "block summary, not this exact point"; any other
+  point gets **no status** ("geographic proximity alone is not applicability") and is directed to the Remediation
+  Advisor, which computes the point's own status from its inputs.
+- **Contrast** (`tests/test_v8_2_contrast.py`): all palette text colours >= 7.25:1 on the three dark surfaces (WCAG AA
+  4.5:1); the neutral grey `#6B7280` is used only for strokes/borders and meets the 3:1 non-text minimum (3.22:1 on
+  cards). Chip text inherits the primary text colour.
+- Keyboard: all new controls are native Streamlit widgets (focusable, labelled); the coordinate lookup is a form
+  submitted with Enter or the Find button.
