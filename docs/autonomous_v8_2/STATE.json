@@ -1,0 +1,29 @@
+{
+  "programme_status": "IN_PROGRESS",
+  "programme": "V8.2 Enhanced Shoreline Intelligence Platform",
+  "baseline_sha": "dcbcbc7baf2e8d103fa8aea472210188b7837acf",
+  "baseline_branch": "model_v8.1",
+  "branch": "model_v8.1",
+  "expected_packages": 20,
+  "milestone": "V8.2",
+  "current_task": "WP01",
+  "next_action": "WP01 architecture and usability audit (with baseline screenshots and performance)",
+  "pending_tests": [],
+  "blockers": [
+    "B-01",
+    "B-02",
+    "B-03",
+    "B-04",
+    "B-05",
+    "B-06",
+    "B-07"
+  ],
+  "last_verified_remote_sha": "dcbcbc7baf2e8d103fa8aea472210188b7837acf",
+  "lock": {
+    "holder_session": "session_01MX3A3Szd5zYxfyHf3Ucofi",
+    "heartbeat_utc": "2026-12-10T02:49:22Z",
+    "stale_after_hours": 3
+  },
+  "updated_utc": "2026-12-10T02:49:22Z",
+  "continuation": {}
+}

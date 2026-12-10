@@ -4,7 +4,7 @@ Subcommands
   protected   Verify that no protected path differs from the V6.2 baseline commit (Gate A).
   state       Validate STATE.json and TASK_REGISTER.csv (schema, statuses, expected package count).
 
-Set AUTONOMOUS_DIR=docs/autonomous_v8_1 for the V8.1 programme; the default is docs/autonomous (V6.3-V8).
+Set AUTONOMOUS_DIR=docs/autonomous_v8_1 for V8.1 or docs/autonomous_v8_2 for V8.2 (which also protects the V8.1 record); the default is docs/autonomous (V6.3-V8).
   write-state KEY=VALUE ...  Atomically update top-level STATE.json fields (write temp file, then os.replace).
   set-task TASK_ID FIELD=VALUE ...  Update fields of one TASK_REGISTER.csv row (atomic replace).
 
@@ -53,6 +53,13 @@ V8_RECORD = ["docs/autonomous", "docs/MASTER_PLAN_V6_3_TO_V8.md", "docs/V8_FINAL
              "docs/V8_DATA_AND_PROVENANCE_REPORT.md", "docs/V8_STAKEHOLDER_SUMMARY.md",
              "docs/V8_RESEARCH_PUBLICATION_READINESS.md", "docs/V8_MODEL_CONSOLIDATION.md",
              "docs/V8_PROCESS_MODEL_CONCEPT.md"]
+# Historical V8.1 completion record (final verified commit on model_v8.1, 2026-12-10). V8.2 must not change it.
+V8_1_RECORD_SHA = "dcbcbc7baf2e8d103fa8aea472210188b7837acf"
+V8_1_RECORD = ["docs/autonomous_v8_1", "docs/V8_1_RELEASE_REPORT.md", "docs/V8_1_RELEASE_AUDIT.md",
+               "docs/V8_1_HQ_1_1_SAMPLE_CLARIFICATION.md", "docs/V8_1_TEXAS_HOLDOUT_READINESS.md",
+               "docs/V8_1_PAH_INDEPENDENT_VALIDATION_READINESS.md", "docs/V8_1_TREATMENT_DATA_SEARCH.md",
+               "docs/V8_1_COLLABORATION_DRAFTS.md", "results/v8_1_audit", "results/v8_1_hq11",
+               "results/v8_1_dashboard", "results/v8_1_treatment_search"]
 # Explicitly authorised exceptions (path -> reason). Empty unless a committed decision records one.
 AUTHORISED_CHANGES: dict[str, str] = {}
 
@@ -95,6 +102,12 @@ def check_protected() -> int:
     for p in rec:
         print(f"  CHANGED (V8 record): {p}")
     bad += rec
+    if os.environ.get("AUTONOMOUS_DIR", "") not in ("", "docs/autonomous", "docs/autonomous_v8_1"):
+        rec1 = [l for l in _git("diff", "--name-only", V8_1_RECORD_SHA, "--", *V8_1_RECORD).splitlines() if l]
+        print(f"V8.1 completion record checked against {V8_1_RECORD_SHA[:7]}: {len(rec1)} changed")
+        for p in rec1:
+            print(f"  CHANGED (V8.1 record): {p}")
+        bad += rec1
     print("PASS" if not bad else f"FAIL ({len(bad)} changed)")
     return 0 if not bad else 1
 
