@@ -71,6 +71,7 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | META | metadata | Variable dictionary and planned (missing) variables | hand-written | project | 2026-11-11 | 2 |
 | DER-V83-PHYSICAL | derived | V8.3 per-cell physical predictors (fetch, wave power, wind climatology, geomorphology, storm proximity) | NAIP 2010 mosaics, NOAA CO-OPS wind, HURDAT2 (see SOURCE.md) | as inputs (see SOURCE.md) | 2026-12-10 | 1 |
 | DER-V83-CRMS | derived | V8.3 per-cell CRMS pre-2010 soil/hydrology/NDVI (IDW 10 km), SSURGO and SoilGrids features | EXT-CRMS-SOIL, CRMS site data, USDA SSURGO, ISRIC SoilGrids (see SOURCE.md) | as inputs; SSURGO/SoilGrids licences not verified in repo (SOURCE.md) | 2026-12-10 | 5 |
+| DER-V83-NAIP-LT | derived | V8.3 X-LT1 NAIP land fraction per P-BENCH cell, 2023 (plus recomputed 2010/2015 identity copies, 0.20 QC variant) | USDA NAIP via Microsoft Planetary Computer STAC 'naip' (licence field 'proprietary'; see SOURCE.md) | as stated by provider (see SOURCE.md); not asserted public domain | 2026-12-11 | 15 |
 
 ## EXT-SCAT: Deepwater Horizon SCAT shoreline oiling, Louisiana
 
@@ -1294,3 +1295,32 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | `data/external/v8_3_crms_features/soilgrids_cells_raw.csv` | 50784 | c5b6986d7113 |
 | `data/external/v8_3_crms_features/ssurgo_cell_mukeys.csv` | 12696 | ad13a5bb026f |
 | `data/external/v8_3_crms_features/ssurgo_horizons_cells.csv` | 245 | 4f8df1d5c77b |
+
+## DER-V83-NAIP-LT: V8.3 X-LT1 NAIP land fraction per P-BENCH cell, 2023 (plus recomputed 2010/2015 identity copies, 0.20 QC variant)
+
+- Role: derived
+- Source: USDA NAIP via Microsoft Planetary Computer STAC 'naip' (licence field 'proprietary'; see SOURCE.md)
+- Licence: as stated by provider (see SOURCE.md); not asserted public domain
+- Obtained: 2026-12-11
+- How obtained and read: scripts/v8_3_naip_lt_extract.py and v8_3_naip_lt_assemble.py (classification functions of scripts/naip_edge_extract.py unchanged)
+- Checksums: see catalogue.csv and SOURCE.md
+- Used by: X-LT1/X-LT2 (validation/v8_3_long_term.py)
+- Notes: 2010/2015 reproduce data/external/p2 exactly; end year chosen from coverage only
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/v8_3_naip_lt/barataria/cell_land_by_year_2010_recomputed.csv` | 5386 | 637625779c78 |
+| `data/external/v8_3_naip_lt/barataria/cell_land_by_year_2015_recomputed.csv` | 5386 | 0dcbc187fe42 |
+| `data/external/v8_3_naip_lt/barataria/cell_land_by_year_2023.csv` | 5386 | 63f22192af43 |
+| `data/external/v8_3_naip_lt/barataria/cell_land_by_year_2023_qc020.csv` | 5386 | 81120709b343 |
+| `data/external/v8_3_naip_lt/barataria/tile_qc_log_2023.csv` | 404 | 3848dafbf224 |
+| `data/external/v8_3_naip_lt/breton/cell_land_by_year_2010_recomputed.csv` | 3206 | 0c84acd99987 |
+| `data/external/v8_3_naip_lt/breton/cell_land_by_year_2015_recomputed.csv` | 3206 | 0c921cc7c34c |
+| `data/external/v8_3_naip_lt/breton/cell_land_by_year_2023.csv` | 3206 | 1123fee7ef8b |
+| `data/external/v8_3_naip_lt/breton/cell_land_by_year_2023_qc020.csv` | 3206 | ed3cc34bb9cd |
+| `data/external/v8_3_naip_lt/breton/tile_qc_log_2023.csv` | 725 | 294decf609c1 |
+| `data/external/v8_3_naip_lt/terrebonne/cell_land_by_year_2010_recomputed.csv` | 4104 | 1c78aff45832 |
+| `data/external/v8_3_naip_lt/terrebonne/cell_land_by_year_2015_recomputed.csv` | 4104 | 16d3dcedf685 |
+| `data/external/v8_3_naip_lt/terrebonne/cell_land_by_year_2023.csv` | 4104 | 05d9aaa5a78f |
+| `data/external/v8_3_naip_lt/terrebonne/cell_land_by_year_2023_qc020.csv` | 4104 | 2c95e5cefe6a |
+| `data/external/v8_3_naip_lt/terrebonne/tile_qc_log_2023.csv` | 235 | 43ace2812463 |

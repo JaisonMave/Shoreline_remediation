@@ -521,6 +521,13 @@ DATASETS = [
          method="scripts/v8_3_crms_cell_features.py", checksums="see catalogue.csv",
          notes="post_ (2016+) columns excluded from models; 24% of Breton cells borrow values across the basin boundary",
          used_by="validation/v8_3_physical_experiments.py"),
+    dict(id="DER-V83-NAIP-LT", role="derived", patterns=["data/external/v8_3_naip_lt/*", "data/external/v8_3_naip_lt/*/*"],
+         name="V8.3 X-LT1 NAIP land fraction per P-BENCH cell, 2023 (plus recomputed 2010/2015 identity copies, 0.20 QC variant)",
+         source="USDA NAIP via Microsoft Planetary Computer STAC 'naip' (licence field 'proprietary'; see SOURCE.md)",
+         licence="as stated by provider (see SOURCE.md); not asserted public domain", acquired="2026-12-11",
+         method="scripts/v8_3_naip_lt_extract.py and v8_3_naip_lt_assemble.py (classification functions of scripts/naip_edge_extract.py unchanged)",
+         checksums="see catalogue.csv and SOURCE.md", notes="2010/2015 reproduce data/external/p2 exactly; end year chosen from coverage only",
+         used_by="X-LT1/X-LT2 (validation/v8_3_long_term.py)"),
 ]
 
 
