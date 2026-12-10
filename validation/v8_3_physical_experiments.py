@@ -10,7 +10,7 @@ leave-one-basin-out folds (Terrebonne, Barataria, Breton):
   E4  + vegetation / hydrology: CRMS pre-2010 NDVI, cover, flooding %, water level, salinity
   E5  + SCAT oiling class (heavy, moderate, light indicators)
   E6  physics-informed: E_phys = b0 + a * P_onshore (a >= 0, L1 fit in the training basins) plus an HGBR L1 residual
-      learner on E5 features trained on out-of-fold (inner leave-one-training-basin-out) physical residuals.
+      learner on E5 features trained on out-of-fold (inner 5-fold grouped by 2 km block) physical residuals.
   R1  retrospective arm (NOT forecast-time; never gated): E5 + storm forcing inside 2010-2015 (Isaac 2012 etc.).
 
 Algorithms per family: OLS, Spline_GAM_L1 (cubic B-spline, 5 knots, L1 penalty by inner grouped CV) and HGBR_L1_Mono
@@ -93,11 +93,10 @@ class PhysResidual(mb.Model):
         P = train[self.power_col].to_numpy(float)
         self.b0_, self.a_ = self._phys_fit(P, y)
         resid = np.empty(len(y))
-        groups = train["basin"].to_numpy()
-        for g in np.unique(groups):          # out-of-fold physical residuals (never in-sample)
-            m = groups == g
-            b0, a = self._phys_fit(P[~m], y[~m])
-            resid[m] = y[m] - (b0 + a * P[m])
+        # out-of-fold physical residuals (never in-sample): grouped 5-fold over 2 km blocks inside the training rows
+        for tr_i, te_i in mb.grouped_folds(train[spec.block_col].to_numpy(), 5):
+            b0, a = self._phys_fit(P[tr_i], y[tr_i])
+            resid[te_i] = y[te_i] - (b0 + a * P[te_i])
         rtrain = train.copy()
         rtrain[spec.target] = resid
         self.res_ = mb.HGBRModel().fit(rtrain, spec)
