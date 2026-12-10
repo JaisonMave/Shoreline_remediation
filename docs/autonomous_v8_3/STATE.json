@@ -1,0 +1,25 @@
+{
+  "programme_status": "IN_PROGRESS",
+  "programme": "V8.3 Scientific Model Enhancement and Integrated Shoreline Recovery Framework",
+  "baseline_sha": "d3e075764c676849b66cb210844f6ad5e41f46ef",
+  "baseline_branch": "model_v8.1",
+  "branch": "model_v8.1",
+  "expected_packages": 16,
+  "milestone": "V8.3",
+  "current_task": "WP00, WP01, WP02",
+  "next_action": "bug fixes, audit, metrics engine in parallel",
+  "pending_tests": [],
+  "blockers": [],
+  "last_verified_remote_sha": "d3e075764c676849b66cb210844f6ad5e41f46ef",
+  "lock": {
+    "holder_session": "session_01MX3A3Szd5zYxfyHf3Ucofi",
+    "heartbeat_utc": "2026-12-10T12:00:00Z",
+    "stale_after_hours": 3
+  },
+  "updated_utc": "2026-12-10T12:00:00Z",
+  "continuation": {
+    "mechanism": "Claude Code scheduled task (create_new_session_on_fire)",
+    "trigger_id": null,
+    "status": "to configure"
+  }
+}

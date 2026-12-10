@@ -1,0 +1,4 @@
+# V8.3 handoff
+
+## 2026-12-10 session 1
+- Programme initialised (16 packages). Baseline suite at d3e0757's parent tree: 145 files, 2,426 passed, 0 failed, 3 skipped (clean worktree at 22be480; V8.2 integration review §6).

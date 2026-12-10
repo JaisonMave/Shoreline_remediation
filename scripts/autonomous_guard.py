@@ -60,6 +60,9 @@ V8_1_RECORD = ["docs/autonomous_v8_1", "docs/V8_1_RELEASE_REPORT.md", "docs/V8_1
                "docs/V8_1_PAH_INDEPENDENT_VALIDATION_READINESS.md", "docs/V8_1_TREATMENT_DATA_SEARCH.md",
                "docs/V8_1_COLLABORATION_DRAFTS.md", "results/v8_1_audit", "results/v8_1_hq11",
                "results/v8_1_dashboard", "results/v8_1_treatment_search"]
+# Historical V8.2 completion record (model_v8.1 at the V8.3 baseline, 2026-12-10). V8.3 must not change it.
+V8_2_RECORD_SHA = "d3e075764c676849b66cb210844f6ad5e41f46ef"
+V8_2_RECORD = ["docs/V8_2_RELEASE_REPORT.md", "results/v8_2_tide", "results/v8_2_features", "results/v8_2_verification"]
 # Explicitly authorised exceptions (path -> reason). Empty unless a committed decision records one.
 AUTHORISED_CHANGES: dict[str, str] = {}
 
@@ -108,6 +111,11 @@ def check_protected() -> int:
         for p in rec1:
             print(f"  CHANGED (V8.1 record): {p}")
         bad += rec1
+    if os.environ.get("AUTONOMOUS_DIR", "") not in ("", "docs/autonomous", "docs/autonomous_v8_1",
+                                                    "docs/autonomous_v8_2"):
+        rec2 = [l for l in _git("diff", "--name-only", V8_2_RECORD_SHA, "--", *V8_2_RECORD).splitlines() if l]
+        print(f"V8.2 completion record checked against {V8_2_RECORD_SHA[:7]}: {len(rec2)} changed")
+        bad += rec2
     print("PASS" if not bad else f"FAIL ({len(bad)} changed)")
     return 0 if not bad else 1
 
