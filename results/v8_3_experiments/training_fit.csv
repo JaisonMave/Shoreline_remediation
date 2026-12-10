@@ -1,0 +1,13 @@
+pillar,model,cohort,n,train_r2,train_rmse
+physical,OLS_M1 (E0 OLS),"P-BENCH 12,696 (12696)",12696,0.117829,2.14824
+physical,E2 OLS,X-P0 cohort (11048),11048,0.17372,1.98378
+chemical,C1r,C-BENCH core 130,130,0.0780827,1.03281
+chemical,C2,C-BENCH core 130,130,0.084932,1.02897
+chemical,C3,C-BENCH core 130,130,0.467826,0.784699
+chemical,C5,C-BENCH core 130,130,0.0778674,1.03294
+chemical,C6,C-BENCH core 130,130,0.684622,0.604077
+biological,M0,B-BENCH 37 units (observation-weighted),37,0,0.66156
+biological,M1,B-BENCH 37 units (observation-weighted),37,0.187599,0.596286
+biological,M2,B-BENCH 37 units (observation-weighted),37,0.176524,0.600337
+biological,B2,B-BENCH 37 units (observation-weighted),37,0.185408,0.59709
+biological,B3,B-BENCH 37 units (observation-weighted),37,0.174663,0.601014
