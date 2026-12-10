@@ -129,8 +129,24 @@ See `docs/V8_3_LIMITATIONS_AND_RESEARCH_GAPS.md`. The main ones:
 **[target]** The erosion R² milestones of 0.25, 0.40 and 0.60 were not reached. With the present single-interval
 target they are unlikely to be reached without items 1–3.
 
-## 12. Tests
+## 12. Dashboard (WP11, secondary)
+*Model validation (V8.3)* view: `?page=validation_v8_3`, or the button under Evidence & Confidence. Code:
+`src/shoreline_remediation/ui_v8_3_validation.py` and `v8_3_validation_data.py`.
+- **Tabs:** Physical, Chemical, Biological, Integrated, Interventions.
+- **Model table:** held-out R², RMSE, n (observations / groups), protocol and status for each model.
+- **Plots:** observed vs predicted (1:1 line), residual vs predicted, residual histogram and per-group RMSE, with
+  basin, oil-class and study filters.
+- **Chemical tab:** change / absolute scale toggle, with a warning that absolute R² is inflated, plus the later-interval
+  regression-to-the-mean table.
+- **Biological tab:** study-weighted and observation-weighted metrics side by side.
+- **Data source:** every number is read from committed `results/v8_3_*` files; nothing is refitted.
+- **Browser check:** the app was launched with `streamlit run` on 10 December 2026 and the Physical, Chemical and
+  Biological tabs were rendered in headless Chromium (Playwright). There were no Streamlit exceptions or page errors.
+- **Not provided:** spatial error maps and temporal plots. The erosion target has a single interval and the view does
+  not load cell geometry.
+
+## 13. Tests
 TO_BE_FILLED
 
-## 13. Commits and remote state
+## 14. Commits and remote state
 TO_BE_FILLED
