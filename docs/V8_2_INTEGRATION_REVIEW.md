@@ -68,9 +68,28 @@ model status or scientific claims; one (§3, D1) is a real numerical-consistency
   checked here (80 metrics, 12 entries, suite counts) match the code.
 
 ## 6. Full test suite on the reviewed commit
-See the addendum below.
+Clean worktree at `22be480`, `bash scripts/run_suite_per_file.sh` (one process per file): 145 files, **2,426 passed,
+0 failed, 3 skipped, 0 errors**. A passing suite is software correctness only, not scientific validation.
 
 ## 7. Recommended next step
 Fix D1 and G3 first (small, high user value: consistent numbers and a connected journey), then G1/G4 (complete the
 assessment record), then G2 and G6. Each is a focused change with existing tests to extend; none touches protected
 assets or model status.
+
+## 8. Bug hunt addendum (10 December 2026, not yet fixed)
+Each item below was reproduced by a direct call or a reading of the code; none is fixed in this commit.
+
+| # | Severity | Location | Defect |
+|---|---|---|---|
+| B1 | High | `site_profile._habitat_class` | Any stated habitat containing "marsh" (e.g. "freshwater marsh", "not marsh") becomes `salt_marsh`; at a Terrebonne point both models then read `validated_in_scope`. |
+| B2 | High | `research_layers.locate` | Containment uses a 1.42 km radius from the block centre, not the 2 km square: 791 of 2,336 test points 0.2 km outside a block received that block's status. Proximity is treated as applicability. |
+| B3 | High | `ui_results` ZIP button | `assessment_report.build_bundle` receives the UI run record, not the engine inputs: no coordinates and non-engine "request parameters", so the record cannot be reproduced. |
+| B4 | Medium | `ui_multisite` | `ms_batch_result` survives Clear workspace and site edits; stale downloads remain offered. |
+| B5 | Medium | `multisite._engine_summary` | n_draws=500 versus the Advisor's 3,000 (D1): same classes, different benefit bounds. |
+| B6 | Medium | `multisite._engine_summary` | Stated habitat ignored; engine always runs `salt_marsh` without saying so. |
+| B7 | Medium | `review_agreement._read` | A missing label counts as a disagreement (kappa 0.0 on a 3-item check) instead of incomplete. |
+| B8 | Low | `ui_multisite` "Add one site" | CSV built with an f-string; a comma in any field corrupts the row. |
+| B9 | Low | `multisite.batch_assessment` | The run cap counts successful runs only; failing sites never consume it. |
+| B10 | Low | `assessment_report.to_zip` | Entries stored uncompressed. |
+| B11 | Docs | V8.1 CHANGELOG, README, `V8_1_RELEASE_REPORT.md` | "Grand Bay PAH is now an extrapolation" overstates: with unknown oiling class `pah_decline_v1` remains `validated_in_scope`; only class-specific half-lives became extrapolations. |
+| B12 | Docs | `docs/autonomous_v8_2/RESUME.md` | Permits a one-process suite run, contrary to CLAUDE.md §14. |
