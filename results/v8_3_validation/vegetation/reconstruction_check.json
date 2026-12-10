@@ -1,0 +1,72 @@
+{
+  "all:M0": {
+    "frozen": 0.4495489928449763,
+    "reconstructed": 0.4495489928449763,
+    "match_1e-6": true
+  },
+  "all:M1": {
+    "frozen": 0.41025755757501353,
+    "reconstructed": 0.41025755757501353,
+    "match_1e-6": true
+  },
+  "all:M2": {
+    "frozen": 0.4173204342783603,
+    "reconstructed": 0.4173204342783603,
+    "match_1e-6": true
+  },
+  "all:M4": {
+    "frozen": 0.4304748629187178,
+    "reconstructed": 0.4304748629187178,
+    "match_1e-6": true
+  },
+  "all:M5": {
+    "frozen": 0.42591743230778695,
+    "reconstructed": 0.42591743230778695,
+    "match_1e-6": true
+  },
+  "all:M6": {
+    "frozen": 0.3978921414800422,
+    "reconstructed": 0.3978921414800422,
+    "match_1e-6": true
+  },
+  "all:M3": {
+    "frozen": 0.4256869914731405,
+    "reconstructed": 0.4256869914731405,
+    "match_1e-6": true
+  },
+  "heavy:M0": {
+    "frozen": 0.5002985200437243,
+    "reconstructed": 0.5002985200437243,
+    "match_1e-6": true
+  },
+  "heavy:M1": {
+    "frozen": 0.5925578390674091,
+    "reconstructed": 0.5925578390674091,
+    "match_1e-6": true
+  },
+  "heavy:M2": {
+    "frozen": 0.5881747595312976,
+    "reconstructed": 0.5881747595312976,
+    "match_1e-6": true
+  },
+  "heavy:M4": {
+    "frozen": 0.6142371044792135,
+    "reconstructed": 0.6142371044792135,
+    "match_1e-6": true
+  },
+  "heavy:M5": {
+    "frozen": 0.6008549678386369,
+    "reconstructed": 0.6008549678386369,
+    "match_1e-6": true
+  },
+  "heavy:M6": {
+    "frozen": 0.5837610856921269,
+    "reconstructed": 0.5837610856921269,
+    "match_1e-6": true
+  },
+  "heavy:M3": {
+    "frozen": null,
+    "reconstructed": 0.510786136103399,
+    "match_1e-6": null
+  }
+}

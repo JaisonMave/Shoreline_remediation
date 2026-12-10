@@ -1,0 +1,50 @@
+{
+  "columns": [
+    "observation_id",
+    "model_id",
+    "model_version",
+    "pillar",
+    "target",
+    "units",
+    "transform",
+    "observed",
+    "predicted",
+    "baseline",
+    "residual",
+    "lower",
+    "upper",
+    "interval_method",
+    "fold",
+    "protocol",
+    "group_type",
+    "group_id",
+    "study",
+    "station",
+    "basin",
+    "spill",
+    "oiling_severity",
+    "lat",
+    "lon",
+    "time",
+    "provenance"
+  ],
+  "config": {
+    "models": [
+      "M0",
+      "M1",
+      "M2",
+      "M4",
+      "M5",
+      "M6",
+      "M3"
+    ],
+    "protocol": "LOSO",
+    "units": "37 (all) / 22 (heavy)"
+  },
+  "csv": "veg_heldout_predictions.csv",
+  "csv_sha256": "c2880f6924f65a396e45519891a2f117a0b65c7d9720ae5aa948d57f80154398",
+  "parquet": "veg_heldout_predictions.parquet",
+  "parquet_sha256": "8b28bb5d7bf0a271d3b15cc4264a908adcc45c6c47ccae9c80ba2848ff22b489",
+  "residual_definition": "observed - predicted",
+  "rows": 413
+}
