@@ -1,0 +1,150 @@
+test_beach_model	0	192MB 3s	8 passed in 1.95s
+test_benchmark_evidence	0	411MB 14s	35 passed in 12.95s
+test_comparison	0	311MB 3s	39 passed, 7 warnings in 2.51s
+test_comprehensive_map	0	433MB 9s	22 passed, 2 warnings in 8.03s
+test_coupling_check	0	223MB 3s	7 passed, 2 warnings in 2.78s
+test_cover_replay	0	483MB 141s	13 passed, 640 warnings in 140.20s (0:02:20)
+test_cover_whatif	0	218MB 1s	17 passed, 1 warning in 1.08s
+test_current_status_docs	0	123MB 1s	27 passed in 0.32s
+test_dashboard_v5	0	492MB 34s	19 passed, 114 warnings in 32.88s
+test_data_catalogue	0	323MB 6s	58 passed, 3 warnings in 5.46s
+test_decision_board	0	460MB 21s	13 passed, 88 warnings in 20.29s
+test_event_study	0	224MB 105s	4 passed in 104.94s (0:01:44)
+test_evthd_qualification	0	130MB 1s	15 passed in 1.14s
+test_external_open_data	0	244MB 9s	17 passed in 7.80s
+test_external_retreat	0	237MB 4s	22 passed in 3.41s
+test_f10_adaptive	0	202MB 2s	2 passed in 1.21s
+test_f11_validation	0	224MB 2s	4 passed in 1.39s
+test_f2_f3	0	234MB 3s	20 passed in 2.24s
+test_f4_schema	0	335MB 3s	5 passed in 2.26s
+test_f5_process	0	208MB 2s	3 passed in 1.63s
+test_f5_process_v3	0	237MB 262s	20 passed in 261.24s (0:04:21)
+test_f8_pooling	0	202MB 2s	8 passed in 1.26s
+test_f9_pipeline	0	253MB 8s	30 passed, 4 warnings in 7.22s
+test_future_scenarios_view	0	291MB 4s	11 passed, 3 warnings in 2.90s
+test_grand_bay_gps	0	204MB 2s	19 passed, 1 skipped in 1.16s
+test_guadalete_gv	0	207MB 2s	18 passed in 1.28s
+test_guadalete_qualification	0	121MB 1s	5 passed, 1 skipped in 0.33s
+test_habitat	0	207MB 3s	27 passed in 2.66s
+test_habitat_qualification	0	283MB 8s	41 passed in 7.85s
+test_hash_policy	0	224MB 2s	24 passed in 1.24s
+test_hier_transfer	0	276MB 3s	29 passed in 2.63s
+test_impact_models	0	211MB 3s	13 passed in 2.88s
+test_intl_cases	0	407MB 44s	31 passed in 42.97s
+test_intl_explorer	0	481MB 23s	22 passed, 12 warnings in 22.68s
+test_literature_priors	0	201MB 2s	5 passed in 1.04s
+test_mangrove_model	0	213MB 7s	4 passed in 5.91s
+test_map_point_external_check	0	125MB 1s	11 passed in 0.41s
+test_map_point_habitat	0	258MB 2s	7 passed in 1.39s
+test_map_point_image_check	0	124MB 1s	7 passed in 0.45s
+test_map_points_naip	0	202MB 2s	7 passed in 1.05s
+test_map_points_tm	0	283MB 2s	12 passed, 1 warning in 1.38s
+test_map_sites	0	457MB 12s	16 passed, 8 warnings in 10.87s
+test_ml_benchmark	0	332MB 512s	49 passed, 166 warnings in 510.53s (0:08:30)
+test_ml_pah_hybrid	0	441MB 88s	34 passed, 5 warnings in 86.50s (0:01:26)
+test_model_scorecard	0	382MB 10s	18 passed in 9.01s
+test_naip_edge_loss	0	198MB 2s	2 passed, 4 warnings in 1.50s
+test_oil_library	0	208MB 1s	6 passed in 1.00s
+test_outside_scope_forecast	0	439MB 26s	18 passed, 148 warnings in 24.80s
+test_p1_prespill_check	0	201MB 2s	2 passed, 6 warnings in 1.55s
+test_p2_basin_holdout	0	244MB 114s	2 passed, 24 warnings in 113.63s (0:01:53)
+test_p3_treatment_erosion	0	223MB 2s	2 passed in 1.25s
+test_p5_demo	0	497MB 21s	17 passed, 91 warnings in 19.84s
+test_pah_decline	0	243MB 33s	9 passed in 32.24s
+test_period_split_check	0	197MB 11s	5 passed in 10.62s
+test_projections	0	226MB 4s	51 passed in 3.17s
+test_projections_evaluation	0	222MB 3s	8 passed in 2.50s
+test_projections_evidence	0	258MB 3s	17 passed, 1 warning in 2.77s
+test_projections_exposure	0	282MB 6s	13 passed in 5.10s
+test_projections_pah_sources	0	253MB 2s	5 passed, 1 warning in 1.72s
+test_projections_rate	0	276MB 5s	26 passed in 4.19s
+test_projections_review_fixes	0	282MB 11s	7 passed, 1 warning in 10.83s
+test_provenance	0	274MB 2s	24 passed in 1.56s
+test_ranking	0	213MB 50s	9 passed in 49.69s
+test_recovery_timeseries	0	205MB 4s	6 passed in 3.60s
+test_recovery_trajectories	0	425MB 11s	12 passed, 16 warnings in 9.70s
+test_recovery_view	0	436MB 14s	20 passed, 22 warnings in 12.94s
+test_refugio_qualification	0	125MB 1s	9 passed, 1 skipped in 0.44s
+test_remediation_benchmark	0	225MB 2s	3 passed, 3 warnings in 1.57s
+test_remediation_inventory	0	254MB 4s	21 passed, 7 warnings in 3.10s
+test_remediation_slice	0	224MB 2s	10 passed, 3 warnings in 1.44s
+test_retreat_whatif	0	219MB 2s	15 passed in 1.21s
+test_scenario_bundle	0	392MB 12s	20 passed, 2 warnings in 11.65s
+test_scenario_cli	0	231MB 7s	35 passed in 6.16s
+test_scenario_composer	0	297MB 3s	23 passed, 4 warnings in 2.22s
+test_scenario_editor	0	226MB 2s	14 passed in 1.51s
+test_scenario_endpoints	0	226MB 3s	37 passed in 2.49s
+test_scenario_evidence	0	260MB 6s	42 passed, 1 warning in 5.05s
+test_scenario_quick	0	227MB 9s	68 passed in 8.96s
+test_scenario_retreat	0	226MB 3s	30 passed in 2.44s
+test_scenario_screening	0	313MB 5s	33 passed, 4 warnings in 4.22s
+test_scenario_sensitivity	0	227MB 3s	41 passed in 2.73s
+test_scenario_studio_ui	0	425MB 21s	13 passed, 14 warnings in 20.07s
+test_scenario_workspace	0	229MB 3s	64 passed in 2.72s
+test_session3_answer_card	0	411MB 9s	27 passed, 18 warnings in 8.31s
+test_soil_layer_check	0	184MB 1s	14 passed in 0.92s
+test_stage3_links	0	442MB 21s	14 passed, 64 warnings in 20.49s
+test_stage5_journey	0	488MB 15s	4 passed, 28 warnings in 14.54s
+test_tpah_replay	0	496MB 176s	14 passed, 832 warnings in 174.48s (0:02:54)
+test_tpah_whatif	0	203MB 1s	21 passed in 1.03s
+test_treatment_effects	0	220MB 2s	6 passed, 3 warnings in 1.16s
+test_treatment_records	0	222MB 2s	23 passed, 1 warning in 1.53s
+test_ui_stage2	0	475MB 20s	44 passed, 46 warnings in 19.70s
+test_ui_stage3	0	479MB 39s	65 passed, 46 warnings in 38.47s
+test_ui_stage4	0	442MB 16s	20 passed, 78 warnings in 15.15s
+test_ui_theme	0	194MB 2s	8 passed in 1.07s
+test_v52_evidence_catalog	0	248MB 3s	19 passed in 2.99s
+test_v52_model_validation	0	204MB 1s	15 passed in 1.01s
+test_v52_pages	0	485MB 36s	12 passed, 18 warnings in 35.34s
+test_v54_results	0	505MB 109s	34 passed, 514 warnings in 107.86s (0:01:47)
+test_v54_shell	0	502MB 38s	23 passed, 64 warnings in 36.66s
+test_v5_1_governance	0	313MB 5s	44 passed, 4 warnings in 4.54s
+test_v5_p0	0	248MB 2s	13 passed, 2 warnings in 1.32s
+test_v6_1_refinements	0	238MB 3s	31 passed in 2.23s
+test_v6_2_benchmark	0	248MB 2s	8 passed in 1.86s
+test_v6_2_treatment	0	241MB 3s	22 passed, 1 warning in 2.69s
+test_v6_2_treatment_feasibility	0	298MB 45s	32 passed in 44.41s
+test_v6_2_treatment_matrix	0	146MB 1s	8 passed in 0.64s
+test_v6_2_ui_advisor	0	422MB 18s	16 passed, 58 warnings in 17.26s
+test_v6_2_ui_map	0	426MB 7s	21 passed, 2 warnings in 6.51s
+test_v6_2_ui_nav	0	440MB 26s	29 passed, 32 warnings in 24.80s
+test_v6_2_ui_status	0	199MB 2s	6 passed in 1.09s
+test_v6_3_applicability	0	205MB 1s	30 passed in 1.03s
+test_v6_3_f1_pah_scope	0	315MB 5s	9 passed, 4 warnings in 4.29s
+test_v6_3_treatment_audit	0	141MB 1s	3 passed in 0.92s
+test_v6_4_pah_veg	0	112MB 3s	2 passed in 2.38s
+test_v6_4_retreat	0	201MB 2s	2 passed in 1.08s
+test_v7_0_cases	0	322MB 3s	16 passed, 4 warnings in 2.71s
+test_v7_0_categories	0	227MB 2s	5 passed in 1.31s
+test_v7_0_evidence_filters	0	219MB 2s	3 passed in 1.66s
+test_v7_0_multi_endpoint	0	194MB 2s	8 passed in 1.03s
+test_v7_0_trace	0	43MB 1s	3 passed in 1.08s
+test_v7_5_assimilation	0	194MB 2s	8 passed in 1.10s
+test_v7_5_batch	0	226MB 1s	4 passed in 1.05s
+test_v7_5_monitoring	0	123MB 1s	3 passed in 0.33s
+test_v8_1_hq11_annotation	0	203MB 1s	9 passed in 1.07s
+test_v8_1_pah_class_scope	0	231MB 3s	13 passed, 4 warnings in 2.11s
+test_v8_1_research_layers	0	231MB 2s	8 passed in 1.81s
+test_v8_1_review_apps	0	251MB 3s	10 passed in 2.22s
+test_v8_2_advisor_recovery_studio	0	277MB 2s	6 passed in 1.69s
+test_v8_2_assessment_report	0	254MB 4s	11 passed, 4 warnings in 3.22s
+test_v8_2_contrast	0	193MB 2s	6 passed in 1.14s
+test_v8_2_dashboard_wiring	0	321MB 5s	3 passed in 3.99s
+test_v8_2_guided_assessment	0	373MB 4s	7 passed, 12 warnings in 3.44s
+test_v8_2_model_performance	0	226MB 2s	8 passed in 1.85s
+test_v8_2_monitoring_updating	0	321MB 3s	12 passed, 4 warnings in 2.50s
+test_v8_2_multisite	0	295MB 3s	12 passed, 4 warnings in 2.28s
+test_v8_2_public_snapshot	0	38MB 7s	5 passed in 6.81s
+test_v8_2_research_map	0	239MB 3s	10 passed in 2.80s
+test_v8_2_reviewer_packages	0	216MB 2s	8 passed in 1.48s
+test_v8_2_site_profile	0	255MB 2s	10 passed in 1.49s
+test_v8_2_tide_control	0	118MB 1s	3 passed in 0.33s
+test_v8_3_bugfixes	0	322MB 4s	26 passed, 4 warnings in 3.75s
+test_v8_3_metrics	0	213MB 3s	19 passed in 2.21s
+test_v8_3_reconstruct_pah	0	243MB 2s	5 passed in 1.47s
+test_v8_3_validation_view	0	350MB 10s	24 passed in 9.02s
+test_v8_integration	0	317MB 4s	5 passed, 4 warnings in 3.35s
+test_veg_recovery_curve	0	127MB 2s	6 passed in 1.73s
+test_whatif_figures	0	450MB 28s	10 passed, 82 warnings in 27.08s
+test_whatif_replay	0	478MB 72s	18 passed, 280 warnings in 71.42s (0:01:11)
+DONE

@@ -13,7 +13,7 @@ WP10,package,,V8.3,Scientific acceptance gates (pre-registered before selection)
 WP11,package,,V8.3,"Validation dashboard (secondary): R2/RMSE, scatter, residuals, leaderboard",WP03,,UI + tests,see MASTER_PLAN.md,orchestrator,VERIFIED,,,,
 WP12,package,,V8.3,"Data governance: inventory, licences, acquisition scripts",WP01,,docs/V8_3_DATA_INVENTORY.md,see MASTER_PLAN.md,orchestrator,VERIFIED,docs/V8_3_DATA_INVENTORY.md; SOURCE.md with sha256 for both new predictor sets,,,
 WP13,package,,V8.3,"Documentation and deliverables (10 V8_3 docs, README, ROADMAP, CHANGELOG, registry notes)",WP04;WP05;WP06;WP07,,docs/V8_3_*.md,see MASTER_PLAN.md,orchestrator,VERIFIED,,,,
-WP14,package,,V8.3,"Full suite, independent verification of representative calculations",WP13,,test record,see MASTER_PLAN.md,orchestrator,IN_PROGRESS,,,,
+WP14,package,,V8.3,"Full suite, independent verification of representative calculations",WP13,,test record,see MASTER_PLAN.md,orchestrator,VERIFIED,,,,
 WP15,package,,V8.3,"Release report, final push, disable continuation",WP14,,docs/V8_3_RELEASE_REPORT.md,see MASTER_PLAN.md,orchestrator,NOT_STARTED,,,,
 WP16,package,,V8.3,"Owner-requested R2 programme: erosion spatial context (X-P1), scale analysis (X-S1), within-basin interpolation (X-I1)",WP04;WP09,,results/v8_3_experiments/physical_r2/,see EXPERIMENT_REGISTER.csv; gates unchanged,orchestrator,NOT_STARTED,,,,
 WP17,package,,V8.3,Owner-requested R2 programme: PAH errors-in-variables (X-C1),WP05,,results/v8_3_experiments/chemical_eiv/,see EXPERIMENT_REGISTER.csv; gates unchanged,orchestrator,VERIFIED,,,,

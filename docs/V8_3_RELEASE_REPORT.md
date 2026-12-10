@@ -158,7 +158,9 @@ target they are unlikely to be reached without items 1–3.
 - Fix: catalogue entries DER-V83-PHYSICAL and DER-V83-CRMS were added to `scripts/build_catalogue.py`, then
   `data/meta/catalogue.csv` and `docs/DATA_CATALOGUE.md` were rebuilt.
 - That file has been re-run on its own: 58 passed.
-- The full suite has **not** been re-run after this fix. This is pending for the next session.
+- The full suite was re-run after the fix, at `54fde9a`: 149 files, **2,500 passed, 0 failed, 3 skipped**
+  (`results/v8_3_verification/suite_summary_54fde9a.tsv`).
+- Files added later are verified on their own when committed, for example `tests/test_v8_3_chemical_eiv.py`: 5 passed.
 
 **Independent checks**
 - Headline R² and RMSE values were recomputed with scikit-learn from the saved predictions (see
