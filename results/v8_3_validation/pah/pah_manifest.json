@@ -1,0 +1,26 @@
+{
+  "boot_seed": 0,
+  "boot_unit": "station cluster",
+  "ci_level": 0.9,
+  "frozen_leaderboard": "results/ml_benchmarks/pah_hybrid_leaderboard.csv",
+  "n_boot": 2000,
+  "n_draws": 1500,
+  "n_models": 21,
+  "original_scale_note": "ppb = exp(ln C0 + ln ratio), point back-transform without Duan smearing",
+  "protocol": "station_grouped_5fold_F5v3_precomputed",
+  "regenerated_process_vs_f5v3_max_abs_diff": {
+    "core": 4.599542968719561e-12,
+    "extended": 1.6724783570065682e-05
+  },
+  "reproduction_all_pass": false,
+  "reproduction_max_abs_diff": 0.043907556405854864,
+  "reproduction_tol": 1e-06,
+  "runtime_s": {
+    "core": 45.76147937774658,
+    "extended": 64.18635773658752
+  },
+  "script": "validation/v8_3_reconstruct_pah.py",
+  "sets": "core,extended,decline_v1",
+  "target": "ln_pah_sum_ratio_to_first_campaign",
+  "total_runtime_s": 178.65992665290833
+}
