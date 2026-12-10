@@ -80,7 +80,8 @@ def test_map_page_offers_two_spatial_modes_and_each_renders():
     at = new_app()
     seg = at.segmented_control(key=U.VIEW)
     assert seg.value == U.LOUISIANA and seg.options == ["Comprehensive map (all locations)",
-                                                         "Any shoreline point (Scenario Studio)"]
+                                                         "Any shoreline point (Scenario Studio)",
+                                                         "Several sites (compare)"]  # V8.2 WP05
     md = lambda: " ".join(m.value for m in at.markdown)           # noqa: E731
     assert ui_landing.COVERAGE_LINE in md() and at.button(key="home_run") and at.selectbox(key=U.CASE)
     at.segmented_control(key=U.VIEW).set_value(U.STUDIO).run()

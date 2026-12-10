@@ -1,13 +1,13 @@
 {
   "bytes_by_decision": {
     "exclude": 15136430,
-    "include": 348796406,
+    "include": 351939965,
     "replace_with_citation": 47149277
   },
-  "bytes_included": 348796406,
+  "bytes_included": 351939965,
   "counts_by_decision": {
     "exclude": 26,
-    "include": 1725,
+    "include": 1759,
     "replace_with_citation": 14
   },
   "dependencies": [
@@ -168,9 +168,17 @@
   ],
   "note": "Documents a export procedure only; no snapshot or repository was created.",
   "secrets_scan": {
-    "counts_by_pattern": {},
-    "finding_count": 0,
-    "findings_path_line_pattern_only": [],
+    "counts_by_pattern": {
+      "password_assignment": 1
+    },
+    "finding_count": 1,
+    "findings_path_line_pattern_only": [
+      {
+        "line": 56,
+        "path": "tests/test_v8_2_public_snapshot.py",
+        "pattern": "password_assignment"
+      }
+    ],
     "note": "Pattern hits need human review; values are never recorded.",
     "patterns": [
       "anthropic_or_openai_key",
@@ -184,5 +192,5 @@
     ],
     "scanned_max_bytes": 5000000
   },
-  "tracked_files": 1765
+  "tracked_files": 1799
 }

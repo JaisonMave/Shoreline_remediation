@@ -354,7 +354,18 @@ def test_models_page_v6_tab_falls_back_when_results_are_missing(monkeypatch):
     miss = lambda: MV._missing("file not found", "results/ml_benchmarks/x.csv")  # noqa: E731
     for name in ("process_v3_gate", "ml_edge_loss", "ml_pah", "ml_beach", "v6_1_refinements"):
         monkeypatch.setattr(MV, name, miss)
-    at = _models_page()
+    from src.shoreline_remediation import model_performance as MP      # V8.2 Model performance tab reads the same files
+
+    def no_ml(rel):
+        if "ml_benchmarks" in rel:
+            raise FileNotFoundError(rel)
+        return MP._csv.__wrapped__(rel)
+    monkeypatch.setattr(MP, "_csv", no_ml)
+    MP.entries.cache_clear()                                            # entries() is cached per process
+    try:
+        at = _models_page()
+    finally:
+        MP.entries.cache_clear()
     txt = _text(at)
     for s in ("Process model v3 results", "ML-T1 edge-loss leaderboard", "ML-T2 soil PAH leaderboard",
               "ML-T3 sand-beach diagnostic", "V6.1 refinement results"):

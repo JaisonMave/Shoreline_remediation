@@ -98,8 +98,8 @@ def _monitoring() -> None:
     st.warning("Tide check (V8.1 investigation): in five of the six blocks the tide level at image time rose over "
                "2014–2024 (about 1.3–2.0 cm per year at the gauges, which includes relative sea-level rise). A rising "
                "water-fraction trend in these blocks can therefore partly reflect tide stage, not marsh loss. The table above "
-               "is the original indicator; the tide-controlled version (V8.2) is shown below it. Neither is used to update "
-               "any forecast.", icon=":material/waves:")
+               "is the original indicator; the tide-controlled version (V8.2) is shown below it. "
+               "The indicators are not used to update any forecast.", icon=":material/waves:")
     _tide_control()
     with st.expander("Scene-level tide stage"):
         st.dataframe(RL.scene_tide(), hide_index=True, width="stretch", height=300)

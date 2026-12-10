@@ -145,7 +145,8 @@ def test_comprehensive_map_shows_both_forecasts_and_hands_a_point_to_scenario_st
     at.run()
     assert not at.exception, at.exception
     assert at.segmented_control(key=U.VIEW).options == ["Comprehensive map (all locations)",
-                                                        "Any shoreline point (Scenario Studio)"]
+                                                        "Any shoreline point (Scenario Studio)",
+                                                        "Several sites (compare)"]  # V8.2 WP05
     p = _point("GV-1.0")
     at.session_state[UA.SEL] = p["point_id"]
     at.session_state[UA.FOCUS] = "point"

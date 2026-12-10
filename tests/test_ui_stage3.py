@@ -185,7 +185,7 @@ def test_site_selection_survives_a_round_trip_through_home():
     assert at.segmented_control(key="site_habitat").value == "mangrove"
 
 
-@pytest.mark.parametrize("page, n_tabs", [("evidence", 11), ("models", 11)])  # V6.2: 2 detail tabs + 5 model tabs + 3 evidence-record tabs; V8.1: + Research layers
+@pytest.mark.parametrize("page, n_tabs", [("evidence", 12), ("models", 12)])  # V6.2: 2 detail tabs + 5 model tabs + 3 evidence-record tabs; V8.1: + Research layers; V8.2: + Model performance
 def test_evidence_and_models_pages_are_real_pages_since_v52(page, n_tabs):
     """V5.2 replaced the Session 3 placeholders for these two pages (tests/test_v52_pages.py covers their content). The placeholder
     function itself still refuses to show numbers; this checks that the two pages no longer route to it."""

@@ -11,6 +11,8 @@ ALLOWED = {
     "ui_pipeline.py": "the authoritative dashboard wrapper (site_view -> ui_pipeline -> decision_pipeline)",
     "assessment_screening.py": "read-only screening annotations for Scenario Studio (never assigns categories)",
     "evidence_catalog.py": "pipeline_context(): re-shapes a run_decision() report for the evidence explorer",
+    "multisite.py": "V8.2 WP05 batch export: runs the engine unchanged for at most 25 mapped Louisiana sites (never assigns "
+                    "categories itself; reformats the reports)",
 }
 ENGINE_SYMBOLS = {"CATEGORY_LABELS"}
 

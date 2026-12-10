@@ -144,7 +144,12 @@ def render_model_performance() -> None:
     st.markdown("Purpose, geography, independent sample counts, design, baselines, available error and interval metrics, "
                 "failed alternatives and limitations for each model, read from committed result files. Values not held in "
                 "an artifact are shown as not reported, never estimated.")
-    es = P.entries()
+    try:
+        es = P.entries()
+    except (FileNotFoundError, KeyError, ValueError) as exc:     # a committed artifact is missing or changed shape
+        st.warning(f"Model performance cannot be shown because a result file is missing or unreadable ({exc}). Nothing "
+                   "is estimated in its place.", icon=":material/report:")
+        return
     ids = [e["model_id"] for e in es]
     labels = {e["model_id"]: _label(e) for e in es}
     chosen = st.selectbox("Model", ids, format_func=lambda i: labels[i], key=KEY_MODEL)
