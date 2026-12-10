@@ -263,6 +263,12 @@ def _scenario_row(report, rec: dict, key: str, comps: dict) -> None:
         right.download_button("Download report (HTML)", key=f"dl_{key}", icon=":material/download:", width="stretch", mime="text/html",
                               data=ui_report.build_html(view, title=str(rec.get("where", "")), habitat=key, comparisons=list(comps.values())),
                               file_name=f"shoreline_report_{key}.html")
+        from src.shoreline_remediation import assessment_report as AR      # V8.2 WP16: same report, reformatted
+        bundle = AR.build_bundle({k: v for k, v in rec.items() if k != "report"}, report)
+        right.download_button("Assessment record (ZIP)", key=f"dlz_{key}", icon=":material/folder_zip:", width="stretch",
+                              mime="application/zip", data=AR.to_zip(bundle), file_name=f"shoreline_assessment_{key}.zip",
+                              help="HTML readable without the app, JSON and CSV tables, with versions and a reproducibility digest. "
+                                   "Reformats this run's results; nothing is recalculated.")
 
 
 def _finding_block(report, m: B.BoardModel, comps: dict, rec: dict, key: str) -> None:
@@ -623,10 +629,27 @@ def _advisor_sections(report, m: B.BoardModel, comps: dict, rec: dict, ctx: dict
     _sec("6. Monitoring considerations")
     for x in AV.monitoring_items(natural, report, codes, esi) or ["No monitoring advice is stated by the pipeline for this input."]:
         st.markdown(f"- {x}")
+    _monitoring_checklist(report, ctx["key"])
     with st.expander("Technical details: comparison plot, scores and screening table", expanded=False, icon=":material/biotech:"):
         st.caption("Detail for specialists. Any order or rank here is the comparison module's display convention, not a ranking of "
                    "effectiveness. Nothing here changes the assessment above.")
         _technical_visuals(report, comps, rec, ctx, site_row)
+
+
+def _monitoring_checklist(report, key: str) -> None:
+    """V8.2 WP10: research checklist traced to report fields (monitoring_checklist); downloadable as CSV."""
+    from src.shoreline_remediation import monitoring_checklist as MC
+    rows = MC.as_rows(report)
+    with st.expander(f"Research monitoring checklist ({len(rows)} item(s))", expanded=False, icon=":material/checklist:"):
+        st.caption(MC.DISCLAIMER)
+        if not rows:
+            st.caption("No gaps were raised by this assessment's report fields.")
+            return
+        df = pd.DataFrame(rows).rename(columns={"topic": "What is missing or uncertain", "observation": "Observation that would address it",
+                                                "source_field": "Raised by (report field)", "category": "Category"})
+        st.dataframe(df, hide_index=True, width="stretch")
+        st.download_button("Download checklist (CSV)", df.to_csv(index=False).encode("utf-8"), "monitoring_checklist.csv",
+                           "text/csv", key=f"{key}_mon_csv", icon=":material/download:")
 
 
 def _technical_visuals(report, comps: dict, rec: dict, ctx: dict, site_row: dict | None) -> None:

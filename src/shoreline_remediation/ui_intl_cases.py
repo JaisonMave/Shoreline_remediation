@@ -39,7 +39,9 @@ from src.shoreline_remediation import benchmark_evidence as BE, intl_cases as I,
 
 VIEW = ui_nav.MAP_VIEW_KEY                   # "home_view": the spatial mode of the unified Map & Studio page (V6 Session 1)
 LOUISIANA, WORLD, STUDIO = "louisiana", "world", ui_nav.STUDIO_VIEW
-VIEW_LABELS = {LOUISIANA: "Comprehensive map (all locations)", STUDIO: "Any shoreline point (Scenario Studio)"}
+MULTISITE = "multisite"                    # V8.2 WP05: compare several sites
+VIEW_LABELS = {LOUISIANA: "Comprehensive map (all locations)", STUDIO: "Any shoreline point (Scenario Studio)",
+               MULTISITE: "Several sites (compare)"}
 # V6.1: the former "Study & benchmark locations" mode (WORLD) is merged into the comprehensive map; a stored WORLD value
 # (an old session or link) opens the comprehensive map with the study location's evidence in focus.
 VIEW_HELP = ("Comprehensive map: the Louisiana basins, the Texas coast and shoreline points around every external study "

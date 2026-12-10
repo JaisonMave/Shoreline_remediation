@@ -27,6 +27,7 @@ TREATMENT_MATRIX = ROOT / "results" / "v6_2_treatment" / "evidence_matrix.csv"
 MODELS_TAB = "Models and validation"
 RECORDS_TAB = "Evidence records and citations"
 LAYERS_TAB = "Research layers"
+PERFORMANCE_TAB = "Model performance"
 DISPLAY_ORDER_NOTE = "Display order is a convention (validated first, then alphabetical by title), not a ranking."
 LEGACY_LABEL = "Research and historical comparisons"
 MATRIX_COLUMNS = ["habitat_label", "technique_label", "feasibility_screening", "observed_effect_evidence",
@@ -159,12 +160,16 @@ def render_confidence(page: str = "evidence", on_navigate: Callable[[str], None]
     _treatment_section()
     st.divider()
     C.section_header("Go deeper", kicker="On demand")
-    tabs = st.tabs([MODELS_TAB, RECORDS_TAB, LAYERS_TAB], default=MODELS_TAB if page == "models" else RECORDS_TAB)
+    tabs = st.tabs([MODELS_TAB, PERFORMANCE_TAB, RECORDS_TAB, LAYERS_TAB],
+                   default=MODELS_TAB if page == "models" else RECORDS_TAB)
     with tabs[0]:
         ui_models.render_models(embedded=True)
     with tabs[1]:
-        ui_evidence_explorer.render_evidence(embedded=True)
+        from src.shoreline_remediation.ui_model_performance import render_model_performance
+        render_model_performance()             # V8.2 WP13: metrics read from committed artifacts, with their sources
     with tabs[2]:
+        ui_evidence_explorer.render_evidence(embedded=True)
+    with tabs[3]:
         ui_research_layers.render_research_layers()
     st.divider()
     st.markdown(f"**{LEGACY_LABEL}**")

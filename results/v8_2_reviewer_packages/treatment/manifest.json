@@ -1,0 +1,18 @@
+{
+ "contains_decisions": false,
+ "inputs_sha256": {
+  "data/knowledge/literature_effects.csv": "5ef9347051302c2624b8a9bf3c69799690bdefc525d583a3355e6053d24550c2",
+  "results/v6_3/treatment_audit/human_review_package.csv": "9138c9ce142c0ea89200f91afb4f561911f98f554ffac61736ff4e81f13aaee8"
+ },
+ "n_ai_extracted_first": 100,
+ "n_rows": 318,
+ "order_rule": "ai_extracted rows first, then literature_summary, then primary_measurement; package order within",
+ "package": "treatment review",
+ "withheld_from_reviewer": [
+  "notes",
+  "review_reason",
+  "verification_status",
+  "automated checks",
+  "harmonised values"
+ ]
+}

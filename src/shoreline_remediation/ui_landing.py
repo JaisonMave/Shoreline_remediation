@@ -26,7 +26,10 @@ WORLD_LINE = ("Bay Jimmy, external spill cases and research benchmark locations.
               "outcome eligibility is set per outcome, and benchmark locations are evidence only.")
 STUDIO_LINE = ("Any shoreline on Earth. A point you click or type is a hypothetical point, not a sampling station, and carries "
                "no observations; every trajectory is a hypothetical calculation from stated assumptions.")
-MODE_LINES = {ui_intl_cases.LOUISIANA: COVERAGE_LINE, ui_intl_cases.STUDIO: STUDIO_LINE}
+MULTISITE_LINE = ("Several sites side by side: profiles, model applicability, evidence and monitoring availability. Missing "
+                  "data is shown as missing, never as low risk, and sites are listed in your order, not ranked.")
+MODE_LINES = {ui_intl_cases.LOUISIANA: COVERAGE_LINE, ui_intl_cases.STUDIO: STUDIO_LINE,
+              ui_intl_cases.MULTISITE: MULTISITE_LINE}
 COVERAGE_TITLE = "Geographic and habitat coverage"
 NO_DATA = "No site data could be read from the repository."
 
@@ -80,6 +83,10 @@ def render_landing(on_open_site: Callable, on_navigate: Callable) -> None:
     if view == ui_intl_cases.STUDIO:
         from src.shoreline_remediation.ui_scenario_studio import render_studio
         render_studio(on_navigate=on_navigate)
+        return
+    if view == ui_intl_cases.MULTISITE:
+        from src.shoreline_remediation.ui_multisite import render_multisite
+        render_multisite()
         return
     render_comprehensive()
 
