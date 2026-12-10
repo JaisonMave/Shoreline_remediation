@@ -548,7 +548,7 @@ DATASETS = [
          licence="as stated by providers (see SOURCE.md)", acquired="2026-12-11", method="scripts/v8_3_site_features.py",
          checksums="see catalogue.csv", notes="7 of 9 vegetation studies have no documented coordinates (not geocoded); Zengel (A) label match unverified",
          used_by="X-C2, X-B1"),
-    dict(id="DER-V83-EXTRA-BASINS", role="derived", patterns=["data/external/v8_3_extra_basins/*"],
+    dict(id="DER-V83-EXTRA-BASINS", role="derived", patterns=["data/external/v8_3_extra_basins/*", "data/external/v8_3_extra_basins/*/*"],
          name="V8.3 X-LT6 extra Louisiana training basins (Pontchartrain/Biloxi, Teche-Vermilion, Mermentau): 17,406 100 m edge cells with NAIP 2010-2025 land fractions, T3 target, E0/E2/process features",
          source="USDA NAIP via Planetary Computer; USGS Landsat; USGS CoNED NGOM2; NOAA CO-OPS; USGS NHD; NOAA HURDAT2; CPRA CWPPRA basin polygons; Census TIGERweb Louisiana boundary (mask only)",
          licence="as stated by providers (see SOURCE.md)", acquired="2026-12-11", method="scripts/v8_3_extra_basins.py",

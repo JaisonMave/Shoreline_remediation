@@ -75,7 +75,7 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | DER-V83-PROCESS | derived | V8.3 X-LT3 per-cell process predictors: CoNED elevation, CO-OPS tidal datums / inundation depth, NHD river distance, HURDAT2 hindcast storms 2010-2025 | USGS CoNED NGOM2 (ScienceBase 61df2301d34ed79294021f13, windowed COG read); NOAA CO-OPS datums API; USGS NHD (The National Map); NOAA NHC HURDAT2 | as stated by providers (see SOURCE.md); CoNED licence unverified | 2026-12-11 | 4 |
 | DER-V83-HISTORY | derived | V8.3 X-LT5 pre-2010 land-loss history per P-BENCH cell (USGS coastal Louisiana land area composites 1985-2009) | USGS data release, Land area in coastal Louisiana (1932 to 2016), ScienceBase 5be09ce7e4b0b3fc5cf33e55, DOI 10.5066/P99LJJZZ (as stated in item metadata) | USGS data release (see SOURCE.md) | 2026-12-11 | 1 |
 | DER-V83-SITE | derived | V8.3 X-C2/X-B1 site process features: 61 DIVER PAH stations (CoNED, tides, NHD, fetch/wave, CRMS soil) and documented vegetation-study locations | USGS CoNED NGOM2; NOAA CO-OPS; USGS NHD; USDA NAIP 2010 via Planetary Computer; CPRA CRMS; repository Zengel 2021/2022 and DIVER site files | as stated by providers (see SOURCE.md) | 2026-12-11 | 5 |
-| DER-V83-EXTRA-BASINS | derived | V8.3 X-LT6 extra Louisiana training basins (Pontchartrain/Biloxi, Teche-Vermilion, Mermentau): 17,406 100 m edge cells with NAIP 2010-2025 land fractions, T3 target, E0/E2/process features | USDA NAIP via Planetary Computer; USGS Landsat; USGS CoNED NGOM2; NOAA CO-OPS; USGS NHD; NOAA HURDAT2; CPRA CWPPRA basin polygons; Census TIGERweb Louisiana boundary (mask only) | as stated by providers (see SOURCE.md) | 2026-12-11 | 1 |
+| DER-V83-EXTRA-BASINS | derived | V8.3 X-LT6 extra Louisiana training basins (Pontchartrain/Biloxi, Teche-Vermilion, Mermentau): 17,406 100 m edge cells with NAIP 2010-2025 land fractions, T3 target, E0/E2/process features | USDA NAIP via Planetary Computer; USGS Landsat; USGS CoNED NGOM2; NOAA CO-OPS; USGS NHD; NOAA HURDAT2; CPRA CWPPRA basin polygons; Census TIGERweb Louisiana boundary (mask only) | as stated by providers (see SOURCE.md) | 2026-12-11 | 28 |
 
 ## EXT-SCAT: Deepwater Horizon SCAT shoreline oiling, Louisiana
 
@@ -1440,3 +1440,30 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | File | Rows | SHA-256 (first 12) |
 | --- | --- | --- |
 | `data/external/v8_3_extra_basins/SOURCE_HEAD.md` |  | 2cf112373b24 |
+| `data/external/v8_3_extra_basins/mermentau/cell_e0_features.csv` | 5747 | 897df53e7122 |
+| `data/external/v8_3_extra_basins/mermentau/cell_land_by_year.csv.gz` |  | 1c0ecb64844c |
+| `data/external/v8_3_extra_basins/mermentau/cell_land_by_year_qc020.csv.gz` |  | 8d76a950e424 |
+| `data/external/v8_3_extra_basins/mermentau/cell_physical_features.csv.gz` |  | a318ead0fdd2 |
+| `data/external/v8_3_extra_basins/mermentau/cell_process_features.csv.gz` |  | d1f4e4c24644 |
+| `data/external/v8_3_extra_basins/mermentau/cells.csv` | 5747 | 5ebd9b2c9534 |
+| `data/external/v8_3_extra_basins/mermentau/t3_target.csv.gz` |  | 93d805ce9d4a |
+| `data/external/v8_3_extra_basins/mermentau/tide_stations_used.csv` | 14 | 7369f5043300 |
+| `data/external/v8_3_extra_basins/mermentau/tile_qc_log.csv.gz` |  | be2c43e225b8 |
+| `data/external/v8_3_extra_basins/pontchartrain/cell_e0_features.csv` | 5975 | 9abde9d0d7c0 |
+| `data/external/v8_3_extra_basins/pontchartrain/cell_land_by_year.csv.gz` |  | a2fad4c3501b |
+| `data/external/v8_3_extra_basins/pontchartrain/cell_land_by_year_qc020.csv.gz` |  | 7fd1b91eece2 |
+| `data/external/v8_3_extra_basins/pontchartrain/cell_physical_features.csv.gz` |  | e74b46090c26 |
+| `data/external/v8_3_extra_basins/pontchartrain/cell_process_features.csv.gz` |  | 7b94f84bcc88 |
+| `data/external/v8_3_extra_basins/pontchartrain/cells.csv` | 5975 | 1662e2703c7b |
+| `data/external/v8_3_extra_basins/pontchartrain/t3_target.csv.gz` |  | 0d68fa226588 |
+| `data/external/v8_3_extra_basins/pontchartrain/tide_stations_used.csv` | 14 | 7369f5043300 |
+| `data/external/v8_3_extra_basins/pontchartrain/tile_qc_log.csv.gz` |  | 612a33891e0f |
+| `data/external/v8_3_extra_basins/teche_vermilion/cell_e0_features.csv` | 5684 | fb64abad5cfd |
+| `data/external/v8_3_extra_basins/teche_vermilion/cell_land_by_year.csv.gz` |  | 5cf7a4ead71a |
+| `data/external/v8_3_extra_basins/teche_vermilion/cell_land_by_year_qc020.csv.gz` |  | 005b87980e01 |
+| `data/external/v8_3_extra_basins/teche_vermilion/cell_physical_features.csv.gz` |  | a4665da44038 |
+| `data/external/v8_3_extra_basins/teche_vermilion/cell_process_features.csv.gz` |  | 3115d2b78519 |
+| `data/external/v8_3_extra_basins/teche_vermilion/cells.csv` | 5684 | 29681e847636 |
+| `data/external/v8_3_extra_basins/teche_vermilion/t3_target.csv.gz` |  | be5f397b1929 |
+| `data/external/v8_3_extra_basins/teche_vermilion/tide_stations_used.csv` | 14 | 7369f5043300 |
+| `data/external/v8_3_extra_basins/teche_vermilion/tile_qc_log.csv.gz` |  | 892c8436b9b0 |
