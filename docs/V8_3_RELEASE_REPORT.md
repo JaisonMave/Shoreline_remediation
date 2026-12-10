@@ -182,6 +182,8 @@ models. A higher R² requires a new, more repeatable target with measured uncert
 - The full suite was re-run after the fix, at `54fde9a`: 149 files, **2,500 passed, 0 failed, 3 skipped**
   (`results/v8_3_verification/suite_summary_54fde9a.tsv`).
 - Files added later are verified on their own when committed, for example `tests/test_v8_3_chemical_eiv.py`: 5 passed.
+- Full suite re-run after X-LT1–X-LT4, at `84a252b`: 156 files, **2,547 passed, 0 failed, 3 skipped**
+  (`results/v8_3_verification/suite_summary_84a252b.tsv`).
 
 **Independent checks**
 - Headline R² and RMSE values were recomputed with scikit-learn from the saved predictions (see
