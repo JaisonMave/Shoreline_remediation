@@ -19,4 +19,4 @@ WP16,package,,V8.3,"Owner-requested R2 programme: erosion spatial context (X-P1)
 WP17,package,,V8.3,Owner-requested R2 programme: PAH errors-in-variables (X-C1),WP05,,results/v8_3_experiments/chemical_eiv/,see EXPERIMENT_REGISTER.csv; gates unchanged,orchestrator,VERIFIED,,,,
 WP18,package,,V8.3,"Owner-requested R2 programme: data availability for repeat shorelines, wave hindcast, topobathymetry",WP12,,docs/V8_3_DATA_ACQUISITION_R2.md,see EXPERIMENT_REGISTER.csv; gates unchanged,orchestrator,VERIFIED,,,,
 WP19,package,,V8.3,Owner-requested R2 programme: temporal repeatability and transfer (X-T1),WP16;WP18,,results/v8_3_experiments/temporal/,see EXPERIMENT_REGISTER.csv,orchestrator,VERIFIED,,,,
-WP20,package,,V8.3,Owner-approved new benchmark P-BENCH-LT: long-interval and segment-scale retreat (X-LT1),WP19,,data/external/v8_3_naip_lt/; results/v8_3_experiments/long_term/,see EXPERIMENT_REGISTER.csv,orchestrator,NOT_APPLICABLE,,,,
+WP20,package,,V8.3,Owner-approved new benchmark P-BENCH-LT: long-interval and segment-scale retreat (X-LT1),WP19,,data/external/v8_3_naip_lt/; results/v8_3_experiments/long_term/,see EXPERIMENT_REGISTER.csv,orchestrator,IN_PROGRESS,,,,
