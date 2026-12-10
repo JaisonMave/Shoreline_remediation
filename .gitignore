@@ -14,6 +14,6 @@ data/external/bahia_las_minas/
 data/labels/
 data/external/coops_tides/*
 !data/external/coops_tides/SOURCE.md
-results/v8_3_validation/**/*.parquet
+results/v8_3_*/**/*.parquet
 results/v8_3_validation/erosion/edge_loss_heldout_predictions.csv
 results/v8_3_experiments/**/heldout_predictions.csv

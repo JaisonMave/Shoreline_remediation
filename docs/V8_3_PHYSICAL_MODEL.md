@@ -1,0 +1,137 @@
+# V8.3 physical pillar: marsh-edge erosion
+
+Status: research results. No model is promoted, and `edge_loss_v1` (OLS_M1) remains the deployed model. Every number
+below is a held-out (leave-one-basin-out) result unless it is labelled otherwise. Predictive R² = 1 − SSE/SST is
+computed on held-out predictions; negative values are kept.
+
+## 1. Target and benchmark
+- **Target:** NAIP marsh-edge retreat rate, 2010–2015, in m/yr per 100 m edge cell (positive = land lost).
+- **Cells:** 12,696 in-scope Louisiana cells (Terrebonne 4,104, Barataria 5,386, Breton 3,206).
+- **Protocol:** ML-T1, leave-one-basin-out (LOBO). Benchmark P-BENCH, gates in `docs/autonomous_v8_3/ACCEPTANCE_GATES.md` §1.
+- **Forecast-time rule:** a predictor must be fixed at the 2010 NAIP imagery or earlier. Storm forcing inside the
+  outcome window is retrospective and kept in a separate arm (R1).
+
+## 2. Reconstructed existing models (WP3)
+Source: `results/v8_3_validation/erosion/`. These are held-out predictions re-run in-process.
+- 11 of 19 models reproduce the frozen MAE to 1e-6.
+- Eight differ, attributed to library versions (see the README in that folder).
+
+| Model | Held-out R² [90% block bootstrap] | RMSE (m/yr) | MAE | Bias | 90% cross-conformal coverage |
+|---|---|---|---|---|---|
+| M0 (training mean) | −0.012 [−0.018, −0.008] | 2.301 | 1.417 | +0.021 | 0.896 |
+| OLS_M1 (edge_loss_v1, deployed) | **0.084** [0.061, 0.107] | **2.189** | 1.296 | +0.009 | 0.901 |
+| Spline_GAM_L1 | 0.104 [0.082, 0.125] | 2.165 | 1.242 | +0.075 | 0.895 |
+| XGB_Quantile_Mono (re-run, differs from frozen) | 0.105 [0.083, 0.126] | 2.164 | 1.251 | +0.044 | 0.897 |
+| Quantile_L1 / Huber | 0.096 | 2.174 | 1.249 / 1.252 | +0.048 / +0.054 | 0.895 |
+| HGBR_L1_Mono | 0.094 | 2.177 | 1.266 | +0.045 | 0.897 |
+| GP_Block_Exact | −0.075 | 2.371 | 1.490 | −0.035 | 0.897 |
+
+Notes:
+- The prompt's reconstructed values (OLS 0.0842, Spline GAM L1 0.1037) are confirmed from prediction-level outputs.
+- OLS_M1 by basin: Barataria R² 0.120, Terrebonne 0.060, Breton 0.005.
+- Basin-equal-weighted R² is 0.073.
+- On heavy-oiling cells R² is 0.103 (n = 552).
+
+## 3. New process predictors (WP4, WP12)
+These are leakage-safe predictors built from data dated before the outcome window.
+- **Physical:** `data/external/v8_3_physical/`, script `scripts/v8_3_physical_features.py`.
+  - **2010 NAIP land/water mosaic, 16 m, all three basins.**
+    - 16-direction fetch; its mean matches the existing `fetch_mean_m` with r = 0.9999.
+    - Shoreline orientation, land fraction at 100, 250 and 500 m, edge density, fragmentation.
+  - **Wind climatology, NOAA CO-OPS 2005–2009.**
+    - Grand Isle 8761724 and Pilots Station East 8760922.
+    - These are the only two Louisiana stations with pre-2010 wind; there are gaps in 2007 and 2008.
+  - **Fetch-limited shallow-water waves:**
+    - Young & Verhagen (1996) form, fixed depth 1.5 m, with 1.0 and 2.5 m as sensitivity columns.
+    - Wave power P = ρg²H²T/(64π).
+    - Onshore wave power is P weighted by the cosine between the shore normal and the wave direction.
+    - The formula coefficients are flagged "to verify" in `SOURCE.md`.
+  - **HURDAT2 storm distances:**
+    - Pre-2010 storms (Katrina, Rita, Gustav, Ike) are forecast-time predictors.
+    - 2010–2015 storms (Isaac 2012 and others) are retrospective only.
+- **Sediment, hydrology and vegetation:** `data/external/v8_3_crms_features/`.
+  - CRMS samples up to 2009: bulk density, organic matter, organic density and moisture (0–24 cm); growing-season
+    flooding, water level, salinity, NDVI and cover.
+  - Values are inverse-distance-weighted from at most 3 CRMS sites within 10 km.
+  - 382 sites with pre-2010 soil data. Cells in Breton borrow donors from another basin for 24%.
+  - Sand, silt, clay and biomass exist only after 2016. They are kept in separate `post_` columns and are not used.
+
+Wave power correlates 0.95 with fetch, so most of its information was already in `edge_loss_v1`. What is new is the
+directional weighting toward the dominant wave direction.
+
+## 4. Structured experiment X-P0 (WP4, WP9)
+- **Registration:** `docs/autonomous_v8_3/EXPERIMENT_REGISTER.csv`, entered before results.
+- **Cohort:** the fixed common cohort is the 11,048 cells with every predictor present (attrition: Barataria 487,
+  Breton 522, Terrebonne 639 cells).
+- **Protocol:** LOBO; all tuning inside training folds.
+- **Source:** `results/v8_3_experiments/physical/leaderboard.csv`.
+
+| Arm | OLS R² | Spline GAM L1 R² | HGBR L1 R² | Best ΔR² vs E0 OLS [90%] |
+|---|---|---|---|---|
+| E0 exposure (4 terms) | 0.080 | 0.103 | 0.084 | Spline +0.023 [0.011, 0.035] |
+| E1 + hydrodynamics | **0.117** | −0.017 | 0.088 | OLS +0.037 [0.021, 0.053] |
+| E2 + geomorphology | **0.118** | 0.008 | 0.103 | OLS +0.038 [0.019, 0.056] |
+| E3 + CRMS sediment | 0.057 | −0.157 | 0.097 | HGBR +0.017 [0.001, 0.033] |
+| E4 + CRMS vegetation/hydrology | −0.000 | −0.358 | 0.055 | none |
+| E5 + SCAT oiling | 0.017 | −0.437 | 0.068 | none |
+| E6 physics (b0 + a·P_onshore) + HGBR residual | – | – | 0.081 | +0.001 [−0.021, 0.023] |
+| R1 retrospective storms (not forecast-time) | −3.935 | – | 0.090 | none |
+
+Findings:
+1. **Directional wave exposure and shoreline geometry are the only families that add transferable skill.**
+   - Plain OLS improves R² by about 0.04.
+   - Flexible learners do not exploit them across basins: the spline GAM degrades sharply because the basins occupy
+     different parts of the predictor space, and its splines extrapolate.
+2. **CRMS sediment, vegetation and hydrology fields reduce cross-basin skill.**
+   - They are smooth regional interpolations from sparse inland sites.
+   - Their between-basin differences act as basin identifiers. Within one basin they may carry information, but across
+     basins they mostly transfer basin offsets.
+   - These are measured negative results, not evidence that soil strength is unimportant. Cell-scale shear strength and
+     erodibility were not available.
+3. **The simple physical law E = b0 + a·P adds nothing beyond the OLS terms.**
+   - Wave power at the available resolution (two wind stations, constant depth) explains little beyond fetch.
+   - Calling E6 "mechanistic" would overstate it: it is a one-predictor physical calibration plus a residual learner.
+4. **Storm forcing inside 2010–2015 (R1) is not usable as a cross-basin predictor.**
+   - Isaac's distance is nearly constant within a basin and confounded with it, and OLS extrapolates catastrophically
+     (R² −3.9).
+   - Storm effects need event-resolved targets, not a 5-year mean rate.
+5. **Oiling class (E5) does not add transferable skill**, which agrees with the V6.4 finding (F15).
+
+## 5. Gate evaluation on P-BENCH (WP10)
+Source: `results/v8_3_experiments/physical/gates.csv`, all 12,696 cells. This is a post-selection evaluation: the arms
+were chosen after X-P0 on an overlapping cohort.
+
+| Arm | R² | RMSE | MAE | Bias | ΔR² vs OLS_M1 [90%] | GP1 | GP2 | GP3 | GP4 | GP5 | GP6 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| OLS_M1 (reference) | 0.084 | 2.189 | 1.296 | +0.009 | – | – | – | – | – | – | – |
+| E1 OLS | 0.125 | 2.139 | 1.257 | +0.159 | +0.041 [0.025, 0.057] | pass | pass | **fail** | pass | pass | pass |
+| E2 OLS | **0.132** | **2.131** | 1.275 | +0.144 | +0.048 [0.029, 0.065] | pass | pass | **fail** | pass | pass | pass |
+| E2 HGBR L1 | 0.104 | 2.165 | 1.287 | −0.182 | +0.020 [0.008, 0.032] | pass | pass | **fail** | pass | pass | pass |
+
+**Verdict: no candidate.**
+- The best forecast-time model (E2 OLS) raises held-out R² from 0.084 to 0.132 and lowers RMSE by 0.058 m/yr.
+- Its mean bias is +0.14 m/yr, against a frozen limit of 0.059.
+- The bias is a cross-basin intercept shift: held-out RMSE falls in all three basins, but held-out Barataria coverage
+  falls to 0.81–0.84.
+- Under the frozen rules it cannot replace `edge_loss_v1`. The gate is not changed after the result.
+
+The research milestone R² ≥ 0.25 is not reached by any forecast-time model.
+
+## 6. Why erosion R² stays low, and what would raise it
+- **Target noise:** a 5-year rate from two NAIP classifications.
+  - The land-fraction change of a 100 m cell carries classification and tide-stage error.
+  - V8.2 WP11 showed tide stage changes Landsat indicators in 2 of 6 blocks.
+  - Much of the cell-to-cell variance is measurement noise that no predictor can explain.
+- **Missing processes at cell scale:**
+  - Edge-scarp height and bank elevation (3DEP/CoNED pre-2010 vintage only).
+  - Sediment shear strength and erodibility; root biomass at the edge.
+  - Boat wakes and channel proximity.
+  - Event-resolved wave and surge exposure.
+- **Heterogeneity between basins:** basin-level offsets dominate LOBO error. A hierarchical model with basin effects
+  cannot predict a new basin without local calibration data.
+- **Recommended next data, in priority order:**
+  1. Repeat shoreline positions with uncertainty (USGS, CRMS), to estimate target noise and attenuation-corrected R².
+  2. Pre-2010 topobathymetry (CoNED) for scarp height.
+  3. Hindcast waves (WIS/WW3) at the edge, replacing two-station wind climatology.
+  4. Field erodibility (CSM or jet tests).
+- The Texas post-2018 hold-out remains unspent.
