@@ -6,8 +6,8 @@
   "branch": "model_v8.1",
   "expected_packages": 20,
   "milestone": "V8.2",
-  "current_task": "WP01",
-  "next_action": "WP01 architecture and usability audit (with baseline screenshots and performance)",
+  "current_task": "WP02",
+  "next_action": "WP02 guided-assessment progress panel (pure module + Advisor hook + tests)",
   "pending_tests": [],
   "blockers": [
     "B-01",
@@ -21,9 +21,14 @@
   "last_verified_remote_sha": "dcbcbc7baf2e8d103fa8aea472210188b7837acf",
   "lock": {
     "holder_session": "session_01MX3A3Szd5zYxfyHf3Ucofi",
-    "heartbeat_utc": "2026-12-10T02:49:22Z",
+    "heartbeat_utc": "2026-12-10T02:53:16Z",
     "stale_after_hours": 3
   },
-  "updated_utc": "2026-12-10T02:49:22Z",
-  "continuation": {}
+  "updated_utc": "2026-12-10T02:53:16Z",
+  "continuation": {
+    "mechanism": "Claude Code scheduled task (create_new_session_on_fire)",
+    "trigger_id": "trig_012tZZKYLQSMQ6waGZzybEdk",
+    "cron_utc": "37 3,9,15,21 * * *",
+    "note": "Stores no connectors. A fired session stops if the lock heartbeat is younger than 3 h."
+  }
 }
