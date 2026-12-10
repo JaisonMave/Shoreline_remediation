@@ -75,6 +75,7 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | DER-V83-PROCESS | derived | V8.3 X-LT3 per-cell process predictors: CoNED elevation, CO-OPS tidal datums / inundation depth, NHD river distance, HURDAT2 hindcast storms 2010-2025 | USGS CoNED NGOM2 (ScienceBase 61df2301d34ed79294021f13, windowed COG read); NOAA CO-OPS datums API; USGS NHD (The National Map); NOAA NHC HURDAT2 | as stated by providers (see SOURCE.md); CoNED licence unverified | 2026-12-11 | 4 |
 | DER-V83-HISTORY | derived | V8.3 X-LT5 pre-2010 land-loss history per P-BENCH cell (USGS coastal Louisiana land area composites 1985-2009) | USGS data release, Land area in coastal Louisiana (1932 to 2016), ScienceBase 5be09ce7e4b0b3fc5cf33e55, DOI 10.5066/P99LJJZZ (as stated in item metadata) | USGS data release (see SOURCE.md) | 2026-12-11 | 1 |
 | DER-V83-SITE | derived | V8.3 X-C2/X-B1 site process features: 61 DIVER PAH stations (CoNED, tides, NHD, fetch/wave, CRMS soil) and documented vegetation-study locations | USGS CoNED NGOM2; NOAA CO-OPS; USGS NHD; USDA NAIP 2010 via Planetary Computer; CPRA CRMS; repository Zengel 2021/2022 and DIVER site files | as stated by providers (see SOURCE.md) | 2026-12-11 | 5 |
+| DER-V83-EXTRA-BASINS | derived | V8.3 X-LT6 extra Louisiana training basins (Pontchartrain/Biloxi, Teche-Vermilion, Mermentau): 17,406 100 m edge cells with NAIP 2010-2025 land fractions, T3 target, E0/E2/process features | USDA NAIP via Planetary Computer; USGS Landsat; USGS CoNED NGOM2; NOAA CO-OPS; USGS NHD; NOAA HURDAT2; CPRA CWPPRA basin polygons; Census TIGERweb Louisiana boundary (mask only) | as stated by providers (see SOURCE.md) | 2026-12-11 | 1 |
 
 ## EXT-SCAT: Deepwater Horizon SCAT shoreline oiling, Louisiana
 
@@ -1424,3 +1425,18 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | `data/external/v8_3_site_features/veg_site_features.csv` | 33 | 2b95447546cd |
 | `data/external/v8_3_site_features/veg_site_locations.csv` | 33 | a1290f67fa3b |
 | `data/external/v8_3_site_features/veg_study_status.csv` | 9 | 8dae6ab76d16 |
+
+## DER-V83-EXTRA-BASINS: V8.3 X-LT6 extra Louisiana training basins (Pontchartrain/Biloxi, Teche-Vermilion, Mermentau): 17,406 100 m edge cells with NAIP 2010-2025 land fractions, T3 target, E0/E2/process features
+
+- Role: derived
+- Source: USDA NAIP via Planetary Computer; USGS Landsat; USGS CoNED NGOM2; NOAA CO-OPS; USGS NHD; NOAA HURDAT2; CPRA CWPPRA basin polygons; Census TIGERweb Louisiana boundary (mask only)
+- Licence: as stated by providers (see SOURCE.md)
+- Obtained: 2026-12-11
+- How obtained and read: scripts/v8_3_extra_basins.py
+- Checksums: see catalogue.csv
+- Used by: X-LT6
+- Notes: training-only; imagery-selected edge cells (not SCAT); no oil, CRMS or SCAT segment; Texas excluded by Louisiana mask; Calcasieu-Sabine not built
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/v8_3_extra_basins/SOURCE_HEAD.md` |  | 2cf112373b24 |
