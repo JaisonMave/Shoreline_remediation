@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from html import escape
 from pathlib import Path
 from typing import Callable
 
@@ -249,14 +250,30 @@ def _run_button(habitat: str, req: dict) -> None:
     st.button("Run assessment", key=f"run_{habitat}", type="primary", icon=":material/play_arrow:", on_click=store_run, args=(req,))
 
 
+def _progress_panel(req: dict | None, rec: dict | None, report) -> None:
+    """V8.2 WP02: the seven assessment steps (guided_assessment), collapsed under a one-line summary."""
+    from src.shoreline_remediation import guided_assessment as GA
+    from src.shoreline_remediation import ui_status as S
+    steps = GA.progress(req, rec, report)
+    icons = {GA.DONE: ":material/check_circle:", GA.ATTENTION: ":material/error:", GA.PENDING: ":material/radio_button_unchecked:",
+             GA.NA: ":material/remove_circle_outline:"}
+    with st.expander(f"Assessment steps: {GA.summary(steps)}", expanded=any(x.state == GA.ATTENTION for x in steps),
+                     icon=":material/checklist:"):
+        for i, x in enumerate(steps, 1):
+            pill = f" {S.pill_html(x.provenance)}" if x.provenance else ""
+            st.markdown(f"{icons[x.state]} **{i}. {x.name}**{pill} &nbsp; {escape(x.detail)}", unsafe_allow_html=True)
+
+
 def _results_section(habitat: str, req: dict):
     """Draw the results view of the last run of this habitat (ui_results) and return its report, or None. If the place or the
     scenario changed since that run, say so instead of silently showing a different scenario."""
     if not has_run(habitat):
+        _progress_panel(req, None, None)
         st.info("No assessment has been run. Set the place and scenario below, then run the assessment.")
         return None
     rec = st.session_state[BOARD_RUN_KEY]
     report, err = _run_spec(rec["spec"])
+    _progress_panel(req, rec, report)
     if err:
         st.error(f"The decision pipeline could not run ({err}).")
         return None
