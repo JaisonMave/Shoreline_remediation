@@ -32,3 +32,22 @@
   - **Protected and closed.** The Texas post-2018 hold-out is not used without explicit owner authorisation. EVTHD/Refugio stay closed.
   - **Unchanged.** Frozen models and results are not changed, and gates are not changed.
   - **Packages.** expected_packages rises to 26.
+- D17 (2026-12-11, owner direction, before any simulation output was compared with observations): X-PM1 and X-PM2 are redesigned as one coupled mechanistic simulation. Erosion, vegetation and PAH are each produced by process equations, and no learner is trained on the outcomes.
+  - **State per marsh unit:** platform elevation z, land fraction or edge position, vegetation cover/biomass B, and sediment PAH concentration C.
+  - **Processes:**
+    - z: mineral accretion (Krone-type) plus organic accretion proportional to B, minus RSLR.
+    - B: MEM equilibrium in relative depth with salinity stress, logistic regrowth, and oil-toxicity mortality as a dose-response in C.
+    - Edge: retreat proportional to onshore wave power, with erodibility rising as B (root reinforcement) falls.
+    - Interior: drowning below the MEM zero-biomass depth.
+    - C: first-order biodegradation, burial dilution by accretion over a mixing depth, and export of oiled sediment by edge erosion.
+  - **Couplings:** oil reduces vegetation; vegetation loss raises erosion and lowers accretion; accretion buries PAH; erosion removes PAH.
+  - **Parameters:** every parameter comes from verified literature or public gauge data, frozen before comparison. A value that cannot be verified is a labelled assumption with a range.
+  - **Use of observations:** only for initial conditions (2010 NAIP land, CoNED elevation, SCAT oiling class, first DIVER PAH sample, first CRMS cover), for forcing (waves, tides, RSLR, salinity, flooding), and for comparison.
+  - **Dropped, never run:** PM-C, PM-H and VEG-C.
+  - **Comparison only:** the frozen process_model_v3 remains a read-only reference comparator for PAH. Its frozen protocol includes per-fold k; this is labelled.
+  - **Comparison sets:**
+    - Erosion: P-BENCH, LT, T3, the extra basins, Landsat 1999–2008 and USGS 1985–2009.
+    - Vegetation: X-B2 CRMS pairs, plus B-BENCH oiled-recovery trajectories in scenario mode (study-level oiling class and habitat, no coordinates; assumptions explicit).
+    - PAH: C-BENCH station time series, simulated forward from each station's first sample.
+  - **Metrics:** R², RMSE, MAE, bias, Spearman and sign accuracy (sklearn). The ML results are shown as context only.
+  - **Status:** cross-endpoint coupling is a research experiment. It is not wired into the dashboard or the decision pathway (CLAUDE.md Phase C gate). Texas, EVTHD and Refugio are not used.
