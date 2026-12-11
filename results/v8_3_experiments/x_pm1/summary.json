@@ -1,0 +1,36 @@
+{
+ "experiment": "X-PM1",
+ "decisions": [
+  "D16",
+  "D17"
+ ],
+ "DEVIATIONS": [
+  "D1 (frozen before comparison): parameters.csv / gauge_rslr_trends.csv were written and hashed at 05:45Z on 2026-12-11, before any simulator output was compared with an observation.  Only alpha (Marani 2011, Venice), the RSLR gauge trends and the Jankowski 2017 range are numerically verified; every other value is a labelled assumption.",
+  "D2 (platform elevation): z = CoNED elev_p90_m of the 100 m cell (upper decile of the 1 m pixels, a proxy for the land platform because the median mixes water and land pixels); D0 = mhw_navd88_m - z.  CoNED is a mixed-epoch composite (2002-2020 topography), so the start state is NOT strictly 2010.  MSL is taken as MHW - TR/2.",
+  "D3 (MEM window): Dmin = 0 (z at MHW) and Dmax = 0.73 TR - 0.092 m (depth below MHW) from a secondary source; the window coefficients were calibrated at a macrotidal site.  Platforms above MHW (D < 0) receive B_eq = 0 under this literal window; that is a property of the frozen table, reported as is (sensitivity: Dmin at its range end).",
+  "D4 (edge length): 100 m per cell, i.e. land-fraction loss x 100 / yr == retreat m/yr (units of every target).  Observed targets are 100 x land-fraction loss per year (T3, LT, P-BENCH) so no further conversion is applied.",
+  "D5 (horizons): P-BENCH uses round(years) annual steps per cell (5), LT 13, T3 15 (2010-2025), Landsat 9 (1999.55-2008.55), HIST 24 (1985-2009).  Forcing (RSLR, waves, MHW, TR) is constant in time; storms are not represented.",
+  "D6 (waves): wave_power_onshore_w_m of E2 (fetch-limited, constant depth 1.5 m, two wind stations) is used as P_i; it is NOT the tide-gated incident power of Marani 2011.  Extra basins use wind/tide forcing from distant stations (X-LT6 D8).",
+  "D7 (RSLR): nearest of four NOAA gauges with long records (Grand Isle, New Canal, Bay Waveland, Sabine Pass); Eugene Island, Amerada Pass, Calcasieu Pass, Pilots Station have no trend product.  Gauge trends include subsidence at the gauge only.",
+  "D8 (oil): SCAT max_oiling Heavy/Moderate/Light -> initial C from assumed concentrations; Very_Light and NOO -> 0; extra basins have no oil.  Oil only acts through toxicity on B and thence on erodibility/accretion.",
+  "D9 (Landsat/HIST rows): all original-basin cells with a finite target and a finite HIST start land fraction (no prior cohort exists for these targets); the Landsat start fraction is the USGS 30 m HIST 1999 value, the target is the Landsat pre_rate (30 m Landsat epochs 1999.55-2008.55).  Elevation shift back in time = RSLR x elapsed years (accretion ignored): approximation.",
+  "D10 (comparators): ML numbers are loaded from saved held-out predictions (X-P0 E0:OLS and E2:OLS for P-BENCH on its 11,048-cell common cohort; X-LT5 E0:OLS and E8_nooil:STACK; X-LT6 EPH:HGBR_L1_Mono training set (b)); nothing is refit.  dR2 pairs use the intersection of rows with 90% 2 km-block bootstrap (seed 0, 2000).  Extra basins: constant = mean T3 of the original-basin cohort.",
+  "D11 (1 km units): mean of cell predictions over the cohort cells of each 1 km unit; the unit set is asserted equal to the scored X-LT5 set.",
+  "D12: PM-C, PM-H and VEG-C are dropped (D17).  The ablations and parameter-range sensitivities are descriptive scenario ranges, not prediction intervals."
+ ],
+ "param_sha256": {
+  "parameters.csv": "f601400f1b5994e91e93776c21bef6e742940684e76560f4b0cedc494786e495",
+  "gauge_rslr_trends.csv": "a8206ff71b5668117024560e2685e61ac05dd22d5fc4b4d38b3ed402d5ed87f1"
+ },
+ "written_before_comparison": true,
+ "runtime_s": 9.3,
+ "datasets": {
+  "PBENCH": 12696,
+  "LT": 9914,
+  "T3cell": 9821,
+  "T3km": 696,
+  "EXTRA": 11595,
+  "LANDSAT": 12696,
+  "HIST": 12696
+ }
+}

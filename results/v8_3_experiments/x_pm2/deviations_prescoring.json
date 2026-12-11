@@ -1,0 +1,22 @@
+{
+ "stage": "pre-comparison (written before any comparison)",
+ "written_utc": "2026-12-11T05:53:56Z",
+ "parameters_csv": "data/external/v8_3_pm2_params/parameters.csv",
+ "parameters_csv_sha256": "ae8fc747cd4148bdd2b8eed1ad5150418cc49e3fe71ff396fb89b2d5c97f673f",
+ "n_parameters": 45,
+ "DEVIATIONS": [
+  "D1 Scope change D17 (owner, before any simulator output was compared with observations): VEG-C and PM-C/PM-H are dropped and never run; nothing is trained. This module is an evaluation harness; it contains no simulator. No simulator output was compared with observations when this file was written.",
+  "D2 Parameter table: data/external/v8_3_pm2_params/parameters.csv, sources verified by web search/fetch in this session where marked 'yes'; everything else is a labelled assumption with a range. The sha256 of the file is recorded before any comparison.",
+  "D3 MEM Louisiana/Gulf parameterisation by marsh type: not found in verified sources. The only verified a,b,c are North Inlet SC Spartina alterniflora (as printed in Alizad et al. 2016). Salinity class limits and salinity-stress parameters could not be verified (publisher pages returned 403) and are labelled assumptions.",
+  "D4 B-BENCH is run in scenario mode (no coordinates; X-B1 blocked). Gates GB1-GB4 are computed descriptively against the LOSO M0 reference; a scenario simulator is not leave-one-study-out trained, so the bootstrap is over studies of the fixed scenario output.",
+  "D5 C-BENCH: the frozen v3 per-fold fold handling is whole-station 5 folds (identical to the build_f5_set fold column; asserted). Its calibrated prediction uses importance weights fitted on training stations only (labelled: per-fold calibration).",
+  "D6 Context comparators (A1, X-B2 F HGBR_L1/ExtraTrees, M0, C0, C1, H0r) are loaded from saved outputs or are the existing baselines; none is re-tuned.",
+  "D7 Time conventions: B-BENCH t = year - 2010 + 0.5 (ASSUMED, as in veg_recovery_curve); C-BENCH t in years since 2010-04-20.",
+  "D9 H0r later-interval predictions are the saved X-C3 later-interval values (own history to t_i), joined on station, t_i, t_j; its change-scale predictions are the saved X-C3 change-scale values.",
+  "D8 The v3 regeneration runs 3,000 engine calls (heavy, moderate x 1,500 draws) serially (n_jobs 1, OMP_NUM_THREADS=1)."
+ ],
+ "simulator_present": false,
+ "veg_c": "dropped (D17), never run",
+ "b_bench": "scenario mode only; no simulator yet",
+ "v3_card_sha256": "2bd5b514719d349dd0237481a4c8786bb4f674d24848ed058c6e7545f8d4d133"
+}

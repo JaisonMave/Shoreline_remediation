@@ -1,0 +1,59 @@
+{
+ "experiment": "X-PM2",
+ "decision": [
+  "D16",
+  "D17"
+ ],
+ "stage": "harnesses + frozen v3 reference; no simulator",
+ "vegetation_simulator_compared": false,
+ "veg_c": "dropped, never run",
+ "b_bench": "not run (no simulator; no coordinates; X-B1 blocked)",
+ "parameters_csv_sha256": "ae8fc747cd4148bdd2b8eed1ad5150418cc49e3fe71ff396fb89b2d5c97f673f",
+ "v3_card_sha256": "2bd5b514719d349dd0237481a4c8786bb4f674d24848ed058c6e7545f8d4d133",
+ "v3_reproduction": {
+  "n_draws": 1500,
+  "rows_identical_to_frozen_station_predictions": true,
+  "tolerance": 1e-09,
+  "P_v3c_burial_prior": {
+   "regenerated_MAE": 0.9643641128965958,
+   "regenerated_bias": -0.5361587221550655,
+   "card_MAE": 0.9643641128537102,
+   "card_bias": -0.5361587221365244,
+   "abs_diff_MAE": 4.288569499522055e-11,
+   "abs_diff_bias": 1.8541168600449964e-11,
+   "max_abs_diff_vs_frozen_station_predictions": 4.908184969565355e-10,
+   "reproduces": true
+  },
+  "P_v3c_burial_calibrated": {
+   "regenerated_MAE": 0.7924702780771967,
+   "regenerated_bias": -0.034180545152606566,
+   "card_MAE": 0.7924702780479705,
+   "card_bias": -0.03418054515452356,
+   "abs_diff_MAE": 2.9226177034047396e-11,
+   "abs_diff_bias": 1.916994341044642e-12,
+   "max_abs_diff_vs_frozen_station_predictions": 4.238915884968719e-10,
+   "reproduces": true
+  },
+  "reproduces_core_metrics": true,
+  "max_mass_balance_rel": 2.129210151401316e-08,
+  "ess_full": 71.83124207796276
+ },
+ "n_xb2_pairs": 6011,
+ "n_cbench_cells": 130,
+ "n_later_intervals": 69,
+ "DEVIATIONS": [
+  "D1 Scope change D17 (owner, before any simulator output was compared with observations): VEG-C and PM-C/PM-H are dropped and never run; nothing is trained. This module is an evaluation harness; it contains no simulator. No simulator output was compared with observations when this file was written.",
+  "D2 Parameter table: data/external/v8_3_pm2_params/parameters.csv, sources verified by web search/fetch in this session where marked 'yes'; everything else is a labelled assumption with a range. The sha256 of the file is recorded before any comparison.",
+  "D3 MEM Louisiana/Gulf parameterisation by marsh type: not found in verified sources. The only verified a,b,c are North Inlet SC Spartina alterniflora (as printed in Alizad et al. 2016). Salinity class limits and salinity-stress parameters could not be verified (publisher pages returned 403) and are labelled assumptions.",
+  "D4 B-BENCH is run in scenario mode (no coordinates; X-B1 blocked). Gates GB1-GB4 are computed descriptively against the LOSO M0 reference; a scenario simulator is not leave-one-study-out trained, so the bootstrap is over studies of the fixed scenario output.",
+  "D5 C-BENCH: the frozen v3 per-fold fold handling is whole-station 5 folds (identical to the build_f5_set fold column; asserted). Its calibrated prediction uses importance weights fitted on training stations only (labelled: per-fold calibration).",
+  "D6 Context comparators (A1, X-B2 F HGBR_L1/ExtraTrees, M0, C0, C1, H0r) are loaded from saved outputs or are the existing baselines; none is re-tuned.",
+  "D7 Time conventions: B-BENCH t = year - 2010 + 0.5 (ASSUMED, as in veg_recovery_curve); C-BENCH t in years since 2010-04-20.",
+  "D9 H0r later-interval predictions are the saved X-C3 later-interval values (own history to t_i), joined on station, t_i, t_j; its change-scale predictions are the saved X-C3 change-scale values.",
+  "D8 The v3 regeneration runs 3,000 engine calls (heavy, moderate x 1,500 draws) serially (n_jobs 1, OMP_NUM_THREADS=1)."
+ ],
+ "deviations_written_before_comparison": "2026-12-11T05:53:56Z",
+ "texas_evthd_refugio_used": false,
+ "frozen_assets_modified": false,
+ "note": "No model is promoted. Gates unchanged. v3 is a read-only reference comparator."
+}

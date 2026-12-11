@@ -1,22 +1,22 @@
 {
-  "programme_status": "IN_PROGRESS",
+  "programme_status": "COMPLETE",
   "programme": "V8.3 Scientific Model Enhancement and Integrated Shoreline Recovery Framework",
   "baseline_sha": "d3e075764c676849b66cb210844f6ad5e41f46ef",
   "baseline_branch": "model_v8.1",
   "branch": "model_v8.1",
   "expected_packages": 26,
   "milestone": "V8.3",
-  "current_task": "WP25 X-PM1, X-PM2 process simulation",
-  "next_action": "Run X-PM1/X-PM2 as registered (D16); verify; docs; suite",
+  "current_task": "WP25 complete (coupled mechanistic simulation X-PM1/X-PM2/X-PM3)",
+  "next_action": "Owner decisions only: local MEM / erosion / PAH-degradation parameters from field data or literature; vegetation site coordinates; promotion requires independent hold-out and human review",
   "pending_tests": [],
   "blockers": [],
   "last_verified_remote_sha": "1b9af2387e1d5d5e1e73893bfd71f6f873337667",
   "lock": {
     "holder_session": "session_01MX3A3Szd5zYxfyHf3Ucofi",
-    "heartbeat_utc": "2026-12-11T06:10:00Z",
+    "heartbeat_utc": "2026-12-11T07:30:00Z",
     "stale_after_hours": 3
   },
-  "updated_utc": "2026-12-11T06:10:00Z",
+  "updated_utc": "2026-12-11T07:30:00Z",
   "continuation": {
     "mechanism": "none",
     "trigger_id": null,

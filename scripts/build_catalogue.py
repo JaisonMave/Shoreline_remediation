@@ -566,6 +566,12 @@ DATASETS = [
          licence="US Government work (see SOURCE.md)", acquired="2026-12-11", method="scripts/v8_3_wis_features.py",
          checksums="see catalogue.csv", notes="save points 5-23 m depth, 4.6-127 km from cells; Te = 0.9 Tp approximation; W-hind columns are hindcast (outcome period)",
          used_by="X-LT7"),
+    dict(id="DER-V83-PM-PARAMS", role="derived", patterns=["data/external/v8_3_pm_params/*", "data/external/v8_3_pm2_params/*"],
+         name="V8.3 X-PM coupled marsh simulator parameter tables (erosion/elevation: Marani 2011 edge-erosion coefficient, NOAA CO-OPS RSLR trends; vegetation/PAH/coupling: Alizad 2016 MEM, Nyman 2006, Silliman 2012, Zengel 2022, Mahmoudi 2013, Turner 2019) with verified/assumption flags",
+         source="Published literature (DOIs in SOURCE.md, Crossref-checked); NOAA CO-OPS sea-level trends API",
+         licence="citations and derived values; NOAA data public domain", acquired="2026-12-11", method="manual literature extraction (see SOURCE.md)",
+         checksums="see catalogue.csv", notes="most parameters are labelled assumptions with ranges; MEM parabola is North Inlet SC, not Louisiana; frozen before comparison",
+         used_by="X-PM1, X-PM2, X-PM3"),
 ]
 
 

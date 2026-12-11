@@ -1,0 +1,17 @@
+{
+ "stage": "pre-comparison",
+ "written_utc": "2026-12-11T05:55:44Z",
+ "param_sha256": {
+  "pm1": "f601400f1b5994e91e93776c21bef6e742940684e76560f4b0cedc494786e495",
+  "pm2": "ae8fc747cd4148bdd2b8eed1ad5150418cc49e3fe71ff396fb89b2d5c97f673f"
+ },
+ "DEVIATIONS": [
+  "D1 (parameters): erosion/elevation table (v8_3_pm_params, frozen 05:45Z) overridden by the PM2 table (v8_3_pm2_params, sha256 pinned) for vegetation/PAH names.  Overrides: use_alizad=1 (MEM in RELATIVE depth, Alizad 2016 a,b,c = North Inlet SC, the only verified set), use_logistic=1 (regrowth r = 1.25 /yr, S. alterniflora), mem_bmax_kg_m2 = 1.088, oil EC50 = 50 mg/kg PAH (PM2: unverified), mixing depth = 2 cm, salinity stress S50 by marsh type with exponent 3 (all unverified, PM2).  organic_share_of_accretion = 0.4 and the 1% seed biomass are NEW assumptions made here.",
+  "D2 (cover <-> biomass, X-B2): B0 = max(cover_t/100, 0.01) x Bref (Bref = MEM maximum 1.088 kg m-2); cover_t+1 = 100 x min(1, B1/Bref).  One annual step; D = MHW - elev_median_m (CoNED 100 m window median, a mix of water and land pixels, so often too deep), Dr = D / TR.  Missing elevation/MHW/TR -> no-change prediction (cover_t+1 = cover_t); missing salinity -> no stress.  The count of fallback rows is reported.",
+  "D3 (B-BENCH scenario): no coordinates, so the unit is a generic Spartina edge at the MEM optimum depth (Dr = Dopt, TR 0.3 m) with pre-spill B = B_eq(Dopt); initial PAH = median first DIVER sample of C-BENCH stations of that class (heavy; oiled_all = all stations), converted from ng/g to mg/kg (units ASSUMED); decay k(t) = 3.5 /yr for the first 1.5 yr after the 2010 spill then 0.66 /yr (PM2 table), burial dilution with the Jankowski median accretion 0.95 cm/yr over 2 cm; marsh zone/study/time-since-spill are the only inputs; lnRR = ln((cover_oiled+1)/(cover_ref+1)), reference = unoiled B_eq.  DT = 0.05 yr.",
+  "D4 (C-BENCH): C(t0) = first-sample PAH (observation as initial condition only; ng/g -> mg/kg ASSUMED); then biodegradation k(tau) as in D3 (tau = years since 2010-04-20) + burial dilution (accretion/mixing depth) + vegetation feedback on accretion; pred_change = ln C(t) - ln C(t0).  The PM2 loss rates are 'all-process' rates, so adding burial on top may double count: the primary run follows D17 literally (biodegradation + burial); 'burial off' is reported as an ablation.",
+  "D5 (ablations, descriptive): each coupling switched off in turn (oil_to_veg, veg_to_erosion, veg_to_accretion, burial, export, biodeg), on the vegetation, B-BENCH and C-BENCH runs.  Export affects only reported mass and cannot change C or cover.",
+  "D6 (comparators): harness context models (A1, F HGBR/ExtraTrees, M0, C0, C1, H0r) and the frozen process_model_v3 are loaded as is (read-only); nothing refit.  Gates are reported descriptively; no model is promoted.",
+  "D7 (erosion): the X-PM1 results use the erosion parameter table only (not re-run here).  The vegetation here uses a different MEM (Alizad) than the erosion run (Dmin/Dmax window), so the two are NOT one jointly consistent parameterisation; this is a known limitation of the staged build."
+ ]
+}

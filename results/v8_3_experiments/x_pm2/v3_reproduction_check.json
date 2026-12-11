@@ -1,0 +1,28 @@
+{
+ "n_draws": 1500,
+ "rows_identical_to_frozen_station_predictions": true,
+ "tolerance": 1e-09,
+ "P_v3c_burial_prior": {
+  "regenerated_MAE": 0.9643641128965958,
+  "regenerated_bias": -0.5361587221550655,
+  "card_MAE": 0.9643641128537102,
+  "card_bias": -0.5361587221365244,
+  "abs_diff_MAE": 4.288569499522055e-11,
+  "abs_diff_bias": 1.8541168600449964e-11,
+  "max_abs_diff_vs_frozen_station_predictions": 4.908184969565355e-10,
+  "reproduces": true
+ },
+ "P_v3c_burial_calibrated": {
+  "regenerated_MAE": 0.7924702780771967,
+  "regenerated_bias": -0.034180545152606566,
+  "card_MAE": 0.7924702780479705,
+  "card_bias": -0.03418054515452356,
+  "abs_diff_MAE": 2.9226177034047396e-11,
+  "abs_diff_bias": 1.916994341044642e-12,
+  "max_abs_diff_vs_frozen_station_predictions": 4.238915884968719e-10,
+  "reproduces": true
+ },
+ "reproduces_core_metrics": true,
+ "max_mass_balance_rel": 2.129210151401316e-08,
+ "ess_full": 71.83124207796276
+}

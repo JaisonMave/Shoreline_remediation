@@ -1,0 +1,14 @@
+subset,study,n,mae_M0,mae_PM3
+all,Cebrian,2,0.660829,0.278986
+all,Hester,8,0.127552,0.311256
+all,Hughes,2,0.666779,0.284615
+all,McClenahan,3,0.457498,0.185631
+all,Rabalais,2,0.316579,0.0826076
+all,Silliman,6,0.680737,0.667425
+all,Willis,6,0.149154,0.340995
+all,Zengel (A),2,0.325892,0.455366
+all,Zengel (B),6,0.66092,0.797656
+heavy,Hester,8,0.309569,0.411878
+heavy,Silliman,6,0.768377,0.66738
+heavy,Zengel (A),2,0.325892,0.455329
+heavy,Zengel (B),6,0.597356,0.797647

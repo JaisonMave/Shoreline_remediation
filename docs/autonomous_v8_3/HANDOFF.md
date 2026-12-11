@@ -147,3 +147,21 @@
   - Nearshore wave transformation or a higher-precision erosion target.
   - More PAH stations or analyte data.
 - Full per-file suite at 03587fe: 165 files, 2,649 passed, 0 failed, 3 skipped (results/v8_3_verification/suite_summary_03587fe.tsv).
+
+## 2026-12-11 session 3: WP25 coupled mechanistic simulation (owner: simulate all three as process outcomes, no training)
+- **Registration:** D16, committed in 494f5d3, was redesigned by D17 (e9515db) before any comparison.
+- **Agents:** two Sonnet agents.
+  - One wrote the vegetation, PAH and coupling parameters plus the scoring harnesses (X-PM2).
+  - The other wrote the simulator and ran the erosion and three-endpoint runs (X-PM1, X-PM3).
+- **Orchestrator checks:**
+  - Every erosion R² recomputed with sklearn.
+  - The CRMS R² recomputed.
+  - The C-BENCH H0r value checked at 0.040 in the saved file. The agent's report quoted 0.018, which was a slip in
+    the report only.
+- **Results:** in docs/V8_3_PROCESS_SIMULATION.md.
+  - Erosion R² −0.25 to 0.07 (Spearman about 0.45).
+  - Vegetation −8.3.
+  - PAH −1.41.
+  - Frozen v3 −0.033.
+- **Next, owner decisions only:** local parameters for MEM, edge erosion and PAH degradation; vegetation site
+  coordinates.

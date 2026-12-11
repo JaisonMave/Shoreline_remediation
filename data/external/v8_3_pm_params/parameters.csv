@@ -1,0 +1,29 @@
+name,value,low,high,units,source_citation,doi_or_url,verified,note
+alpha_marani_m2_yr_per_w_m,0.0364,0.0182,0.0546,m2 yr-1 per (W m-1),"Marani, D'Alpaos, Lanzoni & Santalucia 2011, Geophys. Res. Lett. 38, L21401, Fig. 3b: V = R*h = 0.0364 Pi (R2=0.61, 160 pts, Venice lagoon)",10.1029/2011GL048995,yes (value read from the paper's Fig. 3b),"Venice lagoon, Pi 0-80 W/m, scarp heights ~1-3x depth; Louisiana use is an extrapolation. Range = +-50% (assumption; the paper gives scatter, not a CI). Linear law vs power law not settled by the paper (Sec. 5)."
+scarp_height_m,0.5,0.25,1.0,m,ASSUMPTION (no Louisiana cell-scale scarp height available; CoNED cannot resolve it),,no,R = alpha/h * Pi; h not in Marani's data for Louisiana. Range assumption.
+edge_length_per_cell_m,100.0,100.0,141.0,m,ASSUMPTION: straight shoreline crossing a 100 m cell; cohorts are edge cells (land fraction 0.1-0.9),,no,"Converts retreat (m/yr) to land-fraction loss: dF = R*L/1e4 m2. With L=100 m, 100*dF = R (the units of the targets)."
+leonardi_a_star_dimensionless,0.67,0.64,0.7,-,"Leonardi, Ganju & Fagherazzi 2016, PNAS 113(1):64-68: E*=a*P*, a*=0.67 (R2=0.62, 95% bounds 0.64-0.70), 8 US sites, normalised by site means",10.1073/pnas.1510095112,yes (numbers read from the paper),DIMENSIONLESS and site-normalised: cannot supply a dimensional alpha. Recorded for the linear-law form only; not used as alpha.
+mem_dmin_m_below_mhw,0.0,-0.05,0.05,m (depth below MHW),"Morris et al. 2002, Ecology 83:2869-2877 (MEM parabola); upper growth limit at MHW per secondary summary (Frontiers Mar. Sci. 2021, doi 10.3389/fmars.2021.740921, snippet only)",10.1890/0012-9658(2002)083[2869:ROCWTR]2.0.CO;2,no (primary paper text not read; value from a secondary snippet),Labelled assumption.
+mem_dmax_slope_per_tidal_range,0.73,0.5,1.0,-,Morris et al. 2002 (via secondary summary): lower limit Dmax = 0.73*TR - 0.092 (depth below MHW),10.1890/0012-9658(2002)083[2869:ROCWTR]2.0.CO;2,no (secondary snippet),"The coefficients were calibrated at North Inlet, SC (TR ~1.4 m); Louisiana TR 0.2-0.4 m is far outside, so Dmax is only 0.03-0.2 m and is a sensitive assumption."
+mem_dmax_offset_m,-0.092,-0.15,-0.03,m,as above,10.1890/0012-9658(2002)083[2869:ROCWTR]2.0.CO;2,no (secondary snippet),Dmax = slope*TR + offset.
+mem_bmax_kg_m2,1.0,0.5,1.4,"kg m-2 (dry aboveground+below, MEM units)",Secondary sources report Bmax 1.09 and 1.4 kg/m2 for S. alterniflora (NOAA repository 33098; USC thesis); not Louisiana-specific,,no,Assumption with range.
+org_accretion_m_yr_at_bmax,0.003,0.001,0.006,m yr-1,ASSUMPTION informed by Nyman et al. 1993 MEPS 96:269 and Nyman et al. 2006 ECSS 69:370 (organic matter contribution to Louisiana marsh accretion); values not extracted,10.1016/j.ecss.2006.05.041,no (citation verified; number not),dz_org = k_org*B/Bmax.
+ssc_mg_l,30.0,10.0,100.0,mg L-1,"ASSUMPTION; Louisiana estuarine SSC order 10-100 mg/L (Allison & Meselhe 2010, J. Hydrol. 387:346 cited as context, value not extracted)",10.1016/j.jhydrol.2010.04.001,no,Constant across cells: no cell-scale SSC forcing is available in the repository.
+settling_velocity_mm_s,0.2,0.05,0.5,mm s-1,"ASSUMPTION: flocculated cohesive sediment, Krone-type deposition (Krone 1962, UC Berkeley Hydraulic Eng. Lab. report; no DOI)",,no,Krone 1962 report not retrievable here; value order only.
+dry_bulk_density_kg_m3,150.0,100.0,400.0,kg m-3,"ASSUMPTION; Louisiana marsh soils (Gosselink, Hatton & Hopkinson 1984, Soil Sci. 137:177, cited as context; value not extracted)",10.1097/00010694-198403000-00007,no,
+tide_cycles_per_yr,365.25,365.25,706.0,yr-1,Diurnal tide regime (Louisiana); semidiurnal would be ~706,,no,Idealised sinusoidal tide of amplitude TR/2 about MSL; MSL = MHW - TR/2 (approximation).
+tide_period_s,86400.0,86400.0,89400.0,s,diurnal period,,no,
+drown_persistence_yr,5.0,2.0,10.0,yr,ASSUMPTION (no literature value for the number of years a platform must stay below the zero-biomass depth before interior converts to open water),,no,
+drown_rate_per_yr,0.02,0.005,0.1,yr-1 (fraction of remaining land),ASSUMPTION,,no,Interior conversion rate once drowned.
+erodibility_gamma,0.5,0.0,2.0,-,ASSUMPTION: edge erodibility multiplier (1+gamma*(1-B/Bmax)); vegetation effect on marsh edge erosion: Feagin et al. 2009 PNAS 106:10109 (citation verified; value not extracted),10.1073/pnas.0901297106,no (citation verified),gamma=0 switches the vegetation-erosion coupling off.
+biomass_relax_per_yr,0.5,0.2,1.0,yr-1,ASSUMPTION: first-order relaxation of B to the MEM equilibrium,,no,
+salinity_s50_ppt,25.0,15.0,35.0,ppt,ASSUMPTION: salinity at which equilibrium biomass is halved; superseded by the vegetation-parameter table of the PM2 agent if present,,no,
+salinity_default_ppt,0.0,0.0,20.0,ppt,No cell-scale salinity in erosion cohorts: default 0 (no stress); flagged,,no,
+oil_c0_heavy_mg_kg,100.0,30.0,300.0,mg kg-1 total PAH,ASSUMPTION for SCAT class Heavy (illustrative; PM2 table supersedes),,no,
+oil_c0_moderate_mg_kg,20.0,5.0,60.0,mg kg-1,ASSUMPTION,,no,
+oil_c0_light_mg_kg,5.0,1.0,15.0,mg kg-1,ASSUMPTION,,no,
+oil_ec50_mg_kg,50.0,10.0,200.0,mg kg-1,ASSUMPTION: PAH concentration giving 50% loss of equilibrium biomass (superseded by PM2 table),,no,
+oil_hill_n,2.0,1.0,4.0,-,ASSUMPTION,,no,
+pah_k_bio_per_yr,0.3,0.1,1.0,yr-1,ASSUMPTION first-order biodegradation (superseded by PM2 table),,no,
+pah_mix_depth_m,0.1,0.05,0.2,m,ASSUMPTION mixing/burial reference depth,,no,
+rslr_gauge_default_mm_yr,9.1,6.0,12.0,mm yr-1,NOAA CO-OPS gauge trends (gauge_rslr_trends.csv); Jankowski et al. 2017 Nat. Commun. 8:14792 give present-day RSLR at the land surface 12+-8 mm/yr,10.1038/ncomms14792,yes (gauge values; Jankowski from abstract),"Per-cell RSLR = nearest gauge in gauge_rslr_trends.csv (Grand Isle 9.1, New Canal 6.0, Bay Waveland 4.6, Sabine Pass 6.2 mm/yr). Gauge trends include subsidence at the gauge, not the marsh surface; range up to 12 mm/yr is scenario range."
