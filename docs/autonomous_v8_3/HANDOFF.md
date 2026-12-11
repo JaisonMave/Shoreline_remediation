@@ -128,3 +128,4 @@
   - Human-verified vegetation site coordinates.
   - Calcasieu-Sabine as an optional extra basin.
   - Any promotion requires an independent hold-out and human review. The Texas post-2018 hold-out is untouched.
+- Full per-file suite at a8af2b6: 162 files, 2,616 passed, 0 failed, 3 skipped (results/v8_3_verification/suite_summary_a8af2b6.tsv).

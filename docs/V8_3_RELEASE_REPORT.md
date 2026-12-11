@@ -190,6 +190,8 @@ The owner's target of R² 0.7 is not reached for any model. For erosion it is ab
 - Files added later are verified on their own when committed, for example `tests/test_v8_3_chemical_eiv.py`: 5 passed.
 - Full suite re-run after X-LT1–X-LT4, at `84a252b`: 156 files, **2,547 passed, 0 failed, 3 skipped**
   (`results/v8_3_verification/suite_summary_84a252b.tsv`).
+- Full suite re-run after WP23 (X-LT5, X-LT6, X-C2, X-B1), at `a8af2b6`: 162 files, **2,616 passed, 0 failed, 3 skipped**
+  (`results/v8_3_verification/suite_summary_a8af2b6.tsv`).
 
 **Independent checks**
 - Headline R² and RMSE values were recomputed with scikit-learn from the saved predictions (see
