@@ -71,3 +71,6 @@
   - **B-BENCH:** leave-one-study-out (LOSO).
   - **PAH:** calibrated on the training-fold stations and validated on the held-out stations' later intervals.
   - **Unchanged:** gates and scored rows. A calibrated process model is still subject to the full promotion criteria; agents cannot promote it.
+- D20 (2026-12-11, after X-PM4 scoring and before any X-PM5 calibration): X-PM5 runs as registered in D19, with the PM-L2 base as primary. X-PM4 showed that PM-L2's CPRA law regresses, so two secondary bases are added and labelled post-selection: PM-L, and PM-L2 with the Valentine law. Both use the same calibrated parameters, calibration data and validation rows. The CPRA intercept is not added to the calibrated set, because it was not registered.
+  - **Bounds:** calibration bounds are fixed before fitting from the frozen parameter tables. For the vegetation MEM optimum and width, the bounds are physical: the zero-biomass depth may not exceed the verified CPRA ICM depth limit (99.5th percentile) for the site salinity, and may not be shallower than MHW.
+  - **Reporting:** every base and endpoint is reported, and no winner is selected.
