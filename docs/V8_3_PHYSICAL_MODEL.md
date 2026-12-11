@@ -492,3 +492,50 @@ R² with sklearn from the stored predictions, and the values match.
 - Their wind comes from Grand Isle, at a median of 85–255 km. Tides come from the nearest station.
 
 **Not run:** gate analogues, interpolation and permutation importance. No arm is selected, and no promotion is possible.
+
+## 15. WIS wave climate (X-LT7, pre-registered; D15)
+Code: `scripts/v8_3_wis_features.py` and `validation/v8_3_x_lt7.py`. Outputs: `results/v8_3_experiments/x_lt7/`.
+Tests: `tests/test_v8_3_x_lt7.py`.
+
+**Data.** USACE WIS Gulf of Mexico hindcast, 25 save points (depth 5–23 m), hourly from 1980 to 2025. Each cell uses its
+nearest node, at a median distance of 28–87 km depending on the basin (maximum 127 km).
+
+**Features**, recorded in `data/external/v8_3_wis/SOURCE.md` before any model run
+- Wave power P = ρg²Hs²Te/64π, with Te = 0.9 Tp. This is an approximation.
+- P95 Hs.
+- Onshore-projected power: cos⁺ of the wave direction against the cell's shore normal.
+- Onshore storm hours above the node's pre-2010 P95.
+  - Deviation: the registered within-window P95 would give 5% by construction.
+- Windows:
+  - W-pre: 1980–2009, forecast-time. A test checks that changing post-2009 data leaves it unchanged.
+  - W-hind: 2010–2025, labelled hindcast.
+
+**Part 1**: leave-one-basin-out on the original three basins. The scored rows are identical to X-LT6; ΔR² is against the
+same arm without WIS.
+
+| Arm | T3-cell R² | + W-pre ΔR² [90%] | + W-hind ΔR² (hindcast) |
+|---|---|---|---|
+| X-LT6 EPH HGBR (with extra basins) | 0.203 | +0.005 [−0.002, 0.013] | +0.006 [−0.000, 0.012] |
+| X-LT6 EPH STACK | 0.183 | −0.001 [−0.007, 0.006] | +0.002 |
+| X-LT5 E8_nooil HGBR | 0.178 | +0.003 [−0.002, 0.009] | −0.011 [−0.017, −0.005] |
+| X-LT5 E8_nooil STACK | 0.187 | −0.003 | −0.008 [−0.011, −0.005] |
+
+At 1 km, W-pre lowers R² in every arm, by −0.003 to −0.027. The CI excludes 0 for three of the four arms.
+
+**Part 2** (descriptive hindcast): interval panel of 66,768 cell × epoch-interval rows.
+- Pooled R² is about 0 for every arm: static −0.002 and static + interval wave energy −0.003.
+- 95.5% of the variance in interval loss rate lies within cells, and interval wave energy does not explain it.
+
+**Checks**
+- The no-WIS arms reproduce the X-LT5 and X-LT6 values to 5e-7.
+- The orchestrator recomputed the T3-cell R² with sklearn, and they match.
+- The observed values are identical to X-LT6.
+
+**Reading**
+- Offshore wave climate from nodes tens of kilometres away adds nothing beyond the existing fetch and wave-exposure
+  predictors.
+- Epoch-to-epoch loss is not explained by interval wave energy at this resolution.
+- To be useful, wave forcing would need nearshore transformation to each shoreline, for example SWAN-type modelling.
+
+**Environment note.** `netCDF4` was pip-installed only for the download stage. It is not a runtime dependency and was not
+added to the requirements.

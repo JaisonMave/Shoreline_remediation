@@ -1,0 +1,13 @@
+set,role,basin,n
+T3-cell|common,"scored (original, X-LT5 cohort)",terrebonne,2977
+T3-cell|common,"scored (original, X-LT5 cohort)",barataria,4304
+T3-cell|common,"scored (original, X-LT5 cohort)",breton,2540
+T3-cell|common,training only (extra) for X6 arms,pontchartrain,3734
+T3-cell|common,training only (extra) for X6 arms,teche_vermilion,3826
+T3-cell|common,training only (extra) for X6 arms,mermentau,4035
+T3-1km|common,"scored (original, X-LT5 cohort)",terrebonne,192
+T3-1km|common,"scored (original, X-LT5 cohort)",barataria,290
+T3-1km|common,"scored (original, X-LT5 cohort)",breton,214
+T3-1km|common,training only (extra) for X6 arms,pontchartrain,221
+T3-1km|common,training only (extra) for X6 arms,teche_vermilion,290
+T3-1km|common,training only (extra) for X6 arms,mermentau,276

@@ -1,0 +1,9 @@
+set,target,arm,comparator,lineage,family,model,wis,wis_label,scope,n,dR2,dR2_lo90,dR2_hi90,ci_excludes_zero
+interval|LOBO,interval land-loss rate (per year),P2:static,P2:static,P2,EPH,HGBR,int,"HINDCAST (interval W, Part 2)",pooled,66768,0,0,0,False
+interval|LOBO,interval land-loss rate (per year),P2:static,P2:static,P2,EPH,HGBR,int,"HINDCAST (interval W, Part 2)",terrebonne,20413,0,0,0,False
+interval|LOBO,interval land-loss rate (per year),P2:static,P2:static,P2,EPH,HGBR,int,"HINDCAST (interval W, Part 2)",barataria,28676,0,0,0,False
+interval|LOBO,interval land-loss rate (per year),P2:static,P2:static,P2,EPH,HGBR,int,"HINDCAST (interval W, Part 2)",breton,17679,0,0,0,False
+interval|LOBO,interval land-loss rate (per year),P2:static+Wint,P2:static,P2,EPH,HGBR,int,"HINDCAST (interval W, Part 2)",pooled,66768,-0.00128941,-0.00372243,0.00130863,False
+interval|LOBO,interval land-loss rate (per year),P2:static+Wint,P2:static,P2,EPH,HGBR,int,"HINDCAST (interval W, Part 2)",terrebonne,20413,0.00235665,0.000799953,0.00399383,True
+interval|LOBO,interval land-loss rate (per year),P2:static+Wint,P2:static,P2,EPH,HGBR,int,"HINDCAST (interval W, Part 2)",barataria,28676,-0.00331334,-0.00573543,-0.000784381,True
+interval|LOBO,interval land-loss rate (per year),P2:static+Wint,P2:static,P2,EPH,HGBR,int,"HINDCAST (interval W, Part 2)",breton,17679,0.00144285,-0.0145413,0.0163678,False

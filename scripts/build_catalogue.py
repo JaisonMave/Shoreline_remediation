@@ -560,6 +560,12 @@ DATASETS = [
          licence="as stated by providers", acquired="2026-12-11", method="scripts/v8_3_crms_b2.py",
          checksums="see catalogue.csv", notes="Louisiana only; plot means reproduce panel cover_total for 95.6% of survey dates; tidal range is a regional IDW (nearest station up to 150 km)",
          used_by="X-B2"),
+    dict(id="DER-V83-WIS", role="derived", patterns=["data/external/v8_3_wis/*"],
+         name="V8.3 X-LT7 WIS wave-climate features per cell: 25 Gulf of Mexico WIS save points, pre-2010 (1980-2009) and hindcast (2010-2025) wave power, P95 Hs, onshore-projected power, onshore storm hours, per-epoch-interval energy",
+         source="USACE ERDC Wave Information Study (WIS) Gulf of Mexico hindcast via chlthredds.erdc.dren.mil OPeNDAP",
+         licence="US Government work (see SOURCE.md)", acquired="2026-12-11", method="scripts/v8_3_wis_features.py",
+         checksums="see catalogue.csv", notes="save points 5-23 m depth, 4.6-127 km from cells; Te = 0.9 Tp approximation; W-hind columns are hindcast (outcome period)",
+         used_by="X-LT7"),
 ]
 
 

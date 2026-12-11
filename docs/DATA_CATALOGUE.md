@@ -77,6 +77,7 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | DER-V83-SITE | derived | V8.3 X-C2/X-B1 site process features: 61 DIVER PAH stations (CoNED, tides, NHD, fetch/wave, CRMS soil) and documented vegetation-study locations | USGS CoNED NGOM2; NOAA CO-OPS; USGS NHD; USDA NAIP 2010 via Planetary Computer; CPRA CRMS; repository Zengel 2021/2022 and DIVER site files | as stated by providers (see SOURCE.md) | 2026-12-11 | 5 |
 | DER-V83-EXTRA-BASINS | derived | V8.3 X-LT6 extra Louisiana training basins (Pontchartrain/Biloxi, Teche-Vermilion, Mermentau): 17,406 100 m edge cells with NAIP 2010-2025 land fractions, T3 target, E0/E2/process features | USDA NAIP via Planetary Computer; USGS Landsat; USGS CoNED NGOM2; NOAA CO-OPS; USGS NHD; NOAA HURDAT2; CPRA CWPPRA basin polygons; Census TIGERweb Louisiana boundary (mask only) | as stated by providers (see SOURCE.md) | 2026-12-11 | 31 |
 | DER-V83-CRMS-B2 | derived | V8.3 X-B2 CRMS vegetation benchmark inputs: site CPRA basin assignment, CoNED elevation and tidal range per site, plot-level cover table for split-half reliability | CPRA CIMS CRMS_Marsh_Vegetation bulk export (public); CPRA CWPPRA basin polygons; USGS CoNED NGOM2; NOAA CO-OPS; repository data/external/crms | as stated by providers | 2026-12-11 | 6 |
+| DER-V83-WIS | derived | V8.3 X-LT7 WIS wave-climate features per cell: 25 Gulf of Mexico WIS save points, pre-2010 (1980-2009) and hindcast (2010-2025) wave power, P95 Hs, onshore-projected power, onshore storm hours, per-epoch-interval energy | USACE ERDC Wave Information Study (WIS) Gulf of Mexico hindcast via chlthredds.erdc.dren.mil OPeNDAP | US Government work (see SOURCE.md) | 2026-12-11 | 4 |
 
 ## EXT-SCAT: Deepwater Horizon SCAT shoreline oiling, Louisiana
 
@@ -1491,3 +1492,21 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | `data/external/v8_3_crms_b2/site_env_features.csv` | 341 | 15dfb9e7169e |
 | `data/external/v8_3_crms_b2/site_env_status.json` |  | dfa1ceeeee6f |
 | `data/external/v8_3_crms_b2/site_table.csv` | 341 | 7716f61fefd9 |
+
+## DER-V83-WIS: V8.3 X-LT7 WIS wave-climate features per cell: 25 Gulf of Mexico WIS save points, pre-2010 (1980-2009) and hindcast (2010-2025) wave power, P95 Hs, onshore-projected power, onshore storm hours, per-epoch-interval energy
+
+- Role: derived
+- Source: USACE ERDC Wave Information Study (WIS) Gulf of Mexico hindcast via chlthredds.erdc.dren.mil OPeNDAP
+- Licence: US Government work (see SOURCE.md)
+- Obtained: 2026-12-11
+- How obtained and read: scripts/v8_3_wis_features.py
+- Checksums: see catalogue.csv
+- Used by: X-LT7
+- Notes: save points 5-23 m depth, 4.6-127 km from cells; Te = 0.9 Tp approximation; W-hind columns are hindcast (outcome period)
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/v8_3_wis/cell_interval_wis.csv.gz` |  | 075cb261aefd |
+| `data/external/v8_3_wis/cell_wis_features.csv.gz` |  | dad758f6097c |
+| `data/external/v8_3_wis/wis_nodes.csv` | 25 | e00ebe2a4277 |
+| `data/external/v8_3_wis/wis_nodes_rejected_invalid.csv` | 0 | 389b46f04457 |

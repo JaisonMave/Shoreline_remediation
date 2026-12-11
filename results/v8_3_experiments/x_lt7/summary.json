@@ -1,0 +1,389 @@
+{
+ "experiment": "X-LT7",
+ "decision": "D15",
+ "n_boot": 2000,
+ "deviations": [
+  "D1 (WIS source): USACE ERDC WIS Gulf of Mexico hindcast, 365 save points, hourly 1980-01-01 to 2026-01-01, OPeNDAP (chlthredds.erdc.dren.mil).  Variables waveHs, waveTpPeak, waveMeanDirection (direction waves come FROM).  Nearest valid node = haversine-nearest save point with >= 90 percent valid hours over 1980-2025 and over 1980-2009; all cells (the 12,696-cell X-LT5 panel and the three extra basins) are assigned a node; distances are reported, no distance cap was set.",
+  "D2 (power / period choice): P = rho g^2 Hs^2 Te / (64 pi), rho 1025, g 9.81, Te = 0.9 Tp(peak) because WIS provides no Tm-1,0 in the downloaded variables.  This is an approximation of the energy period.  P is the wave energy flux at the WIS save point (depths 5-454 m); it is not deep-water power for the shallow save points that serve the marsh basins.",
+  "D3 (shore normal): shore_normal_deg from the existing E2 physical features (scripts/v8_3_physical_features.py, column of cell_physical_features*): compass bearing of the shore normal pointing toward open water, the same convention as the existing wave_power_onshore_w_m (cos = 1 when the waves come from the direction the shore faces).  Onshore weight = max(cos(normal - wave_from_direction), 0), computed with 1-degree direction bins (centre of bin; error <= 0.5 degree).",
+  "D4 (features, fixed before scoring): per window log1p(mean P kW/m), P95(Hs), log1p(mean onshore-projected P kW/m; mean over all valid hours, offshore-directed hours contribute 0), onshore storm hours per year.  The storm threshold is the node's 1980-2009 P95(Hs) for BOTH windows: Hs > within-window P95 would make the unconditional storm-hour count 5 percent of hours by construction, so the registered 'storm hours above P95' is implemented as the count of hours above the W-pre P95 whose wave direction has a positive onshore component (cos > 0).  W-pre = t < 2010-01-01 strictly (the stamp 2010-01-01 00:00 is hindcast); W-hind = 2010-01-01 <= t < 2026-01-01.",
+  "D5 (monotone): +1 on the onshore power feature only (wis_pre_log_Ponshore / wis_hind_log_Ponshore / wis_int_log_Ponshore).  P95 Hs, mean power and storm hours are unconstrained.  Other constraints are X-LT6/X-LT5 (V.MONO restricted to the family).",
+  "D6 (arms): X6:EPH (35 columns) and X5:E8_nooil (E6 + HIST) x {HGBR_L1_Mono, STACK (0.5 HGBR + 0.5 ExtraTrees, fixed)} x {no WIS, W-pre (+4 columns), W-hind (+4 columns)} = 12 arms per set.  The X6 arms are trained on set (b), the X5 arms on set (a); the extra-basin rows get WIS features from their own nearest WIS node.  Rows, folds and models are those of X-LT6/X-LT5; the no-WIS arms are re-fitted here and compared with the saved X-LT6/X-LT5 numbers (replication_check in summary.json).",
+  "D7 (statistics): pooled LOBO R2/RMSE/MAE/bias; 90% 2 km-block cluster bootstrap (seed 0, 2000 draws) for R2 and for dR2 against the same arm without WIS on the same rows (also per basin).  W-hind arms are HINDCAST (use 2010-2025 forcing that overlaps the outcome period) and are never forecast skill.  No winner is selected; no gate is evaluated.",
+  "D8 (Part 2): interval panel from the X-LT3 T3-cell|common cohort cells of the original three basins (QC 0.10 files, valid_fraction >= 0.9), consecutive epoch pairs (2010-13, 13-15, 15-17, 17-19, 19-21, 21-23, 23-25) with both epochs valid.  Target = -100 x (land_{k+1} - land_k) / (t_{k+1} - t_k) (positive = loss, same scaling as T3, per year).  Predictors: EPH (35 static columns) + interval W-hind (mean power, onshore power, onshore storm hours/yr over [flight date k, flight date k+1) per cell).  Arms: P2:static (EPH), P2:static+Wint, P2:Wint-only; HGBR_L1_Mono; LOBO over the three basins; 90% 2 km-block cluster bootstrap.  HINDCAST: interval forcing overlaps the outcome.",
+  "D9 (within-cell decomposition): anomalies = y and prediction minus their cell means over the cell's own held-out intervals (cells with >= 2 intervals).  Demeaning a test cell uses its own outcomes, so the within-cell R2 is a DESCRIPTIVE decomposition, not forecast skill.  The cell-mean R2 (cell means of y vs of predictions) is the matching between-cell part.  No CI is computed for these two descriptive quantities.",
+  "D10 (storage): held-out predictions %.5g; independent_recompute.csv recomputes R2/RMSE/MAE with sklearn from the saved files.  Texas TXY data and the post-2018 hold-out are not used.  The WIS raw downloads (data/raw/v8_3_wis/) are git-ignored."
+ ],
+ "wis_features": {
+  "pre": [
+   "wis_pre_log_P",
+   "wis_pre_hs_p95",
+   "wis_pre_log_Ponshore",
+   "wis_pre_storm_onshore_h_yr"
+  ],
+  "hind": [
+   "wis_hind_log_P",
+   "wis_hind_hs_p95",
+   "wis_hind_log_Ponshore",
+   "wis_hind_storm_onshore_h_yr"
+  ],
+  "interval": [
+   "wis_int_log_P",
+   "wis_int_log_Ponshore",
+   "wis_int_storm_onshore_h_yr"
+  ],
+  "monotone_wis": [
+   "wis_pre_log_Ponshore",
+   "wis_hind_log_Ponshore",
+   "wis_int_log_Ponshore"
+  ]
+ },
+ "arms": {
+  "X6:EPH:HGBR_L1_Mono": {
+   "n_features": 35,
+   "train_set": "b",
+   "wis": "none",
+   "monotone": {
+    "log_fetch": 1,
+    "pre_rate": 1,
+    "log_wave_power_onshore": 1,
+    "inundation_depth_m": 1,
+    "hist_loss_rate_cell": 1,
+    "hist_loss_rate_250m": 1,
+    "hist_loss_rate_500m": 1,
+    "hist_loss_rate_1km": 1,
+    "hist_frac_converted_250m": 1,
+    "hist_frac_converted_500m": 1,
+    "hist_frac_converted_1km": 1
+   }
+  },
+  "X6:EPH:HGBR_L1_Mono+Wpre": {
+   "n_features": 39,
+   "train_set": "b",
+   "wis": "pre",
+   "monotone": {
+    "log_fetch": 1,
+    "pre_rate": 1,
+    "log_wave_power_onshore": 1,
+    "inundation_depth_m": 1,
+    "hist_loss_rate_cell": 1,
+    "hist_loss_rate_250m": 1,
+    "hist_loss_rate_500m": 1,
+    "hist_loss_rate_1km": 1,
+    "hist_frac_converted_250m": 1,
+    "hist_frac_converted_500m": 1,
+    "hist_frac_converted_1km": 1,
+    "wis_pre_log_Ponshore": 1
+   }
+  },
+  "X6:EPH:HGBR_L1_Mono+Whind": {
+   "n_features": 39,
+   "train_set": "b",
+   "wis": "hind",
+   "monotone": {
+    "log_fetch": 1,
+    "pre_rate": 1,
+    "log_wave_power_onshore": 1,
+    "inundation_depth_m": 1,
+    "hist_loss_rate_cell": 1,
+    "hist_loss_rate_250m": 1,
+    "hist_loss_rate_500m": 1,
+    "hist_loss_rate_1km": 1,
+    "hist_frac_converted_250m": 1,
+    "hist_frac_converted_500m": 1,
+    "hist_frac_converted_1km": 1,
+    "wis_hind_log_Ponshore": 1
+   }
+  },
+  "X6:EPH:STACK": {
+   "n_features": 35,
+   "train_set": "b",
+   "wis": "none",
+   "monotone": {
+    "log_fetch": 1,
+    "pre_rate": 1,
+    "log_wave_power_onshore": 1,
+    "inundation_depth_m": 1,
+    "hist_loss_rate_cell": 1,
+    "hist_loss_rate_250m": 1,
+    "hist_loss_rate_500m": 1,
+    "hist_loss_rate_1km": 1,
+    "hist_frac_converted_250m": 1,
+    "hist_frac_converted_500m": 1,
+    "hist_frac_converted_1km": 1
+   }
+  },
+  "X6:EPH:STACK+Wpre": {
+   "n_features": 39,
+   "train_set": "b",
+   "wis": "pre",
+   "monotone": {
+    "log_fetch": 1,
+    "pre_rate": 1,
+    "log_wave_power_onshore": 1,
+    "inundation_depth_m": 1,
+    "hist_loss_rate_cell": 1,
+    "hist_loss_rate_250m": 1,
+    "hist_loss_rate_500m": 1,
+    "hist_loss_rate_1km": 1,
+    "hist_frac_converted_250m": 1,
+    "hist_frac_converted_500m": 1,
+    "hist_frac_converted_1km": 1,
+    "wis_pre_log_Ponshore": 1
+   }
+  },
+  "X6:EPH:STACK+Whind": {
+   "n_features": 39,
+   "train_set": "b",
+   "wis": "hind",
+   "monotone": {
+    "log_fetch": 1,
+    "pre_rate": 1,
+    "log_wave_power_onshore": 1,
+    "inundation_depth_m": 1,
+    "hist_loss_rate_cell": 1,
+    "hist_loss_rate_250m": 1,
+    "hist_loss_rate_500m": 1,
+    "hist_loss_rate_1km": 1,
+    "hist_frac_converted_250m": 1,
+    "hist_frac_converted_500m": 1,
+    "hist_frac_converted_1km": 1,
+    "wis_hind_log_Ponshore": 1
+   }
+  },
+  "X5:E8_nooil:HGBR_L1_Mono": {
+   "n_features": 44,
+   "train_set": "a",
+   "wis": "none",
+   "monotone": {
+    "log_fetch": 1,
+    "pre_rate": 1,
+    "log_wave_power_onshore": 1,
+    "inundation_depth_m": 1,
+    "crms_sy_flood_gs_pct": 1,
+    "hist_loss_rate_cell": 1,
+    "hist_loss_rate_250m": 1,
+    "hist_loss_rate_500m": 1,
+    "hist_loss_rate_1km": 1,
+    "hist_frac_converted_250m": 1,
+    "hist_frac_converted_500m": 1,
+    "hist_frac_converted_1km": 1
+   }
+  },
+  "X5:E8_nooil:HGBR_L1_Mono+Wpre": {
+   "n_features": 48,
+   "train_set": "a",
+   "wis": "pre",
+   "monotone": {
+    "log_fetch": 1,
+    "pre_rate": 1,
+    "log_wave_power_onshore": 1,
+    "inundation_depth_m": 1,
+    "crms_sy_flood_gs_pct": 1,
+    "hist_loss_rate_cell": 1,
+    "hist_loss_rate_250m": 1,
+    "hist_loss_rate_500m": 1,
+    "hist_loss_rate_1km": 1,
+    "hist_frac_converted_250m": 1,
+    "hist_frac_converted_500m": 1,
+    "hist_frac_converted_1km": 1,
+    "wis_pre_log_Ponshore": 1
+   }
+  },
+  "X5:E8_nooil:HGBR_L1_Mono+Whind": {
+   "n_features": 48,
+   "train_set": "a",
+   "wis": "hind",
+   "monotone": {
+    "log_fetch": 1,
+    "pre_rate": 1,
+    "log_wave_power_onshore": 1,
+    "inundation_depth_m": 1,
+    "crms_sy_flood_gs_pct": 1,
+    "hist_loss_rate_cell": 1,
+    "hist_loss_rate_250m": 1,
+    "hist_loss_rate_500m": 1,
+    "hist_loss_rate_1km": 1,
+    "hist_frac_converted_250m": 1,
+    "hist_frac_converted_500m": 1,
+    "hist_frac_converted_1km": 1,
+    "wis_hind_log_Ponshore": 1
+   }
+  },
+  "X5:E8_nooil:STACK": {
+   "n_features": 44,
+   "train_set": "a",
+   "wis": "none",
+   "monotone": {
+    "log_fetch": 1,
+    "pre_rate": 1,
+    "log_wave_power_onshore": 1,
+    "inundation_depth_m": 1,
+    "crms_sy_flood_gs_pct": 1,
+    "hist_loss_rate_cell": 1,
+    "hist_loss_rate_250m": 1,
+    "hist_loss_rate_500m": 1,
+    "hist_loss_rate_1km": 1,
+    "hist_frac_converted_250m": 1,
+    "hist_frac_converted_500m": 1,
+    "hist_frac_converted_1km": 1
+   }
+  },
+  "X5:E8_nooil:STACK+Wpre": {
+   "n_features": 48,
+   "train_set": "a",
+   "wis": "pre",
+   "monotone": {
+    "log_fetch": 1,
+    "pre_rate": 1,
+    "log_wave_power_onshore": 1,
+    "inundation_depth_m": 1,
+    "crms_sy_flood_gs_pct": 1,
+    "hist_loss_rate_cell": 1,
+    "hist_loss_rate_250m": 1,
+    "hist_loss_rate_500m": 1,
+    "hist_loss_rate_1km": 1,
+    "hist_frac_converted_250m": 1,
+    "hist_frac_converted_500m": 1,
+    "hist_frac_converted_1km": 1,
+    "wis_pre_log_Ponshore": 1
+   }
+  },
+  "X5:E8_nooil:STACK+Whind": {
+   "n_features": 48,
+   "train_set": "a",
+   "wis": "hind",
+   "monotone": {
+    "log_fetch": 1,
+    "pre_rate": 1,
+    "log_wave_power_onshore": 1,
+    "inundation_depth_m": 1,
+    "crms_sy_flood_gs_pct": 1,
+    "hist_loss_rate_cell": 1,
+    "hist_loss_rate_250m": 1,
+    "hist_loss_rate_500m": 1,
+    "hist_loss_rate_1km": 1,
+    "hist_frac_converted_250m": 1,
+    "hist_frac_converted_500m": 1,
+    "hist_frac_converted_1km": 1,
+    "wis_hind_log_Ponshore": 1
+   }
+  }
+ },
+ "leakage_name_check": {
+  "X6:EPH:HGBR_L1_Mono": [],
+  "X6:EPH:HGBR_L1_Mono+Wpre": [],
+  "X6:EPH:HGBR_L1_Mono+Whind": [
+   "wis_hind_log_P",
+   "wis_hind_hs_p95",
+   "wis_hind_log_Ponshore",
+   "wis_hind_storm_onshore_h_yr"
+  ],
+  "X6:EPH:STACK": [],
+  "X6:EPH:STACK+Wpre": [],
+  "X6:EPH:STACK+Whind": [
+   "wis_hind_log_P",
+   "wis_hind_hs_p95",
+   "wis_hind_log_Ponshore",
+   "wis_hind_storm_onshore_h_yr"
+  ],
+  "X5:E8_nooil:HGBR_L1_Mono": [],
+  "X5:E8_nooil:HGBR_L1_Mono+Wpre": [],
+  "X5:E8_nooil:HGBR_L1_Mono+Whind": [
+   "wis_hind_log_P",
+   "wis_hind_hs_p95",
+   "wis_hind_log_Ponshore",
+   "wis_hind_storm_onshore_h_yr"
+  ],
+  "X5:E8_nooil:STACK": [],
+  "X5:E8_nooil:STACK+Wpre": [],
+  "X5:E8_nooil:STACK+Whind": [
+   "wis_hind_log_P",
+   "wis_hind_hs_p95",
+   "wis_hind_log_Ponshore",
+   "wis_hind_storm_onshore_h_yr"
+  ]
+ },
+ "scored_rows_vs_x_lt6": {
+  "T3-cell|common": {
+   "n": 9821,
+   "max_abs_dy": 4.998217666418725e-06,
+   "identical_units": true
+  },
+  "T3-1km|common": {
+   "n": 696,
+   "max_abs_dy": 4.955117296034928e-06,
+   "identical_units": true
+  }
+ },
+ "replication_check": [
+  {
+   "set": "T3-cell|common",
+   "arm": "X6:EPH:HGBR_L1_Mono",
+   "r2_here": 0.2026670727174018,
+   "r2_saved": 0.202667,
+   "abs_diff": 7.271740179448649e-08
+  },
+  {
+   "set": "T3-cell|common",
+   "arm": "X6:EPH:STACK",
+   "r2_here": 0.18269399084398563,
+   "r2_saved": 0.182694,
+   "abs_diff": 9.156014363354004e-09
+  },
+  {
+   "set": "T3-cell|common",
+   "arm": "X5:E8_nooil:HGBR_L1_Mono",
+   "r2_here": 0.17764247011099044,
+   "r2_saved": 0.177642,
+   "abs_diff": 4.7011099044147464e-07
+  },
+  {
+   "set": "T3-cell|common",
+   "arm": "X5:E8_nooil:STACK",
+   "r2_here": 0.18662530435705338,
+   "r2_saved": 0.186625,
+   "abs_diff": 3.043570533656226e-07
+  },
+  {
+   "set": "T3-1km|common",
+   "arm": "X6:EPH:HGBR_L1_Mono",
+   "r2_here": 0.20605700892325285,
+   "r2_saved": 0.206057,
+   "abs_diff": 8.923252858838993e-09
+  },
+  {
+   "set": "T3-1km|common",
+   "arm": "X6:EPH:STACK",
+   "r2_here": 0.1999027448436963,
+   "r2_saved": 0.199903,
+   "abs_diff": 2.5515630369676856e-07
+  },
+  {
+   "set": "T3-1km|common",
+   "arm": "X5:E8_nooil:HGBR_L1_Mono",
+   "r2_here": 0.1294198295111414,
+   "r2_saved": 0.12942,
+   "abs_diff": 1.704888586140374e-07
+  },
+  {
+   "set": "T3-1km|common",
+   "arm": "X5:E8_nooil:STACK",
+   "r2_here": 0.15098668945385518,
+   "r2_saved": 0.150987,
+   "abs_diff": 3.105461448271729e-07
+  }
+ ],
+ "independent_recompute_max_abs_diff": {
+  "r2": 2.2205713800793614e-06,
+  "rmse": 4.60669234514377e-06,
+  "mae": 1.8810919539813398e-06,
+  "n_equal": true,
+  "part2_r2": 3.9627596266043896e-08,
+  "part2_n_equal": true
+ },
+ "n_wis_nodes": 25,
+ "part2_n_rows": 66768,
+ "label": "post-selection comparison on the same cells; no promotion possible; no winner selected; Texas data and hold-out untouched; W-hind and Part 2 are HINDCAST analyses, not forecasts; WIS is an offshore model hindcast, not an observation at the marsh edge",
+ "runtime_s": 218
+}

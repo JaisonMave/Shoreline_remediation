@@ -129,3 +129,20 @@
   - Calcasieu-Sabine as an optional extra basin.
   - Any promotion requires an independent hold-out and human review. The Texas post-2018 hold-out is untouched.
 - Full per-file suite at a8af2b6: 162 files, 2,616 passed, 0 failed, 3 skipped (results/v8_3_verification/suite_summary_a8af2b6.tsv).
+
+## 2026-12-11 session 3: WP24 (owner-approved follow-up)
+- **Registration:** pre-registered in 85f1c61 (D15). Three Sonnet agents ran in parallel. The orchestrator recomputed
+  every headline R² with sklearn.
+- **X-C3 (82e3b3e).** Hierarchical PAH decay.
+  - Later-interval R²: H0r 0.040 against C1 at 0.016. No arm passes GC1.
+  - The skill above C0 is noise or shrinkage correction only, and features on the slope hurt (chemistry doc §9).
+- **X-B2 (7439c4b).** New CRMS vegetation benchmark: 6,011 pairs from 335 sites.
+  - Leave-one-basin-out R²: 0.185–0.189, against mean reversion at 0.143 (ΔR² +0.04, CI excludes 0).
+  - Plot reliability is 0.855 (biological doc §7).
+- **X-LT7.** WIS wave climate.
+  - No gain: T3-cell ΔR² is within ±0.005, and the 1 km scale is worse.
+  - Interval panel R² is about 0 (physical doc §15).
+- **Next, owner decisions only:**
+  - Human-verified vegetation site coordinates.
+  - Nearshore wave transformation or a higher-precision erosion target.
+  - More PAH stations or analyte data.
