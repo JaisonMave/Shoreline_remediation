@@ -20,3 +20,15 @@
   - X-LT7: WIS wave climate, with forecast-time 1980–2009 features as primary and the hindcast labelled separately.
 
   Gates, folds and the scored rows of the existing benchmarks are unchanged. expected_packages rises from 24 to 25.
+- D16 (2026-12-11, before any simulation or comparison): The owner asked for a process-based model, simulated and validated on all datasets. Two experiments are registered as WP25.
+  - **X-PM1: marsh simulator.** It combines MEM platform elevation and drowning, Krone-type accretion and RSLR from NOAA gauge trends, with linear wave-power edge erosion.
+    - PM-L: literature-fixed parameters and no fitting. Every erosion dataset therefore counts as independent validation: P-BENCH, LT, T3, the extra basins, Landsat 1999–2008 and USGS 1985–2009.
+    - PM-C: two parameters calibrated on training basins only (LOBO).
+    - PM-H: a process + residual hybrid under LOBO.
+  - **X-PM2: vegetation and PAH.**
+    - An MEM-type equilibrium cover model on the X-B2 pairs, in literature-fixed and LOBO-calibrated variants.
+    - A read-only evaluation of the frozen process_model_v3 on the C-BENCH later-interval target, with no refit.
+  - **Literature.** Parameters and citations are fixed and verified before any comparison. A value that cannot be verified is labelled an assumption.
+  - **Protected and closed.** The Texas post-2018 hold-out is not used without explicit owner authorisation. EVTHD/Refugio stay closed.
+  - **Unchanged.** Frozen models and results are not changed, and gates are not changed.
+  - **Packages.** expected_packages rises to 26.
