@@ -1,0 +1,181 @@
+{
+ "experiment": "X-PM4",
+ "decisions": [
+  "D17",
+  "D18"
+ ],
+ "DEVIATIONS": [
+  "D1 (no fitting; D17/D18): no parameter, threshold or definition below is chosen by looking at a benchmark score.  PM-L is the frozen X-PM1 (erosion) and X-PM3 (vegetation, B-BENCH, C-BENCH) configuration; its numbers are reproduced here and asserted equal to the saved files.  Trained comparators are loaded from saved held-out predictions (context only).",
+  "D2 ELEV (land-only platform elevation): z = median of the CoNED NGOM2 1 m pixels (NAVD88) of the 100 m x 100 m window that are LAND in the 2010 NAIP 16 m land/water mosaic (land = mosaic value >= 0.5; mosaic-unknown pixels excluded).  Used where >= 100 valid land pixels exist (1% of the window); otherwise the PM-L proxy (CoNED p90 for erosion cells, CoNED window median for CRMS sites) is used and the row is flagged (coverage reported).  CoNED remains a mixed-epoch (2002-2020) lidar composite, biased high under dense marsh vegetation (decimetres, uncorrected), and the 1 m window is registered to the mosaic by metre offsets from the cell centre (the 1-2 m datum difference is ignored).",
+  "D3 HYD (CRMS relative depth from observed hydrology): for each X-B2 pair the site's own year-t growing-season mean water level relative to the marsh surface (wlm_gs_mean, m, positive = above the marsh surface; Dristi CRMS hydrographic derivative) gives the platform depth below MHW D = wlm_gs_mean + TR/2 (MSL is wlm above the platform, MHW = MSL + TR/2; TR = IDW mean tidal range of the existing X-B2 environment table).  If wlm is missing, the flooding-duration inversion D = (TR/2)(1 - cos(pi p)), p = flood_gs_pct/100 (sinusoidal tide, the simulator's own flood_stats inverted) is used; if both are missing, the ELEV value, then the PM-L proxy; if all fail, the PM-L no-change rule.  Year t only: no t+1 quantity is read.  The flooding-duration form is also reported on its own (HYDF).",
+  "D4 GATE (tide-gated incident wave power, Marani et al. 2011 definition: an hour contributes only while the water level is above the marsh platform): P_gated = (1/H) sum_h P_onshore(wind class_h, cell) * 1[WL_h > zr], H = hours with BOTH a valid wind record and a valid water level; P_onshore is the PM-L fetch-limited power (Young & Verhagen 1996, 16 fetch sectors, constant open-water depth 1.5 m, onshore cos projection) of the hourly NOAA CO-OPS wind class (16 sectors x 0.5 m/s bins) at the cell's wind station (the existing wind_station column).  WL_h = NOAA CO-OPS verified hourly water level, datum MSL, of the nearest usable gauge among Grand Isle, Port Fourchon, Eugene Island, Shell Beach, LAWMA Amerada Pass, Pilottown and Pilots Station East (>= 90% valid hours in the window).  zr = z_land-only - (MHW_navd88 - TR/2) (MSL taken as MHW - TR/2 as elsewhere in the simulator; the gauge MSL is assumed equal to the cell MSL; tidal epochs are not harmonised).  The wave-generation depth stays constant (1.5 m); it is not made water-level dependent.  Window: 2010-2025 for all erosion datasets except LANDSAT (1999-2008) and HIST (1985-2009), whose outcome periods precede the hourly record: they use the earliest 5 available years 2010-2014 (FLAGGED, a stationarity assumption).  PM-L ungated power uses the 2005-2009 wind climatology; the diagnostic variant WIND (same hourly wind 2010-2025, NO gate) separates the effect of the changed wind period from the effect of the gate.",
+  "D5 MEM (one shared parameterisation): S.apply_shared_mem(P, 'alizad') sets the Alizad et al. 2016 relative-depth parabola (a, b, c; North Inlet SC, the only fully verified set), its Bmax = 1.088 kg m-2, the zero-biomass lower limit Dr = 0.675 as drowning depth, logistic regrowth r = 1.25 yr-1 (Zengel 2022) and the shared organic accretion share 0.4 for the erosion run too.  This is exactly the PM-L vegetation/PAH parameterisation, so MEM changes erosion only; for vegetation, B-BENCH and C-BENCH it is identical to PM-L by construction (stated, not re-run as a different variant).",
+  "D6 LOC (local verified parameters): read ONLY from data/external/v8_3_pm4_params/parameters.csv (written by another agent; sha256 ff883cb465a2eb96da0f415ee9a65070ef0a67460bf9c58dcb27ff93d36a44cc pinned in summary.json before any comparison; never edited here) - verified values or its labelled assumptions with their ranges; see the 'local_parameter_mapping' block of summary.json for exactly which table rows were applied to which simulator parameter and which were not applied.",
+  "D7 PM-L2 = ELEV + MEM + ERO-CPRA + SED + DOSE (erosion); HYD (fallback ELEV) + VEG-ICM + SED (vegetation); PAH + DOSE + SED (B-BENCH, C-BENCH).  GATE is not in PM-L2 (D11).  PM-L2-inputs = ELEV + GATE + MEM (erosion) and HYD (vegetation) without LOC.  One-at-a-time variants apply each change alone on top of PM-L; their dR2 versus PM-L is descriptive attribution, not a test.",
+  "D8 Scoring: sklearn R2, RMSE, MAE, bias (pred - obs), scipy Spearman; 90% 2 km-block (erosion), site-cluster (vegetation), study-cluster (B-BENCH) and station-cluster (C-BENCH) bootstrap with 2000 draws, seed 0, as in X-PM1/X-PM2; an independent recompute from the saved prediction files is written.  Negative R2 is reported as is.  Gates are unchanged; nothing is promoted.",
+  "D9 Rows are exactly those of X-PM1 (7 erosion datasets) and X-PM3 (6,011 X-B2 pairs, 37 B-BENCH units, 69 C-BENCH later intervals).  B-BENCH and C-BENCH use generic scenario units / station initial conditions, so ELEV, HYD, GATE and MEM cannot change them; only LOC can.",
+  "D11 (erosion law, fixed before comparison, on physical and definition grounds, not on scores): three local laws exist and each is valid only with its own wave-power definition.  PM-L2 uses the CPRA 2017 coast-wide regression R = a + b P with a, b the n-weighted pool of the four marsh classes (saline 579, brackish 344, intermediate 76, fresh 64; no marsh-type map exists for the cells) and P = the un-gated annual-mean fetch-limited Young-Verhagen onshore power (the PM-L 'e2' column, 1.5 m depth, 2005-2009 wind).  Reasons: (i) its P definition (annual un-gated Young-Verhagen) is the one our un-gated power implements; (ii) it is the only law derived coast-wide, across classes and basins; (iii) Valentine 2021 needs P at 0.8 m depth with basin- and class-specific alpha0 calibrated to a probabilistic-cell overlap metric (saline class would have to be assumed for every cell) and (iv) Everett 2019 is one bay (Terrebonne) with P = rho g Hs^2 Cg/8 inside an MLW-Hs..MHW+Hs window, which our water-above-platform gate does not reproduce.  Because the CPRA P is un-gated, GATE is not in PM-L2 (pairing a gated P with an un-gated-P coefficient would be a definition mismatch); the erodibility multiplier (vegetation coupling) is kept on top of the law.  The intercept (about 2.3 m/yr) acts at every cell including zero power.  Valentine (alpha0 saline, 0.8 m, un-gated, hourly 2010-2025 wind; saline assumed for all cells; extra basins use the mean of the two basins) and Everett (R = 1.58 + 0.0767 x 2 P_gated; 1.58 is the derived value of the table SOURCE.md) are reported as one-at-a-time variants and as PM-L2 alternatives.  OVERLAP: erosion results using these coefficients are 'coefficient derived from overlapping-region 2004-2012 retreat' (Barataria and Terrebonne are inside the derivation region); Breton and the three extra basins (Pontchartrain, Teche-Vermilion, Mermentau) are the least-overlapping checks and are in erosion_per_basin.csv.",
+  "D12 (vegetation overlap): every vegetation result that uses the CPRA ICM depth limit (LOC-VEG-ICM, PM-L2) is 'parameter derived from overlapping CRMS data (2010-2017)' (the limit was derived from CRMS station-years 2010-2017, which overlap the X-B2 validation pairs).  Vegetation scores are reported separately for pairs with t+1 >= 2018 (no overlap) and t+1 <= 2017 (veg_xb2_split_by_t1_2017.csv).  The limit is applied as a boundary only: equilibrium biomass = 0 where the site's own year-t growing-season mean water level relative to the marsh surface >= DL(S) = mu + 2.576 sigma with S = growing-season mean salinity (the report uses annual means); the Alizad shape inside is kept.  No Louisiana parabola exists, so the North Inlet MEM remains.  Not applied: Stagg 2016 NAPP, Tobias-Nyman S. patens pots.",
+  "D13 (PAH): the hopane-normalised biodegradation rate 1.0 yr-1 (range 0.3-3.0) is a LABELLED ASSUMPTION (not verified); it replaces the all-process Mahmoudi/Turner rates in B-BENCH and C-BENCH, with burial dilution kept separate (accretion / mixing depth).",
+  "D14 (dose): SCAT-class peak reductions Heavy 0.88, Moderate 0.30, Light 0.10, Very_Light 0.03, Trace 0 (Moderate and lighter are labelled assumptions); toxicity factor = 1 - reduction x C/C_ref relaxes as the oil decays.  B-BENCH 'oiled_all' uses 0.20 (table row zengel2022_all_oiled_min_max_reduction_range, the minimum), C-BENCH heavy/moderate use the class values.  CRMS pairs carry no oil, so the dose is inert there.  SED: SSC 17.2 mg/L (Wang 1993, one site), dry bulk density 270 kg m-3 (Valentine 2021 saline; marsh class assumed), settling velocity unchanged (assumption).",
+  "D10 Mermentau RSLR uses the Sabine Pass gauge (as in X-PM1 D7); extra basins use wind from the Grand Isle station (as in X-LT6); no Texas outcome data (TXY), EVTHD or Refugio data were read."
+ ],
+ "param_sha256": {
+  "v8_3_pm_params/parameters.csv": "f601400f1b5994e91e93776c21bef6e742940684e76560f4b0cedc494786e495",
+  "v8_3_pm_params/gauge_rslr_trends.csv": "a8206ff71b5668117024560e2685e61ac05dd22d5fc4b4d38b3ed402d5ed87f1",
+  "v8_3_pm2_params/parameters.csv": "ae8fc747cd4148bdd2b8eed1ad5150418cc49e3fe71ff396fb89b2d5c97f673f",
+  "v8_3_pm4_params/parameters.csv": "ff883cb465a2eb96da0f415ee9a65070ef0a67460bf9c58dcb27ff93d36a44cc"
+ },
+ "local_parameter_mapping": {
+  "ERO-CPRA (PM-L2 erosion law)": {
+   "R = a + b P (m/yr)": {
+    "a_pooled": 2.2690122295390407,
+    "b_pooled": 0.0384854186265287
+   },
+   "source_rows": "cpra2017_retreat_regression_<type>_{intercept,slope}",
+   "pooling": "n-weighted over saline 579, brackish 344, intermediate 76, fresh 64 (cells and extra basins carry no marsh-type map)",
+   "P": "un-gated annual-mean Young-Verhagen onshore power = the PM-L e2 column (constant 1.5 m depth, 2005-2009 wind)",
+   "verified": true,
+   "overlap_flag": "coefficient derived from overlapping-region 2004-2012 retreat"
+  },
+  "ERO-VAL": {
+   "alpha0 saline (m/yr per W/m)": {
+    "barataria": 0.364,
+    "breton": 0.364,
+    "terrebonne": 0.539,
+    "_other": 0.4515
+   },
+   "P": "(1/16) rho g Hs^2 cg at 0.8 m depth, un-gated, hourly 2010-2025 wind, onshore cos projection",
+   "assumption": "marsh class taken as saline for every cell (no marsh-type map); extra basins use the mean of the two basin values; intercept 0",
+   "overlap_flag": "coefficient derived from overlapping-region 2004-2012 retreat"
+  },
+  "ERO-EVT": {
+   "R = a + b P": {
+    "a": 1.58,
+    "b": 0.0767
+   },
+   "P": "2 x (my gated P) to match rho g Hs^2 Cg / 8; my gate (water above platform) differs from Everett's MLW-Hs..MHW+Hs window",
+   "valid_basin": "Terrebonne Bay only (applied to all cells, read the per-basin table)",
+   "derived_intercept": "1.58 is the derived value stated in the table SOURCE.md (4.4 - 0.0767 x 36.7); not a table row"
+  },
+  "SED": {
+   "ssc_mg_l": 17.2,
+   "dry_bulk_density_kg_m3": 270.0,
+   "note": "Wang 1993 flood-tide inorganic SSC mean (one site); Valentine 2021 saline bulk density 0.27 g cm-3 (marsh class assumed saline); settling velocity stays the PM-L assumption 0.2 mm/s",
+   "accretion": "Jankowski 2017 VA 9.5 mm/yr = the PM2 accretion_louisiana_median already used in PM-L (no change)"
+  },
+  "PAH": {
+   "pah_k_override_per_yr": 1.0,
+   "verified": "no",
+   "label": "ASSUMPTION (hopane-normalised rate not verified; range 0.3-3.0 yr-1); replaces the all-process Mahmoudi/Turner rates; burial dilution is separate (accretion / mixing depth)"
+  },
+  "DOSE": {
+   "peak_reduction_by_SCAT_class": {
+    "Heavy": 0.88,
+    "Moderate": 0.3,
+    "Light": 0.1,
+    "Very_Light": 0.03,
+    "Trace": 0.0
+   },
+   "verified": {
+    "Heavy": "yes",
+    "Moderate": "no",
+    "Light": "no",
+    "Very_Light": "no",
+    "Trace": "no"
+   },
+   "form": "toxicity factor = 1 - reduction_class x C/C_ref (relaxes as the oil decays), replacing the PAH-EC50 Hill factor",
+   "B-BENCH oiled_all class": 0.2,
+   "note": "Moderate, Light, Very_Light, Trace reductions are labelled assumptions"
+  },
+  "VEG-ICM": {
+   "depth_limit": "DL(S) = mu + Z sigma, Z = 2.576 (99.5th, the report's recommendation)",
+   "depth": "site's year-t growing-season mean water level relative to the marsh surface (wlm_gs_mean_t)",
+   "S": "growing-season mean salinity sal_gs_mean_t (the report uses annual means: deviation)",
+   "use": "equilibrium biomass 0 where depth >= DL (boundary only; the Alizad shape inside is kept)",
+   "overlap_flag": "parameter derived from overlapping CRMS data (2010-2017)"
+  },
+  "not_applied": {
+   "stagg2016_NAPP, tobias_nyman_AGB": "flooding effect not significant / S. patens pot study: not a MEM",
+   "louisiana_scarp_height": "no verified value",
+   "jankowski RSLR 10.7": "gauge trends stay (verified, site-specific)",
+   "marsh type": "no marsh-type map for cells"
+  }
+ },
+ "PM_L2_definition": "PM-L2 = ELEV (land-only elevation) + MEM (shared Alizad MEM) + ERO-CPRA (CPRA 2017 pooled R = a + b P with the un-gated Young-Verhagen power) + SED + DOSE for erosion; HYD (fallback ELEV) + VEG-ICM + SED for vegetation; PAH + DOSE + SED for B-BENCH/C-BENCH. GATE is NOT part of PM-L2 because the chosen erosion law is defined with un-gated P (see DEVIATIONS D11).",
+ "stage": "complete",
+ "written_utc": "2026-12-11T06:41:42Z",
+ "reproduction_of_PM_L": {
+  "PBENCH": {
+   "n": 12696,
+   "max_abs_diff": 4.936705718883161e-06
+  },
+  "LT": {
+   "n": 9914,
+   "max_abs_diff": 4.919999997632374e-06
+  },
+  "T3cell": {
+   "n": 9821,
+   "max_abs_diff": 4.991183152114331e-06
+  },
+  "T3km": {
+   "n": 696,
+   "max_abs_diff": 4.7733333330413075e-06
+  },
+  "EXTRA": {
+   "n": 11595,
+   "max_abs_diff": 4.999999997590265e-06
+  },
+  "LANDSAT": {
+   "n": 12696,
+   "max_abs_diff": 4.987830913627533e-06
+  },
+  "HIST": {
+   "n": 12696,
+   "max_abs_diff": 4.981086221489406e-06
+  },
+  "veg_xb2": {
+   "n": 6011,
+   "max_abs_diff": 4.9986583533723206e-05
+  },
+  "cbench_primary": {
+   "n": 69,
+   "max_abs_diff": 4.8031271182580326e-08
+  }
+ },
+ "input_coverage": {
+  "PBENCH": {
+   "n": 12696,
+   "land_only_elevation": 12658,
+   "proxy_fallback": 38
+  },
+  "LT": {
+   "n": 9914,
+   "land_only_elevation": 9883,
+   "proxy_fallback": 31
+  },
+  "T3cell": {
+   "n": 9821,
+   "land_only_elevation": 9790,
+   "proxy_fallback": 31
+  },
+  "EXTRA": {
+   "n": 11595,
+   "land_only_elevation": 11582,
+   "proxy_fallback": 13
+  },
+  "LANDSAT": {
+   "n": 12696,
+   "land_only_elevation": 12658,
+   "proxy_fallback": 38
+  },
+  "HIST": {
+   "n": 12696,
+   "land_only_elevation": 12658,
+   "proxy_fallback": 38
+  }
+ },
+ "runtime_s": 279.2,
+ "texas_evthd_refugio_used": false,
+ "note": "No model is promoted; gates unchanged; not wired into dashboard or run_decision()."
+}

@@ -78,7 +78,8 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | DER-V83-EXTRA-BASINS | derived | V8.3 X-LT6 extra Louisiana training basins (Pontchartrain/Biloxi, Teche-Vermilion, Mermentau): 17,406 100 m edge cells with NAIP 2010-2025 land fractions, T3 target, E0/E2/process features | USDA NAIP via Planetary Computer; USGS Landsat; USGS CoNED NGOM2; NOAA CO-OPS; USGS NHD; NOAA HURDAT2; CPRA CWPPRA basin polygons; Census TIGERweb Louisiana boundary (mask only) | as stated by providers (see SOURCE.md) | 2026-12-11 | 31 |
 | DER-V83-CRMS-B2 | derived | V8.3 X-B2 CRMS vegetation benchmark inputs: site CPRA basin assignment, CoNED elevation and tidal range per site, plot-level cover table for split-half reliability | CPRA CIMS CRMS_Marsh_Vegetation bulk export (public); CPRA CWPPRA basin polygons; USGS CoNED NGOM2; NOAA CO-OPS; repository data/external/crms | as stated by providers | 2026-12-11 | 6 |
 | DER-V83-WIS | derived | V8.3 X-LT7 WIS wave-climate features per cell: 25 Gulf of Mexico WIS save points, pre-2010 (1980-2009) and hindcast (2010-2025) wave power, P95 Hs, onshore-projected power, onshore storm hours, per-epoch-interval energy | USACE ERDC Wave Information Study (WIS) Gulf of Mexico hindcast via chlthredds.erdc.dren.mil OPeNDAP | US Government work (see SOURCE.md) | 2026-12-11 | 4 |
-| DER-V83-PM-PARAMS | derived | V8.3 X-PM coupled marsh simulator parameter tables (erosion/elevation: Marani 2011 edge-erosion coefficient, NOAA CO-OPS RSLR trends; vegetation/PAH/coupling: Alizad 2016 MEM, Nyman 2006, Silliman 2012, Zengel 2022, Mahmoudi 2013, Turner 2019) with verified/assumption flags | Published literature (DOIs in SOURCE.md, Crossref-checked); NOAA CO-OPS sea-level trends API | citations and derived values; NOAA data public domain | 2026-12-11 | 3 |
+| DER-V83-PM-PARAMS | derived | V8.3 X-PM coupled marsh simulator parameter tables (erosion/elevation: Marani 2011 edge-erosion coefficient, NOAA CO-OPS RSLR trends; vegetation/PAH/coupling: Alizad 2016 MEM, Nyman 2006, Silliman 2012, Zengel 2022, Mahmoudi 2013, Turner 2019) with verified/assumption flags | Published literature (DOIs in SOURCE.md, Crossref-checked); NOAA CO-OPS sea-level trends API | citations and derived values; NOAA data public domain | 2026-12-11 | 4 |
+| DER-V83-PM4-INPUTS | derived | V8.3 X-PM4 simulator inputs: land-only CoNED platform elevation per cell and CRMS site (NAIP 2010 land mask), tide-gated onshore wave power per cell from CO-OPS hourly water level and wind | USGS CoNED NGOM2; USDA NAIP 2010 via Planetary Computer; NOAA CO-OPS hourly water level and wind | public (see SOURCE.md) | 2026-12-11 | 4 |
 
 ## EXT-SCAT: Deepwater Horizon SCAT shoreline oiling, Louisiana
 
@@ -1520,11 +1521,30 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 - Obtained: 2026-12-11
 - How obtained and read: manual literature extraction (see SOURCE.md)
 - Checksums: see catalogue.csv
-- Used by: X-PM1, X-PM2, X-PM3
+- Used by: X-PM1, X-PM2, X-PM3, X-PM4
 - Notes: most parameters are labelled assumptions with ranges; MEM parabola is North Inlet SC, not Louisiana; frozen before comparison
 
 | File | Rows | SHA-256 (first 12) |
 | --- | --- | --- |
 | `data/external/v8_3_pm2_params/parameters.csv` | 45 | ae8fc747cd41 |
+| `data/external/v8_3_pm4_params/parameters.csv` | 83 | ff883cb465a2 |
 | `data/external/v8_3_pm_params/gauge_rslr_trends.csv` | 4 | a8206ff71b56 |
 | `data/external/v8_3_pm_params/parameters.csv` | 28 | f601400f1b59 |
+
+## DER-V83-PM4-INPUTS: V8.3 X-PM4 simulator inputs: land-only CoNED platform elevation per cell and CRMS site (NAIP 2010 land mask), tide-gated onshore wave power per cell from CO-OPS hourly water level and wind
+
+- Role: derived
+- Source: USGS CoNED NGOM2; USDA NAIP 2010 via Planetary Computer; NOAA CO-OPS hourly water level and wind
+- Licence: public (see SOURCE.md)
+- Obtained: 2026-12-11
+- How obtained and read: scripts/v8_3_pm4_download.py, scripts/v8_3_pm4_inputs.py
+- Checksums: see catalogue.csv
+- Used by: X-PM4
+- Notes: 2,891 land-only medians below -2 m (uncorrected); 1985-2009 and 1999-2008 runs use 2010-2014 forcing
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/v8_3_pm4_inputs/cell_gated_wave_power.csv.gz` |  | 09d4ae9f2c4a |
+| `data/external/v8_3_pm4_inputs/cell_land_elevation.csv.gz` |  | 4b33329cd8eb |
+| `data/external/v8_3_pm4_inputs/gated_wave_groups.csv` | 12 | fe0cd02832b7 |
+| `data/external/v8_3_pm4_inputs/site_land_elevation.csv.gz` |  | fd56d33bdec6 |

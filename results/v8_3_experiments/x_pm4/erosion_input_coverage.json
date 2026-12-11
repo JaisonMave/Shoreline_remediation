@@ -1,0 +1,32 @@
+{
+ "PBENCH": {
+  "n": 12696,
+  "land_only_elevation": 12658,
+  "proxy_fallback": 38
+ },
+ "LT": {
+  "n": 9914,
+  "land_only_elevation": 9883,
+  "proxy_fallback": 31
+ },
+ "T3cell": {
+  "n": 9821,
+  "land_only_elevation": 9790,
+  "proxy_fallback": 31
+ },
+ "EXTRA": {
+  "n": 11595,
+  "land_only_elevation": 11582,
+  "proxy_fallback": 13
+ },
+ "LANDSAT": {
+  "n": 12696,
+  "land_only_elevation": 12658,
+  "proxy_fallback": 38
+ },
+ "HIST": {
+  "n": 12696,
+  "land_only_elevation": 12658,
+  "proxy_fallback": 38
+ }
+}

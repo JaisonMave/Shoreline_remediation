@@ -126,3 +126,67 @@ On the change scale the simulator scores −4.01.
 - The Mermentau RSLR uses the Sabine Pass tide gauge, which is Texas-side tide data. No TXY outcome data were read.
 - The pre-scoring JSON of X-PM3 was rewritten on re-runs. The X-PM3 numbers were unchanged after re-pinning to the
   final parameter table.
+
+## 6. Consistent inputs and local parameters (X-PM4, pre-registered D18; no fitting)
+Code: `validation/v8_3_x_pm4.py`, `scripts/v8_3_pm4_inputs.py` and `scripts/v8_3_pm4_download.py`. Simulator options
+are added with defaults unchanged, so PM-L reproduces X-PM1 exactly (difference 0). Outputs:
+`results/v8_3_experiments/x_pm4/`. Tests: `tests/test_v8_3_x_pm4.py` (14 passed).
+
+**Local parameters:** `data/external/v8_3_pm4_params/` (sha256 ff883cb4…). 71 of 83 rows were verified against the
+source text.
+- **Erosion laws:** CPRA 2017 Attachment C3-2 (R = a + bP by marsh type), Valentine et al. 2021 (α₀ by basin and type)
+  and Everett et al. 2019 (tide-gated).
+- **Vegetation boundary:** CPRA ICM 2020 salinity-dependent depth limit.
+- **Accretion inputs:** Louisiana bulk densities, Wang 1993 SSC, Jankowski 2017.
+- **Oil dose:** Zengel 2022 heavy-oiling reductions.
+- **Not found:**
+  - No Louisiana MEM parabola.
+  - No hopane-normalised DWH marsh PAH rate (Atlas 2015 was inaccessible). The value 1.0 yr⁻¹ is an assumption.
+
+**Overlap flags**
+- The ICM depth limit was derived from CRMS 2010–2017. Vegetation is therefore also reported for t+1 ≥ 2018.
+- The CPRA and Valentine coefficients come from 2004–2012 Louisiana retreat. Breton and the extra basins are the
+  least-overlapping checks.
+
+**Erosion R²** (PM-L2 law fixed before comparison on definition grounds: CPRA, pooled over marsh types)
+
+| Variant | P-BENCH | LT | T3-cell | T3-1 km | Extra basins | Landsat | USGS |
+|---|---|---|---|---|---|---|---|
+| PM-L (X-PM1) | 0.039 | 0.003 | −0.094 | −0.254 | 0.069 | −0.116 | −0.224 |
+| + land-only elevation | 0.048 | 0.051 | −0.028 | −0.148 | 0.074 | −0.090 | −0.232 |
+| + tide-gated waves | 0.001 | −0.115 | −0.256 | −0.529 | 0.030 | −0.269 | −0.520 |
+| **PM-L2** (CPRA law) | −1.110 | −1.882 | −1.951 | −3.203 | −2.251 | −2.430 | −5.455 |
+| PM-L2, Valentine law | 0.091 | 0.174 | 0.155 | 0.160 | −0.076 | 0.047 | −0.180 |
+| PM-L2, Everett law | −0.440 | −0.819 | −0.818 | −1.434 | −1.234 | −0.839 | −2.373 |
+| Trained comparator (context) | 0.118 | 0.184 | 0.203 | 0.206 | — | — | — |
+
+- **PM-L2:** the CPRA law's intercept of about 2.3 m/yr (background retreat) applies to every cell. This gives a bias
+  of +1.5 to +2.5 m/yr.
+- **Valentine law:** the only local law that improves on PM-L, chosen after seeing scores. T3-cell 0.155 against PM-L
+  −0.094, and LT 0.174. It is still below the trained models and negative on the extra basins (−0.076).
+- **Land-only elevation:** helps on 6 of 7 datasets, by +0.01 to +0.11.
+- **Tide gating:** hurts, because it lowers predicted retreat in a model already biased low.
+
+**Vegetation** (CRMS pairs, R²)
+
+| Variant | R² | t+1 ≥ 2018 (no overlap) |
+|---|---|---|
+| PM-L | −8.27 | −9.35 |
+| Observed hydrology (wlm) | −9.67 | −11.38 |
+| Flood duration | −7.50 | −8.77 |
+| PM-L2 | −9.67 | −11.38 |
+
+- The North Inlet parabola places Louisiana marshes, which flood about 60% of the growing season, beyond its
+  zero-biomass depth, whichever elevation source is used.
+- The failure is the non-local MEM shape, not the elevation input.
+
+**B-BENCH:** PM-L2 study-weighted RMSE is 0.629 against M0 0.648 for all units, and 0.725 against 0.747 for heavy
+units. The CIs include 0 and GB1 fails.
+
+**C-BENCH:** later-interval R² is −2.33 for PM-L2 and −2.51 for the hopane-assumption PAH rate alone, against PM-L
+−1.41. The change scale improves from −4.01 to −1.84. All GC gates fail.
+
+**Reading:** with no fitting, local Louisiana parameters do not make the simulator competitive. The published local
+erosion laws disagree with one another by 5–25×. Louisiana has no published biomass–elevation curve. The DWH
+biodegradation rate separated from export is unavailable. X-PM5 calibrates a few parameters on independent periods
+(D19).

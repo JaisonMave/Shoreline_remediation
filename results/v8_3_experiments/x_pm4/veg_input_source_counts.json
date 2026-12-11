@@ -1,0 +1,39 @@
+{
+ "PM-L": {
+  "proxy": 6011
+ },
+ "ELEV (land-only elevation)": {
+  "land": 4581,
+  "proxy": 1430
+ },
+ "HYD (observed hydrology, wlm)": {
+  "wlm": 4601,
+  "land": 902,
+  "proxy": 508
+ },
+ "HYDF (observed hydrology, flood duration)": {
+  "flood": 4601,
+  "land": 902,
+  "proxy": 508
+ },
+ "PM-L2-inputs (HYD, fallback ELEV)": {
+  "wlm": 4601,
+  "land": 902,
+  "proxy": 508
+ },
+ "LOC-VEG-ICM (depth limit boundary)": {
+  "proxy": 6011,
+  "rows_beyond_ICM_depth_limit": 1531
+ },
+ "PM-L2": {
+  "wlm": 4601,
+  "land": 902,
+  "proxy": 508,
+  "rows_beyond_ICM_depth_limit": 1531
+ },
+ "PM-L2 [ICM boundary off = PM-L2-inputs + SED]": {
+  "wlm": 4601,
+  "land": 902,
+  "proxy": 508
+ }
+}

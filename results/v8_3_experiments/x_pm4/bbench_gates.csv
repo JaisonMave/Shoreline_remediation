@@ -1,0 +1,11 @@
+subset,rmse_study_minus_M0,lo90,hi90,GB1,GB2_heavy,GB3_studies_worse,GB3,GB4_finite,note,variant
+all,0.000948732,-0.138606,0.094887,False,,4,False,True,descriptive for a scenario simulator; no model is promoted,PM-L
+heavy,0.180125,0.126638,0.24423,False,False,3,True,True,descriptive for a scenario simulator; no model is promoted,PM-L
+all,0.0008625,-0.138653,0.0947793,False,,4,False,True,descriptive for a scenario simulator; no model is promoted,LOC-PAH (hopane-normalised k)
+heavy,0.179944,0.126434,0.244076,False,False,3,True,True,descriptive for a scenario simulator; no model is promoted,LOC-PAH (hopane-normalised k)
+all,-0.00765673,-0.142425,0.0842344,False,,4,False,True,descriptive for a scenario simulator; no model is promoted,LOC-DOSE (SCAT-class dose)
+heavy,0.0615783,-0.0264218,0.149807,False,False,3,True,True,descriptive for a scenario simulator; no model is promoted,LOC-DOSE (SCAT-class dose)
+all,0.000948732,-0.138606,0.094887,False,,4,False,True,descriptive for a scenario simulator; no model is promoted,"LOC-SED (SSC, bulk density)"
+heavy,0.180125,0.126638,0.24423,False,False,3,True,True,descriptive for a scenario simulator; no model is promoted,"LOC-SED (SSC, bulk density)"
+all,-0.0185728,-0.152951,0.0698875,False,,4,False,True,descriptive for a scenario simulator; no model is promoted,PM-L2
+heavy,-0.0218424,-0.0938743,0.0584447,False,False,1,True,True,descriptive for a scenario simulator; no model is promoted,PM-L2

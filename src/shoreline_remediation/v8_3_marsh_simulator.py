@@ -119,6 +119,7 @@ def erodibility_multiplier(B, P, veg_coupled=True) -> np.ndarray:
 def edge_retreat_m_yr(power_onshore_w_m, B, P, veg_coupled=True) -> np.ndarray:
     """Marani et al. 2011 linear law R = (alpha / h) * P_i, times the vegetation erodibility multiplier."""
     base = P["alpha_marani_m2_yr_per_w_m"] / P["scarp_height_m"] * np.maximum(np.asarray(power_onshore_w_m, float), 0.0)
+    base = base + P.get("edge_intercept_m_yr", 0.0)      # X-PM4 hook (empirical regression laws R = a + b P); absent = PM-L (0)
     return base * erodibility_multiplier(B, P, veg_coupled)
 
 
@@ -128,6 +129,39 @@ def mem_alizad(D, tidal_range_m, P) -> np.ndarray:
     tidal range): B = a Dr + b Dr^2 + c (g m-2), clipped at 0; returned in kg m-2.  Used when P['use_alizad'] == 1."""
     dr = np.asarray(D, float) / np.maximum(np.asarray(tidal_range_m, float), 1e-6)
     return np.maximum(P["mem_a"] * dr + P["mem_b"] * dr ** 2 + P["mem_c"], 0.0) / 1000.0
+
+
+def mem_equilibrium(D, tidal_range_m, P) -> np.ndarray:
+    """Equilibrium biomass (kg m-2) of the MEM selected by P['use_alizad'] (0 = Morris-type window Dmin..Dmax, the PM-L erosion
+    parameterisation; 1 = Alizad relative-depth parabola, the PM-L vegetation parameterisation)."""
+    if P.get("use_alizad", 0.0) == 1.0:
+        return mem_alizad(D, tidal_range_m, P)
+    return mem_biomass(D, P["mem_dmin_m_below_mhw"], mem_dmax(tidal_range_m, P), P["mem_bmax_kg_m2"])
+
+
+def mem_drowning_depth(tidal_range_m, P) -> np.ndarray:
+    """Depth below MHW (m) of the zero-biomass lower limit of the selected MEM (drowning clock threshold)."""
+    if P.get("use_alizad", 0.0) == 1.0 and "mem_D_zero_biomass_high" in P and P.get("shared_mem_drowning", 0.0) == 1.0:
+        return P["mem_D_zero_biomass_high"] * np.asarray(tidal_range_m, float)
+    return mem_dmax(tidal_range_m, P)
+
+
+def apply_shared_mem(P: Mapping[str, float], mem: str) -> dict:
+    """ONE switch for the MEM parameterisation used by BOTH erosion and vegetation (X-PM4).  mem = 'window' returns P unchanged
+    (PM-L erosion: Morris-type window, linear relaxation); mem = 'alizad' sets the Alizad parabola in relative depth, its Bmax and
+    drowning depth, logistic regrowth (Zengel 2022 rate) and the shared organic share, i.e. exactly the parameterisation the PM-L
+    vegetation/PAH runs used.  The default (never calling this function) is the unchanged PM-L behaviour."""
+    out = dict(P)
+    if mem == "window":
+        return out
+    if mem != "alizad":
+        raise ValueError(f"unknown MEM parameterisation {mem!r}")
+    for k in ("mem_a", "mem_b", "mem_c", "mem_Bmax", "mem_D_zero_biomass_high", "regrowth_rate_logistic_spartina_alterniflora"):
+        if k not in out:
+            raise KeyError(f"shared MEM needs parameter {k!r} (load the PM2 parameter table)")
+    out.update(use_alizad=1.0, use_logistic=1.0, shared_mem_drowning=1.0, mem_bmax_kg_m2=out["mem_Bmax"] / 1000.0,
+               organic_share_of_accretion=out.get("organic_share_of_accretion", 0.4))
+    return out
 
 
 def logistic_relax(B, beq, r, dt) -> np.ndarray:
@@ -152,7 +186,7 @@ def step(state: Mapping[str, np.ndarray], forcing: Mapping[str, np.ndarray], P: 
     rslr = np.asarray(forcing["rslr_mm_yr"], float) / 1000.0
     pw = np.asarray(forcing["power_onshore_w_m"], float)
 
-    dmax = mem_dmax(tr, P)
+    dmax = mem_drowning_depth(tr, P)
     # accretion (uses the start-of-year state)
     d_min = mineral_accretion(D, tr, P)
     d_org = organic_accretion(B, P, fl["veg_to_accretion"])
@@ -169,8 +203,19 @@ def step(state: Mapping[str, np.ndarray], forcing: Mapping[str, np.ndarray], P: 
         beq = mem_alizad(D, tr, P)
     else:
         beq = mem_biomass(D, P["mem_dmin_m_below_mhw"], dmax, P["mem_bmax_kg_m2"])
+    if "beq_multiplier" in forcing:                # X-PM4 hook: externally supplied boundary mask (e.g. CPRA ICM depth limit)
+        beq = beq * np.asarray(forcing["beq_multiplier"], float)
     beq = beq * (np.asarray(forcing["salinity_factor"], float) if "salinity_factor" in forcing else salinity_factor(sal, P))
-    tox = oil_toxicity_factor(C, P) if fl["oil_to_veg"] else np.ones_like(beq)
+    if not fl["oil_to_veg"]:
+        tox = np.ones_like(beq)
+    elif "oil_peak_reduction" in forcing:       # X-PM4 hook: SCAT-class peak reduction, relaxing with the remaining oil C / C_ref
+        red = np.asarray(forcing["oil_peak_reduction"], float)
+        cref = np.maximum(np.asarray(forcing["oil_c_ref"], float), 1e-12)
+        tox = 1.0 - red * np.clip(C / cref, 0.0, 1.0) * np.ones_like(beq)
+    elif "oil_toxicity_factor" in forcing:      # X-PM4 hook: externally supplied dose-class factor (replaces the PAH-EC50 Hill factor)
+        tox = np.asarray(forcing["oil_toxicity_factor"], float) * np.ones_like(beq)
+    else:
+        tox = oil_toxicity_factor(C, P)
     if P.get("use_logistic", 0.0) == 1.0:
         B_new = np.maximum(logistic_relax(B, beq * tox, P["regrowth_rate_logistic_spartina_alterniflora"], dt), 0.0)
     else:
@@ -218,7 +263,7 @@ def init_state(D0, f0, C0=0.0, B0=None, tidal_range_m=None, P=None, salinity_ppt
     f0 = np.asarray(f0, float)
     C0 = np.broadcast_to(np.asarray(C0, float), D0.shape).copy()
     if B0 is None:
-        B0 = mem_biomass(D0, P["mem_dmin_m_below_mhw"], mem_dmax(tidal_range_m, P), P["mem_bmax_kg_m2"])
+        B0 = mem_equilibrium(D0, tidal_range_m, P)
         if salinity_ppt is not None:
             B0 = B0 * salinity_factor(salinity_ppt, P)
     return {"D": D0, "B": np.broadcast_to(np.asarray(B0, float), D0.shape).copy(), "C": C0, "f": f0.copy(),

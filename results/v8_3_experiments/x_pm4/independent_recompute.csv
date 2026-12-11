@@ -1,0 +1,112 @@
+endpoint,variant,n,R2,RMSE,MAE
+erosion:EXTRA,ELEV (land-only elevation),11595,0.0736588,1.43346,1.04054
+erosion:EXTRA,"GATE (tide-gated wave power, Marani alpha)",11595,0.0297917,1.46701,1.06582
+erosion:EXTRA,LOC-DOSE (SCAT-class dose),11595,0.0694007,1.43676,1.03926
+erosion:EXTRA,"LOC-ERO-CPRA (un-gated YV, a+bP)",11595,-2.54537,2.80435,2.35004
+erosion:EXTRA,"LOC-ERO-EVT (Everett gated, a+bP)",11595,-1.40532,2.30987,1.9038
+erosion:EXTRA,"LOC-ERO-VAL (Valentine alpha0, 0.8 m un-gated)",11595,-0.0976991,1.56043,1.11244
+erosion:EXTRA,"LOC-SED (SSC, bulk density)",11595,0.0698004,1.43645,1.03853
+erosion:EXTRA,MEM (shared MEM),11595,0.0669858,1.43862,1.04204
+erosion:EXTRA,PM-L,11595,0.0694007,1.43676,1.03926
+erosion:EXTRA,PM-L2,11595,-2.25114,2.68547,2.23648
+erosion:EXTRA,"PM-L2 [alt erosion law: Everett, gated]",11595,-1.23353,2.22586,1.81097
+erosion:EXTRA,PM-L2 [alt erosion law: Valentine],11595,-0.0755977,1.54464,1.10004
+erosion:EXTRA,PM-L2-inputs (ELEV+GATE+MEM),11595,0.0346223,1.46336,1.06656
+erosion:EXTRA,"WIND (diagnostic: hourly 2010-25 wind, no gate)",11595,0.0585495,1.44511,1.04751
+erosion:HIST,ELEV (land-only elevation),12696,-0.231894,1.00904,0.784153
+erosion:HIST,"GATE (tide-gated wave power, Marani alpha)",12696,-0.520131,1.12088,0.884246
+erosion:HIST,LOC-DOSE (SCAT-class dose),12696,-0.223724,1.00568,0.781791
+erosion:HIST,"LOC-ERO-CPRA (un-gated YV, a+bP)",12696,-5.79991,2.37067,2.15713
+erosion:HIST,"LOC-ERO-EVT (Everett gated, a+bP)",12696,-2.53488,1.70926,1.51435
+erosion:HIST,"LOC-ERO-VAL (Valentine alpha0, 0.8 m un-gated)",12696,-0.151032,0.975357,0.732785
+erosion:HIST,"LOC-SED (SSC, bulk density)",12696,-0.203136,0.997189,0.77463
+erosion:HIST,MEM (shared MEM),12696,-0.276602,1.02718,0.798588
+erosion:HIST,PM-L,12696,-0.223778,1.00571,0.781811
+erosion:HIST,PM-L2,12696,-5.45495,2.30976,2.08539
+erosion:HIST,"PM-L2 [alt erosion law: Everett, gated]",12696,-2.37317,1.6697,1.46159
+erosion:HIST,PM-L2 [alt erosion law: Valentine],12696,-0.179895,0.987511,0.742477
+erosion:HIST,PM-L2-inputs (ELEV+GATE+MEM),12696,-0.589742,1.14626,0.905531
+erosion:HIST,"WIND (diagnostic: hourly 2010-25 wind, no gate)",12696,-0.229386,1.00801,0.784984
+erosion:LANDSAT,ELEV (land-only elevation),12696,-0.0901393,1.45524,1.04911
+erosion:LANDSAT,"GATE (tide-gated wave power, Marani alpha)",12696,-0.268732,1.56992,1.1496
+erosion:LANDSAT,LOC-DOSE (SCAT-class dose),12696,-0.116399,1.47266,1.06365
+erosion:LANDSAT,"LOC-ERO-CPRA (un-gated YV, a+bP)",12696,-2.94332,2.76773,2.48594
+erosion:LANDSAT,"LOC-ERO-EVT (Everett gated, a+bP)",12696,-1.05821,1.99958,1.69636
+erosion:LANDSAT,"LOC-ERO-VAL (Valentine alpha0, 0.8 m un-gated)",12696,0.0358662,1.36855,0.964852
+erosion:LANDSAT,"LOC-SED (SSC, bulk density)",12696,-0.112496,1.47009,1.0622
+erosion:LANDSAT,MEM (shared MEM),12696,-0.139102,1.48756,1.07385
+erosion:LANDSAT,PM-L,12696,-0.116425,1.47268,1.06366
+erosion:LANDSAT,PM-L2,12696,-2.4302,2.58139,2.2836
+erosion:LANDSAT,"PM-L2 [alt erosion law: Everett, gated]",12696,-0.838979,1.89009,1.57402
+erosion:LANDSAT,PM-L2 [alt erosion law: Valentine],12696,0.0470942,1.36056,0.954984
+erosion:LANDSAT,PM-L2-inputs (ELEV+GATE+MEM),12696,-0.271604,1.5717,1.1511
+erosion:LANDSAT,"WIND (diagnostic: hourly 2010-25 wind, no gate)",12696,-0.131205,1.4824,1.0721
+erosion:LT,ELEV (land-only elevation),9914,0.0514716,1.32378,0.925642
+erosion:LT,"GATE (tide-gated wave power, Marani alpha)",9914,-0.115411,1.43552,1.02362
+erosion:LT,LOC-DOSE (SCAT-class dose),9914,0.00263592,1.35743,0.940316
+erosion:LT,"LOC-ERO-CPRA (un-gated YV, a+bP)",9914,-2.4018,2.50695,2.0388
+erosion:LT,"LOC-ERO-EVT (Everett gated, a+bP)",9914,-1.10898,1.97391,1.57598
+erosion:LT,"LOC-ERO-VAL (Valentine alpha0, 0.8 m un-gated)",9914,0.142789,1.25845,0.816145
+erosion:LT,"LOC-SED (SSC, bulk density)",9914,0.00709213,1.3544,0.937112
+erosion:LT,MEM (shared MEM),9914,-0.0200513,1.37278,0.954915
+erosion:LT,PM-L,9914,0.00250608,1.35752,0.940363
+erosion:LT,PM-L2,9914,-1.88202,2.30749,1.8564
+erosion:LT,"PM-L2 [alt erosion law: Everett, gated]",9914,-0.819236,1.83331,1.43051
+erosion:LT,PM-L2 [alt erosion law: Valentine],9914,0.173743,1.23552,0.804124
+erosion:LT,PM-L2-inputs (ELEV+GATE+MEM),9914,-0.0980344,1.42429,1.02434
+erosion:LT,"WIND (diagnostic: hourly 2010-25 wind, no gate)",9914,-0.0185688,1.37179,0.953774
+erosion:PBENCH,ELEV (land-only elevation),12696,0.0484358,2.23114,1.34757
+erosion:PBENCH,"GATE (tide-gated wave power, Marani alpha)",12696,0.000801502,2.2863,1.41952
+erosion:PBENCH,LOC-DOSE (SCAT-class dose),12696,0.0387875,2.24242,1.35502
+erosion:PBENCH,"LOC-ERO-CPRA (un-gated YV, a+bP)",12696,-1.45159,3.58122,3.00011
+erosion:PBENCH,"LOC-ERO-EVT (Everett gated, a+bP)",12696,-0.621312,2.91233,2.25637
+erosion:PBENCH,"LOC-ERO-VAL (Valentine alpha0, 0.8 m un-gated)",12696,0.0690852,2.2068,1.29152
+erosion:PBENCH,"LOC-SED (SSC, bulk density)",12696,0.0388702,2.24232,1.35484
+erosion:PBENCH,MEM (shared MEM),12696,0.0339501,2.24806,1.36226
+erosion:PBENCH,PM-L,12696,0.038758,2.24245,1.35506
+erosion:PBENCH,PM-L2,12696,-1.10972,3.32215,2.71296
+erosion:PBENCH,"PM-L2 [alt erosion law: Everett, gated]",12696,-0.439922,2.74459,2.05631
+erosion:PBENCH,PM-L2 [alt erosion law: Valentine],12696,0.0911587,2.18048,1.26865
+erosion:PBENCH,PM-L2-inputs (ELEV+GATE+MEM),12696,0.00632031,2.27998,1.41891
+erosion:PBENCH,"WIND (diagnostic: hourly 2010-25 wind, no gate)",12696,0.0277676,2.25524,1.36796
+erosion:T3cell,ELEV (land-only elevation),9821,-0.027773,1.21015,0.867965
+erosion:T3cell,"GATE (tide-gated wave power, Marani alpha)",9821,-0.255644,1.33759,0.974501
+erosion:T3cell,LOC-DOSE (SCAT-class dose),9821,-0.0942722,1.24869,0.887235
+erosion:T3cell,"LOC-ERO-CPRA (un-gated YV, a+bP)",9821,-2.50365,2.23435,1.80969
+erosion:T3cell,"LOC-ERO-EVT (Everett gated, a+bP)",9821,-1.13548,1.74437,1.40809
+erosion:T3cell,"LOC-ERO-VAL (Valentine alpha0, 0.8 m un-gated)",9821,0.126485,1.11565,0.746106
+erosion:T3cell,"LOC-SED (SSC, bulk density)",9821,-0.0851485,1.24347,0.88253
+erosion:T3cell,MEM (shared MEM),9821,-0.128653,1.26815,0.90436
+erosion:T3cell,PM-L,9821,-0.0944295,1.24878,0.887283
+erosion:T3cell,PM-L2,9821,-1.9507,2.05047,1.6546
+erosion:T3cell,"PM-L2 [alt erosion law: Everett, gated]",9821,-0.817935,1.60946,1.28029
+erosion:T3cell,PM-L2 [alt erosion law: Valentine],9821,0.154527,1.09759,0.738474
+erosion:T3cell,PM-L2-inputs (ELEV+GATE+MEM),9821,-0.245238,1.33204,0.977544
+erosion:T3cell,"WIND (diagnostic: hourly 2010-25 wind, no gate)",9821,-0.122349,1.26461,0.901317
+erosion:T3km,ELEV (land-only elevation),696,-0.147627,0.925831,0.726864
+erosion:T3km,"GATE (tide-gated wave power, Marani alpha)",696,-0.529039,1.06866,0.856557
+erosion:T3km,LOC-DOSE (SCAT-class dose),696,-0.253932,0.967761,0.75356
+erosion:T3km,"LOC-ERO-CPRA (un-gated YV, a+bP)",696,-3.97507,1.92766,1.70562
+erosion:T3km,"LOC-ERO-EVT (Everett gated, a+bP)",696,-1.94154,1.48224,1.27577
+erosion:T3km,"LOC-ERO-VAL (Valentine alpha0, 0.8 m un-gated)",696,0.110622,0.815032,0.567472
+erosion:T3km,"LOC-SED (SSC, bulk density)",696,-0.238832,0.961917,0.748369
+erosion:T3km,MEM (shared MEM),696,-0.320638,0.993169,0.774033
+erosion:T3km,PM-L,696,-0.254035,0.967801,0.753596
+erosion:T3km,PM-L2,696,-3.20335,1.77186,1.55083
+erosion:T3km,"PM-L2 [alt erosion law: Everett, gated]",696,-1.43433,1.34841,1.13875
+erosion:T3km,PM-L2 [alt erosion law: Valentine],696,0.159802,0.792177,0.560431
+erosion:T3km,PM-L2-inputs (ELEV+GATE+MEM),696,-0.518863,1.0651,0.85803
+erosion:T3km,"WIND (diagnostic: hourly 2010-25 wind, no gate)",696,-0.304274,0.986996,0.769804
+veg_xb2,ELEV (land-only elevation),6011,-8.22186,43.0316,36.3141
+veg_xb2,"HYD (observed hydrology, wlm)",6011,-9.67477,46.2975,40.9066
+veg_xb2,"HYDF (observed hydrology, flood duration)",6011,-7.49492,41.3008,34.5366
+veg_xb2,LOC-VEG-ICM (depth limit boundary),6011,-9.45113,45.81,40.1816
+veg_xb2,PM-L,6011,-8.26891,43.1412,36.5869
+veg_xb2,PM-L2,6011,-9.67477,46.2975,40.9066
+veg_xb2,PM-L2 [ICM boundary off = PM-L2-inputs + SED],6011,-9.67477,46.2975,40.9066
+veg_xb2,"PM-L2-inputs (HYD, fallback ELEV)",6011,-9.67477,46.2975,40.9066
+cbench_primary,PM-L,69,-1.41204,1.12444,0.92603
+cbench_primary,LOC-PAH (hopane-normalised k),69,-2.51017,1.35646,1.15987
+cbench_primary,LOC-DOSE (SCAT-class dose),69,-1.33159,1.10553,0.906023
+cbench_primary,"LOC-SED (SSC, bulk density)",69,-1.41204,1.12444,0.92603
+cbench_primary,PM-L2,69,-2.32874,1.32094,1.12107

@@ -566,12 +566,18 @@ DATASETS = [
          licence="US Government work (see SOURCE.md)", acquired="2026-12-11", method="scripts/v8_3_wis_features.py",
          checksums="see catalogue.csv", notes="save points 5-23 m depth, 4.6-127 km from cells; Te = 0.9 Tp approximation; W-hind columns are hindcast (outcome period)",
          used_by="X-LT7"),
-    dict(id="DER-V83-PM-PARAMS", role="derived", patterns=["data/external/v8_3_pm_params/*", "data/external/v8_3_pm2_params/*"],
+    dict(id="DER-V83-PM-PARAMS", role="derived", patterns=["data/external/v8_3_pm_params/*", "data/external/v8_3_pm2_params/*", "data/external/v8_3_pm4_params/*"],
          name="V8.3 X-PM coupled marsh simulator parameter tables (erosion/elevation: Marani 2011 edge-erosion coefficient, NOAA CO-OPS RSLR trends; vegetation/PAH/coupling: Alizad 2016 MEM, Nyman 2006, Silliman 2012, Zengel 2022, Mahmoudi 2013, Turner 2019) with verified/assumption flags",
          source="Published literature (DOIs in SOURCE.md, Crossref-checked); NOAA CO-OPS sea-level trends API",
          licence="citations and derived values; NOAA data public domain", acquired="2026-12-11", method="manual literature extraction (see SOURCE.md)",
          checksums="see catalogue.csv", notes="most parameters are labelled assumptions with ranges; MEM parabola is North Inlet SC, not Louisiana; frozen before comparison",
-         used_by="X-PM1, X-PM2, X-PM3"),
+         used_by="X-PM1, X-PM2, X-PM3, X-PM4"),
+    dict(id="DER-V83-PM4-INPUTS", role="derived", patterns=["data/external/v8_3_pm4_inputs/*"],
+         name="V8.3 X-PM4 simulator inputs: land-only CoNED platform elevation per cell and CRMS site (NAIP 2010 land mask), tide-gated onshore wave power per cell from CO-OPS hourly water level and wind",
+         source="USGS CoNED NGOM2; USDA NAIP 2010 via Planetary Computer; NOAA CO-OPS hourly water level and wind",
+         licence="public (see SOURCE.md)", acquired="2026-12-11", method="scripts/v8_3_pm4_download.py, scripts/v8_3_pm4_inputs.py",
+         checksums="see catalogue.csv", notes="2,891 land-only medians below -2 m (uncorrected); 1985-2009 and 1999-2008 runs use 2010-2014 forcing",
+         used_by="X-PM4"),
 ]
 
 
