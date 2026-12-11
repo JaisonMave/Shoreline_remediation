@@ -1,0 +1,347 @@
+{
+ "experiment": "X-PM5",
+ "decisions": [
+  "D19",
+  "D20"
+ ],
+ "stage": "complete",
+ "DEVIATIONS": [
+  "D1 (what is fitted, what is not): per endpoint at most 4 parameters; everything else stays at its X-PM4 / X-PM3 value.  Calibration rows are ALWAYS disjoint from validation rows (time period, basin, study or station); the optimiser and the start choice see only calibration rows.  No hyper-parameter, bound, start or row definition below was chosen by looking at a validation score.  Every base and endpoint is reported; negative R2 is reported as is.  Nothing is promoted; gates unchanged; not wired into the dashboard.",
+  "D2 (optimiser, identical everywhere): scipy.optimize.least_squares, method 'trf', bounds, parameters rescaled to the unit box u in [0,1] between their bounds, diff_step 2e-3, max_nfev 40, ftol 1e-8, xtol 1e-6; residual = prediction - calibration target; a fixed list of 5 starts in the unit box: the FROZEN value, then (0.15,...), (0.5,...), (0.85,...) and the alternating (0.85, 0.15, 0.85, 0.15); the fit with the LOWEST CALIBRATION loss (MSE; study-weighted MSE for B-BENCH) is kept, ties (within 1e-6 relative) resolved by list order (frozen first).  Parameters at a bound (within 1e-4 of the unit box edge) are flagged and reported.",
+  "D3 (bases): primary PM-L2 (X-PM4 all changes: ELEV, shared Alizad MEM, CPRA 2017 pooled retreat law R = a + b P, SED, DOSE, HYD, VEG-ICM, PAH hopane k, SCAT dose).  Secondary (post-selection, labelled as such): PM-L (X-PM1/X-PM3 frozen configuration, proxy elevation, window MEM for erosion, Alizad MEM for vegetation) and PM-L2 [Valentine] (erosion only; for vegetation, B-BENCH and C-BENCH the Valentine base IS PM-L2 and is not re-run).  The CPRA intercept (a, about 2.3 m/yr) is NOT calibrated (D20); with the CPRA law the calibrated model therefore cannot remove the intercept.",
+  "D4 (EROSION parameters, 4): (1) edge coefficient of the base's law: PM-L alpha (m2 yr-1 per W m-1), PM-L2 CPRA slope b (m yr-1 per W m-1), PM-L2 [Valentine] a dimensionless scale on the verified basin alpha0 values; (2) erodibility_gamma (vegetation-erosion coupling); (3) drown_rate_per_yr (drowning conversion rate); (4) ssc_mg_l (mineral suspended-sediment scale).  Bounds (fixed before fitting): PM-L alpha 0.0182-0.0546 (frozen PM table low/high); CPRA b 0.02-0.05 (min and max of the four verified class slopes); Valentine scale 0.5-2.0 (LABELLED ASSUMPTION: a factor-two envelope; the table gives no range for alpha0); gamma 0-2 and drown 0.005-0.1 (frozen PM table low/high); ssc 10-100 for PM-L (frozen PM table) and 5.6-42.4 for the PM-L2 bases (the table low/high of ssc_marsh_inorganic_flood_tide).",
+  "D5 (EROSION protocols and rows): HIST = USGS 1985-2009 cell loss rate (start land fraction hist_land_frac_1985, 24 steps, elevation shifted back by RSLR x 25 yr, power window 2010-2014 as in X-PM4); LANDSAT = Landsat 1999-2008 pre_rate (start hist_land_frac_1999, 9 steps).  (A) calibrate on HIST over ALL original-basin cells (12,696) plus ALL extra-basin cohort cells (Pontchartrain, Teche-Vermilion, Mermentau) with finite HIST start and target; validate on P-BENCH 2010-2015, LT 2010-2023, T3-cell, T3-1km and extra-basin T3 (the identical X-PM1/X-PM4 rows, asserted against the saved X-PM4 predictions).  (B, PRIMARY for comparison with the ML LOBO) for each held-out original basin: calibrate on HIST in the other two original basins + all extra-basin HIST cells and predict the held-out basin's post-2010 datasets (P-BENCH, LT, T3-cell, T3-1km), pooled over the three folds; (C, sensitivity) as (A) but calibrated on Landsat 1999-2008 instead of HIST (original + extra cells with finite start and target).  In (A) and (C) the calibration cells coincide spatially with the validation cells but never in time; the trained comparators are LOBO (spatially held out), so (A) vs comparators is NOT like-for-like; (B) is.",
+  "D6 (VEGETATION parameters): CRMS X-B2 pairs, PM-L2 vegetation configuration (observed hydrology with fallbacks, ICM depth-limit boundary; PM-L = proxy depth, no boundary).  Free set VA (4): (1) logistic regrowth rate r (bounds 0.88-1.46, table low/high), (2) salinity-stress S50 shift = one multiplier on all four class S50 values (bounds 2/3-4/3, the widest range keeping every class S50 inside its table low/high), (3) MEM optimum Dopt and (4) MEM half-width w of the symmetric Alizad parabola in relative depth (B = Bmax (1 - ((Dr - Dopt)/w)^2), Bmax fixed; the frozen a,b,c are reproduced exactly at Dopt = 0.13448, w = 0.54101); a pair counts as 2 so the cover scale is NOT fitted in VA.  Bounds: Dopt 0-0.5 (optimum not above MHW and not above MSL), w 0.1-1.0 (declared physical limits, not table values) AND, per row, the zero-biomass depth Dopt + w may not exceed the CPRA ICM 99.5th-percentile depth limit at the site salinity (DL(S)/TR + 0.5 in relative depth below MHW; rows without salinity are not capped) and is never above MHW (Dopt >= 0).  Sensitivity set VB (4, PM-L2 temporal only): r, cover scale (bounds 0.5-1.4 = PM table low/high of mem_bmax_kg_m2 around its 1.0), sshift, Dopt with w frozen.  Objective: MSE of the cover change dcover = cover(t+1) - cover(t).",
+  "D7 (VEGETATION protocols): temporal: calibrate on pairs with year_t1 <= 2017 and validate on year_t1 >= 2018 (the identical 2,599 rows of the X-B2 temporal protocol, asserted against results/v8_3_experiments/x_b2/heldout_predictions.csv; comparators A1 (R2 0.005) and F:HGBR_L1 (0.111) from that file on identical rows).  LOBO variant: for each CPRA basin calibrate on the other nine basins' pairs (all years) and predict the held-out basin; scored on all 6,011 pairs against the X-B2 LOBO A1 / F:HGBR_L1 / F:ExtraTrees.  OVERLAP FLAGS: the ICM depth limit was derived from CRMS 2010-2017, which overlaps the temporal calibration rows and (for PM-L2) every LOBO row; the temporal validation rows (>= 2018) do not overlap it.",
+  "D8 (B-BENCH): leave-one-study-out (LOSO) separately for each subset ('all': 9 studies, 'heavy': 4 studies), study-weighted MSE of lnRR on the training studies; free parameters (2): regrowth rate r (0.88-1.46) and the oil-dose scale: for PM-L2 the SCAT peak reduction of the subset's class (heavy 0.69-1.0, oiled_all 0.2-1.0, the table low/high), for PM-L the PAH EC50 (10-200 mg/kg, PM2 low/high).  Scored exactly as X-PM2/X-PM4 (study-weighted metrics versus M0, GB1-GB4 descriptive).",
+  "D9 (C-BENCH PAH): per frozen whole-station fold (5 folds), calibrate on the cells of the other four folds' stations (target: observed ln PAH change from t0, 'obs'), predict the held-out fold's cells; scored as X-C3 / X-PM4 on the 69 later intervals (primary) and the change scale (secondary), comparators C0, C1 (B_emp_fold), H0r unchanged, GC1-GC3 unchanged.  Free parameters (3): k_bio early (tau < 1.5 yr after the spill), k_bio late, and the mixing depth (burial dilution = accretion / depth; the 'burial scale').  The PM-L2 base uses ONE hopane-normalised rate (1.0 yr-1) in X-PM4; here it is split into two rates that both START at 1.0 (this reproduces PM-L2 exactly at the frozen start, asserted).  Bounds: k 0.3-3.0 (table range of the hopane-normalised rate) for PM-L2 and for PM-L late; PM-L early 2.78-4.58 (PM2 table low/high); mixing depth 0.01-0.05 m (PM2 table 1-5 cm).  Station-fold leakage: no cell of a held-out station enters its own fold's calibration.",
+  "D10 (statistics): sklearn R2/RMSE/MAE, bias (pred - obs), scipy Spearman; 90% cluster bootstrap (2000 draws, seed 0) with clusters = 2 km block (erosion), site (vegetation), study (B-BENCH) and station (C-BENCH); dR2 versus the uncalibrated base and versus the trained comparators on identical rows; gate analogues are descriptive only; an independent sklearn recompute from the saved prediction files is written.",
+  "D11 (comparators, nothing refit): erosion X-P0 E0/E2 OLS, X-LT5 E0 OLS and E8_nooil STACK, X-LT6 EPH HGBR_L1_Mono (training set b); vegetation X-B2 A1 and F HGBR_L1 / ExtraTrees (temporal and LOBO); B-BENCH M0; C-BENCH C0, C1, H0r.  No Texas outcome data (TXY), EVTHD or Refugio data were read."
+ ],
+ "bases": {
+  "primary": "PM-L2",
+  "secondary_post_selection": [
+   "PM-L",
+   "PM-L2 [Valentine] (erosion only)"
+  ]
+ },
+ "calibrated_parameters_per_endpoint": {
+  "erosion": [
+   "edge",
+   "gamma",
+   "drown",
+   "ssc"
+  ],
+  "vegetation_primary_VA": [
+   "r",
+   "sshift",
+   "dopt",
+   "w"
+  ],
+  "vegetation_sensitivity_VB": [
+   "r",
+   "cscale",
+   "sshift",
+   "dopt"
+  ],
+  "bbench": [
+   "r",
+   "dose_scale"
+  ],
+  "cbench": [
+   "k_early",
+   "k_late",
+   "mix_depth"
+  ]
+ },
+ "bounds": {
+  "erosion": {
+   "PM-L2": {
+    "edge": [
+     0.02,
+     0.05
+    ],
+    "gamma": [
+     0.0,
+     2.0
+    ],
+    "drown": [
+     0.005,
+     0.1
+    ],
+    "ssc": [
+     5.6,
+     42.4
+    ]
+   },
+   "PM-L": {
+    "edge": [
+     0.0182,
+     0.0546
+    ],
+    "gamma": [
+     0.0,
+     2.0
+    ],
+    "drown": [
+     0.005,
+     0.1
+    ],
+    "ssc": [
+     10.0,
+     100.0
+    ]
+   },
+   "PM-L2 [Valentine]": {
+    "edge": [
+     0.5,
+     2.0
+    ],
+    "gamma": [
+     0.0,
+     2.0
+    ],
+    "drown": [
+     0.005,
+     0.1
+    ],
+    "ssc": [
+     5.6,
+     42.4
+    ]
+   }
+  },
+  "veg": {
+   "r": [
+    0.88,
+    1.46
+   ],
+   "sshift": [
+    0.6666666666666666,
+    1.3333333333333333
+   ],
+   "dopt": [
+    0.0,
+    0.5
+   ],
+   "w": [
+    0.1,
+    1.0
+   ],
+   "cscale": [
+    0.5,
+    1.4
+   ]
+  },
+  "veg_sets": {
+   "VA": [
+    "r",
+    "sshift",
+    "dopt",
+    "w"
+   ],
+   "VB": [
+    "r",
+    "cscale",
+    "sshift",
+    "dopt"
+   ]
+  },
+  "pah": {
+   "k_early_PM-L2": [
+    0.3,
+    3.0
+   ],
+   "k_early_PM-L": [
+    2.78,
+    4.58
+   ],
+   "k_late": [
+    0.3,
+    3.0
+   ],
+   "mix_depth_m": [
+    0.01,
+    0.05
+   ]
+  },
+  "bbench": {
+   "r": [
+    0.88,
+    1.46
+   ],
+   "dose_PM-L2_heavy": [
+    0.69,
+    1.0
+   ],
+   "dose_PM-L2_all": [
+    0.2,
+    1.0
+   ],
+   "dose_PM-L_EC50": [
+    10.0,
+    200.0
+   ]
+  }
+ },
+ "objective": "MSE of the endpoint's own calibration target (study-weighted for B-BENCH)",
+ "optimiser": "scipy.optimize.least_squares method='trf' bounded; starts = frozen + 4 fixed unit-box starts; lowest calibration loss kept",
+ "row_definitions": {
+  "erosion_calibration_HIST_original": 12696,
+  "erosion_calibration_HIST_extra": 11595,
+  "erosion_calibration_LANDSAT_original": 12696,
+  "erosion_calibration_LANDSAT_extra": 11595,
+  "erosion_LOBO_calibration_HIST_original_by_heldout": {
+   "terrebonne": 8592,
+   "barataria": 7310,
+   "breton": 9490
+  },
+  "erosion_validation": {
+   "PBENCH": 12696,
+   "LT": 9914,
+   "T3cell": 9821,
+   "T3km": 696,
+   "EXTRA": 11595
+  },
+  "veg_temporal_calibration_pairs_t1_le_2017": 3412,
+  "veg_temporal_validation_pairs_t1_ge_2018": 2599,
+  "veg_LOBO_pairs_by_basin": {
+   "Terrebonne": 1288,
+   "Barataria": 973,
+   "Mermentau": 960,
+   "Calcasieu/Sabine": 837,
+   "Teche/Vermilion": 685,
+   "Pontchartrain": 536,
+   "Breton Sound": 362,
+   "Atchafalaya": 186,
+   "Mississippi River Delta": 166,
+   "Pearl": 18
+  },
+  "bbench_units": {
+   "all": 37,
+   "heavy": 22
+  },
+  "cbench_cells": 130,
+  "cbench_later_intervals": 69
+ },
+ "param_sha256": {
+  "v8_3_pm4_params/parameters.csv": "ff883cb465a2eb96da0f415ee9a65070ef0a67460bf9c58dcb27ff93d36a44cc",
+  "v8_3_pm_params/parameters.csv": "f601400f1b5994e91e93776c21bef6e742940684e76560f4b0cedc494786e495",
+  "v8_3_pm2_params/parameters.csv": "ae8fc747cd4148bdd2b8eed1ad5150418cc49e3fe71ff396fb89b2d5c97f673f"
+ },
+ "written_utc": "2026-12-11T07:02:49Z",
+ "runtime_s": 320.2,
+ "texas_evthd_refugio_used": false,
+ "params_at_bound_by_group": [
+  {
+   "endpoint": "bbench",
+   "base": "PM-L",
+   "protocol": "LOSO",
+   "n_params_at_bound": 25
+  },
+  {
+   "endpoint": "bbench",
+   "base": "PM-L2",
+   "protocol": "LOSO",
+   "n_params_at_bound": 6
+  },
+  {
+   "endpoint": "cbench",
+   "base": "PM-L",
+   "protocol": "station-fold",
+   "n_params_at_bound": 15
+  },
+  {
+   "endpoint": "cbench",
+   "base": "PM-L2",
+   "protocol": "station-fold",
+   "n_params_at_bound": 15
+  },
+  {
+   "endpoint": "erosion",
+   "base": "PM-L",
+   "protocol": "A",
+   "n_params_at_bound": 1
+  },
+  {
+   "endpoint": "erosion",
+   "base": "PM-L",
+   "protocol": "B",
+   "n_params_at_bound": 5
+  },
+  {
+   "endpoint": "erosion",
+   "base": "PM-L",
+   "protocol": "C",
+   "n_params_at_bound": 1
+  },
+  {
+   "endpoint": "erosion",
+   "base": "PM-L2",
+   "protocol": "A",
+   "n_params_at_bound": 4
+  },
+  {
+   "endpoint": "erosion",
+   "base": "PM-L2",
+   "protocol": "B",
+   "n_params_at_bound": 12
+  },
+  {
+   "endpoint": "erosion",
+   "base": "PM-L2",
+   "protocol": "C",
+   "n_params_at_bound": 3
+  },
+  {
+   "endpoint": "erosion",
+   "base": "PM-L2 [Valentine]",
+   "protocol": "A",
+   "n_params_at_bound": 1
+  },
+  {
+   "endpoint": "erosion",
+   "base": "PM-L2 [Valentine]",
+   "protocol": "B",
+   "n_params_at_bound": 4
+  },
+  {
+   "endpoint": "erosion",
+   "base": "PM-L2 [Valentine]",
+   "protocol": "C",
+   "n_params_at_bound": 2
+  },
+  {
+   "endpoint": "vegetation",
+   "base": "PM-L",
+   "protocol": "LOBO (VA)",
+   "n_params_at_bound": 21
+  },
+  {
+   "endpoint": "vegetation",
+   "base": "PM-L",
+   "protocol": "temporal (VA)",
+   "n_params_at_bound": 2
+  },
+  {
+   "endpoint": "vegetation",
+   "base": "PM-L2",
+   "protocol": "LOBO (VA)",
+   "n_params_at_bound": 16
+  },
+  {
+   "endpoint": "vegetation",
+   "base": "PM-L2",
+   "protocol": "temporal (VA)",
+   "n_params_at_bound": 2
+  },
+  {
+   "endpoint": "vegetation",
+   "base": "PM-L2",
+   "protocol": "temporal (VB)",
+   "n_params_at_bound": 2
+  }
+ ],
+ "independent_recompute_max_abs_R2_diff_erosion": 1.0685959646039578e-06,
+ "note": "No model is promoted; gates unchanged; not wired into dashboard or run_decision()."
+}

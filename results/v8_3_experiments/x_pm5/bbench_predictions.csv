@@ -1,0 +1,237 @@
+subset,unit,pred_lnRR,base,variant
+all,0,-0.000888548,PM-L2,PM-L2 uncalibrated
+all,1,-0.000274683,PM-L2,PM-L2 uncalibrated
+all,2,-0.0736578,PM-L2,PM-L2 uncalibrated
+all,3,-0.0736578,PM-L2,PM-L2 uncalibrated
+all,4,-0.0540712,PM-L2,PM-L2 uncalibrated
+all,5,-0.0540712,PM-L2,PM-L2 uncalibrated
+all,6,-0.0231082,PM-L2,PM-L2 uncalibrated
+all,7,-0.0231082,PM-L2,PM-L2 uncalibrated
+all,8,-0.00836097,PM-L2,PM-L2 uncalibrated
+all,9,-0.00836097,PM-L2,PM-L2 uncalibrated
+all,10,-0.000888548,PM-L2,PM-L2 uncalibrated
+all,11,-0.000274683,PM-L2,PM-L2 uncalibrated
+all,12,-0.0736578,PM-L2,PM-L2 uncalibrated
+all,13,-0.0540712,PM-L2,PM-L2 uncalibrated
+all,14,-0.0231082,PM-L2,PM-L2 uncalibrated
+all,15,-0.00836097,PM-L2,PM-L2 uncalibrated
+all,16,-0.00836097,PM-L2,PM-L2 uncalibrated
+all,17,-0.0736578,PM-L2,PM-L2 uncalibrated
+all,18,-0.0736578,PM-L2,PM-L2 uncalibrated
+all,19,-0.0540712,PM-L2,PM-L2 uncalibrated
+all,20,-0.0540712,PM-L2,PM-L2 uncalibrated
+all,21,-0.0231082,PM-L2,PM-L2 uncalibrated
+all,22,-0.0231082,PM-L2,PM-L2 uncalibrated
+all,23,-0.0540712,PM-L2,PM-L2 uncalibrated
+all,24,-0.0540712,PM-L2,PM-L2 uncalibrated
+all,25,-0.0231082,PM-L2,PM-L2 uncalibrated
+all,26,-0.0231082,PM-L2,PM-L2 uncalibrated
+all,27,-0.00836097,PM-L2,PM-L2 uncalibrated
+all,28,-0.00836097,PM-L2,PM-L2 uncalibrated
+all,29,-0.0540712,PM-L2,PM-L2 uncalibrated
+all,30,-0.0540712,PM-L2,PM-L2 uncalibrated
+all,31,-0.0540712,PM-L2,PM-L2 uncalibrated
+all,32,-0.0231082,PM-L2,PM-L2 uncalibrated
+all,33,-0.00836097,PM-L2,PM-L2 uncalibrated
+all,34,-0.00278971,PM-L2,PM-L2 uncalibrated
+all,35,-0.000888548,PM-L2,PM-L2 uncalibrated
+all,36,-0.000274683,PM-L2,PM-L2 uncalibrated
+heavy,0,-0.70757,PM-L2,PM-L2 uncalibrated
+heavy,1,-0.70757,PM-L2,PM-L2 uncalibrated
+heavy,2,-0.405087,PM-L2,PM-L2 uncalibrated
+heavy,3,-0.405087,PM-L2,PM-L2 uncalibrated
+heavy,4,-0.167787,PM-L2,PM-L2 uncalibrated
+heavy,5,-0.167787,PM-L2,PM-L2 uncalibrated
+heavy,6,-0.0594207,PM-L2,PM-L2 uncalibrated
+heavy,7,-0.0594207,PM-L2,PM-L2 uncalibrated
+heavy,8,-0.70757,PM-L2,PM-L2 uncalibrated
+heavy,9,-0.70757,PM-L2,PM-L2 uncalibrated
+heavy,10,-0.405087,PM-L2,PM-L2 uncalibrated
+heavy,11,-0.405087,PM-L2,PM-L2 uncalibrated
+heavy,12,-0.167787,PM-L2,PM-L2 uncalibrated
+heavy,13,-0.167787,PM-L2,PM-L2 uncalibrated
+heavy,14,-0.405087,PM-L2,PM-L2 uncalibrated
+heavy,15,-0.405087,PM-L2,PM-L2 uncalibrated
+heavy,16,-0.405087,PM-L2,PM-L2 uncalibrated
+heavy,17,-0.167787,PM-L2,PM-L2 uncalibrated
+heavy,18,-0.0594207,PM-L2,PM-L2 uncalibrated
+heavy,19,-0.0193796,PM-L2,PM-L2 uncalibrated
+heavy,20,-0.0060519,PM-L2,PM-L2 uncalibrated
+heavy,21,-0.00184332,PM-L2,PM-L2 uncalibrated
+all,0,-0.0173221,PM-L2,PM-L2 calibrated (LOSO)
+all,1,-0.00674119,PM-L2,PM-L2 calibrated (LOSO)
+all,2,-0.90974,PM-L2,PM-L2 calibrated (LOSO)
+all,3,-0.90974,PM-L2,PM-L2 calibrated (LOSO)
+all,4,-0.486855,PM-L2,PM-L2 calibrated (LOSO)
+all,5,-0.486855,PM-L2,PM-L2 calibrated (LOSO)
+all,6,-0.191836,PM-L2,PM-L2 calibrated (LOSO)
+all,7,-0.191836,PM-L2,PM-L2 calibrated (LOSO)
+all,8,-0.0641688,PM-L2,PM-L2 calibrated (LOSO)
+all,9,-0.0641688,PM-L2,PM-L2 calibrated (LOSO)
+all,10,-0.0188905,PM-L2,PM-L2 calibrated (LOSO)
+all,11,-0.00752197,PM-L2,PM-L2 calibrated (LOSO)
+all,12,-1.09031,PM-L2,PM-L2 calibrated (LOSO)
+all,13,-0.616878,PM-L2,PM-L2 calibrated (LOSO)
+all,14,-0.270183,PM-L2,PM-L2 calibrated (LOSO)
+all,15,-0.107844,PM-L2,PM-L2 calibrated (LOSO)
+all,16,-0.107844,PM-L2,PM-L2 calibrated (LOSO)
+all,17,-0.525533,PM-L2,PM-L2 calibrated (LOSO)
+all,18,-0.525533,PM-L2,PM-L2 calibrated (LOSO)
+all,19,-0.372309,PM-L2,PM-L2 calibrated (LOSO)
+all,20,-0.372309,PM-L2,PM-L2 calibrated (LOSO)
+all,21,-0.19806,PM-L2,PM-L2 calibrated (LOSO)
+all,22,-0.19806,PM-L2,PM-L2 calibrated (LOSO)
+all,23,-0.457108,PM-L2,PM-L2 calibrated (LOSO)
+all,24,-0.457108,PM-L2,PM-L2 calibrated (LOSO)
+all,25,-0.207029,PM-L2,PM-L2 calibrated (LOSO)
+all,26,-0.207029,PM-L2,PM-L2 calibrated (LOSO)
+all,27,-0.0810685,PM-L2,PM-L2 calibrated (LOSO)
+all,28,-0.0810685,PM-L2,PM-L2 calibrated (LOSO)
+all,29,-0.477226,PM-L2,PM-L2 calibrated (LOSO)
+all,30,-0.477226,PM-L2,PM-L2 calibrated (LOSO)
+all,31,-0.369247,PM-L2,PM-L2 calibrated (LOSO)
+all,32,-0.134563,PM-L2,PM-L2 calibrated (LOSO)
+all,33,-0.0415856,PM-L2,PM-L2 calibrated (LOSO)
+all,34,-0.011845,PM-L2,PM-L2 calibrated (LOSO)
+all,35,-0.00323137,PM-L2,PM-L2 calibrated (LOSO)
+all,36,-0.00085842,PM-L2,PM-L2 calibrated (LOSO)
+heavy,0,-1.50083,PM-L2,PM-L2 calibrated (LOSO)
+heavy,1,-1.50083,PM-L2,PM-L2 calibrated (LOSO)
+heavy,2,-0.738758,PM-L2,PM-L2 calibrated (LOSO)
+heavy,3,-0.738758,PM-L2,PM-L2 calibrated (LOSO)
+heavy,4,-0.267495,PM-L2,PM-L2 calibrated (LOSO)
+heavy,5,-0.267495,PM-L2,PM-L2 calibrated (LOSO)
+heavy,6,-0.0796552,PM-L2,PM-L2 calibrated (LOSO)
+heavy,7,-0.0796552,PM-L2,PM-L2 calibrated (LOSO)
+heavy,8,-0.941029,PM-L2,PM-L2 calibrated (LOSO)
+heavy,9,-0.941029,PM-L2,PM-L2 calibrated (LOSO)
+heavy,10,-0.619012,PM-L2,PM-L2 calibrated (LOSO)
+heavy,11,-0.619012,PM-L2,PM-L2 calibrated (LOSO)
+heavy,12,-0.333433,PM-L2,PM-L2 calibrated (LOSO)
+heavy,13,-0.333433,PM-L2,PM-L2 calibrated (LOSO)
+heavy,14,-0.781474,PM-L2,PM-L2 calibrated (LOSO)
+heavy,15,-0.781474,PM-L2,PM-L2 calibrated (LOSO)
+heavy,16,-0.524596,PM-L2,PM-L2 calibrated (LOSO)
+heavy,17,-0.18872,PM-L2,PM-L2 calibrated (LOSO)
+heavy,18,-0.057161,PM-L2,PM-L2 calibrated (LOSO)
+heavy,19,-0.0159467,PM-L2,PM-L2 calibrated (LOSO)
+heavy,20,-0.00427533,PM-L2,PM-L2 calibrated (LOSO)
+heavy,21,-0.00112026,PM-L2,PM-L2 calibrated (LOSO)
+all,0,-2.44414e-07,PM-L,PM-L uncalibrated
+all,1,0,PM-L,PM-L uncalibrated
+all,2,-0.000327121,PM-L,PM-L uncalibrated
+all,3,-0.000327121,PM-L,PM-L uncalibrated
+all,4,-9.68478e-05,PM-L,PM-L uncalibrated
+all,5,-9.68478e-05,PM-L,PM-L uncalibrated
+all,6,-2.74594e-05,PM-L,PM-L uncalibrated
+all,7,-2.74594e-05,PM-L,PM-L uncalibrated
+all,8,-7.57448e-06,PM-L,PM-L uncalibrated
+all,9,-7.57448e-06,PM-L,PM-L uncalibrated
+all,10,-2.44414e-07,PM-L,PM-L uncalibrated
+all,11,0,PM-L,PM-L uncalibrated
+all,12,-0.000327121,PM-L,PM-L uncalibrated
+all,13,-9.68478e-05,PM-L,PM-L uncalibrated
+all,14,-2.74594e-05,PM-L,PM-L uncalibrated
+all,15,-7.57448e-06,PM-L,PM-L uncalibrated
+all,16,-7.57448e-06,PM-L,PM-L uncalibrated
+all,17,-0.000327121,PM-L,PM-L uncalibrated
+all,18,-0.000327121,PM-L,PM-L uncalibrated
+all,19,-9.68478e-05,PM-L,PM-L uncalibrated
+all,20,-9.68478e-05,PM-L,PM-L uncalibrated
+all,21,-2.74594e-05,PM-L,PM-L uncalibrated
+all,22,-2.74594e-05,PM-L,PM-L uncalibrated
+all,23,-9.68478e-05,PM-L,PM-L uncalibrated
+all,24,-9.68478e-05,PM-L,PM-L uncalibrated
+all,25,-2.74594e-05,PM-L,PM-L uncalibrated
+all,26,-2.74594e-05,PM-L,PM-L uncalibrated
+all,27,-7.57448e-06,PM-L,PM-L uncalibrated
+all,28,-7.57448e-06,PM-L,PM-L uncalibrated
+all,29,-9.68478e-05,PM-L,PM-L uncalibrated
+all,30,-9.68478e-05,PM-L,PM-L uncalibrated
+all,31,-9.68478e-05,PM-L,PM-L uncalibrated
+all,32,-2.74594e-05,PM-L,PM-L uncalibrated
+all,33,-7.57448e-06,PM-L,PM-L uncalibrated
+all,34,-1.87686e-06,PM-L,PM-L uncalibrated
+all,35,-2.44414e-07,PM-L,PM-L uncalibrated
+all,36,0,PM-L,PM-L uncalibrated
+heavy,0,-0.000451445,PM-L,PM-L uncalibrated
+heavy,1,-0.000451445,PM-L,PM-L uncalibrated
+heavy,2,-0.000133771,PM-L,PM-L uncalibrated
+heavy,3,-0.000133771,PM-L,PM-L uncalibrated
+heavy,4,-3.80408e-05,PM-L,PM-L uncalibrated
+heavy,5,-3.80408e-05,PM-L,PM-L uncalibrated
+heavy,6,-1.06063e-05,PM-L,PM-L uncalibrated
+heavy,7,-1.06063e-05,PM-L,PM-L uncalibrated
+heavy,8,-0.000451445,PM-L,PM-L uncalibrated
+heavy,9,-0.000451445,PM-L,PM-L uncalibrated
+heavy,10,-0.000133771,PM-L,PM-L uncalibrated
+heavy,11,-0.000133771,PM-L,PM-L uncalibrated
+heavy,12,-3.80408e-05,PM-L,PM-L uncalibrated
+heavy,13,-3.80408e-05,PM-L,PM-L uncalibrated
+heavy,14,-0.000133771,PM-L,PM-L uncalibrated
+heavy,15,-0.000133771,PM-L,PM-L uncalibrated
+heavy,16,-0.000133771,PM-L,PM-L uncalibrated
+heavy,17,-3.80408e-05,PM-L,PM-L uncalibrated
+heavy,18,-1.06063e-05,PM-L,PM-L uncalibrated
+heavy,19,-2.74552e-06,PM-L,PM-L uncalibrated
+heavy,20,-4.93293e-07,PM-L,PM-L uncalibrated
+heavy,21,0,PM-L,PM-L uncalibrated
+all,0,-5.81934e-06,PM-L,PM-L calibrated (LOSO)
+all,1,-1.03585e-06,PM-L,PM-L calibrated (LOSO)
+all,2,-0.00881973,PM-L,PM-L calibrated (LOSO)
+all,3,-0.00881973,PM-L,PM-L calibrated (LOSO)
+all,4,-0.0021383,PM-L,PM-L calibrated (LOSO)
+all,5,-0.0021383,PM-L,PM-L calibrated (LOSO)
+all,6,-0.000496807,PM-L,PM-L calibrated (LOSO)
+all,7,-0.000496807,PM-L,PM-L calibrated (LOSO)
+all,8,-0.000115095,PM-L,PM-L calibrated (LOSO)
+all,9,-0.000115095,PM-L,PM-L calibrated (LOSO)
+all,10,-5.81934e-06,PM-L,PM-L calibrated (LOSO)
+all,11,-1.03585e-06,PM-L,PM-L calibrated (LOSO)
+all,12,-0.00880378,PM-L,PM-L calibrated (LOSO)
+all,13,-0.00214626,PM-L,PM-L calibrated (LOSO)
+all,14,-0.000501482,PM-L,PM-L calibrated (LOSO)
+all,15,-0.000115095,PM-L,PM-L calibrated (LOSO)
+all,16,-0.000115095,PM-L,PM-L calibrated (LOSO)
+all,17,-0.00658866,PM-L,PM-L calibrated (LOSO)
+all,18,-0.00658866,PM-L,PM-L calibrated (LOSO)
+all,19,-0.00282016,PM-L,PM-L calibrated (LOSO)
+all,20,-0.00282016,PM-L,PM-L calibrated (LOSO)
+all,21,-0.00117059,PM-L,PM-L calibrated (LOSO)
+all,22,-0.00117059,PM-L,PM-L calibrated (LOSO)
+all,23,-0.0021383,PM-L,PM-L calibrated (LOSO)
+all,24,-0.0021383,PM-L,PM-L calibrated (LOSO)
+all,25,-0.000496807,PM-L,PM-L calibrated (LOSO)
+all,26,-0.000496807,PM-L,PM-L calibrated (LOSO)
+all,27,-0.000115095,PM-L,PM-L calibrated (LOSO)
+all,28,-0.000115095,PM-L,PM-L calibrated (LOSO)
+all,29,-0.0021383,PM-L,PM-L calibrated (LOSO)
+all,30,-0.0021383,PM-L,PM-L calibrated (LOSO)
+all,31,-0.0021383,PM-L,PM-L calibrated (LOSO)
+all,32,-0.000496807,PM-L,PM-L calibrated (LOSO)
+all,33,-0.000115095,PM-L,PM-L calibrated (LOSO)
+all,34,-2.64161e-05,PM-L,PM-L calibrated (LOSO)
+all,35,-5.81934e-06,PM-L,PM-L calibrated (LOSO)
+all,36,-1.03585e-06,PM-L,PM-L calibrated (LOSO)
+heavy,0,-0.0121487,PM-L,PM-L calibrated (LOSO)
+heavy,1,-0.0121487,PM-L,PM-L calibrated (LOSO)
+heavy,2,-0.0029494,PM-L,PM-L calibrated (LOSO)
+heavy,3,-0.0029494,PM-L,PM-L calibrated (LOSO)
+heavy,4,-0.000685591,PM-L,PM-L calibrated (LOSO)
+heavy,5,-0.000685591,PM-L,PM-L calibrated (LOSO)
+heavy,6,-0.000158963,PM-L,PM-L calibrated (LOSO)
+heavy,7,-0.000158963,PM-L,PM-L calibrated (LOSO)
+heavy,8,-0.00907916,PM-L,PM-L calibrated (LOSO)
+heavy,9,-0.00907916,PM-L,PM-L calibrated (LOSO)
+heavy,10,-0.00388913,PM-L,PM-L calibrated (LOSO)
+heavy,11,-0.00388913,PM-L,PM-L calibrated (LOSO)
+heavy,12,-0.00161491,PM-L,PM-L calibrated (LOSO)
+heavy,13,-0.00161491,PM-L,PM-L calibrated (LOSO)
+heavy,14,-0.0029494,PM-L,PM-L calibrated (LOSO)
+heavy,15,-0.0029494,PM-L,PM-L calibrated (LOSO)
+heavy,16,-0.0029494,PM-L,PM-L calibrated (LOSO)
+heavy,17,-0.000685591,PM-L,PM-L calibrated (LOSO)
+heavy,18,-0.000158963,PM-L,PM-L calibrated (LOSO)
+heavy,19,-3.66052e-05,PM-L,PM-L calibrated (LOSO)
+heavy,20,-8.18573e-06,PM-L,PM-L calibrated (LOSO)
+heavy,21,-1.58542e-06,PM-L,PM-L calibrated (LOSO)

@@ -190,3 +190,79 @@ units. The CIs include 0 and GB1 fails.
 erosion laws disagree with one another by 5–25×. Louisiana has no published biomass–elevation curve. The DWH
 biodegradation rate separated from export is unavailable. X-PM5 calibrates a few parameters on independent periods
 (D19).
+
+## 7. Calibration on independent periods (X-PM5, pre-registered D19 and D20)
+Code: `validation/v8_3_x_pm5.py`. Outputs: `results/v8_3_experiments/x_pm5/`. Tests: `tests/test_v8_3_x_pm5.py`
+(12 passed).
+
+**Method**
+- At most 4 parameters per endpoint, bounded by the literature ranges. Fitted with bounded least squares from 5 fixed
+  starts, the frozen value first.
+- Calibration rows never overlap validation rows.
+
+**Bases**
+- PM-L2 (primary, registered).
+- PM-L and PM-L2 with the Valentine erosion law (secondary, post-selection, D20).
+
+**Erosion** (protocol B: calibrate on USGS 1985–2009 in the other basins, predict post-2010 in the held-out basin; R²
+uncalibrated → calibrated)
+
+| Base | P-BENCH | LT | T3-cell | T3-1 km |
+|---|---|---|---|---|
+| PM-L2 | −1.11 → −0.56 | −1.88 → −1.02 | −1.95 → −1.04 | −3.20 → −1.77 |
+| PM-L | 0.039 → 0.076 | 0.003 → 0.089 | −0.094 → 0.022 | −0.254 → −0.050 |
+| PM-L2, Valentine law | 0.091 → 0.079 | 0.174 → 0.133 | 0.155 → 0.090 | 0.160 → 0.047 |
+| Trained comparator | 0.118 (E2 OLS) | 0.184 | 0.203 | 0.206 |
+
+- **PM-L2:** every calibrated parameter sits at the bound that reduces erosion. The unregistered CPRA intercept keeps
+  the bias positive (+1.1 to +1.7).
+- **Valentine law:** calibrating on 1985–2009 lowers its post-2010 skill on the original basins. It improves only the
+  extra basins (−0.076 → +0.053, protocol A).
+- **Landsat 1999–2008 calibration (protocol C):** Valentine reaches LT 0.182 and T3-1 km 0.190. These are the best
+  simulator values, but they still do not exceed the trained models on identical rows.
+- **Against trained models (protocol B, identical rows):** no simulator beats them. The Valentine base roughly equals E0
+  OLS (LT +0.039 [0.013, 0.066]) and sits 0.05–0.16 below the stacked and boosted models.
+
+**Vegetation** (CRMS cover change)
+
+| Protocol | Base | R², uncalibrated → calibrated | Trained comparators |
+|---|---|---|---|
+| Temporal: calibrate t+1 ≤ 2017, validate ≥ 2018 | PM-L2 | −11.4 → −6.56 | A1 0.005, F HGBR 0.111 |
+| Temporal | PM-L | −9.35 → −2.89 | A1 0.005, F HGBR 0.111 |
+| LOBO | PM-L2 | −9.68 → −5.47 | A1 0.143 |
+| LOBO | PM-L | −8.27 → −2.73 | A1 0.143 |
+
+Parameters reach their bounds and the strong negative bias remains. The MEM structure cannot represent Louisiana cover
+dynamics.
+
+**B-BENCH** (leave-one-study-out, study-weighted RMSE)
+
+| Base | Subset | RMSE uncalibrated → calibrated | M0 |
+|---|---|---|---|
+| PM-L2 | All | 0.629 → 0.601 | 0.648 |
+| PM-L2 | Heavy | 0.725 → 0.764 | 0.747 |
+
+GB1 fails in every case.
+
+**C-BENCH** (later intervals, calibration on the training-fold stations)
+
+| Model | R² |
+|---|---|
+| PM-L2, uncalibrated | −2.33 |
+| PM-L2, calibrated | −0.003 |
+| PM-L, calibrated | −0.039 |
+| C1 | 0.016 |
+| H0r | 0.040 |
+
+Calibrated PM-L2 is indistinguishable from C1 (ΔR² −0.019 [−0.063, 0.020]), with every parameter at its bound: slow
+decay (0.3 yr⁻¹) and the deepest mixing. GC1 fails.
+
+**Checks.** The orchestrator recomputed the erosion and C-BENCH R² with sklearn, and they match.
+
+**Reading**
+- Calibration on independent periods repairs gross misfits, but it does not make the mechanistic simulator competitive.
+  The best simulator configuration is roughly at the level of a simple linear baseline for erosion. It is at parity with
+  a no-skill comparator for PAH, and far below baseline for vegetation.
+- Calibrated parameters pile up at their bounds. This shows structural mismatch rather than parameter uncertainty.
+- The data and process knowledge needed are those listed in §5.
+- Nothing is promoted, and the simulator stays outside the dashboard and the decision pathway.

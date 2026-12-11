@@ -1,0 +1,16 @@
+protocol,base,set,variant,n,R2,RMSE,MAE,bias,spearman,R2_lo90,R2_hi90,comparator,dR2_vs_uncalibrated,dR2_vs_uncalibrated_lo90,dR2_vs_uncalibrated_hi90,dR2_vs_X-B2 A1 (temporal),dR2_vs_X-B2 A1 (temporal)_lo90,dR2_vs_X-B2 A1 (temporal)_hi90,dR2_vs_X-B2 F:HGBR_L1 (temporal),dR2_vs_X-B2 F:HGBR_L1 (temporal)_lo90,dR2_vs_X-B2 F:HGBR_L1 (temporal)_hi90,dR2_vs_X-B2 A1 (LOBO),dR2_vs_X-B2 A1 (LOBO)_lo90,dR2_vs_X-B2 A1 (LOBO)_hi90,dR2_vs_X-B2 F:HGBR_L1 (LOBO),dR2_vs_X-B2 F:HGBR_L1 (LOBO)_lo90,dR2_vs_X-B2 F:HGBR_L1 (LOBO)_hi90,dR2_vs_X-B2 F:ExtraTrees (LOBO),dR2_vs_X-B2 F:ExtraTrees (LOBO)_lo90,dR2_vs_X-B2 F:ExtraTrees (LOBO)_hi90
+temporal,PM-L2,VA,PM-L2 uncalibrated,2599,-11.3772,47.0213,41.591,-38.1062,0.167586,-12.7544,-10.1195,,,,,,,,,,,,,,,,,,,
+temporal,PM-L2,VA,"PM-L2 calibrated (VA, temporal)",2599,-6.5573,36.7423,30.7758,-25.2722,0.129533,-7.43691,-5.76878,,4.81989,4.25834,5.42013,-6.56257,-7.44478,-5.78209,-6.66853,-7.55058,-5.89089,,,,,,,,,
+temporal,PM-L2,VB,PM-L2 uncalibrated,2599,-11.3772,47.0213,41.591,-38.1062,0.167586,-12.7544,-10.1195,,,,,,,,,,,,,,,,,,,
+temporal,PM-L2,VB,"PM-L2 calibrated (VB, temporal)",2599,-7.65909,39.3296,34.6869,-30.6707,0.167834,-8.60452,-6.80048,,3.7181,3.31466,4.15563,-7.66436,-8.60297,-6.80963,-7.77032,-8.70919,-6.90081,,,,,,,,,
+temporal,(trained),,"COMPARATOR (trained, saved): X-B2 A1 (temporal)",2599,0.00526773,13.3302,9.83467,0.658471,0.321232,,,X-B2 A1 (temporal),,,,,,,,,,,,,,,,,,
+temporal,(trained),,"COMPARATOR (trained, saved): X-B2 F:HGBR_L1 (temporal)",2599,0.111225,12.6003,9.21815,1.21769,0.320968,,,X-B2 F:HGBR_L1 (temporal),,,,,,,,,,,,,,,,,,
+LOBO,PM-L2,VA,PM-L2 uncalibrated,6011,-9.67477,46.2975,40.9066,-36.857,0.223145,-10.5696,-8.81784,,,,,,,,,,,,,,,,,,,
+LOBO,PM-L2,VA,"PM-L2 calibrated (VA, LOBO)",6011,-5.47326,36.0529,30.1186,-24.4474,0.173162,-6.04492,-4.92847,,4.20151,3.80614,4.63939,,,,,,,-5.61609,-6.18283,-5.07433,-5.65778,-6.22434,-5.1124,-5.65729,-6.22325,-5.1104
+LOBO,(trained),,"COMPARATOR (trained, saved): X-B2 A1 (LOBO)",6011,0.142831,13.1193,9.66413,0.060151,0.383804,,,pred_A1,,,,,,,,,,,,,,,,,,
+LOBO,(trained),,"COMPARATOR (trained, saved): X-B2 F:HGBR_L1 (LOBO)",6011,0.184515,12.7964,9.31204,1.03612,0.40139,,,pred_F:HGBR_L1,,,,,,,,,,,,,,,,,,
+LOBO,(trained),,"COMPARATOR (trained, saved): X-B2 F:ExtraTrees (LOBO)",6011,0.184026,12.8002,9.41278,0.195478,0.39594,,,pred_F:ExtraTrees,,,,,,,,,,,,,,,,,,
+temporal,PM-L,VA,PM-L uncalibrated,2599,-9.35218,43.003,36.2285,-29.1558,0.137221,-10.7294,-8.10616,,,,,,,,,,,,,,,,,,,
+temporal,PM-L,VA,"PM-L calibrated (VA, temporal)",2599,-2.88633,26.3483,19.4497,-8.40802,0.165045,-3.50312,-2.33218,,6.46585,5.50409,7.51898,-2.8916,-3.49509,-2.35201,-2.99756,-3.60445,-2.45879,,,,,,,,,
+LOBO,PM-L,VA,PM-L uncalibrated,6011,-8.26891,43.1412,36.5869,-29.5214,0.176958,-9.24971,-7.31519,,,,,,,,,,,,,,,,,,,
+LOBO,PM-L,VA,"PM-L calibrated (VA, LOBO)",6011,-2.7264,27.3542,20.2875,-8.9445,0.192582,-3.23657,-2.2513,,5.5425,4.75894,6.36519,,,,,,,-2.86923,-3.37386,-2.39995,-2.91092,-3.41818,-2.4405,-2.91043,-3.41771,-2.43786

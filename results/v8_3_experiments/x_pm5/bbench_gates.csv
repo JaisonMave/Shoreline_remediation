@@ -1,0 +1,9 @@
+subset,rmse_study_minus_M0,lo90,hi90,GB1,GB2_heavy,GB3_studies_worse,GB3,GB4_finite,note,base,variant
+all,-0.0185728,-0.152951,0.0698875,False,,4,False,True,descriptive for a scenario simulator; no model is promoted,PM-L2,PM-L2 uncalibrated
+heavy,-0.0218424,-0.0938743,0.0584447,False,False,1,True,True,descriptive for a scenario simulator; no model is promoted,PM-L2,PM-L2 uncalibrated
+all,-0.0466454,-0.152626,0.0595977,False,,4,False,True,descriptive for a scenario simulator; no model is promoted,PM-L2,PM-L2 calibrated (LOSO)
+heavy,0.0161967,-0.0722163,0.140394,False,False,3,True,True,descriptive for a scenario simulator; no model is promoted,PM-L2,PM-L2 calibrated (LOSO)
+all,0.000948732,-0.138606,0.094887,False,,4,False,True,descriptive for a scenario simulator; no model is promoted,PM-L,PM-L uncalibrated
+heavy,0.180125,0.126638,0.24423,False,False,3,True,True,descriptive for a scenario simulator; no model is promoted,PM-L,PM-L uncalibrated
+all,-0.000272024,-0.13913,0.0933357,False,,4,False,True,descriptive for a scenario simulator; no model is promoted,PM-L,PM-L calibrated (LOSO)
+heavy,0.177548,0.123429,0.242806,False,False,3,True,True,descriptive for a scenario simulator; no model is promoted,PM-L,PM-L calibrated (LOSO)

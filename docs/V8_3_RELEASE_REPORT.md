@@ -148,6 +148,8 @@ model, and the data show why 0.7 is not attainable for this target.
 | X-LT6 | Extra Louisiana training basins (Pontchartrain, Teche-Vermilion, Mermentau; training only, scored on the original three) | HGBR gains +0.05 (CI excludes 0); best T3-cell transfer R² 0.203 (E2 + F1–F3 + history, HGBR), about 31% of the ceiling; no gain for ExtraTrees or the stack; post-selection, not promoted |
 | X-LT7 | WIS offshore wave climate (1980–2009 forecast-time; 2010–2025 hindcast) | No gain: ΔR² within ±0.005 on T3-cell, negative at 1 km; interval panel R² ≈ 0 |
 | X-PM1–3 | Coupled mechanistic simulation of erosion, vegetation and PAH, literature-fixed parameters, no fitting (docs/V8_3_PROCESS_SIMULATION.md) | Erosion R² −0.25 to 0.07 across seven datasets (Spearman 0.29–0.51, under-predicts); CRMS vegetation R² −8.3; C-BENCH PAH R² −1.41; frozen process_model_v3 −0.033; below every trained comparator |
+| X-PM4 | Simulator with land-only elevation, tide-gated waves and local Louisiana parameters (no fitting) | Registered PM-L2 regresses (T3-cell −1.95); Valentine erosion law alternative 0.155 (post-selection); vegetation −9.7; PAH −2.3 |
+| X-PM5 | Simulator calibrated on independent periods (≤4 parameters, literature bounds) | Erosion best ≈ E0 OLS level (Valentine LT 0.13–0.18), below trained models; vegetation −2.7 to −6.6; PAH −0.003 vs C1 0.016 with parameters at bounds |
 | X-C2 | Station process features for PAH decline | Later-interval R² ≤ 0.016 for all models; no gain |
 | X-C3 | Hierarchical measurement-error PAH decay | Later-interval R² 0.040 (H0r) vs C1 0.016; skill is noise correction only; features hurt; GC1 fails |
 | X-B1 | Vegetation site features | BLOCKED: 2 of 9 studies have documented coordinates |

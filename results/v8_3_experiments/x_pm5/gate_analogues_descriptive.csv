@@ -1,0 +1,43 @@
+endpoint,protocol,base,dataset,R2,analogue_R2_positive,analogue_dR2_vs_uncalibrated_lo90_positive
+erosion,A,PM-L2,PBENCH,-0.5641956399871164,False,True
+erosion,A,PM-L2,LT,-1.023105461846039,False,True
+erosion,A,PM-L2,T3cell,-1.0408655814708316,False,True
+erosion,A,PM-L2,T3km,-1.76745794729037,False,True
+erosion,A,PM-L2,EXTRA,-1.2406361184784984,False,True
+erosion,C,PM-L2,PBENCH,-0.5642499980103024,False,True
+erosion,C,PM-L2,LT,-1.0237727257360532,False,True
+erosion,C,PM-L2,T3cell,-1.0415542409505738,False,True
+erosion,C,PM-L2,T3km,-1.7682050588597908,False,True
+erosion,C,PM-L2,EXTRA,-1.241225325139815,False,True
+erosion,B,PM-L2,PBENCH,-0.5641956399871157,False,True
+erosion,B,PM-L2,LT,-1.0231054618460393,False,True
+erosion,B,PM-L2,T3cell,-1.0408655814708325,False,True
+erosion,B,PM-L2,T3km,-1.7674579472903709,False,True
+erosion,A,PM-L,PBENCH,0.07772223814913093,True,True
+erosion,A,PM-L,LT,0.09379375301954551,True,True
+erosion,A,PM-L,T3cell,0.029046248556606313,True,True
+erosion,A,PM-L,T3km,-0.03880101131335012,False,True
+erosion,A,PM-L,EXTRA,0.06183473801394235,True,False
+erosion,C,PM-L,PBENCH,0.09308944090776494,True,True
+erosion,C,PM-L,LT,0.11961543080274473,True,True
+erosion,C,PM-L,T3cell,0.06460433759527795,True,True
+erosion,C,PM-L,T3km,0.062034399222645975,True,True
+erosion,C,PM-L,EXTRA,0.021999522356773382,True,False
+erosion,B,PM-L,PBENCH,0.07601234863724937,True,True
+erosion,B,PM-L,LT,0.08934108440343791,True,True
+erosion,B,PM-L,T3cell,0.021713743083107917,True,True
+erosion,B,PM-L,T3km,-0.05012520439788126,False,True
+erosion,A,PM-L2 [Valentine],PBENCH,0.0804711229952465,True,False
+erosion,A,PM-L2 [Valentine],LT,0.13706979206632608,True,False
+erosion,A,PM-L2 [Valentine],T3cell,0.09645801189932657,True,False
+erosion,A,PM-L2 [Valentine],T3km,0.05766851805073814,True,False
+erosion,A,PM-L2 [Valentine],EXTRA,0.05302645089645264,True,True
+erosion,C,PM-L2 [Valentine],PBENCH,0.09940441091036689,True,False
+erosion,C,PM-L2 [Valentine],LT,0.18193013225715482,True,False
+erosion,C,PM-L2 [Valentine],T3cell,0.15389733142258666,True,False
+erosion,C,PM-L2 [Valentine],T3km,0.18952327692830495,True,False
+erosion,C,PM-L2 [Valentine],EXTRA,0.015262320228625503,True,True
+erosion,B,PM-L2 [Valentine],PBENCH,0.07859183202186859,True,False
+erosion,B,PM-L2 [Valentine],LT,0.1326845502752,True,False
+erosion,B,PM-L2 [Valentine],T3cell,0.09002951543667259,True,False
+erosion,B,PM-L2 [Valentine],T3km,0.04675348766856213,True,False

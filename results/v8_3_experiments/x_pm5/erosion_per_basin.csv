@@ -1,0 +1,253 @@
+protocol,base,dataset,variant,basin,n,R2,RMSE,MAE,bias,spearman
+A,PM-L2,PBENCH,PM-L2 uncalibrated,barataria,5386,-1.01103,3.50624,2.85167,2.54406,0.225395
+A,PM-L2,PBENCH,PM-L2 uncalibrated,breton,3206,-1.38325,3.4228,2.84926,2.63941,0.203846
+A,PM-L2,PBENCH,PM-L2 uncalibrated,terrebonne,4104,-1.11246,2.97602,2.42443,2.18697,0.250918
+A,PM-L2,PBENCH,PM-L2 calibrated (A),barataria,5386,-0.596075,3.12363,2.42435,1.9299,0.474442
+A,PM-L2,PBENCH,PM-L2 calibrated (A),breton,3206,-0.627819,2.82878,2.1512,1.7791,0.409309
+A,PM-L2,PBENCH,PM-L2 calibrated (A),terrebonne,4104,-0.492683,2.50164,1.92194,1.45853,0.496313
+A,PM-L2,LT,PM-L2 uncalibrated,barataria,4250,-1.36389,2.26496,1.80269,1.6763,0.0960292
+A,PM-L2,LT,PM-L2 uncalibrated,breton,2468,-3.57851,2.45658,2.05333,2.03106,0.0890765
+A,PM-L2,LT,PM-L2 uncalibrated,terrebonne,3196,-1.79453,2.2438,1.77576,1.69025,0.0878284
+A,PM-L2,LT,PM-L2 calibrated (A),barataria,4250,-0.858953,2.00854,1.60142,1.36143,0.286877
+A,PM-L2,LT,PM-L2 calibrated (A),breton,2468,-1.78827,1.91706,1.56623,1.49754,0.237131
+A,PM-L2,LT,PM-L2 calibrated (A),terrebonne,3196,-0.882549,1.84163,1.4453,1.25397,0.296597
+A,PM-L2,T3cell,PM-L2 uncalibrated,barataria,4304,-1.40114,2.03572,1.6397,1.4575,0.068805
+A,PM-L2,T3cell,PM-L2 uncalibrated,breton,2540,-4.2989,2.19478,1.81975,1.80084,0.0846885
+A,PM-L2,T3cell,PM-L2 uncalibrated,terrebonne,2977,-1.70752,1.94135,1.53522,1.42924,0.166412
+A,PM-L2,T3cell,PM-L2 calibrated (A),barataria,4304,-0.886567,1.80446,1.45803,1.20054,0.22131
+A,PM-L2,T3cell,PM-L2 calibrated (A),breton,2540,-2.11215,1.68201,1.38457,1.33312,0.232004
+A,PM-L2,T3cell,PM-L2 calibrated (A),terrebonne,2977,-0.775952,1.57229,1.24727,1.04378,0.340424
+A,PM-L2,T3km,PM-L2 uncalibrated,barataria,290,-1.99009,1.71467,1.45095,1.37685,-0.0057885
+A,PM-L2,T3km,PM-L2 uncalibrated,breton,214,-6.83461,1.97877,1.80356,1.8027,-0.110998
+A,PM-L2,T3km,PM-L2 uncalibrated,terrebonne,192,-3.1901,1.60489,1.41999,1.39127,0.102032
+A,PM-L2,T3km,PM-L2 calibrated (A),barataria,290,-1.26281,1.49163,1.25813,1.10281,-0.0091471
+A,PM-L2,T3km,PM-L2 calibrated (A),breton,214,-3.58702,1.51409,1.33693,1.32543,-0.0632814
+A,PM-L2,T3km,PM-L2 calibrated (A),terrebonne,192,-1.56569,1.25585,1.07566,0.99627,0.168935
+A,PM-L2,EXTRA,PM-L2 uncalibrated,mermentau,4035,-2.25286,2.64734,2.17705,2.09441,0.0808862
+A,PM-L2,EXTRA,PM-L2 uncalibrated,pontchartrain,3734,-3.07494,2.91055,2.52155,2.45429,0.112681
+A,PM-L2,EXTRA,PM-L2 uncalibrated,teche_vermilion,3826,-1.81222,2.48935,2.02094,1.91198,0.154564
+A,PM-L2,EXTRA,PM-L2 calibrated (A),mermentau,4035,-1.37625,2.26268,1.84587,1.69588,0.178112
+A,PM-L2,EXTRA,PM-L2 calibrated (A),pontchartrain,3734,-1.83371,2.42713,2.08586,1.94667,0.147916
+A,PM-L2,EXTRA,PM-L2 calibrated (A),teche_vermilion,3826,-0.776193,1.97836,1.5748,1.32647,0.293416
+C,PM-L2,PBENCH,PM-L2 uncalibrated,barataria,5386,-1.01103,3.50624,2.85167,2.54406,0.225395
+C,PM-L2,PBENCH,PM-L2 uncalibrated,breton,3206,-1.38325,3.4228,2.84926,2.63941,0.203846
+C,PM-L2,PBENCH,PM-L2 uncalibrated,terrebonne,4104,-1.11246,2.97602,2.42443,2.18697,0.250918
+C,PM-L2,PBENCH,PM-L2 calibrated (C),barataria,5386,-0.596186,3.12374,2.42446,1.93009,0.47235
+C,PM-L2,PBENCH,PM-L2 calibrated (C),breton,3206,-0.627819,2.82878,2.1512,1.7791,0.409309
+C,PM-L2,PBENCH,PM-L2 calibrated (C),terrebonne,4104,-0.492679,2.50164,1.92193,1.45855,0.497204
+C,PM-L2,LT,PM-L2 uncalibrated,barataria,4250,-1.36389,2.26496,1.80269,1.6763,0.0960292
+C,PM-L2,LT,PM-L2 uncalibrated,breton,2468,-3.57851,2.45658,2.05333,2.03106,0.0890765
+C,PM-L2,LT,PM-L2 uncalibrated,terrebonne,3196,-1.79453,2.2438,1.77576,1.69025,0.0878284
+C,PM-L2,LT,PM-L2 calibrated (C),barataria,4250,-0.859092,2.00862,1.60149,1.36206,0.286772
+C,PM-L2,LT,PM-L2 calibrated (C),breton,2468,-1.78825,1.91705,1.56621,1.49756,0.237252
+C,PM-L2,LT,PM-L2 calibrated (C),terrebonne,3196,-0.884461,1.84257,1.44619,1.25493,0.290228
+C,PM-L2,T3cell,PM-L2 uncalibrated,barataria,4304,-1.40114,2.03572,1.6397,1.4575,0.068805
+C,PM-L2,T3cell,PM-L2 uncalibrated,breton,2540,-4.2989,2.19478,1.81975,1.80084,0.0846885
+C,PM-L2,T3cell,PM-L2 uncalibrated,terrebonne,2977,-1.70752,1.94135,1.53522,1.42924,0.166412
+C,PM-L2,T3cell,PM-L2 calibrated (C),barataria,4304,-0.886609,1.80448,1.45805,1.20114,0.221864
+C,PM-L2,T3cell,PM-L2 calibrated (C),breton,2540,-2.11213,1.682,1.38455,1.33314,0.232116
+C,PM-L2,T3cell,PM-L2 calibrated (C),terrebonne,2977,-0.778214,1.5733,1.24808,1.04488,0.334919
+C,PM-L2,T3km,PM-L2 uncalibrated,barataria,290,-1.99009,1.71467,1.45095,1.37685,-0.0057885
+C,PM-L2,T3km,PM-L2 uncalibrated,breton,214,-6.83461,1.97877,1.80356,1.8027,-0.110998
+C,PM-L2,T3km,PM-L2 uncalibrated,terrebonne,192,-3.1901,1.60489,1.41999,1.39127,0.102032
+C,PM-L2,T3km,PM-L2 calibrated (C),barataria,290,-1.26288,1.49165,1.25802,1.10356,-0.00545736
+C,PM-L2,T3km,PM-L2 calibrated (C),breton,214,-3.58701,1.51409,1.33691,1.32545,-0.0628626
+C,PM-L2,T3km,PM-L2 calibrated (C),terrebonne,192,-1.56882,1.25661,1.07647,0.997192,0.167775
+C,PM-L2,EXTRA,PM-L2 uncalibrated,mermentau,4035,-2.25286,2.64734,2.17705,2.09441,0.0808862
+C,PM-L2,EXTRA,PM-L2 uncalibrated,pontchartrain,3734,-3.07494,2.91055,2.52155,2.45429,0.112681
+C,PM-L2,EXTRA,PM-L2 uncalibrated,teche_vermilion,3826,-1.81222,2.48935,2.02094,1.91198,0.154564
+C,PM-L2,EXTRA,PM-L2 calibrated (C),mermentau,4035,-1.37653,2.26282,1.84596,1.69614,0.177977
+C,PM-L2,EXTRA,PM-L2 calibrated (C),pontchartrain,3734,-1.8348,2.42759,2.08621,1.94738,0.147837
+C,PM-L2,EXTRA,PM-L2 calibrated (C),teche_vermilion,3826,-0.776706,1.97865,1.57498,1.32692,0.293049
+B,PM-L2,PBENCH,PM-L2 uncalibrated,barataria,5386,-1.01103,3.50624,2.85167,2.54406,0.225395
+B,PM-L2,PBENCH,PM-L2 uncalibrated,breton,3206,-1.38325,3.4228,2.84926,2.63941,0.203846
+B,PM-L2,PBENCH,PM-L2 uncalibrated,terrebonne,4104,-1.11246,2.97602,2.42443,2.18697,0.250918
+B,PM-L2,PBENCH,"PM-L2 calibrated (B, LOBO)",barataria,5386,-0.596075,3.12363,2.42435,1.9299,0.474442
+B,PM-L2,PBENCH,"PM-L2 calibrated (B, LOBO)",breton,3206,-0.627819,2.82878,2.1512,1.7791,0.409309
+B,PM-L2,PBENCH,"PM-L2 calibrated (B, LOBO)",terrebonne,4104,-0.492683,2.50164,1.92194,1.45853,0.496313
+B,PM-L2,LT,PM-L2 uncalibrated,barataria,4250,-1.36389,2.26496,1.80269,1.6763,0.0960292
+B,PM-L2,LT,PM-L2 uncalibrated,breton,2468,-3.57851,2.45658,2.05333,2.03106,0.0890765
+B,PM-L2,LT,PM-L2 uncalibrated,terrebonne,3196,-1.79453,2.2438,1.77576,1.69025,0.0878284
+B,PM-L2,LT,"PM-L2 calibrated (B, LOBO)",barataria,4250,-0.858953,2.00854,1.60142,1.36143,0.286877
+B,PM-L2,LT,"PM-L2 calibrated (B, LOBO)",breton,2468,-1.78827,1.91706,1.56623,1.49754,0.237131
+B,PM-L2,LT,"PM-L2 calibrated (B, LOBO)",terrebonne,3196,-0.882549,1.84163,1.4453,1.25397,0.296597
+B,PM-L2,T3cell,PM-L2 uncalibrated,barataria,4304,-1.40114,2.03572,1.6397,1.4575,0.068805
+B,PM-L2,T3cell,PM-L2 uncalibrated,breton,2540,-4.2989,2.19478,1.81975,1.80084,0.0846885
+B,PM-L2,T3cell,PM-L2 uncalibrated,terrebonne,2977,-1.70752,1.94135,1.53522,1.42924,0.166412
+B,PM-L2,T3cell,"PM-L2 calibrated (B, LOBO)",barataria,4304,-0.886567,1.80446,1.45803,1.20054,0.22131
+B,PM-L2,T3cell,"PM-L2 calibrated (B, LOBO)",breton,2540,-2.11215,1.68201,1.38457,1.33312,0.232004
+B,PM-L2,T3cell,"PM-L2 calibrated (B, LOBO)",terrebonne,2977,-0.775952,1.57229,1.24727,1.04378,0.340424
+B,PM-L2,T3km,PM-L2 uncalibrated,barataria,290,-1.99009,1.71467,1.45095,1.37685,-0.0057885
+B,PM-L2,T3km,PM-L2 uncalibrated,breton,214,-6.83461,1.97877,1.80356,1.8027,-0.110998
+B,PM-L2,T3km,PM-L2 uncalibrated,terrebonne,192,-3.1901,1.60489,1.41999,1.39127,0.102032
+B,PM-L2,T3km,"PM-L2 calibrated (B, LOBO)",barataria,290,-1.26281,1.49163,1.25813,1.10281,-0.0091471
+B,PM-L2,T3km,"PM-L2 calibrated (B, LOBO)",breton,214,-3.58702,1.51409,1.33693,1.32543,-0.0632814
+B,PM-L2,T3km,"PM-L2 calibrated (B, LOBO)",terrebonne,192,-1.56569,1.25585,1.07566,0.99627,0.168935
+A,PM-L,PBENCH,PM-L uncalibrated,barataria,5386,0.051188,2.40837,1.3706,-0.164222,0.492696
+A,PM-L,PBENCH,PM-L uncalibrated,breton,3206,0.061472,2.14793,1.38057,-0.189258,0.416965
+A,PM-L,PBENCH,PM-L uncalibrated,terrebonne,4104,-0.0351856,2.08329,1.31473,-0.628101,0.492797
+A,PM-L,PBENCH,PM-L calibrated (A),barataria,5386,0.0810372,2.37018,1.32525,-0.0132446,0.48588
+A,PM-L,PBENCH,PM-L calibrated (A),breton,3206,0.0953853,2.10877,1.31709,0.0875516,0.413774
+A,PM-L,PBENCH,PM-L calibrated (A),terrebonne,4104,0.0270374,2.01971,1.23207,-0.475557,0.478892
+A,PM-L,LT,PM-L uncalibrated,barataria,4250,0.00854566,1.46684,0.991564,-0.437852,0.519854
+A,PM-L,LT,PM-L uncalibrated,breton,2468,0.0928426,1.09348,0.793963,-0.19568,0.437249
+A,PM-L,LT,PM-L uncalibrated,terrebonne,3196,-0.0723977,1.38998,0.985329,-0.553785,0.482791
+A,PM-L,LT,PM-L calibrated (A),barataria,4250,0.0956285,1.40094,0.917119,-0.303368,0.522496
+A,PM-L,LT,PM-L calibrated (A),breton,2468,0.147066,1.06029,0.737726,0.0611503,0.443654
+A,PM-L,LT,PM-L calibrated (A),terrebonne,3196,0.0478642,1.30972,0.899871,-0.425641,0.502746
+A,PM-L,T3cell,PM-L uncalibrated,barataria,4304,-0.0763572,1.36298,0.958821,-0.524962,0.47281
+A,PM-L,T3cell,PM-L uncalibrated,breton,2540,0.0140892,0.94671,0.692464,-0.291865,0.411644
+A,PM-L,T3cell,PM-L uncalibrated,terrebonne,2977,-0.217013,1.30156,0.950078,-0.672187,0.472331
+A,PM-L,T3cell,PM-L calibrated (A),barataria,4304,0.0292967,1.29435,0.889384,-0.396898,0.479223
+A,PM-L,T3cell,PM-L calibrated (A),breton,2540,0.110139,0.899413,0.630175,-0.0453015,0.424375
+A,PM-L,T3cell,PM-L calibrated (A),terrebonne,2977,-0.0429549,1.2049,0.860833,-0.541376,0.511562
+A,PM-L,T3km,PM-L uncalibrated,barataria,290,-0.196892,1.08484,0.851288,-0.59174,0.576446
+A,PM-L,T3km,PM-L uncalibrated,breton,214,-0.125683,0.750058,0.579587,-0.298667,0.385628
+A,PM-L,T3km,PM-L uncalibrated,terrebonne,192,-0.611656,0.995338,0.799987,-0.714107,0.680815
+A,PM-L,T3km,PM-L calibrated (A),barataria,290,0.00260702,0.990308,0.754838,-0.449654,0.570774
+A,PM-L,T3km,PM-L calibrated (A),breton,214,-0.0265054,0.716255,0.504391,-0.0462411,0.387976
+A,PM-L,T3km,PM-L calibrated (A),terrebonne,192,-0.235515,0.871482,0.690207,-0.574972,0.698595
+A,PM-L,EXTRA,PM-L uncalibrated,mermentau,4035,0.0375963,1.43998,1.03614,-0.00963678,0.258156
+A,PM-L,EXTRA,PM-L uncalibrated,pontchartrain,3734,0.0307383,1.4195,1.01458,0.214834,0.182022
+A,PM-L,EXTRA,PM-L uncalibrated,teche_vermilion,3826,0.0458131,1.45003,1.06663,-0.377384,0.387513
+A,PM-L,EXTRA,PM-L calibrated (A),mermentau,4035,0.0150046,1.45678,1.03189,0.141325,0.257067
+A,PM-L,EXTRA,PM-L calibrated (A),pontchartrain,3734,-0.0459853,1.47461,1.05892,0.381686,0.179783
+A,PM-L,EXTRA,PM-L calibrated (A),teche_vermilion,3826,0.11667,1.39515,1.00849,-0.187127,0.393658
+C,PM-L,PBENCH,PM-L uncalibrated,barataria,5386,0.051188,2.40837,1.3706,-0.164222,0.492696
+C,PM-L,PBENCH,PM-L uncalibrated,breton,3206,0.061472,2.14793,1.38057,-0.189258,0.416965
+C,PM-L,PBENCH,PM-L uncalibrated,terrebonne,4104,-0.0351856,2.08329,1.31473,-0.628101,0.492797
+C,PM-L,PBENCH,PM-L calibrated (C),barataria,5386,0.0939015,2.35354,1.31163,0.0491273,0.487326
+C,PM-L,PBENCH,PM-L calibrated (C),breton,3206,0.097692,2.10608,1.31202,0.184128,0.416476
+C,PM-L,PBENCH,PM-L calibrated (C),terrebonne,4104,0.0596258,1.9856,1.19291,-0.394612,0.492423
+C,PM-L,LT,PM-L uncalibrated,barataria,4250,0.00854566,1.46684,0.991564,-0.437852,0.519854
+C,PM-L,LT,PM-L uncalibrated,breton,2468,0.0928426,1.09348,0.793963,-0.19568,0.437249
+C,PM-L,LT,PM-L uncalibrated,terrebonne,3196,-0.0723977,1.38998,0.985329,-0.553785,0.482791
+C,PM-L,LT,PM-L calibrated (C),barataria,4250,0.132136,1.37237,0.884192,-0.233455,0.514789
+C,PM-L,LT,PM-L calibrated (C),breton,2468,0.126172,1.0732,0.740397,0.147453,0.443457
+C,PM-L,LT,PM-L calibrated (C),terrebonne,3196,0.0833295,1.2851,0.864553,-0.30319,0.469652
+C,PM-L,T3cell,PM-L uncalibrated,barataria,4304,-0.0763572,1.36298,0.958821,-0.524962,0.47281
+C,PM-L,T3cell,PM-L uncalibrated,breton,2540,0.0140892,0.94671,0.692464,-0.291865,0.411644
+C,PM-L,T3cell,PM-L uncalibrated,terrebonne,2977,-0.217013,1.30156,0.950078,-0.672187,0.472331
+C,PM-L,T3cell,PM-L calibrated (C),barataria,4304,0.0668087,1.2691,0.860355,-0.3319,0.470985
+C,PM-L,T3cell,PM-L calibrated (C),breton,2540,0.0866912,0.911186,0.629473,0.0364374,0.425308
+C,PM-L,T3cell,PM-L calibrated (C),terrebonne,2977,0.0229446,1.16621,0.819204,-0.417447,0.472409
+C,PM-L,T3km,PM-L uncalibrated,barataria,290,-0.196892,1.08484,0.851288,-0.59174,0.576446
+C,PM-L,T3km,PM-L uncalibrated,breton,214,-0.125683,0.750058,0.579587,-0.298667,0.385628
+C,PM-L,T3km,PM-L uncalibrated,terrebonne,192,-0.611656,0.995338,0.799987,-0.714107,0.680815
+C,PM-L,T3km,PM-L calibrated (C),barataria,290,0.108258,0.93639,0.703998,-0.373585,0.584385
+C,PM-L,T3km,PM-L calibrated (C),breton,214,-0.0673128,0.730353,0.500135,0.0360732,0.386649
+C,PM-L,T3km,PM-L calibrated (C),terrebonne,192,-0.00965799,0.78781,0.621425,-0.454342,0.653275
+C,PM-L,EXTRA,PM-L uncalibrated,mermentau,4035,0.0375963,1.43998,1.03614,-0.00963678,0.258156
+C,PM-L,EXTRA,PM-L uncalibrated,pontchartrain,3734,0.0307383,1.4195,1.01458,0.214834,0.182022
+C,PM-L,EXTRA,PM-L uncalibrated,teche_vermilion,3826,0.0458131,1.45003,1.06663,-0.377384,0.387513
+C,PM-L,EXTRA,PM-L calibrated (C),mermentau,4035,-0.0278278,1.48812,1.04022,0.230422,0.256988
+C,PM-L,EXTRA,PM-L calibrated (C),pontchartrain,3734,-0.141755,1.54064,1.09703,0.512323,0.181053
+C,PM-L,EXTRA,PM-L calibrated (C),teche_vermilion,3826,0.127489,1.38658,0.977554,-0.0563815,0.399306
+B,PM-L,PBENCH,PM-L uncalibrated,barataria,5386,0.051188,2.40837,1.3706,-0.164222,0.492696
+B,PM-L,PBENCH,PM-L uncalibrated,breton,3206,0.061472,2.14793,1.38057,-0.189258,0.416965
+B,PM-L,PBENCH,PM-L uncalibrated,terrebonne,4104,-0.0351856,2.08329,1.31473,-0.628101,0.492797
+B,PM-L,PBENCH,"PM-L calibrated (B, LOBO)",barataria,5386,0.0792764,2.37245,1.32776,-0.0257829,0.486814
+B,PM-L,PBENCH,"PM-L calibrated (B, LOBO)",breton,3206,0.0936033,2.11084,1.32195,0.0437677,0.41489
+B,PM-L,PBENCH,"PM-L calibrated (B, LOBO)",terrebonne,4104,0.0254387,2.02137,1.23385,-0.478551,0.477096
+B,PM-L,LT,PM-L uncalibrated,barataria,4250,0.00854566,1.46684,0.991564,-0.437852,0.519854
+B,PM-L,LT,PM-L uncalibrated,breton,2468,0.0928426,1.09348,0.793963,-0.19568,0.437249
+B,PM-L,LT,PM-L uncalibrated,terrebonne,3196,-0.0723977,1.38998,0.985329,-0.553785,0.482791
+B,PM-L,LT,"PM-L calibrated (B, LOBO)",barataria,4250,0.0882966,1.40661,0.923656,-0.316279,0.520952
+B,PM-L,LT,"PM-L calibrated (B, LOBO)",breton,2468,0.147823,1.05982,0.740628,0.0227534,0.44237
+B,PM-L,LT,"PM-L calibrated (B, LOBO)",terrebonne,3196,0.0450166,1.31168,0.9025,-0.431716,0.504251
+B,PM-L,T3cell,PM-L uncalibrated,barataria,4304,-0.0763572,1.36298,0.958821,-0.524962,0.47281
+B,PM-L,T3cell,PM-L uncalibrated,breton,2540,0.0140892,0.94671,0.692464,-0.291865,0.411644
+B,PM-L,T3cell,PM-L uncalibrated,terrebonne,2977,-0.217013,1.30156,0.950078,-0.672187,0.472331
+B,PM-L,T3cell,"PM-L calibrated (B, LOBO)",barataria,4304,0.0186982,1.3014,0.896535,-0.410063,0.475487
+B,PM-L,T3cell,"PM-L calibrated (B, LOBO)",breton,2540,0.107452,0.90077,0.634541,-0.0817966,0.421496
+B,PM-L,T3cell,"PM-L calibrated (B, LOBO)",terrebonne,2977,-0.0472205,1.20736,0.863566,-0.547455,0.51511
+B,PM-L,T3km,PM-L uncalibrated,barataria,290,-0.196892,1.08484,0.851288,-0.59174,0.576446
+B,PM-L,T3km,PM-L uncalibrated,breton,214,-0.125683,0.750058,0.579587,-0.298667,0.385628
+B,PM-L,T3km,PM-L uncalibrated,terrebonne,192,-0.611656,0.995338,0.799987,-0.714107,0.680815
+B,PM-L,T3km,"PM-L calibrated (B, LOBO)",barataria,290,-0.0157131,0.999362,0.764751,-0.463663,0.566552
+B,PM-L,T3km,"PM-L calibrated (B, LOBO)",breton,214,-0.0180684,0.713305,0.510192,-0.0840161,0.387544
+B,PM-L,T3km,"PM-L calibrated (B, LOBO)",terrebonne,192,-0.248777,0.876147,0.69393,-0.580729,0.696647
+A,PM-L2 [Valentine],PBENCH,PM-L2 [Valentine] uncalibrated,barataria,5386,0.103325,2.34127,1.29989,0.19258,0.499119
+A,PM-L2 [Valentine],PBENCH,PM-L2 [Valentine] uncalibrated,breton,3206,0.0525204,2.15815,1.36552,0.43583,0.393375
+A,PM-L2 [Valentine],PBENCH,PM-L2 [Valentine] uncalibrated,terrebonne,4104,0.0755147,1.96875,1.15197,-0.0061391,0.471887
+A,PM-L2 [Valentine],PBENCH,PM-L2 [Valentine] calibrated (A),barataria,5386,0.0769987,2.37539,1.33112,-0.00934028,0.491471
+A,PM-L2 [Valentine],PBENCH,PM-L2 [Valentine] calibrated (A),breton,3206,0.0808817,2.1256,1.33146,0.0472419,0.396397
+A,PM-L2 [Valentine],PBENCH,PM-L2 [Valentine] calibrated (A),terrebonne,4104,0.0586604,1.98662,1.18183,-0.315749,0.467972
+A,PM-L2 [Valentine],LT,PM-L2 [Valentine] uncalibrated,barataria,4250,0.190419,1.32549,0.842601,-0.133037,0.555159
+A,PM-L2 [Valentine],LT,PM-L2 [Valentine] uncalibrated,breton,2468,0.0126867,1.14076,0.789846,0.346576,0.430338
+A,PM-L2 [Valentine],LT,PM-L2 [Valentine] uncalibrated,terrebonne,3196,0.226263,1.18066,0.763983,-0.0570056,0.555465
+A,PM-L2 [Valentine],LT,PM-L2 [Valentine] calibrated (A),barataria,4250,0.116294,1.38484,0.908941,-0.286475,0.557802
+A,PM-L2 [Valentine],LT,PM-L2 [Valentine] calibrated (A),breton,2468,0.137674,1.06611,0.737329,0.0266025,0.431248
+A,PM-L2 [Valentine],LT,PM-L2 [Valentine] calibrated (A),terrebonne,3196,0.157729,1.23184,0.82147,-0.279405,0.548703
+A,PM-L2 [Valentine],T3cell,PM-L2 [Valentine] uncalibrated,barataria,4304,0.145266,1.21458,0.817994,-0.236323,0.514353
+A,PM-L2 [Valentine],T3cell,PM-L2 [Valentine] uncalibrated,breton,2540,-0.0207898,0.96331,0.659388,0.223952,0.427502
+A,PM-L2 [Valentine],T3cell,PM-L2 [Valentine] uncalibrated,terrebonne,2977,0.245855,1.02458,0.690986,-0.178131,0.587986
+A,PM-L2 [Valentine],T3cell,PM-L2 [Valentine] calibrated (A),barataria,4304,0.0605813,1.27333,0.877661,-0.375295,0.513263
+A,PM-L2 [Valentine],T3cell,PM-L2 [Valentine] calibrated (A),breton,2540,0.115463,0.896719,0.622554,-0.076947,0.425754
+A,PM-L2 [Valentine],T3cell,PM-L2 [Valentine] calibrated (A),terrebonne,2977,0.125644,1.10322,0.766078,-0.395288,0.574547
+A,PM-L2 [Valentine],T3km,PM-L2 [Valentine] uncalibrated,barataria,290,0.198904,0.887523,0.654595,-0.271642,0.596406
+A,PM-L2 [Valentine],T3km,PM-L2 [Valentine] uncalibrated,breton,214,-0.239621,0.787103,0.533034,0.226168,0.36494
+A,PM-L2 [Valentine],T3km,PM-L2 [Valentine] uncalibrated,terrebonne,192,0.358104,0.628155,0.44874,-0.185315,0.731246
+A,PM-L2 [Valentine],T3km,PM-L2 [Valentine] calibrated (A),barataria,290,0.029078,0.977078,0.745972,-0.430382,0.596884
+A,PM-L2 [Valentine],T3km,PM-L2 [Valentine] calibrated (A),breton,214,0.0209164,0.699515,0.494878,-0.0806058,0.381182
+A,PM-L2 [Valentine],T3km,PM-L2 [Valentine] calibrated (A),terrebonne,192,0.082462,0.751011,0.569982,-0.418903,0.722922
+A,PM-L2 [Valentine],EXTRA,PM-L2 [Valentine] uncalibrated,mermentau,4035,-0.109302,1.54598,1.07928,0.423493,0.260949
+A,PM-L2 [Valentine],EXTRA,PM-L2 [Valentine] uncalibrated,pontchartrain,3734,-0.311853,1.65142,1.19212,0.685542,0.177973
+A,PM-L2 [Valentine],EXTRA,PM-L2 [Valentine] uncalibrated,teche_vermilion,3826,0.0703736,1.43125,1.03208,0.184622,0.384587
+A,PM-L2 [Valentine],EXTRA,PM-L2 [Valentine] calibrated (A),mermentau,4035,0.0149215,1.45684,1.03023,0.202704,0.268466
+A,PM-L2 [Valentine],EXTRA,PM-L2 [Valentine] calibrated (A),pontchartrain,3734,-0.0746429,1.49467,1.0759,0.425907,0.16544
+A,PM-L2 [Valentine],EXTRA,PM-L2 [Valentine] calibrated (A),teche_vermilion,3826,0.11627,1.39547,1.01508,-0.133826,0.385761
+C,PM-L2 [Valentine],PBENCH,PM-L2 [Valentine] uncalibrated,barataria,5386,0.103325,2.34127,1.29989,0.19258,0.499119
+C,PM-L2 [Valentine],PBENCH,PM-L2 [Valentine] uncalibrated,breton,3206,0.0525204,2.15815,1.36552,0.43583,0.393375
+C,PM-L2 [Valentine],PBENCH,PM-L2 [Valentine] uncalibrated,terrebonne,4104,0.0755147,1.96875,1.15197,-0.0061391,0.471887
+C,PM-L2 [Valentine],PBENCH,PM-L2 [Valentine] calibrated (C),barataria,5386,0.094466,2.3528,1.31491,0.0490344,0.499623
+C,PM-L2 [Valentine],PBENCH,PM-L2 [Valentine] calibrated (C),breton,3206,0.0861716,2.11948,1.32447,0.114229,0.404091
+C,PM-L2 [Valentine],PBENCH,PM-L2 [Valentine] calibrated (C),terrebonne,4104,0.0934737,1.94954,1.14656,-0.221889,0.500039
+C,PM-L2 [Valentine],LT,PM-L2 [Valentine] uncalibrated,barataria,4250,0.190419,1.32549,0.842601,-0.133037,0.555159
+C,PM-L2 [Valentine],LT,PM-L2 [Valentine] uncalibrated,breton,2468,0.0126867,1.14076,0.789846,0.346576,0.430338
+C,PM-L2 [Valentine],LT,PM-L2 [Valentine] uncalibrated,terrebonne,3196,0.226263,1.18066,0.763983,-0.0570056,0.555465
+C,PM-L2 [Valentine],LT,PM-L2 [Valentine] calibrated (C),barataria,4250,0.178343,1.33534,0.865166,-0.201919,0.561917
+C,PM-L2 [Valentine],LT,PM-L2 [Valentine] calibrated (C),breton,2468,0.129105,1.0714,0.736133,0.0901126,0.429573
+C,PM-L2 [Valentine],LT,PM-L2 [Valentine] calibrated (C),terrebonne,3196,0.20588,1.19612,0.786939,-0.123153,0.529358
+C,PM-L2 [Valentine],T3cell,PM-L2 [Valentine] uncalibrated,barataria,4304,0.145266,1.21458,0.817994,-0.236323,0.514353
+C,PM-L2 [Valentine],T3cell,PM-L2 [Valentine] uncalibrated,breton,2540,-0.0207898,0.96331,0.659388,0.223952,0.427502
+C,PM-L2 [Valentine],T3cell,PM-L2 [Valentine] uncalibrated,terrebonne,2977,0.245855,1.02458,0.690986,-0.178131,0.587986
+C,PM-L2 [Valentine],T3cell,PM-L2 [Valentine] calibrated (C),barataria,4304,0.124284,1.2294,0.836502,-0.295308,0.515181
+C,PM-L2 [Valentine],T3cell,PM-L2 [Valentine] calibrated (C),breton,2540,0.113927,0.897497,0.617861,-0.0145661,0.428261
+C,PM-L2 [Valentine],T3cell,PM-L2 [Valentine] calibrated (C),terrebonne,2977,0.206277,1.05112,0.723094,-0.23555,0.543616
+C,PM-L2 [Valentine],T3km,PM-L2 [Valentine] uncalibrated,barataria,290,0.198904,0.887523,0.654595,-0.271642,0.596406
+C,PM-L2 [Valentine],T3km,PM-L2 [Valentine] uncalibrated,breton,214,-0.239621,0.787103,0.533034,0.226168,0.36494
+C,PM-L2 [Valentine],T3km,PM-L2 [Valentine] uncalibrated,terrebonne,192,0.358104,0.628155,0.44874,-0.185315,0.731246
+C,PM-L2 [Valentine],T3km,PM-L2 [Valentine] calibrated (C),barataria,290,0.174903,0.90072,0.679944,-0.338706,0.623339
+C,PM-L2 [Valentine],T3km,PM-L2 [Valentine] calibrated (C),breton,214,0.0356916,0.694216,0.483261,-0.0180467,0.392498
+C,PM-L2 [Valentine],T3km,PM-L2 [Valentine] calibrated (C),terrebonne,192,0.297516,0.657132,0.499722,-0.265151,0.693126
+C,PM-L2 [Valentine],EXTRA,PM-L2 [Valentine] uncalibrated,mermentau,4035,-0.109302,1.54598,1.07928,0.423493,0.260949
+C,PM-L2 [Valentine],EXTRA,PM-L2 [Valentine] uncalibrated,pontchartrain,3734,-0.311853,1.65142,1.19212,0.685542,0.177973
+C,PM-L2 [Valentine],EXTRA,PM-L2 [Valentine] uncalibrated,teche_vermilion,3826,0.0703736,1.43125,1.03208,0.184622,0.384587
+C,PM-L2 [Valentine],EXTRA,PM-L2 [Valentine] calibrated (C),mermentau,4035,-0.0222812,1.4841,1.03774,0.298944,0.273223
+C,PM-L2 [Valentine],EXTRA,PM-L2 [Valentine] calibrated (C),pontchartrain,3734,-0.180299,1.56643,1.1207,0.567769,0.16132
+C,PM-L2 [Valentine],EXTRA,PM-L2 [Valentine] calibrated (C),teche_vermilion,3826,0.136705,1.37924,0.97788,0.0108453,0.402148
+B,PM-L2 [Valentine],PBENCH,PM-L2 [Valentine] uncalibrated,barataria,5386,0.103325,2.34127,1.29989,0.19258,0.499119
+B,PM-L2 [Valentine],PBENCH,PM-L2 [Valentine] uncalibrated,breton,3206,0.0525204,2.15815,1.36552,0.43583,0.393375
+B,PM-L2 [Valentine],PBENCH,PM-L2 [Valentine] uncalibrated,terrebonne,4104,0.0755147,1.96875,1.15197,-0.0061391,0.471887
+B,PM-L2 [Valentine],PBENCH,"PM-L2 [Valentine] calibrated (B, LOBO)",barataria,5386,0.0736164,2.37974,1.33659,-0.0350277,0.492759
+B,PM-L2 [Valentine],PBENCH,"PM-L2 [Valentine] calibrated (B, LOBO)",breton,3206,0.0783975,2.12847,1.33706,8.43874e-05,0.397285
+B,PM-L2 [Valentine],PBENCH,"PM-L2 [Valentine] calibrated (B, LOBO)",terrebonne,4104,0.0601539,1.98504,1.17809,-0.296056,0.463771
+B,PM-L2 [Valentine],LT,PM-L2 [Valentine] uncalibrated,barataria,4250,0.190419,1.32549,0.842601,-0.133037,0.555159
+B,PM-L2 [Valentine],LT,PM-L2 [Valentine] uncalibrated,breton,2468,0.0126867,1.14076,0.789846,0.346576,0.430338
+B,PM-L2 [Valentine],LT,PM-L2 [Valentine] uncalibrated,terrebonne,3196,0.226263,1.18066,0.763983,-0.0570056,0.555465
+B,PM-L2 [Valentine],LT,"PM-L2 [Valentine] calibrated (B, LOBO)",barataria,4250,0.106094,1.39281,0.919225,-0.307624,0.558183
+B,PM-L2 [Valentine],LT,"PM-L2 [Valentine] calibrated (B, LOBO)",breton,2468,0.133832,1.06849,0.742999,-0.0154882,0.429829
+B,PM-L2 [Valentine],LT,"PM-L2 [Valentine] calibrated (B, LOBO)",terrebonne,3196,0.162289,1.22851,0.816208,-0.269288,0.549748
+B,PM-L2 [Valentine],T3cell,PM-L2 [Valentine] uncalibrated,barataria,4304,0.145266,1.21458,0.817994,-0.236323,0.514353
+B,PM-L2 [Valentine],T3cell,PM-L2 [Valentine] uncalibrated,breton,2540,-0.0207898,0.96331,0.659388,0.223952,0.427502
+B,PM-L2 [Valentine],T3cell,PM-L2 [Valentine] uncalibrated,terrebonne,2977,0.245855,1.02458,0.690986,-0.178131,0.587986
+B,PM-L2 [Valentine],T3cell,"PM-L2 [Valentine] calibrated (B, LOBO)",barataria,4304,0.0473306,1.28228,0.887481,-0.395429,0.512562
+B,PM-L2 [Valentine],T3cell,"PM-L2 [Valentine] calibrated (B, LOBO)",breton,2540,0.1055,0.901754,0.629414,-0.117382,0.423411
+B,PM-L2 [Valentine],T3cell,"PM-L2 [Valentine] calibrated (B, LOBO)",terrebonne,2977,0.133239,1.09842,0.759982,-0.386017,0.578363
+B,PM-L2 [Valentine],T3km,PM-L2 [Valentine] uncalibrated,barataria,290,0.198904,0.887523,0.654595,-0.271642,0.596406
+B,PM-L2 [Valentine],T3km,PM-L2 [Valentine] uncalibrated,breton,214,-0.239621,0.787103,0.533034,0.226168,0.36494
+B,PM-L2 [Valentine],T3km,PM-L2 [Valentine] uncalibrated,terrebonne,192,0.358104,0.628155,0.44874,-0.185315,0.731246
+B,PM-L2 [Valentine],T3km,"PM-L2 [Valentine] calibrated (B, LOBO)",barataria,290,0.00563985,0.988801,0.75904,-0.452185,0.600767
+B,PM-L2 [Valentine],T3km,"PM-L2 [Valentine] calibrated (B, LOBO)",breton,214,0.0127652,0.70242,0.504047,-0.121816,0.38383
+B,PM-L2 [Valentine],T3km,"PM-L2 [Valentine] calibrated (B, LOBO)",terrebonne,192,0.0983999,0.74446,0.56172,-0.407979,0.7179

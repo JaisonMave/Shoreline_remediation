@@ -1,0 +1,99 @@
+endpoint,protocol,base,dataset,variant,n,R2,RMSE,MAE
+erosion,A,PM-L,EXTRA,PM-L calibrated (A),11595,0.0618348,1.44258,1.03287
+erosion,A,PM-L,EXTRA,PM-L uncalibrated,11595,0.0694007,1.43676,1.03926
+erosion,A,PM-L,LT,PM-L calibrated (A),9914,0.0937938,1.29391,0.866901
+erosion,A,PM-L,LT,PM-L uncalibrated,9914,0.00250608,1.35752,0.940363
+erosion,A,PM-L,PBENCH,PM-L calibrated (A),12696,0.0777223,2.19654,1.29307
+erosion,A,PM-L,PBENCH,PM-L uncalibrated,12696,0.038758,2.24245,1.35506
+erosion,A,PM-L,T3cell,PM-L calibrated (A),9821,0.0290463,1.17622,0.81369
+erosion,A,PM-L,T3cell,PM-L uncalibrated,9821,-0.0944295,1.24878,0.887283
+erosion,A,PM-L,T3km,PM-L calibrated (A),696,-0.0388012,0.880841,0.660004
+erosion,A,PM-L,T3km,PM-L uncalibrated,696,-0.254035,0.967801,0.753596
+erosion,A,PM-L2,EXTRA,PM-L2 calibrated (A),11595,-1.24064,2.2294,1.83371
+erosion,A,PM-L2,EXTRA,PM-L2 uncalibrated,11595,-2.25114,2.68547,2.23648
+erosion,A,PM-L2,LT,PM-L2 calibrated (A),9914,-1.02311,1.93331,1.54233
+erosion,A,PM-L2,LT,PM-L2 uncalibrated,9914,-1.88202,2.30749,1.8564
+erosion,A,PM-L2,PBENCH,PM-L2 calibrated (A),12696,-0.564196,2.86057,2.19297
+erosion,A,PM-L2,PBENCH,PM-L2 uncalibrated,12696,-1.10972,3.32215,2.71296
+erosion,A,PM-L2,T3cell,PM-L2 calibrated (A),9821,-1.04087,1.70529,1.37514
+erosion,A,PM-L2,T3cell,PM-L2 uncalibrated,9821,-1.9507,2.05047,1.6546
+erosion,A,PM-L2,T3km,PM-L2 calibrated (A),696,-1.76746,1.43771,1.23202
+erosion,A,PM-L2,T3km,PM-L2 uncalibrated,696,-3.20335,1.77186,1.55083
+erosion,A,PM-L2 [Valentine],EXTRA,PM-L2 [Valentine] calibrated (A),11595,0.0530265,1.44934,1.03994
+erosion,A,PM-L2 [Valentine],EXTRA,PM-L2 [Valentine] uncalibrated,11595,-0.0755977,1.54464,1.10004
+erosion,A,PM-L2 [Valentine],LT,PM-L2 [Valentine] calibrated (A),9914,0.13707,1.26264,0.838022
+erosion,A,PM-L2 [Valentine],LT,PM-L2 [Valentine] uncalibrated,9914,0.173743,1.23552,0.804124
+erosion,A,PM-L2 [Valentine],PBENCH,PM-L2 [Valentine] calibrated (A),12696,0.0804711,2.19326,1.28295
+erosion,A,PM-L2 [Valentine],PBENCH,PM-L2 [Valentine] uncalibrated,12696,0.0911587,2.18048,1.26865
+erosion,A,PM-L2 [Valentine],T3cell,PM-L2 [Valentine] calibrated (A),9821,0.096458,1.13466,0.777859
+erosion,A,PM-L2 [Valentine],T3cell,PM-L2 [Valentine] uncalibrated,9821,0.154527,1.09759,0.738474
+erosion,A,PM-L2 [Valentine],T3km,PM-L2 [Valentine] calibrated (A),696,0.0576687,0.838944,0.620219
+erosion,A,PM-L2 [Valentine],T3km,PM-L2 [Valentine] uncalibrated,696,0.159802,0.792177,0.560431
+erosion,B,PM-L,LT,"PM-L calibrated (B, LOBO)",9914,0.0893411,1.29709,0.871273
+erosion,B,PM-L,LT,PM-L uncalibrated,9914,0.00250608,1.35752,0.940363
+erosion,B,PM-L,PBENCH,"PM-L calibrated (B, LOBO)",12696,0.0760123,2.19857,1.29593
+erosion,B,PM-L,PBENCH,PM-L uncalibrated,12696,0.038758,2.24245,1.35506
+erosion,B,PM-L,T3cell,"PM-L calibrated (B, LOBO)",9821,0.0217137,1.18066,0.818782
+erosion,B,PM-L,T3cell,PM-L uncalibrated,9821,-0.0944295,1.24878,0.887283
+erosion,B,PM-L,T3km,"PM-L calibrated (B, LOBO)",696,-0.0501252,0.885629,0.666944
+erosion,B,PM-L,T3km,PM-L uncalibrated,696,-0.254035,0.967801,0.753596
+erosion,B,PM-L2,LT,"PM-L2 calibrated (B, LOBO)",9914,-1.02311,1.93331,1.54233
+erosion,B,PM-L2,LT,PM-L2 uncalibrated,9914,-1.88202,2.30749,1.8564
+erosion,B,PM-L2,PBENCH,"PM-L2 calibrated (B, LOBO)",12696,-0.564196,2.86057,2.19297
+erosion,B,PM-L2,PBENCH,PM-L2 uncalibrated,12696,-1.10972,3.32215,2.71296
+erosion,B,PM-L2,T3cell,"PM-L2 calibrated (B, LOBO)",9821,-1.04087,1.70529,1.37514
+erosion,B,PM-L2,T3cell,PM-L2 uncalibrated,9821,-1.9507,2.05047,1.6546
+erosion,B,PM-L2,T3km,"PM-L2 calibrated (B, LOBO)",696,-1.76746,1.43771,1.23202
+erosion,B,PM-L2,T3km,PM-L2 uncalibrated,696,-3.20335,1.77186,1.55083
+erosion,B,PM-L2 [Valentine],LT,"PM-L2 [Valentine] calibrated (B, LOBO)",9914,0.132685,1.26584,0.842145
+erosion,B,PM-L2 [Valentine],LT,PM-L2 [Valentine] uncalibrated,9914,0.173743,1.23552,0.804124
+erosion,B,PM-L2 [Valentine],PBENCH,"PM-L2 [Valentine] calibrated (B, LOBO)",12696,0.0785918,2.1955,1.28547
+erosion,B,PM-L2 [Valentine],PBENCH,PM-L2 [Valentine] uncalibrated,12696,0.0911587,2.18048,1.26865
+erosion,B,PM-L2 [Valentine],T3cell,"PM-L2 [Valentine] calibrated (B, LOBO)",9821,0.0900295,1.13869,0.782089
+erosion,B,PM-L2 [Valentine],T3cell,PM-L2 [Valentine] uncalibrated,9821,0.154527,1.09759,0.738474
+erosion,B,PM-L2 [Valentine],T3km,"PM-L2 [Valentine] calibrated (B, LOBO)",696,0.0467534,0.843789,0.626204
+erosion,B,PM-L2 [Valentine],T3km,PM-L2 [Valentine] uncalibrated,696,0.159802,0.792177,0.560431
+erosion,C,PM-L,EXTRA,PM-L calibrated (C),11595,0.0219995,1.47289,1.03784
+erosion,C,PM-L,EXTRA,PM-L uncalibrated,11595,0.0694007,1.43676,1.03926
+erosion,C,PM-L,LT,PM-L calibrated (C),9914,0.119615,1.27534,0.842064
+erosion,C,PM-L,LT,PM-L uncalibrated,9914,0.00250608,1.35752,0.940363
+erosion,C,PM-L,PBENCH,PM-L calibrated (C),12696,0.0930894,2.17816,1.27335
+erosion,C,PM-L,PBENCH,PM-L uncalibrated,12696,0.038758,2.24245,1.35506
+erosion,C,PM-L,T3cell,PM-L calibrated (C),9821,0.0646044,1.15449,0.788168
+erosion,C,PM-L,T3cell,PM-L uncalibrated,9821,-0.0944295,1.24878,0.887283
+erosion,C,PM-L,T3km,PM-L calibrated (C),696,0.0620344,0.836999,0.618537
+erosion,C,PM-L,T3km,PM-L uncalibrated,696,-0.254035,0.967801,0.753596
+erosion,C,PM-L2,EXTRA,PM-L2 calibrated (C),11595,-1.24123,2.22969,1.83391
+erosion,C,PM-L2,EXTRA,PM-L2 uncalibrated,11595,-2.25114,2.68547,2.23648
+erosion,C,PM-L2,LT,PM-L2 calibrated (C),9914,-1.02377,1.93363,1.54264
+erosion,C,PM-L2,LT,PM-L2 uncalibrated,9914,-1.88202,2.30749,1.8564
+erosion,C,PM-L2,PBENCH,PM-L2 calibrated (C),12696,-0.56425,2.86062,2.19301
+erosion,C,PM-L2,PBENCH,PM-L2 uncalibrated,12696,-1.10972,3.32215,2.71296
+erosion,C,PM-L2,T3cell,PM-L2 calibrated (C),9821,-1.04155,1.70558,1.37539
+erosion,C,PM-L2,T3cell,PM-L2 uncalibrated,9821,-1.9507,2.05047,1.6546
+erosion,C,PM-L2,T3km,PM-L2 calibrated (C),696,-1.76821,1.43791,1.23219
+erosion,C,PM-L2,T3km,PM-L2 uncalibrated,696,-3.20335,1.77186,1.55083
+erosion,C,PM-L2 [Valentine],EXTRA,PM-L2 [Valentine] calibrated (C),11595,0.0152623,1.47796,1.04471
+erosion,C,PM-L2 [Valentine],EXTRA,PM-L2 [Valentine] uncalibrated,11595,-0.0755977,1.54464,1.10004
+erosion,C,PM-L2 [Valentine],LT,PM-L2 [Valentine] calibrated (C),9914,0.18193,1.22938,0.807826
+erosion,C,PM-L2 [Valentine],LT,PM-L2 [Valentine] uncalibrated,9914,0.173743,1.23552,0.804124
+erosion,C,PM-L2 [Valentine],PBENCH,PM-L2 [Valentine] calibrated (C),12696,0.0994044,2.17056,1.26291
+erosion,C,PM-L2 [Valentine],PBENCH,PM-L2 [Valentine] uncalibrated,12696,0.0911587,2.18048,1.26865
+erosion,C,PM-L2 [Valentine],T3cell,PM-L2 [Valentine] calibrated (C),9821,0.153897,1.098,0.745578
+erosion,C,PM-L2 [Valentine],T3cell,PM-L2 [Valentine] uncalibrated,9821,0.154527,1.09759,0.738474
+erosion,C,PM-L2 [Valentine],T3km,PM-L2 [Valentine] calibrated (C),696,0.189523,0.778039,0.569753
+erosion,C,PM-L2 [Valentine],T3km,PM-L2 [Valentine] uncalibrated,696,0.159802,0.792177,0.560431
+veg,LOBO,PM-L,VA,pred_uncalibrated,6011,-8.26891,43.1412,36.5869
+veg,LOBO,PM-L,VA,pred_calibrated,6011,-2.7264,27.3542,20.2875
+veg,LOBO,PM-L2,VA,pred_uncalibrated,6011,-9.67477,46.2975,40.9066
+veg,LOBO,PM-L2,VA,pred_calibrated,6011,-5.47326,36.0529,30.1186
+veg,temporal,PM-L,VA,pred_uncalibrated,2599,-9.35218,43.003,36.2285
+veg,temporal,PM-L,VA,pred_calibrated,2599,-2.88633,26.3483,19.4497
+veg,temporal,PM-L2,VA,pred_uncalibrated,2599,-11.3772,47.0213,41.591
+veg,temporal,PM-L2,VA,pred_calibrated,2599,-6.5573,36.7423,30.7758
+veg,temporal,PM-L2,VB,pred_uncalibrated,2599,-11.3772,47.0213,41.591
+veg,temporal,PM-L2,VB,pred_calibrated,2599,-7.65909,39.3296,34.6869
+cbench_primary,station-fold,,69 intervals,PM-L2 uncalibrated,69,-2.32874,1.32094,1.12107
+cbench_primary,station-fold,,69 intervals,PM-L2 calibrated (station-fold),69,-0.00261423,0.724954,0.555895
+cbench_primary,station-fold,,69 intervals,PM-L uncalibrated,69,-1.41204,1.12444,0.92603
+cbench_primary,station-fold,,69 intervals,PM-L calibrated (station-fold),69,-0.0392714,0.738088,0.559665

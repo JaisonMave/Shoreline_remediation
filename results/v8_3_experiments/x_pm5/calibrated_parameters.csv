@@ -1,0 +1,235 @@
+endpoint,base,protocol,fold,param,frozen,lower,upper,calibrated,at_bound,calibration_MSE_frozen,calibration_MSE_calibrated,start_chosen,n_calibration_rows,calibration_target,nfev_total
+erosion,PM-L2,A,all,edge,0.038485419,0.02,0.05,0.02,lower,5.6744017,2.7856413,0,24291,USGS HIST 1985-2009 (all original + extra-basin cells),66
+erosion,PM-L2,A,all,gamma,0.5,0,2,2.2796811e-17,lower,5.6744017,2.7856413,0,24291,USGS HIST 1985-2009 (all original + extra-basin cells),66
+erosion,PM-L2,A,all,drown,0.02,0.005,0.1,0.005,lower,5.6744017,2.7856413,0,24291,USGS HIST 1985-2009 (all original + extra-basin cells),66
+erosion,PM-L2,A,all,ssc,17.2,5.6,42.4,42.399619,upper,5.6744017,2.7856413,0,24291,USGS HIST 1985-2009 (all original + extra-basin cells),66
+erosion,PM-L2,C,all,edge,0.038485419,0.02,0.05,0.02,lower,7.3637975,4.1906155,4,24291,Landsat 1999-2008 (all original + extra-basin cells),94
+erosion,PM-L2,C,all,gamma,0.5,0,2,1.0342077e-16,lower,7.3637975,4.1906155,4,24291,Landsat 1999-2008 (all original + extra-basin cells),94
+erosion,PM-L2,C,all,drown,0.02,0.005,0.1,0.0050000474,lower,7.3637975,4.1906155,4,24291,Landsat 1999-2008 (all original + extra-basin cells),94
+erosion,PM-L2,C,all,ssc,17.2,5.6,42.4,33.337725,,7.3637975,4.1906155,4,24291,Landsat 1999-2008 (all original + extra-basin cells),94
+erosion,PM-L2,B,heldout=terrebonne,edge,0.038485419,0.02,0.05,0.02,lower,5.6712996,2.8004924,0,20187,USGS HIST 1985-2009 in the two other original basins + extra basins,73
+erosion,PM-L2,B,heldout=terrebonne,gamma,0.5,0,2,1.3232632e-17,lower,5.6712996,2.8004924,0,20187,USGS HIST 1985-2009 in the two other original basins + extra basins,73
+erosion,PM-L2,B,heldout=terrebonne,drown,0.02,0.005,0.1,0.005,lower,5.6712996,2.8004924,0,20187,USGS HIST 1985-2009 in the two other original basins + extra basins,73
+erosion,PM-L2,B,heldout=terrebonne,ssc,17.2,5.6,42.4,42.397696,upper,5.6712996,2.8004924,0,20187,USGS HIST 1985-2009 in the two other original basins + extra basins,73
+erosion,PM-L2,B,heldout=barataria,edge,0.038485419,0.02,0.05,0.02,lower,5.8388565,2.854192,0,18905,USGS HIST 1985-2009 in the two other original basins + extra basins,70
+erosion,PM-L2,B,heldout=barataria,gamma,0.5,0,2,9.7323448e-18,lower,5.8388565,2.854192,0,18905,USGS HIST 1985-2009 in the two other original basins + extra basins,70
+erosion,PM-L2,B,heldout=barataria,drown,0.02,0.005,0.1,0.005,lower,5.8388565,2.854192,0,18905,USGS HIST 1985-2009 in the two other original basins + extra basins,70
+erosion,PM-L2,B,heldout=barataria,ssc,17.2,5.6,42.4,42.399522,upper,5.8388565,2.854192,0,18905,USGS HIST 1985-2009 in the two other original basins + extra basins,70
+erosion,PM-L2,B,heldout=breton,edge,0.038485419,0.02,0.05,0.02,lower,5.7342941,2.8673791,0,21085,USGS HIST 1985-2009 in the two other original basins + extra basins,65
+erosion,PM-L2,B,heldout=breton,gamma,0.5,0,2,5.2356805e-17,lower,5.7342941,2.8673791,0,21085,USGS HIST 1985-2009 in the two other original basins + extra basins,65
+erosion,PM-L2,B,heldout=breton,drown,0.02,0.005,0.1,0.005,lower,5.7342941,2.8673791,0,21085,USGS HIST 1985-2009 in the two other original basins + extra basins,65
+erosion,PM-L2,B,heldout=breton,ssc,17.2,5.6,42.4,42.39964,upper,5.7342941,2.8673791,0,21085,USGS HIST 1985-2009 in the two other original basins + extra basins,65
+erosion,PM-L,A,all,edge,0.0364,0.0182,0.0546,0.0546,upper,1.0172005,0.92302226,1,24291,USGS HIST 1985-2009 (all original + extra-basin cells),127
+erosion,PM-L,A,all,gamma,0.5,0,2,0.78308672,,1.0172005,0.92302226,1,24291,USGS HIST 1985-2009 (all original + extra-basin cells),127
+erosion,PM-L,A,all,drown,0.02,0.005,0.1,0.021381061,,1.0172005,0.92302226,1,24291,USGS HIST 1985-2009 (all original + extra-basin cells),127
+erosion,PM-L,A,all,ssc,30,10,100,11.789696,,1.0172005,0.92302226,1,24291,USGS HIST 1985-2009 (all original + extra-basin cells),127
+erosion,PM-L,C,all,edge,0.0364,0.0182,0.0546,0.0546,upper,3.0240087,2.7936267,4,24291,Landsat 1999-2008 (all original + extra-basin cells),91
+erosion,PM-L,C,all,gamma,0.5,0,2,1.0536368,,3.0240087,2.7936267,4,24291,Landsat 1999-2008 (all original + extra-basin cells),91
+erosion,PM-L,C,all,drown,0.02,0.005,0.1,0.047335526,,3.0240087,2.7936267,4,24291,Landsat 1999-2008 (all original + extra-basin cells),91
+erosion,PM-L,C,all,ssc,30,10,100,10.130132,,3.0240087,2.7936267,4,24291,Landsat 1999-2008 (all original + extra-basin cells),91
+erosion,PM-L,B,heldout=terrebonne,edge,0.0364,0.0182,0.0546,0.0546,upper,1.0381759,0.93969131,1,20187,USGS HIST 1985-2009 in the two other original basins + extra basins,104
+erosion,PM-L,B,heldout=terrebonne,gamma,0.5,0,2,0.77730173,,1.0381759,0.93969131,1,20187,USGS HIST 1985-2009 in the two other original basins + extra basins,104
+erosion,PM-L,B,heldout=terrebonne,drown,0.02,0.005,0.1,0.019736691,,1.0381759,0.93969131,1,20187,USGS HIST 1985-2009 in the two other original basins + extra basins,104
+erosion,PM-L,B,heldout=terrebonne,ssc,30,10,100,10,lower,1.0381759,0.93969131,1,20187,USGS HIST 1985-2009 in the two other original basins + extra basins,104
+erosion,PM-L,B,heldout=barataria,edge,0.0364,0.0182,0.0546,0.054598852,upper,1.0309586,0.96222543,4,18905,USGS HIST 1985-2009 in the two other original basins + extra basins,88
+erosion,PM-L,B,heldout=barataria,gamma,0.5,0,2,0.71435777,,1.0309586,0.96222543,4,18905,USGS HIST 1985-2009 in the two other original basins + extra basins,88
+erosion,PM-L,B,heldout=barataria,drown,0.02,0.005,0.1,0.021451141,,1.0309586,0.96222543,4,18905,USGS HIST 1985-2009 in the two other original basins + extra basins,88
+erosion,PM-L,B,heldout=barataria,ssc,30,10,100,22.208372,,1.0309586,0.96222543,4,18905,USGS HIST 1985-2009 in the two other original basins + extra basins,88
+erosion,PM-L,B,heldout=breton,edge,0.0364,0.0182,0.0546,0.0546,upper,0.98824725,0.91020333,1,21085,USGS HIST 1985-2009 in the two other original basins + extra basins,146
+erosion,PM-L,B,heldout=breton,gamma,0.5,0,2,0.6559042,,0.98824725,0.91020333,1,21085,USGS HIST 1985-2009 in the two other original basins + extra basins,146
+erosion,PM-L,B,heldout=breton,drown,0.02,0.005,0.1,0.022930616,,0.98824725,0.91020333,1,21085,USGS HIST 1985-2009 in the two other original basins + extra basins,146
+erosion,PM-L,B,heldout=breton,ssc,30,10,100,10,lower,0.98824725,0.91020333,1,21085,USGS HIST 1985-2009 in the two other original basins + extra basins,146
+erosion,PM-L2 [Valentine],A,all,edge,1,0.5,2,0.82541209,,1.1257523,0.90169504,1,24291,USGS HIST 1985-2009 (all original + extra-basin cells),151
+erosion,PM-L2 [Valentine],A,all,gamma,0.5,0,2,1.7264738e-15,lower,1.1257523,0.90169504,1,24291,USGS HIST 1985-2009 (all original + extra-basin cells),151
+erosion,PM-L2 [Valentine],A,all,drown,0.02,0.005,0.1,0.015275323,,1.1257523,0.90169504,1,24291,USGS HIST 1985-2009 (all original + extra-basin cells),151
+erosion,PM-L2 [Valentine],A,all,ssc,17.2,5.6,42.4,5.615217,,1.1257523,0.90169504,1,24291,USGS HIST 1985-2009 (all original + extra-basin cells),151
+erosion,PM-L2 [Valentine],C,all,edge,1,0.5,2,0.91363193,,2.9155946,2.7431442,0,24291,Landsat 1999-2008 (all original + extra-basin cells),68
+erosion,PM-L2 [Valentine],C,all,gamma,0.5,0,2,5.5161857e-08,lower,2.9155946,2.7431442,0,24291,Landsat 1999-2008 (all original + extra-basin cells),68
+erosion,PM-L2 [Valentine],C,all,drown,0.02,0.005,0.1,0.038844447,,2.9155946,2.7431442,0,24291,Landsat 1999-2008 (all original + extra-basin cells),68
+erosion,PM-L2 [Valentine],C,all,ssc,17.2,5.6,42.4,5.6,lower,2.9155946,2.7431442,0,24291,Landsat 1999-2008 (all original + extra-basin cells),68
+erosion,PM-L2 [Valentine],B,heldout=terrebonne,edge,1,0.5,2,0.86123031,,1.120186,0.91785424,4,20187,USGS HIST 1985-2009 in the two other original basins + extra basins,103
+erosion,PM-L2 [Valentine],B,heldout=terrebonne,gamma,0.5,0,2,3.7514257e-15,lower,1.120186,0.91785424,4,20187,USGS HIST 1985-2009 in the two other original basins + extra basins,103
+erosion,PM-L2 [Valentine],B,heldout=terrebonne,drown,0.02,0.005,0.1,0.014041784,,1.120186,0.91785424,4,20187,USGS HIST 1985-2009 in the two other original basins + extra basins,103
+erosion,PM-L2 [Valentine],B,heldout=terrebonne,ssc,17.2,5.6,42.4,5.615865,,1.120186,0.91785424,4,20187,USGS HIST 1985-2009 in the two other original basins + extra basins,103
+erosion,PM-L2 [Valentine],B,heldout=barataria,edge,1,0.5,2,0.76349181,,1.2142019,0.92405776,1,18905,USGS HIST 1985-2009 in the two other original basins + extra basins,136
+erosion,PM-L2 [Valentine],B,heldout=barataria,gamma,0.5,0,2,9.8502364e-13,lower,1.2142019,0.92405776,1,18905,USGS HIST 1985-2009 in the two other original basins + extra basins,136
+erosion,PM-L2 [Valentine],B,heldout=barataria,drown,0.02,0.005,0.1,0.015785916,,1.2142019,0.92405776,1,18905,USGS HIST 1985-2009 in the two other original basins + extra basins,136
+erosion,PM-L2 [Valentine],B,heldout=barataria,ssc,17.2,5.6,42.4,5.6000256,lower,1.2142019,0.92405776,1,18905,USGS HIST 1985-2009 in the two other original basins + extra basins,136
+erosion,PM-L2 [Valentine],B,heldout=breton,edge,1,0.5,2,0.75945656,,1.1424433,0.8965117,4,21085,USGS HIST 1985-2009 in the two other original basins + extra basins,101
+erosion,PM-L2 [Valentine],B,heldout=breton,gamma,0.5,0,2,6.8338278e-14,lower,1.1424433,0.8965117,4,21085,USGS HIST 1985-2009 in the two other original basins + extra basins,101
+erosion,PM-L2 [Valentine],B,heldout=breton,drown,0.02,0.005,0.1,0.015866485,,1.1424433,0.8965117,4,21085,USGS HIST 1985-2009 in the two other original basins + extra basins,101
+erosion,PM-L2 [Valentine],B,heldout=breton,ssc,17.2,5.6,42.4,9.0502356,,1.1424433,0.8965117,4,21085,USGS HIST 1985-2009 in the two other original basins + extra basins,101
+vegetation,PM-L2,temporal (VA),all,r,1.25,0.88,1.46,0.88,lower,2092.0116,1268.1138,3,3412,"dcover, pairs with t+1 <= 2017",82
+vegetation,PM-L2,temporal (VA),all,sshift,1,0.66666667,1.3333333,1.3333333,upper,2092.0116,1268.1138,3,3412,"dcover, pairs with t+1 <= 2017",82
+vegetation,PM-L2,temporal (VA),all,dopt,0.1344809,0,0.5,0.34612972,,2092.0116,1268.1138,3,3412,"dcover, pairs with t+1 <= 2017",82
+vegetation,PM-L2,temporal (VA),all,w,0.54101305,0.1,1,0.93867669,,2092.0116,1268.1138,3,3412,"dcover, pairs with t+1 <= 2017",82
+vegetation,PM-L2,temporal (VB),all,r,1.25,0.88,1.46,0.88,lower,2092.0116,1470.9564,0,3412,"dcover, pairs with t+1 <= 2017",100
+vegetation,PM-L2,temporal (VB),all,cscale,1,0.5,1.4,0.93541716,,2092.0116,1470.9564,0,3412,"dcover, pairs with t+1 <= 2017",100
+vegetation,PM-L2,temporal (VB),all,sshift,1,0.66666667,1.3333333,1.333333,upper,2092.0116,1470.9564,0,3412,"dcover, pairs with t+1 <= 2017",100
+vegetation,PM-L2,temporal (VB),all,dopt,0.1344809,0,0.5,0.10758522,,2092.0116,1470.9564,0,3412,"dcover, pairs with t+1 <= 2017",100
+vegetation,PM-L2,LOBO (VA),heldout=Atchafalaya,r,1.25,0.88,1.46,0.88002519,lower,2121.9424,1288.5068,3,5825,"dcover, all years, other nine basins",82
+vegetation,PM-L2,LOBO (VA),heldout=Atchafalaya,sshift,1,0.66666667,1.3333333,1.3331829,,2121.9424,1288.5068,3,5825,"dcover, all years, other nine basins",82
+vegetation,PM-L2,LOBO (VA),heldout=Atchafalaya,dopt,0.1344809,0,0.5,0.35006436,,2121.9424,1288.5068,3,5825,"dcover, all years, other nine basins",82
+vegetation,PM-L2,LOBO (VA),heldout=Atchafalaya,w,0.54101305,0.1,1,0.9426014,,2121.9424,1288.5068,3,5825,"dcover, all years, other nine basins",82
+vegetation,PM-L2,LOBO (VA),heldout=Barataria,r,1.25,0.88,1.46,0.88,lower,2094.2226,1280.8675,3,5038,"dcover, all years, other nine basins",89
+vegetation,PM-L2,LOBO (VA),heldout=Barataria,sshift,1,0.66666667,1.3333333,1.3333333,upper,2094.2226,1280.8675,3,5038,"dcover, all years, other nine basins",89
+vegetation,PM-L2,LOBO (VA),heldout=Barataria,dopt,0.1344809,0,0.5,0.39354566,,2094.2226,1280.8675,3,5038,"dcover, all years, other nine basins",89
+vegetation,PM-L2,LOBO (VA),heldout=Barataria,w,0.54101305,0.1,1,0.9264469,,2094.2226,1280.8675,3,5038,"dcover, all years, other nine basins",89
+vegetation,PM-L2,LOBO (VA),heldout=Breton Sound,r,1.25,0.88,1.46,0.88000017,lower,2122.3151,1286.1557,3,5649,"dcover, all years, other nine basins",86
+vegetation,PM-L2,LOBO (VA),heldout=Breton Sound,sshift,1,0.66666667,1.3333333,1.3333331,upper,2122.3151,1286.1557,3,5649,"dcover, all years, other nine basins",86
+vegetation,PM-L2,LOBO (VA),heldout=Breton Sound,dopt,0.1344809,0,0.5,0.36772558,,2122.3151,1286.1557,3,5649,"dcover, all years, other nine basins",86
+vegetation,PM-L2,LOBO (VA),heldout=Breton Sound,w,0.54101305,0.1,1,0.9828097,,2122.3151,1286.1557,3,5649,"dcover, all years, other nine basins",86
+vegetation,PM-L2,LOBO (VA),heldout=Calcasieu/Sabine,r,1.25,0.88,1.46,0.88000765,lower,2139.5755,1253.9311,3,5174,"dcover, all years, other nine basins",115
+vegetation,PM-L2,LOBO (VA),heldout=Calcasieu/Sabine,sshift,1,0.66666667,1.3333333,1.3332549,,2139.5755,1253.9311,3,5174,"dcover, all years, other nine basins",115
+vegetation,PM-L2,LOBO (VA),heldout=Calcasieu/Sabine,dopt,0.1344809,0,0.5,0.35652824,,2139.5755,1253.9311,3,5174,"dcover, all years, other nine basins",115
+vegetation,PM-L2,LOBO (VA),heldout=Calcasieu/Sabine,w,0.54101305,0.1,1,0.99982897,,2139.5755,1253.9311,3,5174,"dcover, all years, other nine basins",115
+vegetation,PM-L2,LOBO (VA),heldout=Mermentau,r,1.25,0.88,1.46,0.88,lower,2162.0057,1280.9186,3,5051,"dcover, all years, other nine basins",111
+vegetation,PM-L2,LOBO (VA),heldout=Mermentau,sshift,1,0.66666667,1.3333333,1.3333333,upper,2162.0057,1280.9186,3,5051,"dcover, all years, other nine basins",111
+vegetation,PM-L2,LOBO (VA),heldout=Mermentau,dopt,0.1344809,0,0.5,0.39792816,,2162.0057,1280.9186,3,5051,"dcover, all years, other nine basins",111
+vegetation,PM-L2,LOBO (VA),heldout=Mermentau,w,0.54101305,0.1,1,0.99830328,,2162.0057,1280.9186,3,5051,"dcover, all years, other nine basins",111
+vegetation,PM-L2,LOBO (VA),heldout=Mississippi River Delta,r,1.25,0.88,1.46,0.88000867,lower,2151.9121,1303.2444,3,5845,"dcover, all years, other nine basins",85
+vegetation,PM-L2,LOBO (VA),heldout=Mississippi River Delta,sshift,1,0.66666667,1.3333333,1.3333223,upper,2151.9121,1303.2444,3,5845,"dcover, all years, other nine basins",85
+vegetation,PM-L2,LOBO (VA),heldout=Mississippi River Delta,dopt,0.1344809,0,0.5,0.3910269,,2151.9121,1303.2444,3,5845,"dcover, all years, other nine basins",85
+vegetation,PM-L2,LOBO (VA),heldout=Mississippi River Delta,w,0.54101305,0.1,1,0.94932534,,2151.9121,1303.2444,3,5845,"dcover, all years, other nine basins",85
+vegetation,PM-L2,LOBO (VA),heldout=Pearl,r,1.25,0.88,1.46,0.88000803,lower,2138.5886,1295.1911,3,5993,"dcover, all years, other nine basins",88
+vegetation,PM-L2,LOBO (VA),heldout=Pearl,sshift,1,0.66666667,1.3333333,1.3333296,upper,2138.5886,1295.1911,3,5993,"dcover, all years, other nine basins",88
+vegetation,PM-L2,LOBO (VA),heldout=Pearl,dopt,0.1344809,0,0.5,0.39137479,,2138.5886,1295.1911,3,5993,"dcover, all years, other nine basins",88
+vegetation,PM-L2,LOBO (VA),heldout=Pearl,w,0.54101305,0.1,1,0.94325572,,2138.5886,1295.1911,3,5993,"dcover, all years, other nine basins",88
+vegetation,PM-L2,LOBO (VA),heldout=Pontchartrain,r,1.25,0.88,1.46,0.88,lower,2122.1426,1299.8871,3,5475,"dcover, all years, other nine basins",93
+vegetation,PM-L2,LOBO (VA),heldout=Pontchartrain,sshift,1,0.66666667,1.3333333,1.3333333,upper,2122.1426,1299.8871,3,5475,"dcover, all years, other nine basins",93
+vegetation,PM-L2,LOBO (VA),heldout=Pontchartrain,dopt,0.1344809,0,0.5,0.39869557,,2122.1426,1299.8871,3,5475,"dcover, all years, other nine basins",93
+vegetation,PM-L2,LOBO (VA),heldout=Pontchartrain,w,0.54101305,0.1,1,0.9336892,,2122.1426,1299.8871,3,5475,"dcover, all years, other nine basins",93
+vegetation,PM-L2,LOBO (VA),heldout=Teche/Vermilion,r,1.25,0.88,1.46,0.88162616,,2109.5335,1275.3156,3,5326,"dcover, all years, other nine basins",94
+vegetation,PM-L2,LOBO (VA),heldout=Teche/Vermilion,sshift,1,0.66666667,1.3333333,1.3317322,,2109.5335,1275.3156,3,5326,"dcover, all years, other nine basins",94
+vegetation,PM-L2,LOBO (VA),heldout=Teche/Vermilion,dopt,0.1344809,0,0.5,0.39646482,,2109.5335,1275.3156,3,5326,"dcover, all years, other nine basins",94
+vegetation,PM-L2,LOBO (VA),heldout=Teche/Vermilion,w,0.54101305,0.1,1,0.92870072,,2109.5335,1275.3156,3,5326,"dcover, all years, other nine basins",94
+vegetation,PM-L2,LOBO (VA),heldout=Terrebonne,r,1.25,0.88,1.46,0.88000016,lower,2290.9125,1393.1007,3,4723,"dcover, all years, other nine basins",109
+vegetation,PM-L2,LOBO (VA),heldout=Terrebonne,sshift,1,0.66666667,1.3333333,1.3333333,upper,2290.9125,1393.1007,3,4723,"dcover, all years, other nine basins",109
+vegetation,PM-L2,LOBO (VA),heldout=Terrebonne,dopt,0.1344809,0,0.5,0.36911032,,2290.9125,1393.1007,3,4723,"dcover, all years, other nine basins",109
+vegetation,PM-L2,LOBO (VA),heldout=Terrebonne,w,0.54101305,0.1,1,0.92792566,,2290.9125,1393.1007,3,4723,"dcover, all years, other nine basins",109
+vegetation,PM-L,temporal (VA),all,r,1.25,0.88,1.46,0.88,lower,1870.2342,751.28514,3,3412,"dcover, pairs with t+1 <= 2017",88
+vegetation,PM-L,temporal (VA),all,sshift,1,0.66666667,1.3333333,1.333332,upper,1870.2342,751.28514,3,3412,"dcover, pairs with t+1 <= 2017",88
+vegetation,PM-L,temporal (VA),all,dopt,0.1344809,0,0.5,0.0095541544,,1870.2342,751.28514,3,3412,"dcover, pairs with t+1 <= 2017",88
+vegetation,PM-L,temporal (VA),all,w,0.54101305,0.1,1,0.99713328,,1870.2342,751.28514,3,3412,"dcover, pairs with t+1 <= 2017",88
+vegetation,PM-L,LOBO (VA),heldout=Atchafalaya,r,1.25,0.88,1.46,0.88,lower,1833.5501,712.74608,0,5825,"dcover, all years, other nine basins",92
+vegetation,PM-L,LOBO (VA),heldout=Atchafalaya,sshift,1,0.66666667,1.3333333,1.3333277,upper,1833.5501,712.74608,0,5825,"dcover, all years, other nine basins",92
+vegetation,PM-L,LOBO (VA),heldout=Atchafalaya,dopt,0.1344809,0,0.5,0.0010329354,,1833.5501,712.74608,0,5825,"dcover, all years, other nine basins",92
+vegetation,PM-L,LOBO (VA),heldout=Atchafalaya,w,0.54101305,0.1,1,0.99649915,,1833.5501,712.74608,0,5825,"dcover, all years, other nine basins",92
+vegetation,PM-L,LOBO (VA),heldout=Barataria,r,1.25,0.88,1.46,0.88,lower,1835.5491,718.16343,1,5038,"dcover, all years, other nine basins",102
+vegetation,PM-L,LOBO (VA),heldout=Barataria,sshift,1,0.66666667,1.3333333,1.3333118,upper,1835.5491,718.16343,1,5038,"dcover, all years, other nine basins",102
+vegetation,PM-L,LOBO (VA),heldout=Barataria,dopt,0.1344809,0,0.5,0.0005740815,,1835.5491,718.16343,1,5038,"dcover, all years, other nine basins",102
+vegetation,PM-L,LOBO (VA),heldout=Barataria,w,0.54101305,0.1,1,0.98852397,,1835.5491,718.16343,1,5038,"dcover, all years, other nine basins",102
+vegetation,PM-L,LOBO (VA),heldout=Breton Sound,r,1.25,0.88,1.46,0.88,lower,1818.5734,721.89153,2,5649,"dcover, all years, other nine basins",96
+vegetation,PM-L,LOBO (VA),heldout=Breton Sound,sshift,1,0.66666667,1.3333333,1.3333333,upper,1818.5734,721.89153,2,5649,"dcover, all years, other nine basins",96
+vegetation,PM-L,LOBO (VA),heldout=Breton Sound,dopt,0.1344809,0,0.5,0.00025361259,,1818.5734,721.89153,2,5649,"dcover, all years, other nine basins",96
+vegetation,PM-L,LOBO (VA),heldout=Breton Sound,w,0.54101305,0.1,1,0.99581472,,1818.5734,721.89153,2,5649,"dcover, all years, other nine basins",96
+vegetation,PM-L,LOBO (VA),heldout=Calcasieu/Sabine,r,1.25,0.88,1.46,0.88,lower,1832.0242,723.28218,2,5174,"dcover, all years, other nine basins",97
+vegetation,PM-L,LOBO (VA),heldout=Calcasieu/Sabine,sshift,1,0.66666667,1.3333333,1.3333219,upper,1832.0242,723.28218,2,5174,"dcover, all years, other nine basins",97
+vegetation,PM-L,LOBO (VA),heldout=Calcasieu/Sabine,dopt,0.1344809,0,0.5,0.00028276376,,1832.0242,723.28218,2,5174,"dcover, all years, other nine basins",97
+vegetation,PM-L,LOBO (VA),heldout=Calcasieu/Sabine,w,0.54101305,0.1,1,0.99576396,,1832.0242,723.28218,2,5174,"dcover, all years, other nine basins",97
+vegetation,PM-L,LOBO (VA),heldout=Mermentau,r,1.25,0.88,1.46,0.88,lower,1918.7917,773.56977,3,5051,"dcover, all years, other nine basins",111
+vegetation,PM-L,LOBO (VA),heldout=Mermentau,sshift,1,0.66666667,1.3333333,1.3333333,upper,1918.7917,773.56977,3,5051,"dcover, all years, other nine basins",111
+vegetation,PM-L,LOBO (VA),heldout=Mermentau,dopt,0.1344809,0,0.5,0.0030356483,,1918.7917,773.56977,3,5051,"dcover, all years, other nine basins",111
+vegetation,PM-L,LOBO (VA),heldout=Mermentau,w,0.54101305,0.1,1,0.99864566,,1918.7917,773.56977,3,5051,"dcover, all years, other nine basins",111
+vegetation,PM-L,LOBO (VA),heldout=Mississippi River Delta,r,1.25,0.88,1.46,0.88,lower,1891.729,732.58868,0,5845,"dcover, all years, other nine basins",95
+vegetation,PM-L,LOBO (VA),heldout=Mississippi River Delta,sshift,1,0.66666667,1.3333333,1.3332558,,1891.729,732.58868,0,5845,"dcover, all years, other nine basins",95
+vegetation,PM-L,LOBO (VA),heldout=Mississippi River Delta,dopt,0.1344809,0,0.5,0.001239461,,1891.729,732.58868,0,5845,"dcover, all years, other nine basins",95
+vegetation,PM-L,LOBO (VA),heldout=Mississippi River Delta,w,0.54101305,0.1,1,0.99647909,,1891.729,732.58868,0,5845,"dcover, all years, other nine basins",95
+vegetation,PM-L,LOBO (VA),heldout=Pearl,r,1.25,0.88,1.46,0.88,lower,1855.4479,725.81173,1,5993,"dcover, all years, other nine basins",97
+vegetation,PM-L,LOBO (VA),heldout=Pearl,sshift,1,0.66666667,1.3333333,1.3332755,upper,1855.4479,725.81173,1,5993,"dcover, all years, other nine basins",97
+vegetation,PM-L,LOBO (VA),heldout=Pearl,dopt,0.1344809,0,0.5,0.00060555932,,1855.4479,725.81173,1,5993,"dcover, all years, other nine basins",97
+vegetation,PM-L,LOBO (VA),heldout=Pearl,w,0.54101305,0.1,1,0.9958545,,1855.4479,725.81173,1,5993,"dcover, all years, other nine basins",97
+vegetation,PM-L,LOBO (VA),heldout=Pontchartrain,r,1.25,0.88,1.46,0.88,lower,1842.952,735.79574,3,5475,"dcover, all years, other nine basins",103
+vegetation,PM-L,LOBO (VA),heldout=Pontchartrain,sshift,1,0.66666667,1.3333333,1.3333331,upper,1842.952,735.79574,3,5475,"dcover, all years, other nine basins",103
+vegetation,PM-L,LOBO (VA),heldout=Pontchartrain,dopt,0.1344809,0,0.5,0.0041434039,,1842.952,735.79574,3,5475,"dcover, all years, other nine basins",103
+vegetation,PM-L,LOBO (VA),heldout=Pontchartrain,w,0.54101305,0.1,1,0.99975415,,1842.952,735.79574,3,5475,"dcover, all years, other nine basins",103
+vegetation,PM-L,LOBO (VA),heldout=Teche/Vermilion,r,1.25,0.88,1.46,0.88,lower,1803.2029,684.64596,2,5326,"dcover, all years, other nine basins",101
+vegetation,PM-L,LOBO (VA),heldout=Teche/Vermilion,sshift,1,0.66666667,1.3333333,1.3333333,upper,1803.2029,684.64596,2,5326,"dcover, all years, other nine basins",101
+vegetation,PM-L,LOBO (VA),heldout=Teche/Vermilion,dopt,0.1344809,0,0.5,4.1643015e-09,lower,1803.2029,684.64596,2,5326,"dcover, all years, other nine basins",101
+vegetation,PM-L,LOBO (VA),heldout=Teche/Vermilion,w,0.54101305,0.1,1,1,upper,1803.2029,684.64596,2,5326,"dcover, all years, other nine basins",101
+vegetation,PM-L,LOBO (VA),heldout=Terrebonne,r,1.25,0.88,1.46,0.88,lower,1999.7043,720.06632,2,4723,"dcover, all years, other nine basins",83
+vegetation,PM-L,LOBO (VA),heldout=Terrebonne,sshift,1,0.66666667,1.3333333,1.3333306,upper,1999.7043,720.06632,2,4723,"dcover, all years, other nine basins",83
+vegetation,PM-L,LOBO (VA),heldout=Terrebonne,dopt,0.1344809,0,0.5,0.0015287486,,1999.7043,720.06632,2,4723,"dcover, all years, other nine basins",83
+vegetation,PM-L,LOBO (VA),heldout=Terrebonne,w,0.54101305,0.1,1,0.99620482,,1999.7043,720.06632,2,4723,"dcover, all years, other nine basins",83
+bbench,PM-L2,LOSO,all|Cebrian,r,1.25,0.88,1.46,0.96446278,,0.097828492,0.071942142,0,35,lnRR (study-weighted MSE),46
+bbench,PM-L2,LOSO,all|Cebrian,dose_scale,0.2,0.2,1,0.91636367,,0.097828492,0.071942142,0,35,lnRR (study-weighted MSE),46
+bbench,PM-L2,LOSO,all|Hester,r,1.25,0.88,1.46,1.322436,,0.11954197,0.088456017,0,29,lnRR (study-weighted MSE),46
+bbench,PM-L2,LOSO,all|Hester,dose_scale,0.2,0.2,1,0.93163542,,0.11954197,0.088456017,0,29,lnRR (study-weighted MSE),46
+bbench,PM-L2,LOSO,all|Hughes,r,1.25,0.88,1.46,0.94022511,,0.099455912,0.073493163,0,35,lnRR (study-weighted MSE),50
+bbench,PM-L2,LOSO,all|Hughes,dose_scale,0.2,0.2,1,0.91736617,,0.099455912,0.073493163,0,35,lnRR (study-weighted MSE),50
+bbench,PM-L2,LOSO,all|McClenahan,r,1.25,0.88,1.46,1.1724623,,0.1028049,0.063494913,0,34,lnRR (study-weighted MSE),42
+bbench,PM-L2,LOSO,all|McClenahan,dose_scale,0.2,0.2,1,0.96371168,,0.1028049,0.063494913,0,34,lnRR (study-weighted MSE),42
+bbench,PM-L2,LOSO,all|Rabalais,r,1.25,0.88,1.46,0.95698704,,0.10154295,0.075714377,0,35,lnRR (study-weighted MSE),44
+bbench,PM-L2,LOSO,all|Rabalais,dose_scale,0.2,0.2,1,0.91735488,,0.10154295,0.075714377,0,35,lnRR (study-weighted MSE),44
+bbench,PM-L2,LOSO,all|Silliman,r,1.25,0.88,1.46,0.88,lower,0.062982485,0.049814187,0,31,lnRR (study-weighted MSE),44
+bbench,PM-L2,LOSO,all|Silliman,dose_scale,0.2,0.2,1,0.84693769,,0.062982485,0.049814187,0,31,lnRR (study-weighted MSE),44
+bbench,PM-L2,LOSO,all|Willis,r,1.25,0.88,1.46,1.1145156,,0.1105314,0.084611953,0,31,lnRR (study-weighted MSE),40
+bbench,PM-L2,LOSO,all|Willis,dose_scale,0.2,0.2,1,0.90871825,,0.1105314,0.084611953,0,31,lnRR (study-weighted MSE),40
+bbench,PM-L2,LOSO,all|Zengel (A),r,1.25,0.88,1.46,1.0026274,,0.09414208,0.072953103,0,35,lnRR (study-weighted MSE),38
+bbench,PM-L2,LOSO,all|Zengel (A),dose_scale,0.2,0.2,1,0.91671677,,0.09414208,0.072953103,0,35,lnRR (study-weighted MSE),38
+bbench,PM-L2,LOSO,all|Zengel (B),r,1.25,0.88,1.46,1.46,upper,0.077529227,0.058358108,0,31,lnRR (study-weighted MSE),35
+bbench,PM-L2,LOSO,all|Zengel (B),dose_scale,0.2,0.2,1,0.86240363,,0.077529227,0.058358108,0,31,lnRR (study-weighted MSE),35
+bbench,PM-L2,LOSO,heavy|Hester,r,1.25,0.88,1.46,1.4599999,upper,0.14316943,0.11373181,0,14,lnRR (study-weighted MSE),45
+bbench,PM-L2,LOSO,heavy|Hester,dose_scale,0.88,0.69,1,0.98335294,,0.14316943,0.11373181,0,14,lnRR (study-weighted MSE),45
+bbench,PM-L2,LOSO,heavy|Silliman,r,1.25,0.88,1.46,0.88,lower,0.066506523,0.057076932,0,16,lnRR (study-weighted MSE),44
+bbench,PM-L2,LOSO,heavy|Silliman,dose_scale,0.88,0.69,1,0.95993041,,0.066506523,0.057076932,0,16,lnRR (study-weighted MSE),44
+bbench,PM-L2,LOSO,heavy|Zengel (A),r,1.25,0.88,1.46,0.88,lower,0.099825045,0.084258894,0,20,lnRR (study-weighted MSE),54
+bbench,PM-L2,LOSO,heavy|Zengel (A),dose_scale,0.88,0.69,1,0.97915808,,0.099825045,0.084258894,0,20,lnRR (study-weighted MSE),54
+bbench,PM-L2,LOSO,heavy|Zengel (B),r,1.25,0.88,1.46,1.46,upper,0.078172221,0.071063951,0,16,lnRR (study-weighted MSE),36
+bbench,PM-L2,LOSO,heavy|Zengel (B),dose_scale,0.88,0.69,1,0.95180015,,0.078172221,0.071063951,0,16,lnRR (study-weighted MSE),36
+bbench,PM-L,LOSO,all|Cebrian,r,1.25,0.88,1.46,1.4599999,upper,0.10424775,0.10376381,0,35,lnRR (study-weighted MSE),16
+bbench,PM-L,LOSO,all|Cebrian,dose_scale,50,10,200,10.000001,lower,0.10424775,0.10376381,0,35,lnRR (study-weighted MSE),16
+bbench,PM-L,LOSO,all|Hester,r,1.25,0.88,1.46,1.46,upper,0.12645917,0.12593849,0,29,lnRR (study-weighted MSE),16
+bbench,PM-L,LOSO,all|Hester,dose_scale,50,10,200,10.000001,lower,0.12645917,0.12593849,0,29,lnRR (study-weighted MSE),16
+bbench,PM-L,LOSO,all|Hughes,r,1.25,0.88,1.46,1.4599999,upper,0.10587965,0.10539568,0,35,lnRR (study-weighted MSE),16
+bbench,PM-L,LOSO,all|Hughes,dose_scale,50,10,200,10.000001,lower,0.10587965,0.10539568,0,35,lnRR (study-weighted MSE),16
+bbench,PM-L,LOSO,all|McClenahan,r,1.25,0.88,1.46,1.4543522,,0.10970157,0.10920936,0,34,lnRR (study-weighted MSE),73
+bbench,PM-L,LOSO,all|McClenahan,dose_scale,50,10,200,10,lower,0.10970157,0.10920936,0,34,lnRR (study-weighted MSE),73
+bbench,PM-L,LOSO,all|Rabalais,r,1.25,0.88,1.46,1.4599999,upper,0.10793696,0.10745332,0,35,lnRR (study-weighted MSE),16
+bbench,PM-L,LOSO,all|Rabalais,dose_scale,50,10,200,10.000001,lower,0.10793696,0.10745332,0,35,lnRR (study-weighted MSE),16
+bbench,PM-L,LOSO,all|Silliman,r,1.25,0.88,1.46,0.88,lower,0.067325872,0.067070828,0,31,lnRR (study-weighted MSE),39
+bbench,PM-L,LOSO,all|Silliman,dose_scale,50,10,200,10,lower,0.067325872,0.067070828,0,31,lnRR (study-weighted MSE),39
+bbench,PM-L,LOSO,all|Willis,r,1.25,0.88,1.46,1.46,upper,0.11704311,0.11652169,0,31,lnRR (study-weighted MSE),16
+bbench,PM-L,LOSO,all|Willis,dose_scale,50,10,200,10.000001,lower,0.11704311,0.11652169,0,31,lnRR (study-weighted MSE),16
+bbench,PM-L,LOSO,all|Zengel (A),r,1.25,0.88,1.46,1.46,upper,0.099235131,0.098804214,0,35,lnRR (study-weighted MSE),16
+bbench,PM-L,LOSO,all|Zengel (A),dose_scale,50,10,200,10.000001,lower,0.099235131,0.098804214,0,35,lnRR (study-weighted MSE),16
+bbench,PM-L,LOSO,all|Zengel (B),r,1.25,0.88,1.46,1.46,upper,0.08310512,0.082615231,0,31,lnRR (study-weighted MSE),16
+bbench,PM-L,LOSO,all|Zengel (B),dose_scale,50,10,200,10.000001,lower,0.08310512,0.082615231,0,31,lnRR (study-weighted MSE),16
+bbench,PM-L,LOSO,heavy|Hester,r,1.25,0.88,1.46,1.46,upper,0.23025495,0.22886683,0,14,lnRR (study-weighted MSE),16
+bbench,PM-L,LOSO,heavy|Hester,dose_scale,50,10,200,10,lower,0.23025495,0.22886683,0,14,lnRR (study-weighted MSE),16
+bbench,PM-L,LOSO,heavy|Silliman,r,1.25,0.88,1.46,0.88,lower,0.10881536,0.1081772,0,16,lnRR (study-weighted MSE),16
+bbench,PM-L,LOSO,heavy|Silliman,dose_scale,50,10,200,10.000007,lower,0.10881536,0.1081772,0,16,lnRR (study-weighted MSE),16
+bbench,PM-L,LOSO,heavy|Zengel (A),r,1.25,0.88,1.46,1.46,upper,0.15635262,0.15534071,0,20,lnRR (study-weighted MSE),16
+bbench,PM-L,LOSO,heavy|Zengel (A),dose_scale,50,10,200,10.000001,lower,0.15635262,0.15534071,0,20,lnRR (study-weighted MSE),16
+bbench,PM-L,LOSO,heavy|Zengel (B),r,1.25,0.88,1.46,1.46,upper,0.13938004,0.13810628,0,16,lnRR (study-weighted MSE),16
+bbench,PM-L,LOSO,heavy|Zengel (B),dose_scale,50,10,200,10.000001,lower,0.13938004,0.13810628,0,16,lnRR (study-weighted MSE),16
+cbench,PM-L2,station-fold,fold0,k_early,1,0.3,3,0.3,lower,2.967486,0.69431418,0,104,ln PAH change from t0 (obs),54
+cbench,PM-L2,station-fold,fold0,k_late,1,0.3,3,0.3,lower,2.967486,0.69431418,0,104,ln PAH change from t0 (obs),54
+cbench,PM-L2,station-fold,fold0,mix_depth,0.02,0.01,0.05,0.05,upper,2.967486,0.69431418,0,104,ln PAH change from t0 (obs),54
+cbench,PM-L2,station-fold,fold1,k_early,1,0.3,3,0.3,lower,3.3092084,1.2140643,0,103,ln PAH change from t0 (obs),60
+cbench,PM-L2,station-fold,fold1,k_late,1,0.3,3,0.3,lower,3.3092084,1.2140643,0,103,ln PAH change from t0 (obs),60
+cbench,PM-L2,station-fold,fold1,mix_depth,0.02,0.01,0.05,0.05,upper,3.3092084,1.2140643,0,103,ln PAH change from t0 (obs),60
+cbench,PM-L2,station-fold,fold2,k_early,1,0.3,3,0.3,lower,3.5085319,1.1467581,0,102,ln PAH change from t0 (obs),49
+cbench,PM-L2,station-fold,fold2,k_late,1,0.3,3,0.3,lower,3.5085319,1.1467581,0,102,ln PAH change from t0 (obs),49
+cbench,PM-L2,station-fold,fold2,mix_depth,0.02,0.01,0.05,0.05,upper,3.5085319,1.1467581,0,102,ln PAH change from t0 (obs),49
+cbench,PM-L2,station-fold,fold3,k_early,1,0.3,3,0.3,lower,3.3722497,1.1382901,0,108,ln PAH change from t0 (obs),55
+cbench,PM-L2,station-fold,fold3,k_late,1,0.3,3,0.3,lower,3.3722497,1.1382901,0,108,ln PAH change from t0 (obs),55
+cbench,PM-L2,station-fold,fold3,mix_depth,0.02,0.01,0.05,0.05,upper,3.3722497,1.1382901,0,108,ln PAH change from t0 (obs),55
+cbench,PM-L2,station-fold,fold4,k_early,1,0.3,3,0.3,lower,3.2626719,1.1638623,0,103,ln PAH change from t0 (obs),58
+cbench,PM-L2,station-fold,fold4,k_late,1,0.3,3,0.3,lower,3.2626719,1.1638623,0,103,ln PAH change from t0 (obs),58
+cbench,PM-L2,station-fold,fold4,mix_depth,0.02,0.01,0.05,0.05,upper,3.2626719,1.1638623,0,103,ln PAH change from t0 (obs),58
+cbench,PM-L,station-fold,fold0,k_early,3.5,2.78,4.58,2.78,lower,5.5466996,2.0435631,0,104,ln PAH change from t0 (obs),36
+cbench,PM-L,station-fold,fold0,k_late,0.66,0.3,3,0.3,lower,5.5466996,2.0435631,0,104,ln PAH change from t0 (obs),36
+cbench,PM-L,station-fold,fold0,mix_depth,0.02,0.01,0.05,0.05,upper,5.5466996,2.0435631,0,104,ln PAH change from t0 (obs),36
+cbench,PM-L,station-fold,fold1,k_early,3.5,2.78,4.58,2.78,lower,5.7831038,2.4404602,0,103,ln PAH change from t0 (obs),36
+cbench,PM-L,station-fold,fold1,k_late,0.66,0.3,3,0.3,lower,5.7831038,2.4404602,0,103,ln PAH change from t0 (obs),36
+cbench,PM-L,station-fold,fold1,mix_depth,0.02,0.01,0.05,0.05,upper,5.7831038,2.4404602,0,103,ln PAH change from t0 (obs),36
+cbench,PM-L,station-fold,fold2,k_early,3.5,2.78,4.58,2.78,lower,5.9869077,2.4923368,0,102,ln PAH change from t0 (obs),35
+cbench,PM-L,station-fold,fold2,k_late,0.66,0.3,3,0.3,lower,5.9869077,2.4923368,0,102,ln PAH change from t0 (obs),35
+cbench,PM-L,station-fold,fold2,mix_depth,0.02,0.01,0.05,0.05,upper,5.9869077,2.4923368,0,102,ln PAH change from t0 (obs),35
+cbench,PM-L,station-fold,fold3,k_early,3.5,2.78,4.58,2.78,lower,5.8727179,2.4041286,0,108,ln PAH change from t0 (obs),36
+cbench,PM-L,station-fold,fold3,k_late,0.66,0.3,3,0.3,lower,5.8727179,2.4041286,0,108,ln PAH change from t0 (obs),36
+cbench,PM-L,station-fold,fold3,mix_depth,0.02,0.01,0.05,0.05,upper,5.8727179,2.4041286,0,108,ln PAH change from t0 (obs),36
+cbench,PM-L,station-fold,fold4,k_early,3.5,2.78,4.58,2.78,lower,5.7903531,2.4290526,0,103,ln PAH change from t0 (obs),36
+cbench,PM-L,station-fold,fold4,k_late,0.66,0.3,3,0.3,lower,5.7903531,2.4290526,0,103,ln PAH change from t0 (obs),36
+cbench,PM-L,station-fold,fold4,mix_depth,0.02,0.01,0.05,0.05,upper,5.7903531,2.4290526,0,103,ln PAH change from t0 (obs),36

@@ -165,3 +165,16 @@
   - Frozen v3 −0.033.
 - **Next, owner decisions only:** local parameters for MEM, edge erosion and PAH degradation; vegetation site
   coordinates.
+
+## 2026-12-11 session 3: WP26 simulator improvement (X-PM4) and calibration (X-PM5)
+- **Registration:** D18, D19 and D20 were recorded before each stage.
+- **X-PM4 (28e2e39).** No fitting.
+  - The registered PM-L2 regresses: the CPRA intercept gives a bias of +2 m/yr.
+  - The Valentine-law alternative reaches T3-cell 0.155.
+  - Vegetation still fails, because the North Inlet MEM does not transfer.
+- **X-PM5.** Calibration on independent periods.
+  - Erosion is at about the E0 OLS level at best.
+  - Vegetation stays strongly negative.
+  - PAH reaches C1 parity, with all parameters at their bounds.
+- **Checks:** the orchestrator recomputed the key R² with sklearn.
+- **Owner was asked:** to supply the Atlas 2015, Evans 2017 and Zengel 2022 appendix PDFs, which publishers blocked.
