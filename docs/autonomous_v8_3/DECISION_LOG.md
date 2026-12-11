@@ -65,3 +65,9 @@
   - **Freezing:** parameters are frozen by sha256 before comparison. Each change is also reported one at a time as a descriptive attribution.
   - **Calibration excluded:** calibration against an independent period (for example the USGS 1985–2009 record, or CRMS years before 2010) is a different, owner-level choice. It is not part of X-PM4.
   - **Packages:** expected_packages rises to 27.
+- D19 (2026-12-11, owner approved calibration, before any calibration or scoring): X-PM5 is registered in WP26. It calibrates at most 4 parameters per endpoint, within the literature ranges, and only on an independent period or on training groups. Validation never touches the calibration rows.
+  - **Erosion:** calibrated on USGS 1985–2009 and validated on every post-2010 dataset. The primary variant calibrates on 1985–2009 in the training basins and validates post-2010 on the held-out basin.
+  - **CRMS vegetation:** calibrated on t+1 ≤ 2017 and validated on t+1 ≥ 2018.
+  - **B-BENCH:** leave-one-study-out (LOSO).
+  - **PAH:** calibrated on the training-fold stations and validated on the held-out stations' later intervals.
+  - **Unchanged:** gates and scored rows. A calibrated process model is still subject to the full promotion criteria; agents cannot promote it.
