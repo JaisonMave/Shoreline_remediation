@@ -1,0 +1,166 @@
+{
+ "experiment": "X-LT6",
+ "decision": "D14",
+ "n_boot": 2000,
+ "deviations": [
+  "D1 (families): EP = the 16 X-LT3 E2 columns (X.FAMILIES['E2']) + the 8 F123 columns (24 columns); EPH = EP + 11 HIST (35).  MONO = X-LT5 MONO (X-LT3 dictionary + HIST +1) restricted to the columns of the family (log_fetch, pre_rate, log_wave_power_onshore, inundation_depth_m, and for EPH the hist_loss_rate_* / hist_frac_converted_*; crms_sy_flood_gs_pct is dropped because it is not in EP).  Arms OLS, HGBR_L1_Mono (unweighted), ExtraTrees (L.ET_PARAMS), STACK (0.5 HGBR + 0.5 ET, fixed); imputation exactly as X-LT5 D3 (training-fold medians + missing indicators for the four NaN-capable HIST columns; no-op for EP).",
+  "D2 (extra-basin cohort rule): extra-basin training rows = T3 cohort cells (t3_target.csv.gz in_cohort, QC 0.10) with complete EP features (no NaN in any of the 24 EP columns; HIST NaN tolerated as in X-LT5).  The P-BENCH in_scope status rule (Landsat pre-spill trend agreement; pbench_status_rule in cell_e0_features.csv) is NOT part of the X-LT3 cohort rule and is NOT applied to training set (b); training set (c) is a pre-declared SENSITIVITY that applies it (in_scope rows only).  (c) is reported but not a registered arm of D14.",
+  "D3 (grouping): the cell-level inner/bootstrap group of extra cells is basin|cell_2km (as P-BENCH 'block' = basin|cell_2km); 1 km units = basin|ix//10_iy//10, group basin|ix//20_iy//20 (L.aggregate_units, unchanged); units need >= 5 EP-complete cohort cells (L.MIN_CELLS).",
+  "D4 (derived columns): log_wave_power = log1p(wave_power_mean_w_m), log_wave_power_onshore = log1p(wave_power_onshore_w_m), log_dir_fetch = ln(exposure_dir_weighted_fetch_m + 16) exactly as X.load; log_fetch and pre_rate from the extra-basin cell_e0_features.csv; F1-F3 from cell_process_features.csv.gz.",
+  "D5 (rows): no subsampling, reweighting or balancing of extra-basin rows; they are added whole to every training fold.  Extra rows outnumber the two-basin original training set in some folds; that is a property of the registered design.",
+  "D6 (extra T3): taken from t3_target.csv.gz only after verifying that it equals a recomputation by T.t3_table from cell_land_by_year.csv.gz: NaN pattern and in_cohort flags must be identical and |dT3| <= 2e-4 (the stored land fractions are rounded to 4 decimals, so exact equality is not expected; check written to summary.json).",
+  "D7 (statistics): pooled LOBO R2/RMSE/MAE/bias on the pooled held-out original-basin rows; 90% 2 km-block cluster bootstrap CIs (seed 0, 2000 draws) for R2 and for dR2 = (b) - (a) (and (c) - (a)) on the same rows; per-basin dR2 is reported in addition (scope column).  The X-LT5 E0 OLS comparator is run here under (a), (b), (c) with the same features as context (family E0, arm E0:OLS).  No gates, no interpolation protocol, no permutation importance.",
+  "D8 (limitations carried from D14): extra cells are imagery-selected edge cells (no SCAT/ESI habitat, no oil), lower exposure (fetch/water fraction), elevation filter <= 1.2 m, wind/tide forcing from distant stations (extrapolated), HIST NaN shares are higher than in the original basins.  Training-set (b) is therefore a covariate-shifted extension, not a like-for-like enlargement.  Texas TXY data and the post-2018 hold-out are not used.",
+  "D9 (storage): held-out predictions are stored with %.5g precision; independent_recompute.csv recomputes R2/RMSE/MAE from the saved files with sklearn."
+ ],
+ "monotone_by_family": {
+  "E0": {
+   "log_fetch": 1,
+   "pre_rate": 1
+  },
+  "EP": {
+   "log_fetch": 1,
+   "pre_rate": 1,
+   "log_wave_power_onshore": 1,
+   "inundation_depth_m": 1
+  },
+  "EPH": {
+   "log_fetch": 1,
+   "pre_rate": 1,
+   "log_wave_power_onshore": 1,
+   "inundation_depth_m": 1,
+   "hist_loss_rate_cell": 1,
+   "hist_loss_rate_250m": 1,
+   "hist_loss_rate_500m": 1,
+   "hist_loss_rate_1km": 1,
+   "hist_frac_converted_250m": 1,
+   "hist_frac_converted_500m": 1,
+   "hist_frac_converted_1km": 1
+  }
+ },
+ "families": {
+  "E0": [
+   "water_1km_2010",
+   "water_250m_2010",
+   "log_fetch",
+   "pre_rate"
+  ],
+  "EP": [
+   "water_1km_2010",
+   "water_250m_2010",
+   "log_fetch",
+   "pre_rate",
+   "log_wave_power",
+   "log_wave_power_onshore",
+   "log_dir_fetch",
+   "wave_height_mean_m",
+   "prestorm_gustav2008_min_dist_km",
+   "prestorm_ike2008_min_dist_km",
+   "shore_cos_to_dom_wave_dir",
+   "land_frac_100m",
+   "land_frac_500m",
+   "edge_px_density_250m_per_km2",
+   "n_land_patches_500m_min10px",
+   "shore_gradmag_per_m",
+   "elev_median_m",
+   "elev_p10_m",
+   "elev_p90_m",
+   "mhw_navd88_m",
+   "mn_tidal_range_m",
+   "inundation_depth_m",
+   "dist_mississippi_channel_km",
+   "dist_atchafalaya_waxlake_km"
+  ],
+  "EPH": [
+   "water_1km_2010",
+   "water_250m_2010",
+   "log_fetch",
+   "pre_rate",
+   "log_wave_power",
+   "log_wave_power_onshore",
+   "log_dir_fetch",
+   "wave_height_mean_m",
+   "prestorm_gustav2008_min_dist_km",
+   "prestorm_ike2008_min_dist_km",
+   "shore_cos_to_dom_wave_dir",
+   "land_frac_100m",
+   "land_frac_500m",
+   "edge_px_density_250m_per_km2",
+   "n_land_patches_500m_min10px",
+   "shore_gradmag_per_m",
+   "elev_median_m",
+   "elev_p10_m",
+   "elev_p90_m",
+   "mhw_navd88_m",
+   "mn_tidal_range_m",
+   "inundation_depth_m",
+   "dist_mississippi_channel_km",
+   "dist_atchafalaya_waxlake_km",
+   "hist_loss_rate_cell",
+   "hist_loss_rate_250m",
+   "hist_loss_rate_500m",
+   "hist_loss_rate_1km",
+   "hist_frac_converted_250m",
+   "hist_frac_converted_500m",
+   "hist_frac_converted_1km",
+   "hist_dist_to_pre2010_loss_m",
+   "hist_years_since_last_loss",
+   "hist_any_loss_250m",
+   "hist_land_frac_2009"
+  ]
+ },
+ "leakage_check": {
+  "E0": {
+   "n_features": 4,
+   "violations": []
+  },
+  "EP": {
+   "n_features": 24,
+   "violations": []
+  },
+  "EPH": {
+   "n_features": 35,
+   "violations": []
+  }
+ },
+ "t3_recompute_check": [
+  {
+   "basin": "pontchartrain",
+   "n_cells": 5975,
+   "t3_nan_pattern_equal": true,
+   "max_abs_diff_t3": 6.550165422375409e-05,
+   "in_cohort_equal": true,
+   "n_in_cohort_recomputed": 3734,
+   "n_in_cohort_file": 3734,
+   "ok": true
+  },
+  {
+   "basin": "teche_vermilion",
+   "n_cells": 5684,
+   "t3_nan_pattern_equal": true,
+   "max_abs_diff_t3": 4.057060167372839e-05,
+   "in_cohort_equal": true,
+   "n_in_cohort_recomputed": 3826,
+   "n_in_cohort_file": 3826,
+   "ok": true
+  },
+  {
+   "basin": "mermentau",
+   "n_cells": 5747,
+   "t3_nan_pattern_equal": true,
+   "max_abs_diff_t3": 1.523683114368346e-05,
+   "in_cohort_equal": true,
+   "n_in_cohort_recomputed": 4035,
+   "n_in_cohort_file": 4035,
+   "ok": true
+  }
+ ],
+ "independent_recompute_max_abs_diff": {
+  "r2": 7.4752925476317955e-06,
+  "rmse": 5.15598074013468e-06,
+  "mae": 3.0480316093317583e-06,
+  "n_equal": true
+ },
+ "label": "post-selection comparison on the same cells; no promotion possible; no winner selected; Texas data and hold-out untouched; extra-basin rows are training-only and imagery-selected",
+ "runtime_s": 4486
+}

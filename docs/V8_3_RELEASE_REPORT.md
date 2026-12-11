@@ -145,13 +145,16 @@ model, and the data show why 0.7 is not attainable for this target.
 | X-LT3 | 8-epoch NAIP trend target (2010–2025), reliability ceiling, process domains, new elevation / tide / river / hindcast-storm predictors | Target reliability rho ≈ 0.67 (cell), the approximate R² ceiling; best transfer R² 0.147 (cell), 0.095 (segment), 0.085 (1 km); interpolation 0.33; hindcast storms and process-domain laws add nothing under transfer |
 | X-LT4 | SCAT oiling inputs and weight 3 on heavy-oiled cells | Removes the heavy-oiling error (GP4): heavy MAE 1.009 → 0.792 under transfer, R² 0.161 → 0.181; GP3 bias still fails narrowly on the primary cohort; E6-cohort and T3 variants pass all gate analogues (post-selection, not promoted) |
 | X-LT5 | All erosion routes combined, plus pre-2010 USGS land-loss history (1985–2009) | Best transfer R² 0.187 (T3-cell), 0.133 (segment), 0.151 (1 km), 0.196 (LT-cell); about 29% of the measurement ceiling |
+| X-LT6 | Extra Louisiana training basins (Pontchartrain, Teche-Vermilion, Mermentau; training only, scored on the original three) | HGBR gains +0.05 (CI excludes 0); best T3-cell transfer R² 0.203 (E2 + F1–F3 + history, HGBR), about 31% of the ceiling; no gain for ExtraTrees or the stack; post-selection, not promoted |
 | X-C2 | Station process features for PAH decline | Later-interval R² ≤ 0.016 for all models; no gain |
 | X-B1 | Vegetation site features | BLOCKED: 2 of 9 studies have documented coordinates |
 | WP18 | Data availability | NAIP 2015–2025 reachable; WIS blocked; CoNED windowed only |
 
-**Conclusion:** the best transfer R² is 0.161, on the new 2010–2023 cell target (X-LT1, gate fail); on the original 2010–2015 target it remains 0.13 (E2 OLS, gate fail). The ceiling comes from the target, not from the
-models. A higher R² requires a new, more repeatable target with measured uncertainty, as described in
-`docs/V8_3_PHYSICAL_MODEL.md` §9–§11 (X-LT3: an R² of 0.7 equals the measurement ceiling of the best available target) and the limitations document.
+**Conclusion:** the best transfer (leave-one-basin-out) erosion R² reached in V8.3 is 0.203. It is on the 8-epoch T3 cell target, with X-LT6 extra training basins and pre-2010 land-loss history. It is selected after scoring, so it is optimistic. That is about 31% of the target's measurement ceiling (split-half ρ ≈ 0.65). On the original 2010–2015 target the best transfer R² remains 0.13 (E2 OLS, gate fail). No erosion arm is promoted.
+
+Chemistry has no skill on later-interval PAH change (R² ≤ 0.016). Vegetation is blocked pending human-verified site coordinates.
+
+The owner's target of R² 0.7 is not reached for any model. For erosion it is about equal to the measurement ceiling of the best available target. The remaining limits are in the target and the data, not the learners; see `docs/V8_3_PHYSICAL_MODEL.md` §9–§14 and the limitations document.
 
 ## 12. Dashboard (WP11, secondary)
 *Model validation (V8.3)* view: `?page=validation_v8_3`, or the button under Evidence & Confidence. Code:

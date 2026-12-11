@@ -421,3 +421,74 @@ mean of HGBR and ExtraTrees).
 - Pre-2010 history is the most useful predictor added in V8.3. Transfer R² on the reliable target rises from 0.147 to
   0.187, about 29% of the measurement ceiling.
 - It still falls far short of 0.7, because the episodic component of loss is not predictable from pre-2010 information.
+
+## 14. Extra Louisiana training basins (X-LT6, pre-registered; D13, D14)
+Code: `validation/v8_3_x_lt6.py`. Outputs: `results/v8_3_experiments/x_lt6/`. Tests: `tests/test_v8_3_x_lt6.py`.
+
+**Data.** Training-only cells from three basins outside the DWH study area, built by `scripts/v8_3_extra_basins.py`
+(the HIST predictors come from `scripts/v8_3_extra_basins_history.py`). Data in `data/external/v8_3_extra_basins/`.
+
+| Basin | T3 cohort cells | 1 km units |
+|---|---|---|
+| Pontchartrain / Biloxi | 3,734 | 221 |
+| Teche-Vermilion | 3,826 | 290 |
+| Mermentau | 4,035 | 276 |
+
+- **Exclusions:** Texas is excluded by the Louisiana mask, and no cell lies within 5 km of an original cell.
+- **Not built:** Calcasieu-Sabine (time).
+- **HIST check:** recomputing 40 original cells through the wrapper reproduces the shipped values exactly.
+- **T3 check:** recomputation matches the stored T3 to 6.6e-5. The stored land fractions are rounded to 4 d.p.
+
+**Design (D14).**
+- **Families:** EP = E2 + F1–F3, and EPH = EP + HIST. The new basins have no CRMS, SCAT segment or oiling, so E6 and E8
+  cannot be used.
+- **Arms:** OLS, HGBR_L1_Mono, ExtraTrees and STACK.
+- **Training sets:**
+  - (a) the other two original basins (comparator);
+  - (b) (a) plus every extra-basin cohort cell;
+  - (c) (a) plus the extra cells with P-BENCH status *in_scope* only. This is a sensitivity declared in `summary.json`;
+    it is not a D14 arm.
+- **Scoring:** only the original three basins, by LOBO, on exactly the X-LT5 rows (9,821 cells, 696 1 km units). The
+  targets are identical to X-LT5 (max difference 0).
+
+**Pooled LOBO R², T3-cell** (n = 9,821)
+
+| Arm | (a) | (b) | (c) | ΔR² (b)−(a) [90%] |
+|---|---|---|---|---|
+| E0 OLS (context) | 0.090 | 0.084 | 0.092 | −0.006 [−0.026, 0.014] |
+| EP HGBR_L1_Mono | 0.105 | 0.162 | 0.172 | +0.057 [0.027, 0.088] |
+| EP STACK | 0.151 | 0.144 | 0.147 | −0.007 [−0.030, 0.017] |
+| EPH OLS | −1.000 | 0.184 | 0.187 | +1.18 (rescue of a failed baseline) |
+| EPH HGBR_L1_Mono | 0.151 | **0.203** | 0.204 | +0.052 [0.016, 0.089] |
+| EPH ExtraTrees | 0.130 | 0.135 | 0.140 | +0.005 [−0.022, 0.031] |
+| EPH STACK | 0.170 | 0.183 | 0.188 | +0.013 [−0.015, 0.042] |
+
+**T3-1 km** (n = 696)
+
+| Arm | (a) | (b) | (c) |
+|---|---|---|---|
+| EPH HGBR | 0.144 | 0.206 | 0.193 |
+| EPH STACK | 0.158 | 0.200 | 0.200 |
+| EP OLS | −4.41 | 0.214 | 0.212 |
+| EPH OLS | −3.80 | 0.212 | 0.228 |
+
+The full table, including per-basin values, is in `leaderboard.csv` and `paired.csv`. The orchestrator recomputed every
+R² with sklearn from the stored predictions, and the values match.
+
+**Reading**
+- The extra basins help the gradient-boosting arm: about +0.05 on T3-cell, with a CI excluding 0.
+- They rescue unregularised OLS, which fails without them (Breton R² −9.5).
+- They do not measurably help ExtraTrees or the stack on T3-cell.
+- The best T3-cell value, 0.203 (EPH HGBR, b), is about 31% of the measurement ceiling (ρ = 0.653).
+  - It is chosen after scoring, so it is optimistic.
+  - It is the highest transfer R² in V8.3, against X-LT5's best of 0.187, but the designs differ.
+- Breton improves to about 0.17 (EPH HGBR).
+- Under (b) the extra rows push the bias negative, by about −0.1 to −0.3. This is consistent with their lower exposure
+  (covariate shift).
+
+**Limitations**
+- The extra cells are imagery-selected edge cells, not SCAT shoreline.
+- They have no habitat mask and an elevation cap of 1.2 m.
+- Their wind comes from Grand Isle, at a median of 85–255 km. Tides come from the nearest station.
+
+**Not run:** gate analogues, interpolation and permutation importance. No arm is selected, and no promotion is possible.

@@ -165,3 +165,13 @@ be5f397b1929722feb504b014fa5980116b6ee1402210e9d5855dfc992b7ddce  teche_vermilio
 7369f50433008b78fe0e5b9948022ec3dfb113261a4e2f74494f10fb9f6c96ab  teche_vermilion/tide_stations_used.csv
 892c8436b9b0c53b560d451227f1a1389a19e7ff9fa221b7679f30a568322f92  teche_vermilion/tile_qc_log.csv.gz
 ```
+
+## HIST features for the extra basins (X-LT6, decision D14; added 2026-12-11)
+`<basin>/cell_history_features.csv` (same 32 columns as `data/external/v8_3_history/cell_history_features.csv`) built by
+`scripts/v8_3_extra_basins_history.py`, a thin wrapper that imports the UNCHANGED functions of `scripts/v8_3_history_features.py`
+(substituting only the cell table and output directory) on the same USGS ScienceBase composite (parent item 5be09ce7e4b0b3fc5cf33e55;
+the eleven pre-2010 circa-year rasters 1985-2009 in the git-ignored cache `data/raw/v8_3_history_cache/`). Grid check: 40 original cells
+(20 Breton, 20 Barataria) recomputed through the wrapper with a different window extent reproduce the shipped original file exactly
+(`--check`: 0 mismatches in all 24 numeric hist columns, max abs diff 0.0), so the extra cells use the same 100 m UTM 15N ix/iy convention.
+Cells 5975 / 5684 / 5747 (Pontchartrain / Teche-Vermilion / Mermentau). No outcome column is read; the original outputs are untouched.
+Higher NaN shares than in the original basins (hist_frac_converted_1km NaN: 818 / 1151 / 303 cells).

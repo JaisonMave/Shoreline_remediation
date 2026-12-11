@@ -1,0 +1,31 @@
+set,role,basin,n
+T3-cell|common,"scored (original, X-LT5 cohort)",terrebonne,2977
+T3-cell|common,"scored (original, X-LT5 cohort)",barataria,4304
+T3-cell|common,"scored (original, X-LT5 cohort)",breton,2540
+T3-cell|common,"training only (extra, all cohort rows) = (b)",pontchartrain,3734
+T3-cell|common,"training only (extra, all cohort rows) = (b)",teche_vermilion,3826
+T3-cell|common,"training only (extra, all cohort rows) = (b)",mermentau,4035
+T3-cell|common,"training only (extra, in_scope rows) = (c)",pontchartrain,2745
+T3-cell|common,"training only (extra, in_scope rows) = (c)",teche_vermilion,3023
+T3-cell|common,"training only (extra, in_scope rows) = (c)",mermentau,3533
+T3-1km|common,"scored (original, X-LT5 cohort)",terrebonne,192
+T3-1km|common,"scored (original, X-LT5 cohort)",barataria,290
+T3-1km|common,"scored (original, X-LT5 cohort)",breton,214
+T3-1km|common,"training only (extra, all cohort rows) = (b)",pontchartrain,221
+T3-1km|common,"training only (extra, all cohort rows) = (b)",teche_vermilion,290
+T3-1km|common,"training only (extra, all cohort rows) = (b)",mermentau,276
+T3-1km|common,"training only (extra, in_scope rows) = (c)",pontchartrain,170
+T3-1km|common,"training only (extra, in_scope rows) = (c)",teche_vermilion,241
+T3-1km|common,"training only (extra, in_scope rows) = (c)",mermentau,256
+cell-level cohort attrition,extra cells total,pontchartrain,5975
+cell-level cohort attrition,extra cells total,teche_vermilion,5684
+cell-level cohort attrition,extra cells total,mermentau,5747
+cell-level cohort attrition,extra in_cohort (QC 0.10),pontchartrain,3734
+cell-level cohort attrition,extra in_cohort (QC 0.10),teche_vermilion,3826
+cell-level cohort attrition,extra in_cohort (QC 0.10),mermentau,4035
+cell-level cohort attrition,extra in_cohort & EP-complete = training cells (b),pontchartrain,3734
+cell-level cohort attrition,extra in_cohort & EP-complete = training cells (b),teche_vermilion,3826
+cell-level cohort attrition,extra in_cohort & EP-complete = training cells (b),mermentau,4035
+cell-level cohort attrition,of which pbench_status in_scope = (c),pontchartrain,2745
+cell-level cohort attrition,of which pbench_status in_scope = (c),teche_vermilion,3023
+cell-level cohort attrition,of which pbench_status in_scope = (c),mermentau,3533

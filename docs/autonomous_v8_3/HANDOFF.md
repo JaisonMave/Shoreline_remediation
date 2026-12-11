@@ -98,3 +98,33 @@
   GP3 bias still fails narrowly on the primary cohort. The E6/T3 variants pass all gate analogues. Physical model doc §12.
 - Next: none registered. Promotion requires an owner decision, independent human review and an independent hold-out.
   The Texas post-2018 hold-out is untouched.
+
+## 2026-12-11 session 3: X-LT6 and WP23 close
+- **Extra basins:** committed in 0fc9be9 and cf871dd (catalogue entry DER-V83-EXTRA-BASINS). Calcasieu-Sabine was not
+  built.
+- **Design:** pre-registered in 40e0857 (D14), with families EP and EPH.
+- **Run:** a Sonnet agent ran it. The run was interrupted by a usage limit and rerun from scratch. Files:
+  - scripts/v8_3_extra_basins_history.py
+  - data/external/v8_3_extra_basins/<basin>/cell_history_features.csv
+  - validation/v8_3_x_lt6.py
+  - tests/test_v8_3_x_lt6.py
+  - results/v8_3_experiments/x_lt6/
+- **Orchestrator checks:**
+  - The scored units and targets are identical to X-LT5 (max |Δy| = 0).
+  - The held-out basin is asserted absent from training.
+  - Every pooled R² matches sklearn.
+- **Result:** the best T3-cell transfer R² is 0.203 (EPH HGBR, with the extra basins); the comparator without them is
+  0.151. Details are in physical model doc §14.
+- **WP23 complete:**
+  - X-LT5: COMPLETE.
+  - X-LT6: COMPLETE.
+  - X-C2: COMPLETE (no gain).
+  - X-B1: BLOCKED_EXTERNAL (site coordinates need human verification).
+- **0.7 not reached:**
+  - Erosion is at about 31% of its ceiling, ρ ≈ 0.65.
+  - Chemistry has no later-interval skill.
+  - Vegetation is blocked.
+- **Next, owner decisions only:**
+  - Human-verified vegetation site coordinates.
+  - Calcasieu-Sabine as an optional extra basin.
+  - Any promotion requires an independent hold-out and human review. The Texas post-2018 hold-out is untouched.
