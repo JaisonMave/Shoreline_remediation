@@ -92,3 +92,45 @@ model was scored. Coordinates were not geocoded from study names.
 
 To unblock: site coordinates for Cebrian, Hester, Hughes, McClenahan, Rabalais, Silliman and Willis, taken from the
 original publications and verified by a person. Even then, 9 study groups limit any leave-one-study-out (LOSO) R².
+
+## 7. CRMS vegetation cover-change benchmark (X-B2, pre-registered; D15)
+Code: `scripts/v8_3_crms_b2.py` and `validation/v8_3_x_b2.py`. Outputs: `results/v8_3_experiments/x_b2/`. Tests:
+`tests/test_v8_3_x_b2.py` (14 passed).
+
+**Scope.** X-B2 is a new benchmark (B2). It is not B-BENCH, and it is not a test of oiled-marsh recovery.
+- Data: 341 Louisiana CRMS sites, giving 6,011 consecutive-year pairs from 335 sites (2006–2025).
+- Target: year-ahead change in total cover (SD 14.2 percentage points).
+- Sites were assigned to 10 CPRA basins: 339 inside a polygon and 2 by nearest polygon.
+
+**Families**
+- **F (forecast):** values in year t: cover, marsh type, salinity, flooding, water level, NDVI, drought,
+  precipitation, CoNED elevation and tidal range.
+- **H (hindcast):** F plus year t+1 storms and drought. Labelled hindcast.
+
+**Comparator.** A1 is mean reversion: OLS on cover(t) plus marsh type.
+
+**Reliability.** Split-half over plots, using the CIMS plot-level file, gives a Spearman–Brown reliability of 0.855
+(range 0.849–0.862) for the change target. This is the sampling-noise ceiling.
+
+**Pooled R²**
+
+| Protocol | A1 | F OLS | F HGBR_L1 | F ExtraTrees | H HGBR_L1 | H ExtraTrees |
+|---|---|---|---|---|---|---|
+| Leave-one-basin-out (primary) | 0.143 | 0.134 | 0.185 | 0.184 | 0.187 | 0.189 |
+| Whole-site 5-fold | 0.158 | 0.176 | 0.233 | 0.203 | 0.245 | 0.215 |
+| Temporal (test 2018+) | 0.005 | 0.016 | 0.111 | 0.088 | 0.127 | 0.084 |
+
+**Gains over A1 (90% site-cluster bootstrap)**
+- Leave-one-basin-out: F HGBR_L1 +0.042 [0.020, 0.066]; F ExtraTrees +0.041 [0.028, 0.057].
+- Temporal: F HGBR_L1 +0.106 [0.055, 0.166].
+- Linear OLS adds nothing under leave-one-basin-out.
+- Hindcast storms add at most +0.005.
+
+**Checks.** The orchestrator recomputed all R² with sklearn and independently reproduced the A1 LOBO predictions,
+with a maximum difference of 1e-12.
+
+**Reading**
+- Most of the predictable year-ahead change is mean reversion: noisy cover returning toward its usual level.
+- Site process conditions add a real but small +0.04 when transferred to an unseen basin.
+- The best transfer R², about 0.19, is about 22% of the 0.855 sampling ceiling.
+- No gate applies: GB1–GB4 are B-BENCH gates. Nothing is promoted.

@@ -1,0 +1,21 @@
+{
+ "n_sites": 341,
+ "method": {
+  "inside": 339,
+  "nearest<=2km": 2
+ },
+ "per_basin": {
+  "Terrebonne": 69,
+  "Barataria": 55,
+  "Mermentau": 53,
+  "Calcasieu/Sabine": 46,
+  "Teche/Vermilion": 43,
+  "Pontchartrain": 30,
+  "Breton Sound": 20,
+  "Mississippi River Delta": 13,
+  "Atchafalaya": 11,
+  "Pearl": 1
+ },
+ "dropped_sites": [],
+ "source": "CPRA/CWPPRA basin polygons, layer 'cwppra_basins' (same cached download as scripts/v8_3_extra_basins.py)"
+}

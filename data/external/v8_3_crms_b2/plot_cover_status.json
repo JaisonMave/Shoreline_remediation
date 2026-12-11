@@ -1,0 +1,11 @@
+{
+ "plot_rows": 65561,
+ "panel_site_years": 6439,
+ "site_years_matched_on_survey_date": 6373,
+ "share_equal_within_0.06": 0.955750823787855,
+ "median_abs_diff": 0.0,
+ "max_abs_diff": 34.5,
+ "share_n_plots_equal": 0.9428840420524086,
+ "note": "plot means reproduce the panel cover_total for most site-years; differences come from plot sets (e.g. extra plots, NaN cover)",
+ "source": "https://cims.coastal.louisiana.gov/RequestedDownloads/ZippedFiles/CRMS_Marsh_Vegetation.zip"
+}

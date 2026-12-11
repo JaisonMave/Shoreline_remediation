@@ -554,6 +554,12 @@ DATASETS = [
          licence="as stated by providers (see SOURCE.md)", acquired="2026-12-11", method="scripts/v8_3_extra_basins.py",
          checksums="see catalogue.csv", notes="training-only; imagery-selected edge cells (not SCAT); no oil, CRMS or SCAT segment; Texas excluded by Louisiana mask; Calcasieu-Sabine not built",
          used_by="X-LT6"),
+    dict(id="DER-V83-CRMS-B2", role="derived", patterns=["data/external/v8_3_crms_b2/*"],
+         name="V8.3 X-B2 CRMS vegetation benchmark inputs: site CPRA basin assignment, CoNED elevation and tidal range per site, plot-level cover table for split-half reliability",
+         source="CPRA CIMS CRMS_Marsh_Vegetation bulk export (public); CPRA CWPPRA basin polygons; USGS CoNED NGOM2; NOAA CO-OPS; repository data/external/crms",
+         licence="as stated by providers", acquired="2026-12-11", method="scripts/v8_3_crms_b2.py",
+         checksums="see catalogue.csv", notes="Louisiana only; plot means reproduce panel cover_total for 95.6% of survey dates; tidal range is a regional IDW (nearest station up to 150 km)",
+         used_by="X-B2"),
 ]
 
 

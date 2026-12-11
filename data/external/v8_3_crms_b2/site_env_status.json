@@ -1,0 +1,8 @@
+{
+ "n_sites": 341,
+ "n_f1_error": 0,
+ "n_elev_missing": 0,
+ "n_tide_missing": 0,
+ "max_nearest_tide_station_km": 149.80470219283416,
+ "decision": "built"
+}

@@ -1,0 +1,123 @@
+{
+ "experiment": "X-B2",
+ "decision": "D15",
+ "register_row": "X-B2",
+ "no_winner_selected": true,
+ "gates": "none (GB1-GB4 are B-BENCH gates and do not apply)",
+ "n_pairs": 6011,
+ "n_sites": 335,
+ "environment_features_built": true,
+ "families": {
+  "F": [
+   "cover_t",
+   "mt_Brackish",
+   "mt_Freshwater",
+   "mt_Intermediate",
+   "mt_Saline",
+   "sal_gs_mean_t",
+   "sal_gs_p95_t",
+   "flood_gs_pct_t",
+   "wlm_gs_mean_t",
+   "ndvi_gs_mean_t",
+   "pdsi_gs_mean_t",
+   "precip_gs_in_t",
+   "elev_median_m",
+   "mn_tidal_range_m"
+  ],
+  "H": [
+   "cover_t",
+   "mt_Brackish",
+   "mt_Freshwater",
+   "mt_Intermediate",
+   "mt_Saline",
+   "sal_gs_mean_t",
+   "sal_gs_p95_t",
+   "flood_gs_pct_t",
+   "wlm_gs_mean_t",
+   "ndvi_gs_mean_t",
+   "pdsi_gs_mean_t",
+   "precip_gs_in_t",
+   "elev_median_m",
+   "mn_tidal_range_m",
+   "storm_wind_proxy_kt_t1",
+   "storm_min_dist_km_t1",
+   "storm_before_survey_t1",
+   "storm_any_t1",
+   "pdsi_gs_mean_t1",
+   "precip_gs_in_t1"
+  ]
+ },
+ "arms": [
+  "OLS",
+  "HGBR_L1",
+  "ExtraTrees",
+  "A1"
+ ],
+ "protocols": [
+  "LOBO",
+  "GroupKFold5",
+  "temporal"
+ ],
+ "leaderboard_rows": 21,
+ "sklearn_recompute_all_match": true,
+ "reliability": {
+  "n_splits": 100,
+  "n_pairs_used": 6003,
+  "half_correlation_median": 0.7471252901169956,
+  "reliability_spearman_brown_median": 0.8552624024682942,
+  "reliability_p05": 0.8485909869184014,
+  "reliability_p95": 0.8623924316841741,
+  "reliability_rank_based_median": 0.8205025488602309,
+  "interpretation": "split-half (plots) sampling-noise ceiling on the explainable variance share of dcover; not a gate",
+  "status": "computed",
+  "source": {
+   "plot_rows": 65561,
+   "panel_site_years": 6439,
+   "site_years_matched_on_survey_date": 6373,
+   "share_equal_within_0.06": 0.955750823787855,
+   "median_abs_diff": 0.0,
+   "max_abs_diff": 34.5,
+   "share_n_plots_equal": 0.9428840420524086,
+   "note": "plot means reproduce the panel cover_total for most site-years; differences come from plot sets (e.g. extra plots, NaN cover)",
+   "source": "https://cims.coastal.louisiana.gov/RequestedDownloads/ZippedFiles/CRMS_Marsh_Vegetation.zip"
+  }
+ },
+ "DEVIATIONS": [
+  "D1 Site coordinates: 4 sites carry more than one lat/lon value across years; the median over years is used for basin assignment and environment features (scripts/v8_3_crms_b2.py).",
+  "D2 Basin layer: the cached ArcGIS layer cwppra_basins (identical to scripts/v8_3_extra_basins.py); polygons dissolved by UNIT; 339 sites inside a polygon, 2 assigned to the nearest polygon within 2 km, 0 dropped. 'Pearl' (1 site) and 'Atchafalaya' (11) are small LOBO folds; they are reported, not merged.",
+  "D3 Pairs: consecutive calendar years only (year t and t+1 both surveyed). Pairs with a missing cover_total in either year are dropped. Survey dates within a year vary, so the interval is about one year, not exactly one.",
+  "D4 Storm columns: storm_* are empty in 74% of site-years because no storm affected that site-year; they are treated as 'no storm': storm_wind_proxy_kt = 0, storm_before_survey = 0, storm_any = 1 if a storm is named else 0. storm_min_dist_km stays missing when there is no storm (distance undefined) and is handled by the arm's missing-value rule (D6). Storm and drought values enter only family H, from year t+1.",
+  "D5 All four marsh_type_base one-hots are kept in F (OLS uses least-squares minimum-norm solution, no dropped reference level).",
+  "D6 Missing values: HGBR_L1 uses native NaN support. OLS and ExtraTrees use training-fold median imputation plus a missing indicator for every feature with a missing value in the training fold, both fitted inside the fold only (an all-missing training column imputes 0). A1 has no missing inputs.",
+  "D7 Elevation and tidal range: both were computed identically for all 341 sites with the existing code (CoNED 1 m, 100 m window median, scripts/v8_3_process_features._f1_group; CO-OPS MHW/mean tidal range, IDW of 3 nearest NAVD88 stations, stage_f2). They are site constants. Tidal range is interpolated from stations up to ~150 km away, so it is a coarse regional covariate.",
+  "D8 HGBR_L1: learning_rate 0.05 (ml_benchmark.TREE_PARAMS; the register does not fix it), loss absolute_error, no monotone constraints, seed ml_benchmark.DEFAULT_SEED. ExtraTrees: n_estimators 300, max_depth 6, min_samples_leaf 50, max_features 1.0, n_jobs 1 (= v8_3_long_term.ET_PARAMS), same seed. OLS and ExtraTrees are not standardised.",
+  "D9 Comparator A1 = OLS on cover_t + marsh-type one-hots, fitted in training folds. The register names it 'AR(1) mean reversion'; it is an OLS regression of change on cover_t (equivalent to AR(1) on cover with marsh-type intercepts).",
+  "D10 Folds: LOBO = one fold per basin (whole sites); GroupKFold5 = ml_benchmark.grouped_folds on site (deterministic, version-independent; 'seeded' in the register is realised as this fixed assignment rule, which has no random component); temporal = one fold (train t+1 <= 2017, test t+1 >= 2018), sites overlap between train and test, so it is a temporal-only test.",
+  "D11 Pooled R2 = 1 - SSE/SST over all held-out rows of a protocol with SST around the pooled held-out mean (v8_3_metrics). Per-basin R2 uses the basin's own mean and is undefined or strongly negative for small basins. dR2 vs A1 uses a site-cluster bootstrap (2000 draws, seed 0, 90% percentile) on the pooled held-out rows.",
+  "D12 DWH oiling stratum is descriptive only (never a predictor): nearest SCAT segment max oiling from the existing data/external/scat_dwh/crms_scat_match.csv if the surveyed SCAT shoreline is within 500 m, else 'no_SCAT_within_500m'.",
+  "D13 Reliability ceiling: plot-level cover from the public CPRA CIMS bulk file CRMS_Marsh_Vegetation.zip (not in the repository before; raw under git-ignored data/raw/). Plots of a site are split into two random halves (100 seeded splits, seeds 0..99; plots present in both surveys not required); half-dcover = mean half cover(t+1) - mean half cover(t). Reliability = Spearman-Brown 2r/(1+r) of the between-half Pearson r over pairs with >= 1 plot per half in both surveys. It is a sampling-noise ceiling on explainable variance, not a model gate; plots are spatially nested within a site, so sampling noise may be over- or under-stated.",
+  "D14 No winner is selected and no gate is applied (GB1-GB4 do not apply). Texas data are not used."
+ ],
+ "deviations_written_before_scoring": "2026-12-11T04:45:50Z",
+ "pairs_csv_sha256": "f1dcbceff065ad955c3ef31e8797a2ea7b704227f72177a9d301846a3c4aa9bb",
+ "seed": 20261114,
+ "bootstrap": {
+  "draws": 2000,
+  "seed": 0,
+  "level": 0.9,
+  "cluster": "site"
+ },
+ "et_params": {
+  "n_estimators": 300,
+  "max_depth": 6,
+  "min_samples_leaf": 50,
+  "n_jobs": 1,
+  "max_features": 1.0
+ },
+ "hgbr_params": {
+  "max_depth": 3,
+  "max_iter": 200,
+  "min_samples_leaf": 20,
+  "l2_regularization": 1.0
+ }
+}

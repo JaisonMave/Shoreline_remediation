@@ -76,6 +76,7 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | DER-V83-HISTORY | derived | V8.3 X-LT5 pre-2010 land-loss history per P-BENCH cell (USGS coastal Louisiana land area composites 1985-2009) | USGS data release, Land area in coastal Louisiana (1932 to 2016), ScienceBase 5be09ce7e4b0b3fc5cf33e55, DOI 10.5066/P99LJJZZ (as stated in item metadata) | USGS data release (see SOURCE.md) | 2026-12-11 | 1 |
 | DER-V83-SITE | derived | V8.3 X-C2/X-B1 site process features: 61 DIVER PAH stations (CoNED, tides, NHD, fetch/wave, CRMS soil) and documented vegetation-study locations | USGS CoNED NGOM2; NOAA CO-OPS; USGS NHD; USDA NAIP 2010 via Planetary Computer; CPRA CRMS; repository Zengel 2021/2022 and DIVER site files | as stated by providers (see SOURCE.md) | 2026-12-11 | 5 |
 | DER-V83-EXTRA-BASINS | derived | V8.3 X-LT6 extra Louisiana training basins (Pontchartrain/Biloxi, Teche-Vermilion, Mermentau): 17,406 100 m edge cells with NAIP 2010-2025 land fractions, T3 target, E0/E2/process features | USDA NAIP via Planetary Computer; USGS Landsat; USGS CoNED NGOM2; NOAA CO-OPS; USGS NHD; NOAA HURDAT2; CPRA CWPPRA basin polygons; Census TIGERweb Louisiana boundary (mask only) | as stated by providers (see SOURCE.md) | 2026-12-11 | 31 |
+| DER-V83-CRMS-B2 | derived | V8.3 X-B2 CRMS vegetation benchmark inputs: site CPRA basin assignment, CoNED elevation and tidal range per site, plot-level cover table for split-half reliability | CPRA CIMS CRMS_Marsh_Vegetation bulk export (public); CPRA CWPPRA basin polygons; USGS CoNED NGOM2; NOAA CO-OPS; repository data/external/crms | as stated by providers | 2026-12-11 | 6 |
 
 ## EXT-SCAT: Deepwater Horizon SCAT shoreline oiling, Louisiana
 
@@ -1470,3 +1471,23 @@ Checksum semantics (raw-bytes or portable-text-v1 per file): `docs/HASH_POLICY.m
 | `data/external/v8_3_extra_basins/teche_vermilion/t3_target.csv.gz` |  | be5f397b1929 |
 | `data/external/v8_3_extra_basins/teche_vermilion/tide_stations_used.csv` | 14 | 7369f5043300 |
 | `data/external/v8_3_extra_basins/teche_vermilion/tile_qc_log.csv.gz` |  | 892c8436b9b0 |
+
+## DER-V83-CRMS-B2: V8.3 X-B2 CRMS vegetation benchmark inputs: site CPRA basin assignment, CoNED elevation and tidal range per site, plot-level cover table for split-half reliability
+
+- Role: derived
+- Source: CPRA CIMS CRMS_Marsh_Vegetation bulk export (public); CPRA CWPPRA basin polygons; USGS CoNED NGOM2; NOAA CO-OPS; repository data/external/crms
+- Licence: as stated by providers
+- Obtained: 2026-12-11
+- How obtained and read: scripts/v8_3_crms_b2.py
+- Checksums: see catalogue.csv
+- Used by: X-B2
+- Notes: Louisiana only; plot means reproduce panel cover_total for 95.6% of survey dates; tidal range is a regional IDW (nearest station up to 150 km)
+
+| File | Rows | SHA-256 (first 12) |
+| --- | --- | --- |
+| `data/external/v8_3_crms_b2/basin_assignment_counts.json` |  | 67ebf14dd3b9 |
+| `data/external/v8_3_crms_b2/plot_cover.csv` | 65561 | f95e10d18dd8 |
+| `data/external/v8_3_crms_b2/plot_cover_status.json` |  | 59717c00c219 |
+| `data/external/v8_3_crms_b2/site_env_features.csv` | 341 | 15dfb9e7169e |
+| `data/external/v8_3_crms_b2/site_env_status.json` |  | dfa1ceeeee6f |
+| `data/external/v8_3_crms_b2/site_table.csv` | 341 | 7716f61fefd9 |

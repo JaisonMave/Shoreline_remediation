@@ -1,0 +1,342 @@
+site,lat,lon,marsh_type_base,n_coord_values,basin,basin_method,dist_to_basin_m,scat_dist_m,dwh_oiling_stratum
+CRMS0002,30.0998,-89.7911,Brackish,1,Pontchartrain,inside,0.0,6758.9,no_SCAT_within_500m
+CRMS0003,30.0995,-89.2527,Saline,2,Pontchartrain,inside,0.0,528.8,no_SCAT_within_500m
+CRMS0006,30.2637,-89.9824,Brackish,1,Pontchartrain,inside,0.0,246.8,NOO
+CRMS0030,30.3038,-90.3254,Intermediate,2,Pontchartrain,inside,0.0,29657.5,no_SCAT_within_500m
+CRMS0033,30.2761,-90.3873,Intermediate,2,Pontchartrain,inside,0.0,35898.4,no_SCAT_within_500m
+CRMS0034,30.3054,-90.3885,Intermediate,1,Pontchartrain,inside,0.0,35710.0,no_SCAT_within_500m
+CRMS0108,29.9533,-89.4123,Saline,2,Pontchartrain,inside,0.0,1358.1,no_SCAT_within_500m
+CRMS0114,29.7589,-89.9166,Intermediate,2,Breton Sound,inside,0.0,20489.6,no_SCAT_within_500m
+CRMS0115,29.7815,-89.9193,Intermediate,3,Breton Sound,inside,0.0,22652.7,no_SCAT_within_500m
+CRMS0117,29.8092,-89.918,Freshwater,1,Breton Sound,inside,0.0,24599.2,no_SCAT_within_500m
+CRMS0118,29.3781,-89.5426,Freshwater,2,Breton Sound,inside,0.0,735.0,no_SCAT_within_500m
+CRMS0119,29.4755,-89.6349,Saline,1,Breton Sound,inside,0.0,1642.8,no_SCAT_within_500m
+CRMS0120,29.8444,-89.8563,Intermediate,2,Breton Sound,inside,0.0,22284.4,no_SCAT_within_500m
+CRMS0121,29.6938,-89.8198,Intermediate,2,Breton Sound,inside,0.0,16695.3,no_SCAT_within_500m
+CRMS0125,29.7656,-89.9813,Freshwater,3,Breton Sound,inside,0.0,16801.7,no_SCAT_within_500m
+CRMS0128,29.8314,-89.9477,Freshwater,1,Breton Sound,inside,0.0,24280.4,no_SCAT_within_500m
+CRMS0129,29.4686,-89.6032,Saline,1,Breton Sound,inside,0.0,1560.7,no_SCAT_within_500m
+CRMS0131,29.6891,-89.8889,Intermediate,2,Breton Sound,inside,0.0,13533.9,no_SCAT_within_500m
+CRMS0132,29.6639,-89.8855,Brackish,3,Breton Sound,inside,0.0,11118.4,no_SCAT_within_500m
+CRMS0135,29.6867,-89.7602,Brackish,2,Breton Sound,inside,0.0,11366.4,no_SCAT_within_500m
+CRMS0136,29.6211,-89.7918,Brackish,2,Breton Sound,inside,0.0,12847.7,no_SCAT_within_500m
+CRMS0139,29.3828,-89.4793,Intermediate,1,Breton Sound,inside,0.0,1127.6,no_SCAT_within_500m
+CRMS0146,29.7292,-89.7262,Brackish,3,Breton Sound,inside,0.0,7211.8,no_SCAT_within_500m
+CRMS0147,29.666,-89.6037,Saline,2,Breton Sound,inside,0.0,464.2,NOO
+CRMS0148,29.5123,-89.6978,Brackish,2,Breton Sound,inside,0.0,3205.4,no_SCAT_within_500m
+CRMS0151,29.2071,-89.1381,Intermediate,1,Mississippi River Delta,inside,0.0,666.5,no_SCAT_within_500m
+CRMS0153,29.1138,-89.1346,Intermediate,1,Mississippi River Delta,inside,0.0,34.5,NOO
+CRMS0154,29.115,-89.2,Intermediate,3,Mississippi River Delta,inside,0.0,4070.0,no_SCAT_within_500m
+CRMS0156,29.162149999999997,-89.16985,Intermediate,2,Mississippi River Delta,inside,0.0,4018.8,no_SCAT_within_500m
+CRMS0157,29.1312,-89.227,Intermediate,1,Mississippi River Delta,inside,0.0,3321.2,no_SCAT_within_500m
+CRMS0159,29.037750000000003,-89.1988,Intermediate,3,Mississippi River Delta,inside,0.0,708.8,no_SCAT_within_500m
+CRMS0161,29.293550000000003,-89.16705,Intermediate,2,Mississippi River Delta,inside,0.0,245.8,NOO
+CRMS0162,29.1639,-89.1345,Intermediate,2,Mississippi River Delta,inside,0.0,1241.6,no_SCAT_within_500m
+CRMS0163,29.2169,-89.42065,Intermediate,3,Barataria,inside,0.0,2811.5,no_SCAT_within_500m
+CRMS0164,29.194,-90.1697,Saline,1,Barataria,inside,0.0,2660.3,no_SCAT_within_500m
+CRMS0171,29.3238,-89.7948,Saline,1,Barataria,inside,0.0,88.7,NOO
+CRMS0172,29.3138,-89.7387,Saline,1,Barataria,inside,0.0,636.2,no_SCAT_within_500m
+CRMS0173,29.4536,-89.7312,Saline,1,Barataria,inside,0.0,1338.4,no_SCAT_within_500m
+CRMS0174,29.397,-89.7648,Saline,1,Barataria,inside,0.0,27.3,Very_Light
+CRMS0175,29.2892,-90.1418,Saline,1,Barataria,inside,0.0,1379.6,no_SCAT_within_500m
+CRMS0176,29.4094,-89.7959,Saline,1,Barataria,inside,0.0,48.4,Moderate
+CRMS0178,29.2873,-90.0459,Saline,2,Barataria,inside,0.0,37.1,NOO
+CRMS0179,29.3962,-89.6984,Saline,1,Barataria,inside,0.0,441.3,NOO
+CRMS0181,29.3357,-89.696,Saline,2,Barataria,inside,0.0,1131.9,no_SCAT_within_500m
+CRMS0188,29.7936,-90.1355,Intermediate,1,Barataria,inside,0.0,13494.5,no_SCAT_within_500m
+CRMS0189,29.8092,-90.2639,Freshwater,2,Barataria,inside,0.0,20049.9,no_SCAT_within_500m
+CRMS0190,29.5261,-90.2614,Intermediate,1,Barataria,inside,0.0,2979.7,no_SCAT_within_500m
+CRMS0192,29.8534,-90.5376,Freshwater,2,Barataria,inside,0.0,44312.4,no_SCAT_within_500m
+CRMS0209,29.4903,-89.792,Saline,1,Barataria,inside,0.0,1755.2,no_SCAT_within_500m
+CRMS0211,29.7773,-90.4753,Freshwater,1,Barataria,inside,0.0,34988.1,no_SCAT_within_500m
+CRMS0219,29.8064,-90.3185,Freshwater,2,Barataria,inside,0.0,23621.1,no_SCAT_within_500m
+CRMS0220,29.5643,-90.0682,Brackish,1,Barataria,inside,0.0,1967.4,no_SCAT_within_500m
+CRMS0224,29.4995,-89.9175,Saline,1,Barataria,inside,0.0,86.4,NOO
+CRMS0225,29.5631,-90.0094,Brackish,2,Barataria,inside,0.0,122.0,NOO
+CRMS0226,29.512,-89.8852,Saline,1,Barataria,inside,0.0,357.8,NOO
+CRMS0232,29.498,-90.0127,Saline,1,Barataria,inside,0.0,205.9,Moderate
+CRMS0237,29.4771,-89.9437,Saline,2,Barataria,inside,0.0,547.8,no_SCAT_within_500m
+CRMS0248,29.602,-90.0711,Brackish,1,Barataria,inside,0.0,2904.8,no_SCAT_within_500m
+CRMS0251,29.5188,-90.0105,Brackish,1,Barataria,inside,0.0,307.5,NOO
+CRMS0253,29.5552,-90.0729,Brackish,1,Barataria,inside,0.0,1784.6,no_SCAT_within_500m
+CRMS0258,29.5242,-89.8201,Brackish,2,Barataria,inside,0.0,5388.3,no_SCAT_within_500m
+CRMS0260,29.5341,-89.8542,Saline,1,Barataria,inside,0.0,3272.2,no_SCAT_within_500m
+CRMS0261,29.6023,-90.104,Intermediate,1,Barataria,inside,0.0,2844.5,no_SCAT_within_500m
+CRMS0263,29.5536,-89.8883,Brackish,1,Barataria,inside,0.0,1088.0,no_SCAT_within_500m
+CRMS0268,29.7972,-90.6032,Freshwater,2,Barataria,inside,0.0,46063.0,no_SCAT_within_500m
+CRMS0272,29.4205,-89.694,Saline,1,Barataria,inside,0.0,2800.6,no_SCAT_within_500m
+CRMS0273,29.8173,-90.323,Freshwater,1,Barataria,inside,0.0,24731.4,no_SCAT_within_500m
+CRMS0276,29.6194,-89.945,Brackish,1,Barataria,inside,0.0,4893.9,no_SCAT_within_500m
+CRMS0278,29.8098,-90.2281,Freshwater,2,Barataria,inside,0.0,18046.3,no_SCAT_within_500m
+CRMS0282,29.4985,-89.7607,Saline,2,Barataria,inside,0.0,1899.2,no_SCAT_within_500m
+CRMS0287,29.6858,-90.0146,Freshwater,1,Barataria,inside,0.0,9689.7,no_SCAT_within_500m
+CRMS0290,29.4797,-91.0428,Freshwater,1,Terrebonne,inside,0.0,21206.5,no_SCAT_within_500m
+CRMS0292,29.1414,-90.2278,Saline,2,Terrebonne,inside,0.0,1382.7,no_SCAT_within_500m
+CRMS0293,29.2401,-91.201,Brackish,1,Terrebonne,inside,0.0,1690.8,no_SCAT_within_500m
+CRMS0294,29.4188,-90.9488,Freshwater,1,Terrebonne,inside,0.0,13426.9,no_SCAT_within_500m
+CRMS0296,29.4175,-90.9164,Freshwater,1,Terrebonne,inside,0.0,11296.8,no_SCAT_within_500m
+CRMS0301,29.5059,-91.2271,Freshwater,1,Terrebonne,inside,0.0,4344.9,no_SCAT_within_500m
+CRMS0302,29.1482,-90.9144,Saline,2,Terrebonne,inside,0.0,63.4,NOO
+CRMS0303,29.2412,-91.0692,Saline,1,Terrebonne,inside,0.0,1833.9,no_SCAT_within_500m
+CRMS0305,29.3888,-91.1982,Intermediate,2,Terrebonne,inside,0.0,6804.0,no_SCAT_within_500m
+CRMS0307,29.2541,-90.8267,Saline,1,Terrebonne,inside,0.0,959.9,no_SCAT_within_500m
+CRMS0309,29.254,-91.1956,Brackish,2,Terrebonne,inside,0.0,3272.8,no_SCAT_within_500m
+CRMS0310,29.2945,-90.2934,Saline,1,Terrebonne,inside,0.0,2853.1,no_SCAT_within_500m
+CRMS0311,29.2148,-90.7918,Saline,1,Terrebonne,inside,0.0,2777.4,no_SCAT_within_500m
+CRMS0312,29.5053,-90.3853,Intermediate,2,Terrebonne,inside,0.0,14760.3,no_SCAT_within_500m
+CRMS0315,29.4024,-90.5733,Saline,2,Terrebonne,inside,0.0,4895.9,no_SCAT_within_500m
+CRMS0318,29.2947,-90.3254,Saline,1,Terrebonne,inside,0.0,383.3,NOO
+CRMS0319,29.3234,-90.3255,Saline,2,Terrebonne,inside,0.0,1301.3,no_SCAT_within_500m
+CRMS0322,29.2445,-91.1064,Saline,1,Terrebonne,inside,0.0,1663.1,no_SCAT_within_500m
+CRMS0326,29.2736,-91.0739,Brackish,2,Terrebonne,inside,0.0,3966.1,no_SCAT_within_500m
+CRMS0327,29.4455,-91.0693,Freshwater,2,Terrebonne,inside,0.0,17941.2,no_SCAT_within_500m
+CRMS0329,29.4794,-91.105,Freshwater,1,Terrebonne,inside,0.0,15479.8,no_SCAT_within_500m
+CRMS0331,29.5827,-90.5435,Freshwater,1,Terrebonne,inside,0.0,23048.6,no_SCAT_within_500m
+CRMS0332,29.2983,-91.0397,Saline,1,Terrebonne,inside,0.0,5698.1,no_SCAT_within_500m
+CRMS0335,29.269,-90.3866,Saline,2,Terrebonne,inside,0.0,164.7,NOO
+CRMS0336,29.3202,-90.3833,Saline,1,Terrebonne,inside,0.0,1512.8,no_SCAT_within_500m
+CRMS0337,29.3105,-90.3554,Saline,2,Terrebonne,inside,0.0,62.3,NOO
+CRMS0338,29.3345,-90.4147,Saline,2,Terrebonne,inside,0.0,723.9,no_SCAT_within_500m
+CRMS0341,29.3096,-90.5117,Saline,2,Terrebonne,inside,0.0,84.8,NOO
+CRMS0345,29.1709,-90.7617,Saline,2,Terrebonne,inside,0.0,3480.8,no_SCAT_within_500m
+CRMS0347,29.1624,-90.7014,Saline,1,Terrebonne,inside,0.0,1224.4,no_SCAT_within_500m
+CRMS0354,29.3309,-91.0094,Brackish,2,Terrebonne,inside,0.0,9571.0,no_SCAT_within_500m
+CRMS0355,29.2971,-90.5412,Saline,2,Terrebonne,inside,0.0,29.0,NOO
+CRMS0365,29.4708,-91.1992,Freshwater,1,Terrebonne,inside,0.0,7110.5,no_SCAT_within_500m
+CRMS0367,29.6299,-90.5734,Freshwater,1,Terrebonne,inside,0.0,28522.8,no_SCAT_within_500m
+CRMS0369,29.2946,-90.6948,Saline,2,Terrebonne,inside,0.0,6103.3,no_SCAT_within_500m
+CRMS0371,29.4268,-91.0708,Freshwater,2,Terrebonne,inside,0.0,16339.4,no_SCAT_within_500m
+CRMS0374,29.1564,-90.7924,Saline,1,Terrebonne,inside,0.0,3255.1,no_SCAT_within_500m
+CRMS0376,29.1242,-90.8576,Saline,1,Terrebonne,inside,0.0,924.7,no_SCAT_within_500m
+CRMS0377,29.2315,-91.0072,Saline,2,Terrebonne,inside,0.0,1590.8,no_SCAT_within_500m
+CRMS0381,29.4472,-90.854,Freshwater,1,Terrebonne,inside,0.0,12495.5,no_SCAT_within_500m
+CRMS0382,29.4338,-90.8543,Freshwater,2,Terrebonne,inside,0.0,11013.6,no_SCAT_within_500m
+CRMS0383,29.2074,-90.9488,Saline,1,Terrebonne,inside,0.0,76.1,NOO
+CRMS0385,29.4091,-90.6037,Brackish,3,Terrebonne,inside,0.0,7770.6,no_SCAT_within_500m
+CRMS0386,29.4324,-90.3544,Saline,2,Terrebonne,inside,0.0,9991.4,no_SCAT_within_500m
+CRMS0387,29.4104,-90.3224,Saline,1,Terrebonne,inside,0.0,8098.7,no_SCAT_within_500m
+CRMS0390,29.4651,-90.6627,Brackish,2,Terrebonne,inside,0.0,16013.8,no_SCAT_within_500m
+CRMS0392,29.4544,-90.6668,Brackish,4,Terrebonne,inside,0.0,15623.8,no_SCAT_within_500m
+CRMS0394,29.3595,-90.8537,Intermediate,2,Terrebonne,inside,0.0,2808.2,no_SCAT_within_500m
+CRMS0395,29.3596,-90.8854,Brackish,3,Terrebonne,inside,0.0,4442.9,no_SCAT_within_500m
+CRMS0396,29.3426,-90.8857,Brackish,2,Terrebonne,inside,0.0,3383.8,no_SCAT_within_500m
+CRMS0397,29.353,-90.2609,Saline,2,Terrebonne,inside,0.0,8159.4,no_SCAT_within_500m
+CRMS0398,29.3864,-90.9168,Brackish,2,Terrebonne,inside,0.0,8697.2,no_SCAT_within_500m
+CRMS0399,29.3004,-91.105,Brackish,2,Terrebonne,inside,0.0,2428.0,no_SCAT_within_500m
+CRMS0400,29.4907,-90.5079,Intermediate,1,Terrebonne,inside,0.0,13071.7,no_SCAT_within_500m
+CRMS0409,29.4784,-90.9194,Freshwater,1,Terrebonne,inside,0.0,17363.8,no_SCAT_within_500m
+CRMS0411,29.4982,-90.9507,Freshwater,1,Terrebonne,inside,0.0,20671.0,no_SCAT_within_500m
+CRMS0416,29.4764,-90.48,Intermediate,1,Terrebonne,inside,0.0,12395.0,no_SCAT_within_500m
+CRMS0421,29.1708,-90.823,Saline,1,Terrebonne,inside,0.0,4127.9,no_SCAT_within_500m
+CRMS0434,29.3228,-90.7314,Saline,2,Terrebonne,inside,0.0,10719.4,no_SCAT_within_500m
+CRMS0461,29.5851,-91.3252,Freshwater,1,Atchafalaya,inside,0.0,8618.5,no_SCAT_within_500m
+CRMS0463,29.4907,-91.3232,Freshwater,2,Atchafalaya,inside,0.0,712.3,no_SCAT_within_500m
+CRMS0464,29.5177,-91.3856,Freshwater,2,Atchafalaya,inside,0.0,308.9,NOO
+CRMS0465,29.5381,-91.3849,Freshwater,2,Atchafalaya,inside,0.0,2511.2,no_SCAT_within_500m
+CRMS0479,29.5231,-91.4504,Freshwater,2,Atchafalaya,inside,0.0,1255.7,no_SCAT_within_500m
+CRMS0482,29.5858,-91.3542,Freshwater,2,Atchafalaya,inside,0.0,7952.8,no_SCAT_within_500m
+CRMS0484,29.4908,-91.4477,Freshwater,1,Atchafalaya,inside,0.0,965.7,no_SCAT_within_500m
+CRMS0488,29.7072,-91.5405,Intermediate,2,Teche/Vermilion,inside,0.0,7284.9,no_SCAT_within_500m
+CRMS0489,29.6014,-91.5418,Freshwater,1,Teche/Vermilion,inside,0.0,8072.1,no_SCAT_within_500m
+CRMS0490,29.6793,-91.5104,Freshwater,1,Teche/Vermilion,inside,0.0,10654.4,no_SCAT_within_500m
+CRMS0493,29.7553,-91.7583,Freshwater,2,Teche/Vermilion,inside,0.0,674.2,no_SCAT_within_500m
+CRMS0494,29.7428,-91.7887,Intermediate,3,Teche/Vermilion,inside,0.0,358.1,NOO
+CRMS0496,29.6301,-91.5471,Intermediate,2,Teche/Vermilion,inside,0.0,7866.5,no_SCAT_within_500m
+CRMS0498,29.5006,-91.85,Brackish,2,Teche/Vermilion,inside,0.0,559.8,no_SCAT_within_500m
+CRMS0499,29.5704,-91.8543,Brackish,3,Teche/Vermilion,inside,0.0,4579.7,no_SCAT_within_500m
+CRMS0501,29.6393,-92.2574,Intermediate,2,Teche/Vermilion,inside,0.0,9579.5,no_SCAT_within_500m
+CRMS0504,29.536,-91.8854,Brackish,1,Teche/Vermilion,inside,0.0,2707.9,no_SCAT_within_500m
+CRMS0507,29.5817,-92.2246,Brackish,2,Teche/Vermilion,inside,0.0,2479.0,no_SCAT_within_500m
+CRMS0508,29.6404,-92.2272,Brackish,2,Teche/Vermilion,inside,0.0,8370.1,no_SCAT_within_500m
+CRMS0510,29.55,-92.2908,Brackish,1,Teche/Vermilion,inside,0.0,1784.7,no_SCAT_within_500m
+CRMS0511,29.8869,-91.9785,Intermediate,2,Teche/Vermilion,inside,0.0,5689.0,no_SCAT_within_500m
+CRMS0514,29.8525,-91.8252,Intermediate,1,Teche/Vermilion,inside,0.0,1538.2,no_SCAT_within_500m
+CRMS0517,29.6431,-91.5729,Intermediate,1,Teche/Vermilion,inside,0.0,5168.5,no_SCAT_within_500m
+CRMS0518,29.8532,-91.8858,Intermediate,1,Teche/Vermilion,inside,0.0,1847.7,no_SCAT_within_500m
+CRMS0520,29.5858,-91.8855,Brackish,1,Teche/Vermilion,inside,0.0,4476.6,no_SCAT_within_500m
+CRMS0522,29.4978,-91.823,Brackish,3,Teche/Vermilion,inside,0.0,1828.1,no_SCAT_within_500m
+CRMS0523,29.5788,-91.8223,Brackish,2,Teche/Vermilion,inside,0.0,1848.1,no_SCAT_within_500m
+CRMS0524,29.5488,-91.8233,Brackish,1,Teche/Vermilion,inside,0.0,4347.9,no_SCAT_within_500m
+CRMS0525,29.8715,-91.8535,Brackish,1,Teche/Vermilion,inside,0.0,3537.8,no_SCAT_within_500m
+CRMS0527,29.711,-91.8564,Saline,1,Teche/Vermilion,inside,0.0,224.0,NOO
+CRMS0528,29.8283,-91.9143,Intermediate,1,Teche/Vermilion,inside,0.0,495.1,NOO
+CRMS0529,29.5996,-91.9166,Brackish,2,Teche/Vermilion,inside,0.0,2107.9,no_SCAT_within_500m
+CRMS0530,29.5775,-92.0108,Brackish,2,Teche/Vermilion,inside,0.0,570.5,no_SCAT_within_500m
+CRMS0531,29.8561,-91.9509,Brackish,2,Teche/Vermilion,inside,0.0,2513.5,no_SCAT_within_500m
+CRMS0532,29.8246,-91.9493,Intermediate,1,Teche/Vermilion,inside,0.0,138.2,NOO
+CRMS0535,29.6431,-92.1667,Brackish,2,Teche/Vermilion,inside,0.0,2419.7,no_SCAT_within_500m
+CRMS0536,29.5849,-92.2605,Brackish,1,Teche/Vermilion,inside,0.0,4496.2,no_SCAT_within_500m
+CRMS0539,29.7375,-92.2262,Brackish,1,Teche/Vermilion,inside,0.0,2007.4,no_SCAT_within_500m
+CRMS0541,29.618,-92.0401,Saline,2,Teche/Vermilion,inside,0.0,43.1,NOO
+CRMS0542,29.8028,-91.6357,Freshwater,1,Teche/Vermilion,inside,0.0,6151.3,no_SCAT_within_500m
+CRMS0543,29.7519,-91.6357,Freshwater,1,Teche/Vermilion,inside,0.0,867.3,no_SCAT_within_500m
+CRMS0544,29.6863,-91.5731,Intermediate,1,Teche/Vermilion,inside,0.0,4545.8,no_SCAT_within_500m
+CRMS0545,29.7122,-91.6009,Freshwater,2,Teche/Vermilion,inside,0.0,1438.2,no_SCAT_within_500m
+CRMS0549,29.8316,-91.8545,Brackish,2,Teche/Vermilion,inside,0.0,417.3,NOO
+CRMS0550,29.7655,-91.6971,Intermediate,2,Teche/Vermilion,inside,0.0,2403.1,no_SCAT_within_500m
+CRMS0551,29.7018,-91.5395,Intermediate,2,Teche/Vermilion,inside,0.0,7444.8,no_SCAT_within_500m
+CRMS0552,29.795,-92.136,Freshwater,1,Teche/Vermilion,inside,0.0,2927.8,no_SCAT_within_500m
+CRMS0553,29.8496,-93.0062,Intermediate,1,Mermentau,inside,0.0,12701.0,no_SCAT_within_500m
+CRMS0554,29.8294,-92.6653,Intermediate,2,Mermentau,inside,0.0,24362.6,no_SCAT_within_500m
+CRMS0556,29.9151,-92.7876,Freshwater,2,Mermentau,inside,0.0,29842.8,no_SCAT_within_500m
+CRMS0557,29.9403,-92.6675,Freshwater,3,Mermentau,inside,0.0,36435.6,no_SCAT_within_500m
+CRMS0560,29.8507,-92.5421,Freshwater,1,Mermentau,inside,0.0,29008.8,no_SCAT_within_500m
+CRMS0562,29.7668,-92.7601,Intermediate,2,Mermentau,inside,0.0,17585.5,no_SCAT_within_500m
+CRMS0565,29.7993,-92.451,Freshwater,1,Mermentau,inside,0.0,24750.1,no_SCAT_within_500m
+CRMS0567,29.9024,-92.4511,Freshwater,1,Mermentau,nearest<=2km,1144.7,29454.2,no_SCAT_within_500m
+CRMS0568,29.7857,-92.4165,Intermediate,2,Mermentau,inside,0.0,21130.2,no_SCAT_within_500m
+CRMS0570,29.8012,-92.389,Freshwater,1,Mermentau,inside,0.0,19148.6,no_SCAT_within_500m
+CRMS0571,29.7093,-92.2917,Brackish,1,Mermentau,inside,0.0,8838.7,no_SCAT_within_500m
+CRMS0572,29.7892,-92.2888,Freshwater,1,Mermentau,inside,0.0,9576.0,no_SCAT_within_500m
+CRMS0574,29.7954,-92.6355,Freshwater,4,Mermentau,inside,0.0,21541.9,no_SCAT_within_500m
+CRMS0575,29.9409,-92.9476,Freshwater,1,Mermentau,inside,0.0,24112.7,no_SCAT_within_500m
+CRMS0576,29.5911,-92.4804,Intermediate,2,Mermentau,inside,0.0,2978.3,no_SCAT_within_500m
+CRMS0580,29.6069,-92.3229,Brackish,2,Mermentau,inside,0.0,7561.6,no_SCAT_within_500m
+CRMS0581,29.6659,-92.728,Saline,1,Mermentau,inside,0.0,5760.3,no_SCAT_within_500m
+CRMS0583,29.8389,-92.9179,Intermediate,1,Mermentau,inside,0.0,15132.9,no_SCAT_within_500m
+CRMS0584,29.7937,-92.8566,Brackish,1,Mermentau,inside,0.0,16564.7,no_SCAT_within_500m
+CRMS0587,29.7984,-92.9124,Intermediate,1,Mermentau,inside,0.0,12246.0,no_SCAT_within_500m
+CRMS0588,29.7735,-92.8232,Brackish,2,Mermentau,inside,0.0,18827.8,no_SCAT_within_500m
+CRMS0589,29.6649,-92.8229,Brackish,1,Mermentau,inside,0.0,11522.2,no_SCAT_within_500m
+CRMS0590,29.932,-92.8267,Intermediate,1,Mermentau,inside,0.0,28680.1,no_SCAT_within_500m
+CRMS0593,29.9924,-92.7604,Freshwater,1,Mermentau,nearest<=2km,102.1,37909.3,no_SCAT_within_500m
+CRMS0595,29.8535,-92.6365,Freshwater,2,Mermentau,inside,0.0,27645.5,no_SCAT_within_500m
+CRMS0599,29.6065,-92.667,Brackish,1,Mermentau,inside,0.0,808.6,no_SCAT_within_500m
+CRMS0600,29.5778,-92.5417,Saline,2,Mermentau,inside,0.0,543.7,no_SCAT_within_500m
+CRMS0603,29.8027,-92.7606,Brackish,2,Mermentau,inside,0.0,21238.9,no_SCAT_within_500m
+CRMS0604,29.7577,-92.7568,Intermediate,1,Mermentau,inside,0.0,16283.7,no_SCAT_within_500m
+CRMS0605,29.8603,-92.9158,Intermediate,2,Mermentau,inside,0.0,17202.5,no_SCAT_within_500m
+CRMS0608,29.6719,-92.6667,Brackish,1,Mermentau,inside,0.0,7579.2,no_SCAT_within_500m
+CRMS0609,29.6393,-92.6044,Brackish,2,Mermentau,inside,0.0,5520.0,no_SCAT_within_500m
+CRMS0610,29.6067,-92.6355,Brackish,2,Mermentau,inside,0.0,1170.8,no_SCAT_within_500m
+CRMS0614,29.737,-92.8851,Saline,2,Mermentau,inside,0.0,12222.4,no_SCAT_within_500m
+CRMS0615,29.6803,-92.8219,Saline,2,Mermentau,inside,0.0,12360.2,no_SCAT_within_500m
+CRMS0616,29.7301,-92.2606,Intermediate,1,Mermentau,inside,0.0,5364.9,no_SCAT_within_500m
+CRMS0618,29.7372,-92.2607,Brackish,2,Mermentau,inside,0.0,5307.9,no_SCAT_within_500m
+CRMS0619,29.6859,-92.2622,Brackish,2,Mermentau,inside,0.0,7400.5,no_SCAT_within_500m
+CRMS0622,29.8097,-92.9795,Intermediate,2,Mermentau,inside,0.0,9409.4,no_SCAT_within_500m
+CRMS0623,29.6358,-92.5096,Brackish,2,Mermentau,inside,0.0,7126.8,no_SCAT_within_500m
+CRMS0624,29.8606,-92.8855,Intermediate,1,Mermentau,inside,0.0,18959.9,no_SCAT_within_500m
+CRMS0626,29.6939,-92.6042,Intermediate,2,Mermentau,inside,0.0,11240.7,no_SCAT_within_500m
+CRMS0630,29.7823,-92.7935,Intermediate,2,Mermentau,inside,0.0,20147.4,no_SCAT_within_500m
+CRMS0632,29.5684,-92.3858,Brackish,2,Mermentau,inside,0.0,2669.4,no_SCAT_within_500m
+CRMS0633,29.5632,-92.323,Brackish,1,Mermentau,inside,0.0,2961.2,no_SCAT_within_500m
+CRMS0635,29.9189,-93.4794,Intermediate,2,Calcasieu/Sabine,inside,0.0,16538.6,no_SCAT_within_500m
+CRMS0638,29.8681,-93.5104,Brackish,1,Calcasieu/Sabine,inside,0.0,11105.8,no_SCAT_within_500m
+CRMS0639,29.8898,-93.4794,Intermediate,2,Calcasieu/Sabine,inside,0.0,13323.9,no_SCAT_within_500m
+CRMS0641,29.8969,-93.5105,Intermediate,1,Calcasieu/Sabine,inside,0.0,14283.2,no_SCAT_within_500m
+CRMS0642,29.8678,-93.4791,Intermediate,1,Calcasieu/Sabine,inside,0.0,10881.7,no_SCAT_within_500m
+CRMS0644,29.8317,-93.2929,Brackish,2,Calcasieu/Sabine,inside,0.0,6325.6,no_SCAT_within_500m
+CRMS0645,29.8463,-93.1983,Brackish,1,Calcasieu/Sabine,inside,0.0,7948.1,no_SCAT_within_500m
+CRMS0647,29.8464,-93.4795,Intermediate,1,Calcasieu/Sabine,inside,0.0,8511.0,no_SCAT_within_500m
+CRMS0648,29.8379,-93.1688,Intermediate,1,Calcasieu/Sabine,inside,0.0,7537.8,no_SCAT_within_500m
+CRMS0650,29.9187,-93.1354,Intermediate,1,Calcasieu/Sabine,inside,0.0,16987.5,no_SCAT_within_500m
+CRMS0651,29.9625,-93.5105,Intermediate,2,Calcasieu/Sabine,inside,0.0,21529.2,no_SCAT_within_500m
+CRMS0655,29.799,-93.4169,Saline,1,Calcasieu/Sabine,inside,0.0,3443.0,no_SCAT_within_500m
+CRMS0656,30.0205,-93.2605,Saline,1,Calcasieu/Sabine,inside,0.0,26988.7,no_SCAT_within_500m
+CRMS0658,30.0557,-93.6041,Intermediate,1,Calcasieu/Sabine,inside,0.0,32923.5,no_SCAT_within_500m
+CRMS0660,29.9176,-93.6686,Intermediate,2,Calcasieu/Sabine,inside,0.0,18610.9,no_SCAT_within_500m
+CRMS0661,29.8494,-93.6306,Intermediate,3,Calcasieu/Sabine,inside,0.0,10540.6,no_SCAT_within_500m
+CRMS0662,30.035,-93.6941,Intermediate,2,Calcasieu/Sabine,inside,0.0,31820.6,no_SCAT_within_500m
+CRMS0663,30.0132,-93.6991,Brackish,1,Calcasieu/Sabine,inside,0.0,29493.7,no_SCAT_within_500m
+CRMS0665,29.9588,-93.6939,Intermediate,4,Calcasieu/Sabine,inside,0.0,23468.6,no_SCAT_within_500m
+CRMS0669,29.8815,-93.7284,Brackish,3,Calcasieu/Sabine,inside,0.0,15571.5,no_SCAT_within_500m
+CRMS0672,29.8318,-93.4168,Brackish,2,Calcasieu/Sabine,inside,0.0,7075.8,no_SCAT_within_500m
+CRMS0677,29.8534,-93.5419,Intermediate,1,Calcasieu/Sabine,inside,0.0,9897.6,no_SCAT_within_500m
+CRMS0680,29.7733,-93.5122,Brackish,2,Calcasieu/Sabine,inside,0.0,728.0,no_SCAT_within_500m
+CRMS0682,29.8243,-93.576,Intermediate,2,Calcasieu/Sabine,inside,0.0,7144.1,no_SCAT_within_500m
+CRMS0683,29.8897,-93.667,Intermediate,1,Calcasieu/Sabine,inside,0.0,15513.0,no_SCAT_within_500m
+CRMS0684,29.8182,-93.8253,Brackish,1,Calcasieu/Sabine,inside,0.0,11494.2,no_SCAT_within_500m
+CRMS0685,29.8897,-93.3856,Saline,2,Calcasieu/Sabine,inside,0.0,13669.9,no_SCAT_within_500m
+CRMS0687,29.9388,-93.3574,Saline,1,Calcasieu/Sabine,inside,0.0,19235.8,no_SCAT_within_500m
+CRMS0691,29.9626,-93.1042,Freshwater,1,Calcasieu/Sabine,inside,0.0,22379.1,no_SCAT_within_500m
+CRMS0693,29.897,-93.6355,Intermediate,1,Calcasieu/Sabine,inside,0.0,15869.1,no_SCAT_within_500m
+CRMS0694,29.8824,-93.5439,Freshwater,2,Calcasieu/Sabine,inside,0.0,13110.6,no_SCAT_within_500m
+CRMS0697,30.0625,-93.6692,Intermediate,1,Calcasieu/Sabine,inside,0.0,34479.7,no_SCAT_within_500m
+CRMS0978,29.3234,-90.2927,Saline,3,Terrebonne,inside,0.0,3979.1,no_SCAT_within_500m
+CRMS1024,29.8748,-89.3789,Saline,1,Pontchartrain,inside,0.0,1470.5,no_SCAT_within_500m
+CRMS1069,30.0457,-89.2218,Saline,1,Pontchartrain,inside,0.0,387.5,NOO
+CRMS1100,29.6583,-92.45,Intermediate,1,Mermentau,inside,0.0,10785.4,no_SCAT_within_500m
+CRMS1130,29.7008,-92.3853,Intermediate,1,Mermentau,inside,0.0,16809.9,no_SCAT_within_500m
+CRMS1205,29.875,-93.5759,Intermediate,4,Calcasieu/Sabine,inside,0.0,12722.7,no_SCAT_within_500m
+CRMS1277,29.8244,-92.4793,Freshwater,2,Mermentau,inside,0.0,27211.5,no_SCAT_within_500m
+CRMS1409,29.8688,-93.0107,Intermediate,1,Mermentau,inside,0.0,14606.6,no_SCAT_within_500m
+CRMS1413,29.897,-93.0106,Freshwater,2,Mermentau,inside,0.0,17601.3,no_SCAT_within_500m
+CRMS1446,29.9267,-92.8269,Freshwater,1,Mermentau,inside,0.0,28210.5,no_SCAT_within_500m
+CRMS1650,29.8109,-92.0406,Intermediate,1,Teche/Vermilion,inside,0.0,2696.6,no_SCAT_within_500m
+CRMS1738,29.8534,-93.2292,Brackish,2,Calcasieu/Sabine,inside,0.0,8449.8,no_SCAT_within_500m
+CRMS1743,29.8898,-93.2306,Brackish,1,Calcasieu/Sabine,inside,0.0,12474.8,no_SCAT_within_500m
+CRMS1770,29.8533,-91.917,Brackish,1,Teche/Vermilion,inside,0.0,2557.1,no_SCAT_within_500m
+CRMS1838,29.7855,-93.696,Intermediate,1,Calcasieu/Sabine,inside,0.0,4538.4,no_SCAT_within_500m
+CRMS1858,29.8389,-93.5107,Intermediate,3,Calcasieu/Sabine,inside,0.0,7887.8,no_SCAT_within_500m
+CRMS1965,29.6364,-92.4754,Brackish,2,Mermentau,inside,0.0,8002.5,no_SCAT_within_500m
+CRMS2041,29.77,-92.16235,Intermediate,2,Teche/Vermilion,inside,0.0,781.3,no_SCAT_within_500m
+CRMS2154,29.8438,-93.6939,Brackish,3,Calcasieu/Sabine,inside,0.0,10924.4,no_SCAT_within_500m
+CRMS2156,29.8762,-93.699,Brackish,2,Calcasieu/Sabine,inside,0.0,14490.8,no_SCAT_within_500m
+CRMS2166,29.9823,-93.698,Brackish,3,Calcasieu/Sabine,inside,0.0,26095.7,no_SCAT_within_500m
+CRMS2189,29.9259,-93.7605,Brackish,2,Calcasieu/Sabine,inside,0.0,21015.1,no_SCAT_within_500m
+CRMS2219,29.768,-93.6032,Intermediate,2,Calcasieu/Sabine,inside,0.0,1339.3,no_SCAT_within_500m
+CRMS2334,29.8828,-93.5119,Intermediate,2,Calcasieu/Sabine,inside,0.0,12741.1,no_SCAT_within_500m
+CRMS2418,29.8729,-93.1693,Brackish,2,Calcasieu/Sabine,inside,0.0,11296.8,no_SCAT_within_500m
+CRMS2493,29.826,-92.8881,Intermediate,1,Mermentau,inside,0.0,16017.3,no_SCAT_within_500m
+CRMS2568,29.564,-91.3542,Freshwater,1,Atchafalaya,inside,0.0,5553.3,no_SCAT_within_500m
+CRMS2608,29.2281,-89.3173,Freshwater,2,Mississippi River Delta,inside,0.0,1039.8,no_SCAT_within_500m
+CRMS2614,29.3415,-89.3238,Intermediate,2,Breton Sound,inside,0.0,1140.0,no_SCAT_within_500m
+CRMS2627,29.232,-89.1838,Freshwater,1,Mississippi River Delta,inside,0.0,2551.4,no_SCAT_within_500m
+CRMS2634,29.2311,-89.2595,Freshwater,1,Mississippi River Delta,inside,0.0,3966.7,no_SCAT_within_500m
+CRMS2785,29.504,-91.0409,Freshwater,1,Terrebonne,inside,0.0,22265.4,no_SCAT_within_500m
+CRMS2825,29.4984,-90.4439,Brackish,2,Terrebonne,inside,0.0,16061.9,no_SCAT_within_500m
+CRMS2830,30.04,-90.3446,Intermediate,1,Pontchartrain,inside,0.0,42471.2,no_SCAT_within_500m
+CRMS2854,30.3009,-89.9832,Intermediate,1,Pontchartrain,inside,0.0,692.8,no_SCAT_within_500m
+CRMS2862,29.5494,-91.0771,Freshwater,1,Terrebonne,inside,0.0,19543.6,no_SCAT_within_500m
+CRMS2881,29.4723,-91.0128,Freshwater,1,Terrebonne,inside,0.0,22012.1,no_SCAT_within_500m
+CRMS2887,29.5206,-90.9145,Freshwater,1,Terrebonne,inside,0.0,21592.3,no_SCAT_within_500m
+CRMS2939,29.5979,-90.5748,Freshwater,1,Terrebonne,inside,0.0,25032.9,no_SCAT_within_500m
+CRMS2991,29.6358,-90.4446,Freshwater,1,Barataria,inside,0.0,23847.6,no_SCAT_within_500m
+CRMS3054,29.722,-90.3568,Freshwater,1,Barataria,inside,0.0,22505.1,no_SCAT_within_500m
+CRMS3136,29.9502,-90.6391,Freshwater,1,Barataria,inside,0.0,58146.6,no_SCAT_within_500m
+CRMS3166,29.8582,-90.2891,Freshwater,1,Barataria,inside,0.0,25818.5,no_SCAT_within_500m
+CRMS3169,29.8889,-90.2722,Freshwater,1,Barataria,inside,0.0,27761.3,no_SCAT_within_500m
+CRMS3296,29.3899,-90.4797,Saline,2,Terrebonne,inside,0.0,5283.6,no_SCAT_within_500m
+CRMS3565,29.4985,-90.1019,Brackish,1,Barataria,inside,0.0,3344.3,no_SCAT_within_500m
+CRMS3590,29.4844,-89.9489,Saline,1,Barataria,inside,0.0,604.7,no_SCAT_within_500m
+CRMS3601,29.5751,-89.9479,Brackish,1,Barataria,inside,0.0,100.2,NOO
+CRMS3617,29.5478,-89.9138,Brackish,1,Barataria,inside,0.0,131.9,NOO
+CRMS3626,30.1074,-89.8544,Brackish,1,Pontchartrain,inside,0.0,12475.5,no_SCAT_within_500m
+CRMS3639,29.9048,-89.8521,Brackish,1,Pontchartrain,inside,0.0,18757.0,no_SCAT_within_500m
+CRMS3641,29.9188,-89.8552,Brackish,2,Pontchartrain,inside,0.0,17853.8,no_SCAT_within_500m
+CRMS3650,30.0567,-89.823,Brackish,2,Pontchartrain,inside,0.0,8723.3,no_SCAT_within_500m
+CRMS3664,29.912,-89.8266,Brackish,1,Pontchartrain,inside,0.0,16558.5,no_SCAT_within_500m
+CRMS3667,30.2587,-89.8842,Brackish,2,Pontchartrain,inside,0.0,485.4,NOO
+CRMS3680,29.5122,-89.7916,Saline,1,Barataria,inside,0.0,3638.8,no_SCAT_within_500m
+CRMS3784,30.1564,-89.6648,Brackish,1,Pontchartrain,inside,0.0,203.5,NOO
+CRMS3800,29.8395,-89.667,Brackish,1,Pontchartrain,inside,0.0,9237.1,no_SCAT_within_500m
+CRMS3913,30.1659,-90.4795,Freshwater,1,Pontchartrain,inside,0.0,47639.1,no_SCAT_within_500m
+CRMS3985,29.7176,-90.1489,Intermediate,1,Barataria,inside,0.0,5411.7,no_SCAT_within_500m
+CRMS4014,29.5488,-91.3231,Freshwater,2,Atchafalaya,inside,0.0,5355.2,no_SCAT_within_500m
+CRMS4016,29.5631,-91.3855,Freshwater,1,Atchafalaya,inside,0.0,5264.4,no_SCAT_within_500m
+CRMS4045,29.3804,-91.0093,Intermediate,2,Terrebonne,inside,0.0,14346.7,no_SCAT_within_500m
+CRMS4094,30.3894,-90.1509,Freshwater,2,Pontchartrain,inside,0.0,14921.6,no_SCAT_within_500m
+CRMS4103,29.6586,-90.0399,Intermediate,1,Barataria,inside,0.0,6915.1,no_SCAT_within_500m
+CRMS4107,30.0547,-89.8535,Brackish,1,Pontchartrain,inside,0.0,11658.4,no_SCAT_within_500m
+CRMS4110,30.2029,-89.6668,Brackish,1,Pearl,inside,0.0,3071.0,no_SCAT_within_500m
+CRMS4218,29.563,-90.1648,Intermediate,2,Barataria,inside,0.0,1345.5,no_SCAT_within_500m
+CRMS4245,29.6721,-90.1354,Intermediate,1,Barataria,inside,0.0,494.3,NOO
+CRMS4355,29.841,-89.8237,Intermediate,3,Breton Sound,inside,0.0,19359.1,no_SCAT_within_500m
+CRMS4406,30.202,-89.7282,Brackish,2,Pontchartrain,inside,0.0,2558.2,no_SCAT_within_500m
+CRMS4407,30.223,-89.7307,Intermediate,1,Pontchartrain,inside,0.0,4387.6,no_SCAT_within_500m
+CRMS4448,29.2144,-89.2341,Freshwater,2,Mississippi River Delta,inside,0.0,5401.5,no_SCAT_within_500m
+CRMS4455,29.2586,-90.9484,Saline,2,Terrebonne,inside,0.0,84.6,NOO
+CRMS4529,29.4706,-89.8218,Saline,1,Barataria,inside,0.0,202.0,Very_Light
+CRMS4548,29.8617,-89.6687,Saline,1,Pontchartrain,inside,0.0,11627.5,no_SCAT_within_500m
+CRMS4551,29.8534,-89.6044,Saline,2,Pontchartrain,inside,0.0,10570.1,no_SCAT_within_500m
+CRMS4557,29.8243,-89.5742,Saline,2,Pontchartrain,inside,0.0,7485.7,no_SCAT_within_500m
+CRMS4572,30.0569,-89.4812,Saline,2,Pontchartrain,inside,0.0,7825.0,no_SCAT_within_500m
+CRMS4596,30.0554,-89.4509,Saline,2,Pontchartrain,inside,0.0,5274.7,no_SCAT_within_500m
+CRMS4626,29.3372,-89.198,Intermediate,3,Mississippi River Delta,inside,0.0,53.8,NOO
+CRMS4690,29.4984,-90.0393,Saline,1,Barataria,inside,0.0,303.6,NOO
+CRMS6299,30.0491,-90.3496,Saline,1,Pontchartrain,inside,0.0,42284.1,no_SCAT_within_500m
+CRMS6301,29.9616,-93.4105,Saline,2,Calcasieu/Sabine,inside,0.0,21464.1,no_SCAT_within_500m
+CRMS6302,30.0375,-93.4199,Saline,3,Calcasieu/Sabine,inside,0.0,29803.7,no_SCAT_within_500m
+CRMS6303,29.4744,-90.1905,Intermediate,1,Barataria,inside,0.0,5011.8,no_SCAT_within_500m
+CRMS6304,29.4199,-91.2791,Freshwater,2,Atchafalaya,inside,0.0,159.0,NOO
