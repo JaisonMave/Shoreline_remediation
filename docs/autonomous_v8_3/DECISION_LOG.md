@@ -51,3 +51,17 @@
     - PAH: C-BENCH station time series, simulated forward from each station's first sample.
   - **Metrics:** R², RMSE, MAE, bias, Spearman and sign accuracy (sklearn). The ML results are shown as context only.
   - **Status:** cross-endpoint coupling is a research experiment. It is not wired into the dashboard or the decision pathway (CLAUDE.md Phase C gate). Texas, EVTHD and Refugio are not used.
+- D18 (2026-12-11, before any re-comparison): The owner asked to improve the simulator's quality. This is registered as X-PM4 (WP26), with no fitting to any benchmark outcome, as D17 requires.
+  - **Input fixes:**
+    - Land-only CoNED platform elevation.
+    - CRMS relative depth taken from the site's own observed hydrology.
+    - Tide-gated incident wave power, matching the definition behind the Marani α.
+    - One shared MEM parameterisation for erosion and vegetation.
+  - **Local verified parameters:**
+    - Louisiana or northern Gulf biomass–inundation relations by marsh type.
+    - Louisiana edge-erosion coefficients and scarp heights.
+    - Hopane-normalised DWH PAH biodegradation, separated from export.
+    - Oiling-class or oil-cover dose thresholds for vegetation.
+  - **Freezing:** parameters are frozen by sha256 before comparison. Each change is also reported one at a time as a descriptive attribution.
+  - **Calibration excluded:** calibration against an independent period (for example the USGS 1985–2009 record, or CRMS years before 2010) is a different, owner-level choice. It is not part of X-PM4.
+  - **Packages:** expected_packages rises to 27.
