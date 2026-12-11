@@ -146,3 +146,4 @@
   - Human-verified vegetation site coordinates.
   - Nearshore wave transformation or a higher-precision erosion target.
   - More PAH stations or analyte data.
+- Full per-file suite at 03587fe: 165 files, 2,649 passed, 0 failed, 3 skipped (results/v8_3_verification/suite_summary_03587fe.tsv).
