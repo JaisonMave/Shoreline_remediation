@@ -1,0 +1,46 @@
+{
+ "experiment": "X-C3",
+ "deviations": [
+  "Simplification: the random intercept and random slope are independent (diagonal G); the intercept-slope correlation is not estimated because most stations have only 1-3 post-t0 samples and the correlation is not identified.",
+  "Time origin: e = t - t0 (the station's own first sample), so the random intercept is ln PAH at t0; the register's 'a_s + b_s*t' is therefore reparameterised, not changed in structure.",
+  "Estimation is a transparent numpy/scipy REML (log-variance parameters bounded below by 1e-6; measurement variance by 1e-4) rather than statsmodels MixedLM, because MixedLM cannot impose coefficient sign bounds for H1_sign and the variance components are frequently at the boundary. Convergence and boundary status are recorded per fold and arm.",
+  "H0 has no random slope (register: random intercept + common slope). H1/H2/H1_sign have a random slope with free variance; extra arm H0r (random slope, no features) added before scoring to separate the random-slope contribution from the feature contribution in the decomposition.",
+  "Training uses each training station's full history including its t0 sample. The held-out station contributes only its own samples at times <= t_i to its prediction; its later samples (and any other held-out station) never enter a fit.",
+  "H1_sign: K2 sign constraints (b[elev] <= 0, b[inundation] >= 0, b[log fetch] >= 0, b[log wave power] >= 0 on the log-rate scale) translated to the linear slope scale (rate k = -slope): beta[elev] >= 0, beta[inundation] <= 0, beta[log fetch] <= 0, beta[log wave power] <= 0. Fixed effects are a bounded generalised least squares solution (scipy lsq_linear) inside the REML criterion; the REML log-determinant term is evaluated at the constrained solution (an approximation, not exact constrained REML). Same bounded solution is used for the final fit.",
+  "No ridge penalty on feature coefficients (X-C2 used alpha = 1 on the log-rate model); registered model has none. The H1/H2 coefficient counts are large for about 49 training stations; this is part of what is being tested.",
+  "GC4 evaluated only as a fold-wise proxy (convergence share; coefficient at sign bound; variance at boundary reported separately); no parameter bootstrap was run. GC5: no intervals are offered.",
+  "Secondary compound-ratio target (alkylated PAH / hopane): not run: no analyte-level data in repository for the C-BENCH DWH stations (repository PAH tables hold summed PAH only; the only analyte-level PAH file belongs to the closed EVTHD track and was not opened). Nothing was downloaded."
+ ],
+ "arms": {
+  "H0": [
+   false,
+   false,
+   false,
+   null
+  ],
+  "H0r": [
+   true,
+   false,
+   false,
+   null
+  ],
+  "H1": [
+   true,
+   true,
+   false,
+   null
+  ],
+  "H2": [
+   true,
+   true,
+   true,
+   null
+  ],
+  "H1_sign": [
+   true,
+   true,
+   false,
+   "K2"
+  ]
+ }
+}

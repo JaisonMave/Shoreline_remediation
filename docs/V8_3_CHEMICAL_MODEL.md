@@ -170,3 +170,54 @@ after a first run had been seen. The a priori signs were not changed, and the fi
 **Conclusion.** Static site conditions do not explain PAH decline between campaigns in this cohort. With 69 intervals,
 the remaining variation is indistinguishable from measurement and sampling noise. An R² near 0.7 would need replicate
 cores (measurement variance) and longer follow-up. It cannot be obtained from more covariates.
+
+## 9. Hierarchical measurement-error decay model (X-C3, pre-registered; D15)
+Code: `validation/v8_3_x_c3.py`. Outputs: `results/v8_3_experiments/x_c3/`. Tests: `tests/test_v8_3_x_c3.py` (6 passed).
+
+**Model**
+- Mixed model of ln PAH against time since each station's first sample, with:
+  - a random intercept per station;
+  - a common slope;
+  - optionally, a random slope and station features on the slope and intercept.
+- Variance components are fitted by REML on training stations only.
+- A held-out station's later value is predicted from its own samples up to t_i only, which a unit test checks. This is a
+  legitimate forecast that uses the station's own past.
+- Arms:
+  - H0: shrinkage only, no features.
+  - H0r: H0 plus a random slope. Added before scoring.
+  - H1: X-C2 features on the slope.
+  - H2: H1 plus features on the intercept.
+  - H1_sign: H1 with the K2 signs.
+
+**Later-interval change** (primary, 69 intervals, R², 90% station-cluster CI)
+
+| Model | R² | ΔR² vs C1 [90%] |
+|---|---|---|
+| C0 (no change) | −0.325 | |
+| C1 | 0.016 | reference |
+| HGBR_L1 (X-C2) | 0.001 | |
+| H0 | −0.002 | −0.018 [−0.365, 0.203] |
+| H0r | 0.040 | +0.024 [−0.265, 0.208] |
+| H1 | −0.690 | |
+| H2 | −0.427 | |
+| H1_sign | −0.140 | |
+
+**Decomposition**
+- Correcting measurement noise alone (H0 against C0) gives ΔR² +0.32 [0.001, 0.632]. This only brings the model up to
+  C1.
+- Station features on the decay rate reduce held-out skill (H1 against H0: −0.69 [−1.50, −0.19]).
+- No arm passes GC1.
+- On the secondary first-to-later change scale, H0 reaches R² 0.29 and passes GC1–GC3. That gain is the correction of
+  the noisy first sample (regression to the mean) on a target registered as contaminated by it. It is not process
+  skill, and it is not the primary target.
+
+**Not run.** The compound-ratio target needs analyte-level data. The repository holds summed PAH only for these
+stations, and the EVTHD analyte file was not opened because that track is closed.
+
+**Checks**
+- The orchestrator recomputed R² with sklearn, and the values match.
+- The observed changes are identical to X-C2's.
+- The comparators reproduce X-C2 to within 5e-8.
+
+**Reading.** With 61 stations and one to three post-spill samples each, PAH decline between later campaigns is not
+predictable beyond noise correction. The station-level random slope variance is unidentified in most folds.

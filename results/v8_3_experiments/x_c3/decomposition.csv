@@ -1,0 +1,17 @@
+comparison,metric,diff,lo90,hi90,n
+H0 vs C0 (noise correction alone),r2,0.323038,0.00121393,0.631668,69
+H0 vs C0 (noise correction alone),rmse,-0.108693,-0.205209,-0.000336136,69
+H0r vs H0 (random slope),r2,0.0416522,-0.00915203,0.123762,69
+H0r vs H0 (random slope),rmse,-0.0152258,-0.0369998,0.00358825,69
+H1 vs H0r (features on slope),r2,-0.729841,-1.56555,-0.212161,69
+H1 vs H0r (features on slope),rmse,0.231787,0.0825782,0.380218,69
+H1 vs H0 (total slope-feature increment),r2,-0.688188,-1.49943,-0.188368,69
+H1 vs H0 (total slope-feature increment),rmse,0.216561,0.0725736,0.362935,69
+H2 vs H1 (features on intercept),r2,0.26239,0.126023,0.47733,69
+H2 vs H1 (features on intercept),rmse,-0.0761507,-0.106914,-0.0430085,69
+H2 vs H0 (all features),r2,-0.425799,-1.0348,-0.0311195,69
+H2 vs H0 (all features),rmse,0.14041,0.0124039,0.270466,69
+H1_sign vs H1 (K2 signs),r2,0.549891,0.0865637,1.27555,69
+H1_sign vs H1 (K2 signs),rmse,-0.168154,-0.308909,-0.030924,69
+H0 vs C1,r2,-0.0179923,-0.364453,0.203236,69
+H0 vs C1,rmse,0.00653744,-0.0836438,0.110607,69

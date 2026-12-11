@@ -1,0 +1,125 @@
+{
+ "experiment": "X-C3",
+ "decision": "D15",
+ "cohort": "C-BENCH core",
+ "n_stations": 61,
+ "n_cells": 130,
+ "n_later_intervals": 69,
+ "n_later_stations": 40,
+ "later_interval_set_identical_to_X_C2": true,
+ "folds": "frozen whole-station 5 folds",
+ "labelled": "forecast that uses the station's own past observations (not site-characteristics-only)",
+ "features": [
+  "elev_median_m",
+  "inundation_depth_m",
+  "mn_tidal_range_m",
+  "log1p(fetch_mean16_m)",
+  "log1p(wave_power_mean_w_m)",
+  "log1p(dist_open_water_m)",
+  "crms_om_pct",
+  "crms_bd_gcm3",
+  "log1p(dist_mississippi_channel_km)"
+ ],
+ "k2_signs_log_rate_scale": {
+  "elev_median_m": -1,
+  "inundation_depth_m": 1,
+  "log1p(fetch_mean16_m)": 1,
+  "log1p(wave_power_mean_w_m)": 1
+ },
+ "n_boot": 2000,
+ "deviations": [
+  "Simplification: the random intercept and random slope are independent (diagonal G); the intercept-slope correlation is not estimated because most stations have only 1-3 post-t0 samples and the correlation is not identified.",
+  "Time origin: e = t - t0 (the station's own first sample), so the random intercept is ln PAH at t0; the register's 'a_s + b_s*t' is therefore reparameterised, not changed in structure.",
+  "Estimation is a transparent numpy/scipy REML (log-variance parameters bounded below by 1e-6; measurement variance by 1e-4) rather than statsmodels MixedLM, because MixedLM cannot impose coefficient sign bounds for H1_sign and the variance components are frequently at the boundary. Convergence and boundary status are recorded per fold and arm.",
+  "H0 has no random slope (register: random intercept + common slope). H1/H2/H1_sign have a random slope with free variance; extra arm H0r (random slope, no features) added before scoring to separate the random-slope contribution from the feature contribution in the decomposition.",
+  "Training uses each training station's full history including its t0 sample. The held-out station contributes only its own samples at times <= t_i to its prediction; its later samples (and any other held-out station) never enter a fit.",
+  "H1_sign: K2 sign constraints (b[elev] <= 0, b[inundation] >= 0, b[log fetch] >= 0, b[log wave power] >= 0 on the log-rate scale) translated to the linear slope scale (rate k = -slope): beta[elev] >= 0, beta[inundation] <= 0, beta[log fetch] <= 0, beta[log wave power] <= 0. Fixed effects are a bounded generalised least squares solution (scipy lsq_linear) inside the REML criterion; the REML log-determinant term is evaluated at the constrained solution (an approximation, not exact constrained REML). Same bounded solution is used for the final fit.",
+  "No ridge penalty on feature coefficients (X-C2 used alpha = 1 on the log-rate model); registered model has none. The H1/H2 coefficient counts are large for about 49 training stations; this is part of what is being tested.",
+  "GC4 evaluated only as a fold-wise proxy (convergence share; coefficient at sign bound; variance at boundary reported separately); no parameter bootstrap was run. GC5: no intervals are offered.",
+  "Secondary compound-ratio target (alkylated PAH / hopane): not run: no analyte-level data in repository for the C-BENCH DWH stations (repository PAH tables hold summed PAH only; the only analyte-level PAH file belongs to the closed EVTHD track and was not opened). Nothing was downloaded."
+ ],
+ "comparator_recheck_max_abs_diff_vs_X_C2_saved": {
+  "C0": 0.0,
+  "K1": 4.707944589732449e-08,
+  "K2": 4.930708241701609e-08,
+  "HGBR_L1": 4.8822498710521245e-08,
+  "B_emp_fold": 4.9714005578849196e-08
+ },
+ "gc4_proxy": {
+  "H0": {
+   "converged_share": 1.0,
+   "share_folds_with_coef_at_sign_bound": 0.0,
+   "share_folds_tau_b2_at_floor": 0.0,
+   "share_folds_tau_a2_at_floor": 0.0,
+   "share_folds_sigma2_at_floor": 0.0,
+   "max_start_spread_neg2reml": 1.5137402442633174e-10,
+   "note": "fold-wise proxy only; parameter bootstrap intervals not computed",
+   "GC4_proxy_pass": true
+  },
+  "H0r": {
+   "converged_share": 1.0,
+   "share_folds_with_coef_at_sign_bound": 0.0,
+   "share_folds_tau_b2_at_floor": 0.8,
+   "share_folds_tau_a2_at_floor": 0.0,
+   "share_folds_sigma2_at_floor": 0.0,
+   "max_start_spread_neg2reml": 2.023349586011136e-05,
+   "note": "fold-wise proxy only; parameter bootstrap intervals not computed",
+   "GC4_proxy_pass": true
+  },
+  "H1": {
+   "converged_share": 1.0,
+   "share_folds_with_coef_at_sign_bound": 0.0,
+   "share_folds_tau_b2_at_floor": 0.4,
+   "share_folds_tau_a2_at_floor": 0.0,
+   "share_folds_sigma2_at_floor": 0.0,
+   "max_start_spread_neg2reml": 0.00011636343725740517,
+   "note": "fold-wise proxy only; parameter bootstrap intervals not computed",
+   "GC4_proxy_pass": true
+  },
+  "H2": {
+   "converged_share": 1.0,
+   "share_folds_with_coef_at_sign_bound": 0.0,
+   "share_folds_tau_b2_at_floor": 1.0,
+   "share_folds_tau_a2_at_floor": 0.0,
+   "share_folds_sigma2_at_floor": 0.0,
+   "max_start_spread_neg2reml": 0.00017770805789041333,
+   "note": "fold-wise proxy only; parameter bootstrap intervals not computed",
+   "GC4_proxy_pass": true
+  },
+  "H1_sign": {
+   "converged_share": 1.0,
+   "share_folds_with_coef_at_sign_bound": 1.0,
+   "share_folds_tau_b2_at_floor": 0.2,
+   "share_folds_tau_a2_at_floor": 0.0,
+   "share_folds_sigma2_at_floor": 0.0,
+   "max_start_spread_neg2reml": 0.0001460298714448527,
+   "note": "fold-wise proxy only; parameter bootstrap intervals not computed",
+   "GC4_proxy_pass": false
+  }
+ },
+ "GC5": "no prediction intervals are offered",
+ "primary_gates_pass": {
+  "C0": false,
+  "K1": false,
+  "K2": false,
+  "HGBR_L1": false,
+  "H0": false,
+  "H0r": false,
+  "H1": false,
+  "H2": false,
+  "H1_sign": false
+ },
+ "secondary_gates_pass": {
+  "C0": false,
+  "K1": false,
+  "K2": false,
+  "HGBR_L1": false,
+  "H0": true,
+  "H0r": true,
+  "H1": false,
+  "H2": false,
+  "H1_sign": false
+ },
+ "compound_ratio_secondary": "not run: no analyte-level data in repository",
+ "note": "No model is promoted. Gates unchanged. Secondary target is contaminated by regression to the mean (D5)."
+}
