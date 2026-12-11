@@ -178,3 +178,4 @@
   - PAH reaches C1 parity, with all parameters at their bounds.
 - **Checks:** the orchestrator recomputed the key R² with sklearn.
 - **Owner was asked:** to supply the Atlas 2015, Evans 2017 and Zengel 2022 appendix PDFs, which publishers blocked.
+- Full per-file suite at 1bb4161: 169 files, 2,704 passed, 0 failed, 3 skipped (results/v8_3_verification/suite_summary_1bb4161.tsv).

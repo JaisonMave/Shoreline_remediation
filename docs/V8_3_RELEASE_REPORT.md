@@ -202,6 +202,8 @@ The owner's target of R² 0.7 is not reached for any model. For erosion it is ab
   (`results/v8_3_verification/suite_summary_03587fe.tsv`).
 - Full suite re-run after WP25 (coupled simulation), at `b593262`: 167 files, **2,678 passed, 0 failed, 3 skipped**
   (`results/v8_3_verification/suite_summary_b593262.tsv`).
+- Full suite re-run after WP26 (X-PM4, X-PM5), at `1bb4161`: 169 files, **2,704 passed, 0 failed, 3 skipped**
+  (`results/v8_3_verification/suite_summary_1bb4161.tsv`).
 
 **Independent checks**
 - Headline R² and RMSE values were recomputed with scikit-learn from the saved predictions (see
